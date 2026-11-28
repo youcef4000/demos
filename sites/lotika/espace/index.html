@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr-DZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#163b30" />
+    <title>Mon comptoir professionnel | Lotika</title>
+    <link rel="manifest" href="../app.webmanifest" />
+    <link rel="icon" href="../assets/logo.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../comptoir.css" />
+    <link rel="stylesheet" href="../atelier.css" />
+  </head>
+  <body>
+    <header class="store-header">
+      <div class="frame mast">
+        <a href="../" class="brand"
+          ><img src="../assets/logo.svg" alt="" />Lotika<span>.</span></a
+        >
+        <nav class="page-nav">
+          <a href="../#catalogue">Catalogue</a
+          ><a href="../admin/">Bureau commercial ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="frame buyer">
+      <div class="page-intro">
+        <p class="kicker">ESPACE ACHETEUR</p>
+        <h1 class="page-title">Mon comptoir pro.</h1>
+        <p class="muted" id="welcome">
+          Vos achats, vos références et vos coordonnées sur cet appareil.
+        </p>
+      </div>
+      <div class="buyer-tools">
+        <a href="../?action=favoris"
+          ><i data-i="heart"></i
+          ><span>Mes favoris<small id="favCount"></small></span
+          ><i data-i="arrow"></i></a
+        ><a href="../#calculateur"
+          ><i data-i="chart"></i
+          ><span
+            >Calculateur de marge<small>Pièce, fardeau et palette</small></span
+          ><i data-i="arrow"></i></a
+        ><button id="install" hidden>
+          <i data-i="grid"></i>Installer Lotika
+        </button>
+      </div>
+      <div class="split">
+        <div>
+          <section class="surface">
+            <div class="box-title">
+              <h2>Mes commandes</h2>
+              <a href="../#catalogue">Commander →</a>
+            </div>
+            <div id="history" aria-live="polite"></div>
+          </section>
+          <section class="surface">
+            <h2>Commande rapide</h2>
+            <form id="quick" class="form-stack">
+              <label
+                >Références et quantités en fardeaux<textarea
+                  required
+                  rows="4"
+                  id="lines"
+                  placeholder="BAR-750 ; 2&#10;GOB-330 ; 1"
+                ></textarea></label
+              ><button class="pill-dark">Ajouter les lignes au panier</button>
+              <p id="quickMsg" role="status"></p>
+            </form>
+          </section>
+        </div>
+        <section class="surface">
+          <h2>Mon établissement</h2>
+          <p class="muted" id="profileHelp">
+            Ce profil préremplit vos prochaines demandes sur cet appareil.
+          </p>
+          <form class="form-stack" id="profile">
+            <label
+              >Commerce<input name="company" required maxlength="150" /></label
+            ><label>Interlocuteur<input name="contact" maxlength="100" /></label
+            ><label
+              >Mobile<input name="phone" type="tel" maxlength="30" /></label
+            ><label>Commune<input name="commune" maxlength="80" /></label
+            ><label
+              >Adresse de réception<input
+                name="address"
+                maxlength="250" /></label
+            ><label>NIF (facultatif)<input name="nif" maxlength="30" /></label
+            ><button class="pill-dark">Enregistrer mon profil</button>
+            <p role="status" id="saved"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="../espace.js"></script>
+  </body>
+</html>

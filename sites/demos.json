@@ -6,6 +6,14 @@
   },
   "demos": [
     {
+      "slug": "lotika",
+      "title": "Lotika — emballages en gros",
+      "sector": "Commerce B2B · emballage",
+      "city": "Alger · Algérie",
+      "color": "#075542",
+      "public": true
+    },
+    {
       "slug": "discount-horeca",
       "title": "Discount Horeca — le matériel horeca à prix discount, nouvelle boutique",
       "sector": "Matériel horeca · e-commerce B2B et B2C",
