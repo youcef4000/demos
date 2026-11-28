@@ -1,0 +1,110 @@
+[
+  {
+    "sku": "BAR-750",
+    "name": "Barquette repas noire",
+    "variant": "750 ml · avec couvercle",
+    "category": "Boîtes & barquettes",
+    "units": 150,
+    "packs": 24,
+    "packPrice": 3150,
+    "palletPrice": 70560,
+    "stock": 82,
+    "image": 0
+  },
+  {
+    "sku": "GOB-330",
+    "name": "Gobelet transparent PET",
+    "variant": "330 ml · bord roulé",
+    "category": "Gobelets & couvercles",
+    "units": 1000,
+    "packs": 16,
+    "packPrice": 6800,
+    "palletPrice": 102400,
+    "stock": 54,
+    "image": 1
+  },
+  {
+    "sku": "FIL-450",
+    "name": "Film étirable transparent",
+    "variant": "45 cm · 23 microns",
+    "category": "Films & rouleaux",
+    "units": 6,
+    "packs": 48,
+    "packPrice": 4500,
+    "palletPrice": 201600,
+    "stock": 110,
+    "image": 2
+  },
+  {
+    "sku": "POT-500",
+    "name": "Pot rond avec couvercle",
+    "variant": "500 ml · transparent",
+    "category": "Boîtes & barquettes",
+    "units": 250,
+    "packs": 20,
+    "packPrice": 3500,
+    "palletPrice": 66000,
+    "stock": 48,
+    "image": 3
+  },
+  {
+    "sku": "GOB-180",
+    "name": "Gobelet blanc strié",
+    "variant": "180 ml · blanc",
+    "category": "Gobelets & couvercles",
+    "units": 2000,
+    "packs": 12,
+    "packPrice": 6200,
+    "palletPrice": 69600,
+    "stock": 35,
+    "image": 4
+  },
+  {
+    "sku": "SAC-304",
+    "name": "Sac à bretelles",
+    "variant": "30 × 40 cm · translucide",
+    "category": "Sacs & sachets",
+    "units": 1000,
+    "packs": 30,
+    "packPrice": 2800,
+    "palletPrice": 78000,
+    "stock": 72,
+    "image": 5
+  },
+  {
+    "sku": "SAC-100",
+    "name": "Sac poubelle renforcé",
+    "variant": "100 L · rouleau de 10 sacs",
+    "category": "Sacs & sachets",
+    "units": 20,
+    "packs": 32,
+    "packPrice": 3800,
+    "palletPrice": 115200,
+    "stock": 82,
+    "image": 6
+  },
+  {
+    "sku": "COU-095",
+    "name": "Couvercle plat PET",
+    "variant": "Ø 95 mm · fente paille",
+    "category": "Gobelets & couvercles",
+    "units": 1000,
+    "packs": 24,
+    "packPrice": 3100,
+    "palletPrice": 69600,
+    "stock": 57,
+    "image": 7
+  },
+  {
+    "sku": "BOX-001",
+    "name": "Boîte repas à charnière",
+    "variant": "1 compartiment · blanc",
+    "category": "Boîtes & barquettes",
+    "units": 200,
+    "packs": 16,
+    "packPrice": 3600,
+    "palletPrice": 54400,
+    "stock": 40,
+    "image": 8
+  }
+]

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr-DZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#163b30" />
+    <title>Emballages en gros à Alger, du fardeau à la palette | Lotika</title>
+    <meta
+      name="description"
+      content="Préparez votre réassort professionnel à Semmar. Comparez barquettes, gobelets, films et sacs au fardeau ou à la palette, en dinars algériens."
+    />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="canonical" href="https://demos.bornzstudio.com/lotika/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_DZ" />
+    <meta
+      property="og:title"
+      content="Lotika — Le comptoir de l’emballage en gros"
+    />
+    <meta
+      property="og:description"
+      content="Le catalogue des professionnels à Alger. Explorez les univers et calculez votre prochain lot."
+    />
+    <meta property="og:url" content="https://demos.bornzstudio.com/lotika/" />
+    <meta
+      property="og:image"
+      content="https://demos.bornzstudio.com/lotika/assets/depot.webp"
+    />
+    <link rel="icon" href="./assets/logo.svg" />
+    <link rel="manifest" href="./app.webmanifest" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./comptoir.css" />
+    <link rel="preload" as="image" href="./assets/depot.webp" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Lotika",
+        "inLanguage": "fr-DZ",
+        "url": "https://demos.bornzstudio.com/lotika/"
+      }
+    </script>
+    <script defer src="./assets/vendor/gsap.min.js"></script>
+  </head>
+  <body class="boutique">
+    <a class="skip" href="#catalogue">Aller au catalogue</a>
+    <div class="top">
+      <div class="frame">
+        <span><i data-i="pin"></i> Semmar · Alger</span
+        ><span
+          ><span class="demo-tag">Plateforme pilote</span
+          ><a href="./analyse-seo.html">Analyse SEO</a><b></b
+          ><a href="./admin/">Espace admin ↗</a></span
+        >
+      </div>
+    </div>
+    <header class="store-header">
+      <div class="frame mast">
+        <a href="./" class="brand" aria-label="Lotika, accueil"
+          ><img src="./assets/logo.svg" alt="" />Lotika<span>.</span></a
+        >
+        <nav class="desktop-links">
+          <a href="#univers">Univers</a><a href="#catalogue">Catalogue</a
+          ><a href="#calculateur">Calculateur</a>
+        </nav>
+        <label class="search"
+          ><i data-i="search"></i
+          ><input
+            id="search"
+            type="search"
+            placeholder="Produit, référence…"
+            aria-label="Rechercher dans le catalogue"
+        /></label>
+        <nav class="shop-actions">
+          <a class="account-link" href="./espace/"
+            ><i data-i="user"></i><span>Espace pro</span></a
+          ><button class="cartBtn" id="cart">
+            <i data-i="cart"></i><span>Panier</span><b id="cartN">0</b>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="cover frame" aria-label="À la une">
+        <div class="cover-images">
+          <img
+            id="coverDepot"
+            src="./assets/depot.webp"
+            alt="Illustration d’un dépôt de conditionnements et de palettes"
+          /><img
+            id="coverCollection"
+            src="./assets/atelier.webp"
+            alt="Assortiment de gobelets et de boîtes"
+            hidden
+          />
+        </div>
+        <div class="shade"></div>
+        <div class="cover-copy">
+          <p class="location-label">
+            <i></i><span id="coverKicker">COMPTOIR DE SEMMAR</span>
+          </p>
+          <h1 id="coverTitle">L’emballage<br /><em>en gros.</em></h1>
+          <p id="coverText">
+            Du fardeau à la palette, composez votre réassort d’emballages pour
+            les commerces d’Alger.
+          </p>
+          <a class="bright" href="#catalogue" id="coverCta"
+            >Parcourir le catalogue <i data-i="arrow"></i
+          ></a>
+        </div>
+        <div class="cover-foot">
+          <div class="slide-picks" aria-label="Sélectionner la couverture">
+            <button data-slide="0" aria-pressed="true">Le dépôt</button
+            ><button data-slide="1" aria-pressed="false">La collection</button>
+          </div>
+          <button class="photo-ticket" data-product="BAR-750">
+            <img src="./assets/lot-0.webp" alt="" /><span
+              ><small>RÉF. BAR-750</small>Barquette repas 750 ml</span
+            ><i data-i="arrow"></i>
+          </button>
+        </div>
+      </section>
+      <div class="frame service-strip">
+        <span><i data-i="layers"></i> Prix à la pièce et au lot</span
+        ><span><i data-i="truck"></i> Retrait ou livraison sur Alger</span
+        ><span><i data-i="phone"></i> Confirmation commerciale</span>
+      </div>
+      <section class="frame family-block" id="univers">
+        <div class="heading">
+          <div>
+            <p class="kicker">LE CATALOGUE</p>
+            <h2>Les univers <em>d’emballage.</em></h2>
+          </div>
+          <a class="under" href="#catalogue"
+            >Toutes les références <i data-i="arrow"></i
+          ></a>
+        </div>
+        <div id="universeGrid" class="universe-grid"></div>
+      </section>
+      <section class="frame" id="catalogue">
+        <div class="section-head">
+          <div>
+            <p class="kicker">SÉLECTION PROFESSIONNELLE</p>
+            <h2>Le comptoir des produits</h2>
+          </div>
+          <label class="sort"
+            ><i data-i="sort"></i
+            ><select id="sort" aria-label="Trier les produits">
+              <option value="default">Ordre du catalogue</option>
+              <option value="price">Prix du fardeau croissant</option>
+              <option value="name">Nom du produit</option>
+            </select></label
+          >
+        </div>
+        <div class="filter-row">
+          <div
+            id="filters"
+            role="group"
+            aria-label="Familles de produits"
+          ></div>
+          <button id="favFilter" class="filter" aria-pressed="false">
+            <i data-i="heart"></i>Favoris
+          </button>
+        </div>
+        <div class="counts">
+          <span id="count" aria-live="polite"></span
+          ><span>Tarifs indicatifs HT en DA</span>
+        </div>
+        <div id="products" class="grid" aria-live="polite"></div>
+      </section>
+      <section id="calculateur" class="frame calculator">
+        <div class="calc-copy">
+          <p class="kicker">OUTIL REVENDEUR</p>
+          <h2>Que rapporte <em>votre lot ?</em></h2>
+          <p>
+            Comparez le fardeau et la palette avec votre prix de revente.
+            Intégrez le transport pour estimer la marge brute de votre lot.
+          </p>
+          <a class="under" href="./espace/"
+            >Mon espace professionnel <i data-i="arrow"></i
+          ></a>
+        </div>
+        <form id="calc">
+          <label>Référence<select id="calcProduct"></select></label>
+          <div class="pair">
+            <label
+              >Conditionnement<select id="calcPack">
+                <option value="pack">Un fardeau</option>
+                <option value="pallet">Une palette</option>
+              </select></label
+            ><label
+              >Revente / unité HT (DA)<input
+                id="calcRetail"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+                value="30"
+            /></label>
+          </div>
+          <label
+            >Transport du lot HT (DA)<input
+              id="calcFee"
+              type="number"
+              min="0"
+              step="0.01"
+              required
+              value="0" /></label
+          ><output id="calcOutput" aria-live="polite"></output>
+        </form>
+      </section>
+      <section class="frame help-block">
+        <div>
+          <p class="kicker">CÔTÉ ACHETEUR</p>
+          <h2>Avant de commander</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Comment comparer deux conditionnements ?</summary>
+            <p>
+              Consultez le prix à la pièce dans la fiche. Le fardeau contient un
+              nombre fixe d’unités, la palette regroupe plusieurs fardeaux de la
+              même référence.
+            </p>
+          </details>
+          <details>
+            <summary>Quand la facture est-elle disponible ?</summary>
+            <p>
+              La demande génère une pro forma. Depuis le bureau commercial, la
+              confirmation après appel attribue un numéro de facture et met à
+              jour le suivi.
+            </p>
+          </details>
+          <details>
+            <summary>Comment fonctionne la démonstration ?</summary>
+            <p>
+              Sur Youcef Demo, utilisez des coordonnées fictives. La boutique et
+              le bureau commercial lisent les mêmes commandes sur cet appareil.
+              La version serveur dispose d’une base partagée.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="frame">
+        <a class="brand small" href="./"
+          ><img src="./assets/logo.svg" alt="" />Lotika<span>.</span></a
+        ><span>Démo B2B · visuels, stock et tarifs illustratifs</span
+        ><a href="./espace/">Espace pro</a><a href="./admin/">Administration</a
+        ><a href="./analyse-seo.html">Analyse SEO</a>
+      </div>
+    </footer>
+    <nav class="mobile-dock" aria-label="Navigation mobile">
+      <a href="./"><i data-i="grid"></i>Accueil</a
+      ><a href="#catalogue"><i data-i="box"></i>Catalogue</a
+      ><a href="./espace/"><i data-i="user"></i>Espace pro</a
+      ><button data-open-cart><i data-i="cart"></i>Panier</button>
+    </nav>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <header>
+        <h2 id="panelTitle"></h2>
+        <button class="icon" id="close" aria-label="Fermer">
+          <i data-i="close"></i>
+        </button>
+      </header>
+      <div id="panelBody"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <div id="paper"></div>
+    <script type="module" src="./shop.js"></script>
+  </body>
+</html>

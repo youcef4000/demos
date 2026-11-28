@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr-DZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#103b30" />
+    <title>Bureau commercial | Lotika</title>
+    <link rel="icon" href="../assets/logo.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../comptoir.css" />
+    <link rel="stylesheet" href="../atelier.css" />
+  </head>
+  <body class="office">
+    <aside class="rail">
+      <a class="brand" href="../"
+        ><img src="../assets/logo.svg" alt="" />Lotika<span>.</span></a
+      >
+      <p class="rail-label">BUREAU COMMERCIAL</p>
+      <nav id="sections" aria-label="Modules de gestion"></nav>
+      <div class="rail-foot">
+        <a href="../">← Boutique</a
+        ><a href="../analyse-seo.html">Analyse SEO ↗</a>
+      </div>
+    </aside>
+    <main class="desk">
+      <div class="desk-top">
+        <span><i data-i="pin"></i> Semmar / Administration</span
+        ><span class="mode" id="mode"></span>
+      </div>
+      <section class="surface" id="login" hidden>
+        <h1>Connexion commerciale</h1>
+        <form class="form-stack" id="auth">
+          <label
+            >Mot de passe<input
+              type="password"
+              required
+              name="password"
+              autocomplete="current-password" /></label
+          ><button class="pill-dark">Se connecter</button>
+        </form>
+      </section>
+      <div id="workspace" hidden>
+        <div class="desk-head">
+          <div>
+            <p class="kicker">GESTION DU COMPTOIR</p>
+            <h1 id="title">Vue d’ensemble</h1>
+          </div>
+          <div>
+            <button class="light-btn" id="refresh">Actualiser</button>
+            <button class="light-btn" id="logout" hidden>Déconnexion</button>
+          </div>
+        </div>
+        <div id="screen"></div>
+      </div>
+      <p id="message" role="status" class="feedback"></p>
+    </main>
+    <dialog id="editor" aria-labelledby="editTitle">
+      <header>
+        <h2 id="editTitle"></h2>
+        <button class="icon" id="close" aria-label="Fermer">×</button>
+      </header>
+      <div id="panelBody"></div>
+    </dialog>
+    <div id="paper"></div>
+    <script type="module" src="../commercial.js"></script>
+  </body>
+</html>
