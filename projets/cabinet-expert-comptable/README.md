@@ -1,7 +1,9 @@
-# Cabinet d'expertise comptable — V1
+# Cabinet d'expertise comptable — V1.1
 
 Site public, application (associé, collaborateur, client) et agents IA pour un cabinet d'expertise comptable en Algérie,
-construits à partir des mémos vocaux du client.
+construits à partir des mémos vocaux du client. La V1.1 (01/12/2026) applique ses retours après utilisation : travail
+dans un dossier ouvert avec verrou, comptes à 6 chiffres, catégorie achat / charge / investissement, TVA récupérable,
+banque et rapprochement, grand livre et balances (voir `docs/06_livraison.md`).
 
 - **Démo en ligne** (données fictives, tout dans le navigateur) : `sites/cabinet-expert-comptable/`,
   publiée sur https://demos.bornzstudio.com/cabinet-expert-comptable/
@@ -14,7 +16,7 @@ construits à partir des mémos vocaux du client.
 | `agents/` | Prompt système, schéma de sortie et fiche de chaque agent (`lecteur_pieces`, `imputation_scf`) |
 | `src/` | Serveur (`serveur.js`), base SQLite (`base.js`), sessions et mots de passe (`securite.js`), agents Claude (`agents.js`), e-mails (`envoi.js`), outils (`outils-cli.js`) |
 | `public/` | Copie du site et de l'application de la démo, **même code** (`npm run front` la met à jour, un test vérifie l'égalité) |
-| `test/` | `npm test` : noyau métier, routes et droits, serveur réel (22 tests) |
+| `test/` | `npm test` : noyau métier, routes et droits, serveur réel, V1.1 (32 tests) |
 | `deploiement/` | Service systemd et configuration Caddy (HTTPS) |
 
 ## Installer en local
