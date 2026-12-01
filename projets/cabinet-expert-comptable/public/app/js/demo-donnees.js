@@ -2,6 +2,7 @@
 // La démo est figée au mardi 10/11/2026 : on prépare les G50 d'octobre 2026 (date limite 20/11/2026).
 // Tout est calculé avec le noyau (mêmes règles que le serveur) : écritures, G50, résultats.
 import { normaliserFiche, controler, totaux } from '../noyau/pieces.js';
+import { facturesOuvertes, rapprocher, ecritureBancaire } from '../noyau/banque.js';
 import { genererEcritures } from '../noyau/ecritures.js';
 import { calculerG50 } from '../noyau/g50.js';
 import { valeursModele, brouillon, MODELES_DEFAUT } from '../noyau/relances.js';
@@ -45,7 +46,7 @@ const DOSSIERS = [
   { id: 'd-atlas', salaireMoyen: 48000, raisonSociale: 'SARL Atlas Distribution Alimentaire', forme: 'SARL', activite: "Distribution de produits alimentaires (revente en l'état)", nature: 'marchandises', wilaya: 'Blida', adresse: "Zone d'activités, Ouled Yaïch, Blida", nif: '999009012345671', nis: '199909012345678', rc: '09/00-9912345 B 15', ai: '09012345671', centreImpots: 'CDI de Blida', salaries: 9, caisse: true, casnos: true, collaborateurId: 'u-amine', contact: { nom: 'M. Rachid Belkacem', email: 'gerance@atlas-distribution.example', telephone: '0550 00 00 01' }, ventes: 19_500_000_00, marge: 0.18 },
   { id: 'd-sahel', salaireMoyen: 52000, raisonSociale: 'EURL Sahel Travaux Bâtiment', forme: 'EURL', activite: 'Travaux de bâtiment et second œuvre', nature: 'travaux', wilaya: 'Tipaza', adresse: 'Cité des 200 Logements, Bou Ismaïl, Tipaza', nif: '999042000876512', nis: '199942000876513', rc: '42/00-9900871 B 18', ai: '42000876512', centreImpots: 'CDI de Tipaza', salaries: 14, caisse: false, casnos: true, collaborateurId: 'u-amine', contact: { nom: 'Mme Samia Kaci', email: 'direction@sahel-travaux.example', telephone: '0550 00 00 02' }, ventes: 11_800_000_00, marge: 0.24 },
   { id: 'd-numidia', salaireMoyen: 55000, raisonSociale: 'SPA Numidia Plast', forme: 'SPA', activite: "Fabrication d'emballages plastiques", nature: 'production', wilaya: 'Sétif', adresse: 'Zone industrielle, El Eulma, Sétif', nif: '999019001122334', nis: '199919001122335', rc: '19/00-9901122 B 09', ai: '19001122334', centreImpots: 'CDI de Sétif', salaries: 32, caisse: false, casnos: false, collaborateurId: 'u-lina', contact: { nom: 'M. Fateh Bouzid', email: 'daf@numidia-plast.example', telephone: '0550 00 00 03' }, ventes: 38_000_000_00, marge: 0.21 },
-  { id: 'd-tassili', salaireMoyen: 145000, raisonSociale: 'EURL Tassili Conseil Informatique', forme: 'EURL', activite: 'Conseil et services informatiques', nature: 'prestation', wilaya: 'Alger', adresse: 'Rue des Frères Bouadou, Hydra, Alger', nif: '999016004455667', nis: '199916004455668', rc: '16/00-9904455 B 20', ai: '16004455667', centreImpots: "CDI d'Hydra", salaries: 5, caisse: false, casnos: true, collaborateurId: 'u-amine', contact: { nom: 'M. Yacine Ait Ali', email: 'contact@tassili-conseil.example', telephone: '0550 00 00 04' }, ventes: 1_650_000_00, marge: 0.3 },
+  { id: 'd-tassili', salaireMoyen: 145000, raisonSociale: 'EURL Tassili Conseil Informatique', forme: 'EURL', activite: 'Conseil et services informatiques', nature: 'prestation', wilaya: 'Alger', adresse: 'Rue des Frères Bouadou, Hydra, Alger', nif: '999016004455667', nis: '199916004455668', rc: '16/00-9904455 B 20', ai: '16004455667', centreImpots: "CDI d'Hydra", salaries: 5, caisse: false, casnos: true, collaborateurId: 'u-amine', contact: { nom: 'M. Yacine Ait Ali', email: 'contact@tassili-conseil.example', telephone: '0550 00 00 04' }, ventes: 1_650_000_00, marge: 0.3, ratioAchats: 0.12 },
   { id: 'd-cirta', salaireMoyen: 58000, raisonSociale: 'SARL Cirta Transport & Logistique', forme: 'SARL', activite: 'Transport routier de marchandises', nature: 'prestation', wilaya: 'Constantine', adresse: 'Zone industrielle Palma, Constantine', nif: '999025007788990', nis: '199925007788991', rc: '25/00-9907788 B 12', ai: '25007788990', centreImpots: 'CDI de Constantine', salaries: 11, caisse: true, casnos: true, collaborateurId: 'u-lina', contact: { nom: 'Mme Leila Bensaïd', email: 'gestion@cirta-transport.example', telephone: '0550 00 00 05' }, ventes: 9_200_000_00, marge: 0.16 },
   { id: 'd-djurdjura', salaireMoyen: 45000, raisonSociale: 'EURL Djurdjura Agro', forme: 'EURL', activite: "Huilerie et conditionnement d'huile d'olive", nature: 'production', wilaya: 'Tizi Ouzou', adresse: 'Route nationale 12, Draâ Ben Khedda, Tizi Ouzou', nif: '999015003344556', nis: '199915003344557', rc: '15/00-9903344 B 16', ai: '15003344556', centreImpots: 'CDI de Tizi Ouzou', salaries: 3, caisse: true, casnos: true, collaborateurId: 'u-lina', contact: { nom: 'M. Arezki Haddadi', email: 'huilerie@djurdjura-agro.example', telephone: '0550 00 00 06' }, ventes: 3_100_000_00, marge: 0.27 },
 ];
@@ -235,13 +236,20 @@ function paieDuMois(d, periode) {
   return doc(d, periode, { type: 'etat_paie', numero: `PAIE-${periode}`, date: iso(periode, 28), emetteur: identite(d), paie: { effectif: d.salaries, brut, cotisationsSalariales: cs, irg, net: brut - cs - irg, cotisationsPatronales: Math.round(brut * 0.26) } });
 }
 
-function releveDuMois(d, periode, ventes, achats) {
+const soldesBanque = {};
+function releveDuMois(d, periode, ventes, achats, paie, autres = []) {
+  const maj = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
   const mvts = [
-    ...ventes.filter((v) => ['virement', 'cheque'].includes(v.modePaiement)).map((v) => ({ date: v.datePaiement, libelle: `Remise ${v.modePaiement === 'cheque' ? 'chèque' : 'virement'} ${v.destinataire.nom}`.slice(0, 52), credit: v.totalTTC })),
-    ...achats.filter((a) => ['virement', 'cheque'].includes(a.modePaiement)).map((a) => ({ date: a.datePaiement, libelle: `${a.modePaiement === 'cheque' ? 'Chèque' : 'Virement'} ${a.emetteur.nom}`.slice(0, 52), debit: a.totalTTC })),
-    { date: iso(periode, 28), libelle: 'Frais de tenue de compte', debit: 150000 },
+    ...ventes.filter((v) => ['virement', 'cheque'].includes(v.modePaiement)).map((v) => ({ date: v.datePaiement, libelle: maj(`${v.modePaiement === 'cheque' ? 'Remise chq' : 'Vir recu'} ${v.destinataire.nom}`).slice(0, 52), debit: 0, credit: v.totalTTC, reference: '' })),
+    ...achats.filter((a) => ['virement', 'cheque'].includes(a.modePaiement)).map((a) => ({ date: a.datePaiement, libelle: maj(`${a.modePaiement === 'cheque' ? `Chq ${a.refPaiement}` : 'Vir emis'} ${a.emetteur.nom}`).slice(0, 52), debit: a.totalTTC, credit: 0, reference: a.modePaiement === 'cheque' ? a.refPaiement : '' })),
+    ...(paie ? [{ date: iso(periode, 28), libelle: `VIREMENT SALAIRES ${periodeFr(periode).toUpperCase()}`, debit: paie.paie.net, credit: 0, reference: '' }] : []),
+    ...autres,
+    { date: iso(periode, 28), libelle: 'FRAIS TENUE DE COMPTE', debit: 150000, credit: 0, reference: '' },
   ].sort((a, b) => a.date.localeCompare(b.date));
-  return doc(d, periode, { type: 'releve_bancaire', numero: `RB-${periode}`, date: iso(periode, 30), emetteur: { nom: 'Banque fictive de démonstration', adresse: `Agence de ${d.wilaya}`, activite: 'Relevé mensuel' }, destinataire: identite(d), compte: `00${d.nif.slice(-10)} 45`, mouvements: mvts.slice(0, 22) });
+  const soldeInitial = soldesBanque[d.id] ?? arrondi(d.ventes * 0.6, 10000);
+  const soldeFinal = soldeInitial + mvts.reduce((s, m) => s + m.credit - m.debit, 0);
+  soldesBanque[d.id] = soldeFinal;
+  return doc(d, periode, { type: 'releve_bancaire', numero: `RB-${periode}`, date: iso(periode, 30), emetteur: { nom: 'Banque fictive de démonstration', adresse: `Agence de ${d.wilaya}`, activite: 'Relevé mensuel' }, destinataire: identite(d), compte: `00${d.nif.slice(-10)} 45`, mouvements: mvts, soldeInitial, soldeFinal });
 }
 
 function caisseDuMois(d, periode) {
@@ -266,13 +274,14 @@ export function lectureSimulee(e) {
     modePaiement: e.modePaiement || (e.type.startsWith('facture') ? 'a_terme' : ''),
     datePaiement: e.datePaiement || '',
     ...(e.paie ? { paie: { ...e.paie } } : {}),
+    ...(e.mouvements ? { mouvements: e.mouvements.map((m) => ({ ...m })), soldeInitial: e.soldeInitial ?? null, soldeFinal: e.soldeFinal ?? null } : {}),
   };
   const erreurs = e.lecture?.erreurs || {};
   for (const [k, v] of Object.entries(erreurs)) {
     if (k === 'nifEmetteur') f.emetteur.nif = v;
     else f[k] = v;
   }
-  const remarques = e.lecture?.remarques || (e.type === 'releve_bancaire' ? [`Relevé de ${(e.mouvements || []).length} mouvements : conservé comme justificatif.`] : []);
+  const remarques = e.lecture?.remarques || (e.type === 'releve_bancaire' ? [`Relevé de ${(e.mouvements || []).length} opérations lu ligne par ligne : à rapprocher des factures (écran Banque).`] : []);
   return { fiche: f, confiance: e.lecture?.confiance ?? 0.9 + Math.round(rnd() * 8) / 100, remarques, incertains: e.lecture?.incertains || [] };
 }
 
@@ -280,23 +289,23 @@ export function lectureSimulee(e) {
 export function imputationSimulee(ligne, fiche) {
   const t = `${ligne.libelle} ${fiche?.emetteur?.nom || ''}`.toLowerCase();
   const table = [
-    [/publicit|salon|insertion|annonce|catalogue/, '623', 'Insertion publicitaire : dépense de publicité de l’exercice.', 0.9],
-    [/réception|restaurant|repas|hôtel|billet|mission/, '625', 'Frais de réception et de déplacement liés à l’activité.', 0.85],
-    [/pneu/, '602', 'Pneumatiques consommés par la flotte : autres approvisionnements (615 possible si posés lors d’une réparation).', 0.72],
-    [/ordinateur|portable|serveur|imprimante|informatique/, '2183', 'Matériel informatique durable : immobilisation (matériel de bureau et informatique).', 0.88],
-    [/installation et mise en service|montage/, '215', "Frais d'installation rattachés à l'équipement : immobilisés avec lui.", 0.8],
-    [/ligne d.extraction|presse|machine|broyeur|décanteur|extrudeuse/, '215', 'Équipement de production durable : installations techniques, matériel et outillage.', 0.9],
-    [/véhicule|camion|fourgon|semi-remorque neuve/, '2182', 'Véhicule acquis : matériel de transport.', 0.86],
-    [/mobilier|chaise|armoire/, '2184', 'Mobilier de bureau durable.', 0.85],
-    [/logiciel|licence/, '618', 'Abonnement logiciel consommé dans l’exercice : documentation et divers.', 0.6],
+    [/publicit|salon|insertion|annonce|catalogue/, '623000', 'Insertion publicitaire : dépense de publicité de l’exercice.', 0.9],
+    [/réception|restaurant|repas|hôtel|billet|mission/, '625000', 'Frais de réception et de déplacement liés à l’activité.', 0.85],
+    [/pneu/, '602000', 'Pneumatiques consommés par la flotte : autres approvisionnements (615 possible si posés lors d’une réparation).', 0.72],
+    [/ordinateur|portable|serveur|imprimante|informatique/, '218300', 'Matériel informatique durable : immobilisation (matériel de bureau et informatique).', 0.88],
+    [/installation et mise en service|montage/, '215000', "Frais d'installation rattachés à l'équipement : immobilisés avec lui.", 0.8],
+    [/ligne d.extraction|presse|machine|broyeur|décanteur|extrudeuse/, '215000', 'Équipement de production durable : installations techniques, matériel et outillage.', 0.9],
+    [/véhicule|camion|fourgon|semi-remorque neuve/, '218200', 'Véhicule acquis : matériel de transport.', 0.86],
+    [/mobilier|chaise|armoire/, '218400', 'Mobilier de bureau durable.', 0.85],
+    [/logiciel|licence/, '618000', 'Abonnement logiciel consommé dans l’exercice : documentation et divers.', 0.6],
   ];
   for (const [re, compte, justification, confiance] of table) if (re.test(t)) return { compte, justification, confiance };
-  return { compte: '607', justification: 'Aucune indication claire : fourniture non stockée retenue par prudence, à vérifier.', confiance: 0.55 };
+  return { compte: '607000', justification: 'Aucune indication claire : fourniture non stockée retenue par prudence, à vérifier.', confiance: 0.55 };
 }
 
 // ——— Génération complète ———
 export function genererDonneesDemo() {
-  const col = { utilisateurs: [], dossiers: [], pieces: [], ecritures: [], declarations: [], publications: [], envois: [], messages: [], journal: [], contacts: [], suivi_echeances: [], neant: [], exemples: [] };
+  const col = { utilisateurs: [], dossiers: [], pieces: [], ecritures: [], declarations: [], publications: [], envois: [], messages: [], journal: [], contacts: [], suivi_echeances: [], neant: [], exemples: [], releves: [], verrous: [] };
   let nId = 1;
   const id = (p) => `${p}-${String(nId++).padStart(5, '0')}`;
   const journal = (le, utilisateurId, nom, action, objet, details = '') => col.journal.push({ id: id('j'), le, utilisateurId, nom, action, objet, details });
@@ -304,8 +313,8 @@ export function genererDonneesDemo() {
 
   for (const c of COMPTES_DEMO) col.utilisateurs.push({ id: c.id, email: c.email, nom: c.nom, role: c.role, titre: c.titre, dossierId: c.dossierId || null, actif: true, creeLe: '2026-01-04T08:00:00.000Z' });
   for (const d of DOSSIERS) {
-    const { ventes, marge, salaireMoyen, ...dossier } = d;
-    col.dossiers.push({ ...dossier, regime: 'reel', impot: 'IBS', banque: true, tvaSurEncaissements: true, creditTvaInitial: 0, debutExercice: '01', creeLe: '2026-01-05T08:00:00.000Z' });
+    const { ventes, marge, salaireMoyen, ratioAchats, ...dossier } = d;
+    col.dossiers.push({ ...dossier, regime: 'reel', impot: 'IBS', banque: true, tvaSurEncaissements: true, rapprochementBancaire: true, creditTvaInitial: 0, debutExercice: '01', comptes: {}, creeLe: '2026-01-05T08:00:00.000Z' });
   }
 
   // Historique janvier → août repris de PC Compta (écritures récapitulatives exportées)
@@ -314,18 +323,46 @@ export function genererDonneesDemo() {
       const p = `2026-${String(mo).padStart(2, '0')}`;
       const saison = d.id === 'd-djurdjura' ? [1.6, 1.3, 1.0, 0.7, 0.5, 0.4, 0.4, 0.5][mo - 1] : 0.85 + rnd() * 0.3;
       const ca = arrondi(d.ventes * saison, 10000);
-      const achats = arrondi(ca * (1 - d.marge - 0.08 - rnd() * 0.05), 10000);
+      const achats = arrondi(ca * (d.ratioAchats ?? 1 - d.marge - 0.08 - rnd() * 0.05), 10000);
       const masse = arrondi(d.salaries * d.salaireMoyen * 100 * (0.97 + rnd() * 0.06), 100);
-      const comptes = { marchandises: ['600', '700'], production: ['601', '701'], prestation: ['604', '706'], travaux: ['605', '704'] }[d.nature];
+      const comptes = { marchandises: ['600000', '700000'], production: ['601000', '701000'], prestation: ['604000', '706000'], travaux: ['605000', '704000'] }[d.nature];
       const base = { dossierId: d.id, periode: p, statut: 'exportee', source: 'reprise', creeLe: `${p}-28T10:00:00.000Z`, valideePar: 'u-nadia', exporteeLe: `${p}-28T10:00:00.000Z` };
-      col.ecritures.push({ id: id('e'), ...base, journal: 'VT', date: `${p}-28`, numeroPiece: `REPRISE-${p}`, libelle: `Reprise PC Compta — ventes de ${periodeFr(p)}`, lignes: [{ compte: '411', libelle: 'Clients (récapitulatif)', debit: Math.round(ca * 1.19), credit: 0 }, { compte: comptes[1], libelle: 'Ventes du mois', debit: 0, credit: ca }, { compte: '4457', libelle: 'TVA collectée', debit: 0, credit: Math.round(ca * 1.19) - ca }] });
-      col.ecritures.push({ id: id('e'), ...base, journal: 'AC', date: `${p}-28`, numeroPiece: `REPRISE-${p}`, libelle: `Reprise PC Compta — achats de ${periodeFr(p)}`, lignes: [{ compte: comptes[0], libelle: 'Achats du mois', debit: achats, credit: 0 }, { compte: '4456', libelle: 'TVA déductible', debit: Math.round(achats * 0.19), credit: 0 }, { compte: '401', libelle: 'Fournisseurs (récapitulatif)', debit: 0, credit: achats + Math.round(achats * 0.19) }] });
+      const histo = { nom: 'Clients et fournisseurs (historique PC Compta)', nif: '' };
+      const tvaC = Math.round(ca * 0.19);
+      const tvaD = Math.round(achats * 0.19);
+      const libV = `Reprise PC Compta — ventes de ${periodeFr(p)}`;
+      const libA = `Reprise PC Compta — achats de ${periodeFr(p)}`;
+      col.ecritures.push({ id: id('e'), ...base, journal: 'VT', date: `${p}-28`, numeroPiece: `REPRISE-${p}`, libelle: libV, lignes: [{ compte: '411000', libelle: libV, debit: ca + tvaC, credit: 0, tiers: histo, lettrage: `rv-${d.id}-${p}` }, { compte: comptes[1], libelle: libV, debit: 0, credit: ca }, { compte: '445700', libelle: libV, debit: 0, credit: tvaC }] });
+      col.ecritures.push({ id: id('e'), ...base, journal: 'AC', date: `${p}-28`, numeroPiece: `REPRISE-${p}`, libelle: libA, lignes: [{ compte: comptes[0], libelle: libA, debit: achats, credit: 0 }, { compte: '445660', libelle: libA, debit: tvaD, credit: 0 }, { compte: '401000', libelle: libA, debit: 0, credit: achats + tvaD, tiers: histo, lettrage: `ra-${d.id}-${p}` }] });
+      const libB = `Reprise PC Compta — banque de ${periodeFr(p)}`;
+      const lignesB = [
+        { compte: '512000', libelle: libB, debit: ca + tvaC, credit: 0 },
+        { compte: '411000', libelle: libB, debit: 0, credit: ca + tvaC, tiers: histo, lettrage: `rv-${d.id}-${p}` },
+        { compte: '401000', libelle: libB, debit: achats + tvaD, credit: 0, tiers: histo, lettrage: `ra-${d.id}-${p}` },
+        { compte: '445700', libelle: libB, debit: tvaC, credit: 0 },
+        { compte: '445660', libelle: libB, debit: 0, credit: Math.min(tvaC, tvaD) },
+      ];
+      let sortie = achats + tvaD + Math.max(0, tvaC - tvaD);
+      if (tvaD > tvaC) lignesB.push({ compte: '445660', libelle: `${libB} (crédit de TVA reporté)`, debit: 0, credit: 0 });
       if (masse) {
         const pat = Math.round(masse * 0.26);
-        col.ecritures.push({ id: id('e'), ...base, journal: 'PA', date: `${p}-28`, numeroPiece: `REPRISE-${p}`, libelle: `Reprise PC Compta — paie de ${periodeFr(p)}`, lignes: [{ compte: '631', libelle: 'Salaires bruts', debit: masse, credit: 0 }, { compte: '635', libelle: 'Charges patronales', debit: pat, credit: 0 }, { compte: '431', libelle: 'CNAS', debit: 0, credit: Math.round(masse * 0.09) + pat }, { compte: '421', libelle: 'Net à payer et IRG', debit: 0, credit: masse - Math.round(masse * 0.09) }] });
+        const cs = Math.round(masse * 0.09);
+        const libP = `Reprise PC Compta — paie de ${periodeFr(p)}`;
+        col.ecritures.push({ id: id('e'), ...base, journal: 'PA', date: `${p}-28`, numeroPiece: `REPRISE-${p}`, libelle: libP, lignes: [{ compte: '631000', libelle: libP, debit: masse, credit: 0 }, { compte: '635000', libelle: libP, debit: pat, credit: 0 }, { compte: '431000', libelle: libP, debit: 0, credit: cs + pat }, { compte: '421000', libelle: libP, debit: 0, credit: masse - cs }] });
+        lignesB.push({ compte: '421000', libelle: libB, debit: masse - cs, credit: 0 }, { compte: '431000', libelle: libB, debit: cs + pat, credit: 0 });
+        sortie += masse - cs + cs + pat;
       }
+      lignesB.push({ compte: '512000', libelle: libB, debit: 0, credit: sortie });
+      const dB = lignesB.reduce((t, l) => t + l.debit, 0);
+      const cB = lignesB.reduce((t, l) => t + l.credit, 0);
+      if (dB !== cB) lignesB.push({ compte: '445660', libelle: `${libB} (crédit de TVA reporté)`, debit: Math.max(0, cB - dB), credit: Math.max(0, dB - cB) });
+      col.ecritures.push({ id: id('e'), ...base, journal: 'BQ', date: `${p}-28`, numeroPiece: `REPRISE-${p}`, libelle: libB, lignes: lignesB.filter((l) => l.debit || l.credit) });
       col.publications.push({ id: `${d.id}|${p}`, dossierId: d.id, periode: p, publieLe: `${p}-28T15:00:00.000Z`, publiePar: d.collaborateurId, resultat: null });
     }
+  }
+
+  for (const d of DOSSIERS) {
+    soldesBanque[d.id] = col.ecritures.filter((e) => e.dossierId === d.id).reduce((t, e) => t + e.lignes.filter((l) => l.compte === '512000').reduce((u, l) => u + l.debit - l.credit, 0), 0);
   }
 
   // Septembre et octobre : pièces réelles du mois (documents d'exemple), avec leur traitement
@@ -350,7 +387,7 @@ export function genererDonneesDemo() {
       const extra = [];
       if (p === OCT && d.id === 'd-atlas') {
         // Frais de réception (aucune règle) → agent d'imputation ; facture floue → erreur de lecture à corriger
-        extra.push(doc(d, p, { type: 'facture_achat', numero: 'R-2026-0412', date: iso(p, 22), emetteur: tiers('SARL Restaurant Le Jardin de Blida', 'Blida', 'Restauration', 9), destinataire: identite(d), nature: 'frais', lignes: [{ libelle: 'Repas de réception clients (12 couverts)', quantite: 1, prixUnitaire: 4_800_000, montantHT: 4_800_000, tauxTVA: 19 }], timbre: 0, modePaiement: 'cheque', refPaiement: '4410293', datePaiement: iso(p, 22), couleur: '#7a2e2e' }));
+        extra.push(doc(d, p, { type: 'facture_achat', numero: 'R-2026-0412', date: iso(p, 22), emetteur: tiers('SARL Restaurant Le Jardin de Blida', 'Blida', 'Restauration', 9), destinataire: { ...identite(d), rc: '09/00-9921345 B 15' }, nature: 'frais', lignes: [{ libelle: 'Repas de réception clients (12 couverts)', quantite: 1, prixUnitaire: 4_800_000, montantHT: 4_800_000, tauxTVA: 19 }], timbre: 0, modePaiement: 'cheque', refPaiement: '4410293', datePaiement: iso(p, 22), couleur: '#7a2e2e' }));
         const flou = achats[0];
         flou.aspect = { rotation: -2.4, flou: 0.9 };
         flou.lecture = { confiance: 0.62, erreurs: { totalTTC: flou.totalTTC - 2_000_000 }, incertains: ['totalTTC', 'date'], remarques: ['Photo floue et de travers : le total TTC est difficile à lire.'] };
@@ -366,7 +403,10 @@ export function genererDonneesDemo() {
       if (p === OCT && d.id === 'd-tassili') ventes[ventes.length - 1].modePaiement = 'a_terme';
       if (p === OCT && d.id === 'd-tassili') ventes[ventes.length - 1].datePaiement = '';
       const paie = paieDuMois(d, p);
-      const releve = releveDuMois(d, p, ventes, achats);
+      const autres = p === OCT && d.id === 'd-atlas' ? [{ date: iso(p, 15), libelle: 'PRLV ASSURANCE FLOTTE AUTOMOBILE', debit: 4_680_000, credit: 0, reference: '' }] : [];
+      const especesVentes = ventes.filter((v) => v.modePaiement === 'especes').reduce((t, v) => t + v.totalTTC, 0);
+      if (especesVentes) autres.push({ date: iso(p, 27), libelle: 'VERSEMENT ESPECES CAISSE', debit: 0, credit: especesVentes, reference: '' });
+      const releve = releveDuMois(d, p, ventes, [...achats, ...extra], paie, autres);
       const caisse = caisseDuMois(d, p);
       let tout = [...ventes, ...achats, ...extra, paie, releve, caisse].filter(Boolean);
       // Pièces pas encore reçues en octobre (relances) : gardées comme « exemples à déposer »
@@ -395,6 +435,8 @@ export function genererDonneesDemo() {
         const achatsOct = ordre.filter((x) => x.type === 'facture_achat');
         const choix = d.id === 'd-atlas' ? [ordre.find((x) => x.lecture?.erreurs), ordre.find((x) => x.numero === 'R-2026-0412')] : [ordre.find((x) => x.numero === 'FV-26-1187'), ...ordre.filter((x) => x.type === 'facture_vente').slice(-2)];
         choix.filter(Boolean).slice(0, sc.aValider).forEach((x) => aValider.add(x.id));
+        const rb = ordre.find((x) => x.type === 'releve_bancaire');
+        if (rb) aValider.add(rb.id);
       }
       const proposees = new Set(sc.enCours ? [ordre.find((x) => x.type === 'facture_vente' && !aValider.has(x.id))?.id] : []);
       const g50Preparable = !aValider.size && !(sc.manque || []).length;
@@ -429,6 +471,7 @@ export function genererDonneesDemo() {
           // Fiche corrigée et validée par le collaborateur (la vraie valeur remplace l'erreur de lecture)
           const juste = normaliserFiche(lectureSimulee({ ...e, lecture: undefined }).fiche, dossier);
           juste.pieceId = pieceId;
+          if (juste.sens === 'achat' && juste.categorieProposee) juste.categorie = juste.categorieProposee;
           piece.fiche = juste;
           if (e.lecture?.erreurs) piece.corrigeePar = d.collaborateurId;
           piece.valideePar = d.collaborateurId;
@@ -453,9 +496,24 @@ export function genererDonneesDemo() {
           if (statutFinal === 'comptabilisee' || !ecritures.length) piece.statut = 'comptabilisee';
           journal(piece.valideeLe, d.collaborateurId, nomU(d.collaborateurId), 'Fiche validée', `${e.numero || e.type} — ${d.raisonSociale}`, `${ecritures.length} écriture(s) proposée(s)`);
         }
-        piece.controles = controler(piece.fiche, { dossier, periode: p, autresPieces: [] });
+        piece.controles = controler(piece.fiche, { dossier, periode: p, autresPieces: [], aujourdhui: '2026-11-10' });
         if (lu.confiance < 0.8 && statutFinal === 'a_valider') piece.controles.push({ niveau: 'alerte', code: 'confiance', message: `Lecture peu sûre (${Math.round(lu.confiance * 100)} %) : relire chaque champ.` });
         col.pieces.push(piece);
+      }
+      const pieceReleve = col.pieces.find((x) => x.dossierId === d.id && x.periode === p && x.type === 'releve_bancaire');
+      if (pieceReleve && pieceReleve.statut === 'comptabilisee') {
+        const ex = exemples.find((x) => x.id === pieceReleve.exemple);
+        const rel = { id: id('r'), dossierId: d.id, periode: p, source: 'scan', pieceId: pieceReleve.id, nom: pieceReleve.fichier.nom, mouvements: ex.mouvements.map((m) => ({ ...m })), soldeInitial: ex.soldeInitial, soldeFinal: ex.soldeFinal, creeLe: pieceReleve.valideeLe, creePar: d.collaborateurId };
+        col.releves.push(rel);
+        pieceReleve.releveId = rel.id;
+        const ecrD = col.ecritures.filter((x) => x.dossierId === d.id);
+        const props = rapprocher({ mouvements: rel.mouvements, ouvertes: facturesOuvertes(col.pieces.filter((x) => x.dossierId === d.id), ecrD), dossier });
+        for (const pr of props) {
+          const eb = ecritureBancaire(pr, { dossier, releveId: rel.id, periode: p });
+          const statutB = p === SEP ? 'exportee' : 'validee';
+          col.ecritures.push({ id: id('e'), ...eb, statut: statutB, creeLe: rel.creeLe, creePar: d.collaborateurId, valideePar: d.collaborateurId, valideeLe: rel.creeLe, ...(statutB === 'exportee' ? { exporteeLe: `${moisSuivant}-12T14:00:00.000Z` } : {}) });
+        }
+        journal(rel.creeLe, d.collaborateurId, nomU(d.collaborateurId), 'Rapprochement bancaire validé', `${d.raisonSociale} — ${periodeFr(p)}`, `${props.length} écriture(s) de banque`);
       }
       if (p === SEP) journal(`${moisSuivant}-12T14:00:00.000Z`, d.collaborateurId, nomU(d.collaborateurId), 'Export PC Compta', `${d.raisonSociale} — ${periodeFr(p)}`);
 
@@ -523,6 +581,8 @@ export function genererDonneesDemo() {
   // Demandes de contact reçues par le site
   col.contacts.push({ id: id('c'), le: '2026-11-07T19:02:00.000Z', nom: 'Hichem Larbi', entreprise: 'SARL Boulangerie Moderne (exemple)', email: 'contact@boulangerie-moderne.example', telephone: '', message: 'Bonjour, nous cherchons un cabinet pour la tenue de la comptabilité et les G50 à partir de janvier. 6 salariés.', traite: false });
   col.contacts.push({ id: id('c'), le: '2026-11-03T11:30:00.000Z', nom: 'Meriem Zerrouki', entreprise: 'Création EURL e-commerce (exemple)', email: 'meriem@exemple-ecommerce.example', telephone: '', message: "Je crée une EURL de vente en ligne : pouvez-vous m'accompagner pour la création et la première année ?", traite: true });
+
+  col.verrous.push({ id: 'd-numidia', dossierId: 'd-numidia', utilisateurId: 'u-lina', nom: 'Lina Touati', depuis: '2026-11-10T08:05:00.000Z', expire: '2026-11-10T18:30:00.000Z' });
 
   col.exemples = exemples;
   col.journal.sort((a, b) => a.le.localeCompare(b.le));

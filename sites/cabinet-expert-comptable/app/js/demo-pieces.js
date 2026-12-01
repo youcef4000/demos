@@ -114,12 +114,22 @@ function releveSVG(doc) {
   s += `<rect x="40" y="${y - 14}" width="515" height="18" fill="#5a3d7a"/>`;
   ['Date', 'Libellé', 'Débit', 'Crédit'].forEach((c, i) => (s += texte([46, 110, 470, 549][i], y - 1.5, c, { taille: 8, gras: true, couleur: '#fff', ancre: i > 1 ? 'end' : 'start' })));
   y += 20;
+  // Soldes imprimés : ils permettent de vérifier qu'aucune opération ne manque (contrôle du relevé)
+  const solde = (lib, v) => {
+    s += texte(110, y, lib, { taille: 8.5, gras: true });
+    if (v != null) s += texte(549, y, `${v < 0 ? '−' : ''}${m(Math.abs(v))}`, { taille: 8.5, gras: true, ancre: 'end' });
+    y += 17;
+  };
+  solde('SOLDE INITIAL (créditeur)', doc.soldeInitial);
   for (const l of doc.mouvements || []) {
     s += texte(46, y, dateFr(l.date).slice(0, 5), { taille: 8.5 }) + texte(110, y, l.libelle, { taille: 8.5 });
     if (l.debit) s += texte(470, y, m(l.debit), { taille: 8.5, ancre: 'end' });
     if (l.credit) s += texte(549, y, m(l.credit), { taille: 8.5, ancre: 'end' });
     y += 17;
   }
+  s += `<line x1="40" y1="${y - 10}" x2="555" y2="${y - 10}" stroke="#5a3d7a" stroke-width="0.8"/>`;
+  y += 4;
+  solde('NOUVEAU SOLDE (créditeur)', doc.soldeFinal);
   return s;
 }
 
