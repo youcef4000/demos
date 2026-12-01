@@ -5,6 +5,7 @@
 // Textes de l'interface : assets/js/i18n/app.js (+ i18n/common.js pour niveaux, badges, formations).
 
 import { LAB } from '../../data/hooked-lab.js';
+import { trackOpen } from '../../data/sites-apps.js';
 import { lang, LANG, LANGS, isRTL, locale, t, switcher, bindSwitchers, fmtNum, fmtDate } from './i18n.js';
 import './i18n/common.js';
 import './i18n/app.js';
@@ -479,8 +480,8 @@ function shell(active, html, { track = '' } = {}) {
         ${TRACKS.map(
           (x) => `<a class="nv nv-trk" data-track="${x.id}" href="#/parcours/${x.id}" ${trackActive(x.id) ? 'aria-current="page"' : ''}>
             <span class="nv-ic">${icon(x.icon, { size: 18 })}</span>
-            <span class="nv-t"><b>${trName(x.id)}</b><small>${demo ? t('app.demo.trk.title', { n: PP[x.id].open.length }) : notOwned(x.id) ? (S.trackExpired(me, x.id) ? t('app.pack.expired.short') : t('app.pv.side', { n: num(S.PREVIEW[x.id].length) })) : `${bdi(rangeOf(x.id))} · ${pc(PP[x.id].pct)}`}</small></span>
-            ${demo ? '' : notOwned(x.id) ? icon(S.trackExpired(me, x.id) ? 'lock' : 'gift', { size: 14, cls: 'nv-lk' }) : `<span class="nv-bar" aria-hidden="true"><i style="width:${(PP[x.id].pct * 100).toFixed(1)}%"></i></span>`}
+            <span class="nv-t"><b>${trName(x.id)}</b><small>${soon(x.id) ? t('app.soon.side') : demo ? t('app.demo.trk.title', { n: PP[x.id].open.length }) : notOwned(x.id) ? (S.trackExpired(me, x.id) ? t('app.pack.expired.short') : t('app.pv.side', { n: num(S.PREVIEW[x.id].length) })) : `${bdi(rangeOf(x.id))} · ${pc(PP[x.id].pct)}`}</small></span>
+            ${soon(x.id) ? icon('clock', { size: 14, cls: 'nv-lk' }) : demo ? '' : notOwned(x.id) ? icon(S.trackExpired(me, x.id) ? 'lock' : 'gift', { size: 14, cls: 'nv-lk' }) : `<span class="nv-bar" aria-hidden="true"><i style="width:${(PP[x.id].pct * 100).toFixed(1)}%"></i></span>`}
           </a>`,
         ).join('')}
         <p class="side-k">${t('app.nav.space')}</p>
@@ -579,9 +580,12 @@ function contCard(P, { demo = false } = {}) {
 
 /** Carte de formation façon « classroom » : couverture, description, progression, accès. */
 function productCard(tr, P, demo) {
-  const own = demo || !notOwned(tr.id);
+  const later = soon(tr.id);
+  const own = !later && (demo || !notOwned(tr.id));
   const cover = coverOf(tr.id);
-  const footer = demo
+  const footer = later
+    ? `<div class="prod-end prod-soon">${icon('clock', { size: 20 })}<span><b>${t('app.soon.side')}</b><small>${t('app.soon.short')}</small></span></div>`
+    : demo
     ? `<a class="prod-next" href="#/lecon/${P.open[0]?.id || P.next.id}"><span><small>${t('app.demo.openLesson')}</small><b>${bdi(modCode(P.open[0]?.module || P.next.module))} · ${esc((P.open[0] || P.next).title)}</b></span><span class="prod-go">${arrow(18)}</span></a>`
     : !own
       ? pvFooter(tr.id)
@@ -592,7 +596,7 @@ function productCard(tr, P, demo) {
     <a class="cc-img" href="#/parcours/${tr.id}" tabindex="-1" aria-hidden="true">
       <span class="lc-ph">${icon(tr.icon, { size: 46 })}</span>${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" ${THUMB_ERR}>` : ''}
       <span class="cc-code">${esc(tr.code)}</span>
-      ${own ? '' : `<span class="cc-lock">${icon('lock', { size: 22 })}</span>`}
+      ${own ? '' : `<span class="cc-lock">${icon(later ? 'clock' : 'lock', { size: 22 })}</span>`}
     </a>
     <div class="cc-b">
       <a class="cc-h" href="#/parcours/${tr.id}">
@@ -600,7 +604,7 @@ function productCard(tr, P, demo) {
         <b id="prod-${tr.id}">${trName(tr.id)}</b>
       </a>
       <p class="prod-p">${esc(tr.pitch)}</p>
-      ${demo ? `<span class="chip chip--lock">${icon('lock', { size: 12 })} ${t('app.demo.chip')}</span>` : own ? `<div class="cc-prog"><span class="cc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(P.pct * 100)}" aria-label="${esc(trName(tr.id))}"><i style="width:${(P.pct * 100).toFixed(1)}%"></i></span><small>${pc(P.pct)} · ${t('app.map.done', { d: num(P.done), n: num(P.total) })}</small></div>` : ''}
+      ${later ? '' : demo ? `<span class="chip chip--lock">${icon('lock', { size: 12 })} ${t('app.demo.chip')}</span>` : own ? `<div class="cc-prog"><span class="cc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(P.pct * 100)}" aria-label="${esc(trName(tr.id))}"><i style="width:${(P.pct * 100).toFixed(1)}%"></i></span><small>${pc(P.pct)} · ${t('app.map.done', { d: num(P.done), n: num(P.total) })}</small></div>` : ''}
       ${footer}
     </div>
   </section>`;
@@ -613,8 +617,8 @@ function viewHome() {
   if (demo) return viewHomeDemo(PP);
   const lv = S.level(me.progress.xp);
   let heroT = lastTrack();
-  if (notOwned(heroT)) heroT = TRACKS.find((x) => !notOwned(x.id))?.id || heroT;
-  if (PP[heroT].complete) heroT = TRACKS.find((x) => !PP[x.id].complete && !notOwned(x.id))?.id || heroT;
+  if (notOwned(heroT) || soon(heroT)) heroT = TRACKS.find((x) => !notOwned(x.id) && !soon(x.id))?.id || heroT;
+  if (PP[heroT].complete) heroT = TRACKS.find((x) => !PP[x.id].complete && !notOwned(x.id) && !soon(x.id))?.id || heroT;
   const hero = PP[heroT];
   const done = TRACKS.reduce((s, x) => s + PP[x.id].done, 0);
   const seconds = TRACKS.reduce((s, x) => s + PP[x.id].seconds, 0);
@@ -780,6 +784,13 @@ const introOf = (l) => l.scenes?.[0]?.sub || l.key?.[0] || '';
 const lessonTag = (l, m) => (m.intro && !l.n ? lessonN(0) : `${modCode(m)} · ${lessonN(l.n)}`);
 /** Formation hors du pack de l'étudiant (ou accès d'un an terminé). */
 const notOwned = (track) => !S.isDemo(me) && !S.hasTrack(me, track);
+/** Formation pas encore ouverte (data/sites-apps.js) : « bientôt disponible » pour tous, sauf l'équipe et le formateur. */
+const soon = (track) => !trackOpen(track) && !me?.protected;
+/** Carte « bientôt disponible » d'une formation pas encore ouverte. */
+const soonCard = (trackId) => `<section class="card pk-lock pk-soon" data-track="${trackId}">
+    <span class="empty-ic">${icon('clock', { size: 24 })}</span>
+    <div><h2>${t('app.soon.t', { track: trName(trackId) })}</h2><p>${t('app.soon.x')}</p></div>
+  </section>`;
 function waUpgrade(track) {
   let wa = '';
   try {
@@ -931,7 +942,7 @@ function viewTrack(trackId) {
               <dl class="trk-dl"><div><dt>${t('app.stat.minutes')}</dt><dd>${num(Math.round(P.seconds / 60))}</dd></div><div><dt>${t('app.stat.quiz')}</dt><dd>${P.quizN ? pc(P.quizAvg) : '—'}</dd></div></dl></div>`
         }
       </header>
-      ${notOwned(trackId) ? packLock(trackId) : ''}
+      ${soon(trackId) ? soonCard(trackId) : notOwned(trackId) ? packLock(trackId) : ''}
       ${!demo && P.complete ? endCard(trackId) : ''}
       <div class="map cls">${mods
         .map((m) => {
@@ -1196,10 +1207,10 @@ function viewLocked(f) {
       <div class="lk-stage" aria-hidden="true"><div class="lk-art">${markSVG()}<i></i><i></i><i></i><i></i></div><span class="lk-lock">${icon('lock', { size: 30 })}</span></div>
       <div class="lk-b">
         <p class="card-k">${bdi(modCode(m))} · ${lessonN(l.n)}</p>
-        <h1>${notOwned(track.id) ? t('app.pack.lock.t', { track: trName(track.id) }) : t('app.lock.title')}</h1>
-        <p>${notOwned(track.id) ? t('app.pack.lock.x', { track: trName(track.id) }) : t('app.lock.text', { n: P.total, track: trName(track.id) })}</p>
+        <h1>${soon(track.id) ? t('app.soon.t', { track: trName(track.id) }) : notOwned(track.id) ? t('app.pack.lock.t', { track: trName(track.id) }) : t('app.lock.title')}</h1>
+        <p>${soon(track.id) ? t('app.soon.x') : notOwned(track.id) ? t('app.pack.lock.x', { track: trName(track.id) }) : t('app.lock.text', { n: P.total, track: trName(track.id) })}</p>
         <ul class="lk-list">${['app.lock.inc.lessons', 'app.lock.inc.quiz', 'app.lock.inc.files', 'app.lock.inc.cert'].map((k) => `<li>${icon('check', { size: 15, stroke: 2.4 })} ${t(k)}</li>`).join('')}</ul>
-        <div class="lk-act">${notOwned(track.id) ? `<a class="b b--or" href="${waUpgrade(track.id)}" target="_blank" rel="noopener">${icon('whatsapp', { size: 15 })} ${addLabel(track.id)}</a>` : `<a class="b b--or" href="${RESERVE}">${t('app.cta.reserve')}</a>`}${open ? `<a class="b" href="#/lecon/${open.id}">${icon(pvNext ? 'gift' : 'play', { size: 15 })} ${t(pvNext ? 'app.pv.watch' : 'app.lock.open')}</a>` : ''}</div>
+        <div class="lk-act">${soon(track.id) ? `<a class="b b--or" href="#/">${t('app.soon.back')}</a>` : notOwned(track.id) ? `<a class="b b--or" href="${waUpgrade(track.id)}" target="_blank" rel="noopener">${icon('whatsapp', { size: 15 })} ${addLabel(track.id)}</a>` : `<a class="b b--or" href="${RESERVE}">${t('app.cta.reserve')}</a>`}${open ? `<a class="b" href="#/lecon/${open.id}">${icon(pvNext ? 'gift' : 'play', { size: 15 })} ${t(pvNext ? 'app.pv.watch' : 'app.lock.open')}</a>` : ''}</div>
       </div>
     </div>`,
     { track: track.id },

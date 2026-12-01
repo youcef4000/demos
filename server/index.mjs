@@ -102,7 +102,8 @@ if (!app.kv('faq')) {
 // Paiement (novembre 2026) : seul le paiement à la livraison est cité. Une question de la FAQ enregistrée qui
 // cite un autre moyen (CCP, BaridiMob…) reprend le texte du site (data/faq.json) ; le reste de la FAQ ne change pas.
 {
-  const OLD = /\bccp\b|baridi|بريدي|بريد الجزائر|virement/i;
+  // + décembre 2026 : Sites & Apps « bientôt disponible », plus de pack à trois formations (question « deux »)
+  const OLD = /\bccp\b|baridi|بريدي|بريد الجزائر|virement|pack complet avec les trois|Complete Pack with all three|الباقة الكاملة بالتكوينات الثلاثة/i;
   const faq = app.kv('faq');
   if (Array.isArray(faq) && faq.some((x) => OLD.test(JSON.stringify(x)))) {
     try {
@@ -117,7 +118,7 @@ if (!app.kv('faq')) {
       app.setKv('faq', next);
       app.bump();
       const left = next.filter((x) => OLD.test(JSON.stringify(x))).map((x) => x.id);
-      console.log(`FAQ : ${n} réponse(s) sur le paiement mises à jour (paiement à la livraison)${left.length ? ` ; à corriger dans l'espace équipe : ${left.join(', ')}` : ''}`);
+      console.log(`FAQ : ${n} réponse(s) mises à jour depuis le site (paiement à la livraison, Sites & Apps bientôt)${left.length ? ` ; à corriger dans l'espace équipe : ${left.join(', ')}` : ''}`);
     } catch (e) {
       console.error('FAQ : mise à jour du paiement impossible', e);
     }

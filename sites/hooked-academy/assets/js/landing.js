@@ -19,6 +19,7 @@ import { planFromUrl, utm, trackLead, watchDemo } from './suivi.js';
 import { mountPresentation } from './presentation.js';
 import { OUTILS, BUDGETS, CHECKED } from '../../data/outils.js';
 import { wilayaOptions } from '../../data/wilayas.js';
+import { DEV_OPEN, OPEN_TRACKS } from '../../data/sites-apps.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -83,7 +84,10 @@ const nL = (n) => t('count.lessons', { n });
 const nM = (n) => t('count.modules', { n });
 
 $$('.js-count').forEach((el) => (el.textContent = nL(byTrack[el.dataset.track].lessons.length)));
-$('#coach-lessons').textContent = String(LESSONS.length);
+// Formations ouvertes seulement (Sites & Apps : bientôt, data/sites-apps.js)
+const OPEN_L = LESSONS.filter((l) => OPEN_TRACKS.includes(l.module.track));
+const OPEN_M = MODULES.filter((m) => OPEN_TRACKS.includes(m.track));
+$('#coach-lessons').textContent = String(OPEN_L.length);
 
 // Combien coûte l'IA pour commencer : les trois budgets de data/outils.js (prix relevés, en dollars par mois)
 {
@@ -115,35 +119,31 @@ for (const tr of TRACKS) {
     .join('');
   $(`#duo-n-${tr.id}`).textContent = [nL(lessons.length), nM(mods.length), t('duo.final')].join(' · ');
 }
-$('#count-t').textContent = `${nL(LESSONS.length)}, ${nM(MODULES.length)}, ${t('count.final')}`;
+$('#count-t').textContent = `${nL(OPEN_L.length)}, ${nM(OPEN_M.length)}, ${t('count.final')}`;
+// Sites & Apps pas encore ouverte : « bientôt disponible », sans prix ni lien vers les tarifs
+if (!DEV_OPEN && $('#duo-n-dev')) {
+  $('#duo-n-dev').textContent = t('duo.soon');
+  const go = $('#duo-dev .duo-go');
+  if (go) go.hidden = true;
+}
 
 // Tarifs (data/offres.js) : billets et choix de formation du formulaire
 const money = (n) => `${new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'fr-FR').format(n)} ${t('tix.cur')}`;
 $$('.js-amt').forEach((el) => (el.textContent = money(OFFRES[el.dataset.offre])));
 
-// Formulaire : la formule (une formation, pack complet, pack Créative + IA), puis la formation si « une formation ».
-// Le champ caché `formation` porte l'offre envoyée au serveur (creative, ia, dev, both ou all).
+// Formulaire : Créative, IA ou Pack complet (Créative + IA, l'offre « both ») ; Sites & Apps grisée « bientôt »
+// tant qu'elle n'est pas ouverte (data/sites-apps.js). Le champ `formation` est envoyé au serveur.
 const SOLO = ['creative', 'ia', 'dev'];
-const offerName = (id) => (SOLO.includes(id) ? t(`track.${id}`) : t({ both: 'f.track.b', all: 'f.track.a' }[id] || 'f.track.a'));
+const offerName = (id) => (SOLO.includes(id) ? t(`track.${id}`) : id === 'both' ? `${t('f.full')} (${t('f.full.x')})` : t('f.track.a'));
 const fForm = $('#form');
 // Wilaya (obligatoire) : les 58, numéro et nom dans la langue de la page (data/wilayas.js)
 $('select[name="wilaya"]', fForm).insertAdjacentHTML('beforeend', wilayaOptions(lang).map((o) => `<option value="${o.value}">${esc(o.label)}</option>`).join(''));
-const fSync = () => {
-  const f = $('input[name="formule"]:checked', fForm)?.value || 'all';
-  const s = $('input[name="solo"]:checked', fForm)?.value || 'creative';
-  $('#f-solo').hidden = f !== 'solo';
-  $('input[name="formation"]', fForm).value = f === 'solo' ? s : f;
-};
+// Une formule choisie ailleurs (tarifs, ?plan=) : l'ancien pack à trois formations devient le Pack complet (Créative + IA)
 const pickOffer = (id) => {
-  const solo = SOLO.includes(id);
-  const r = $(`input[name="formule"][value="${solo ? 'solo' : id}"]`, fForm);
-  if (r) r.checked = true;
-  if (solo) $(`input[name="solo"][value="${id}"]`, fForm).checked = true;
-  fSync();
+  const v = id === 'all' && !DEV_OPEN ? 'both' : id;
+  const r = $(`input[name="formation"][value="${v}"]`, fForm);
+  if (r && !r.disabled) r.checked = true;
 };
-$$('input[name="formule"], input[name="solo"]', fForm).forEach((r) => r.addEventListener('change', fSync));
-$$('.js-from').forEach((el) => (el.textContent = t('f.f.from', { p: money(Math.min(...SOLO.map((k) => OFFRES[k]))) })));
-fSync();
 $$('[data-pick]').forEach((a) => a.addEventListener('click', () => pickOffer(a.dataset.pick)));
 // ?plan=creative|ia|sites|pack2|pack3 (lien d'une publicité) : la formule est présélectionnée ; sans paramètre, rien ne change
 {
@@ -159,6 +159,8 @@ mountCompose($('#compose'), {
   prices: OFFRES,
   lessons: Object.fromEntries(SOLO.map((c) => [c, byTrack[c].lessons.length])),
   mods: Object.fromEntries(SOLO.map((c) => [c, byTrack[c].mods.length])),
+  // les formations cochées au départ : les formations ouvertes (data/sites-apps.js)
+  initial: OPEN_TRACKS,
   one: 'creative',
   cohort: settings().cohort,
   onPick: pickOffer,

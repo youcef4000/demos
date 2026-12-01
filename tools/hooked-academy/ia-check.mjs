@@ -8,9 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../sites/hooked-academy/ia');
 const src = fs.readFileSync(path.join(ROOT, 'ia-i18n.js'), 'utf8');
-// Le dictionnaire est un appel add({ fr: {…}, en: {…}, ar: {…} }) : on l'évalue sans le module i18n
-let D;
-new Function('add', src.replace(/^import .*$/gm, ''))((d) => (D = d));
+// Le dictionnaire est fait d'appels add({ fr: {…}, en: {…}, ar: {…} }) : on les évalue sans le module i18n,
+// et on les fusionne dans l'ordre, comme le site (un appel plus bas remplace une clé plus haut)
+const D = { fr: {}, en: {}, ar: {} };
+new Function('add', src.replace(/^import .*$/gm, ''))((d) => ['fr', 'en', 'ar'].forEach((l) => Object.assign(D[l], d[l] || {})));
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const js = fs.readFileSync(path.join(ROOT, 'ia.js'), 'utf8');
 const norm = (s) =>

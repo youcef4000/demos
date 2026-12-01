@@ -14,10 +14,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../sites/hooked-academy');
 globalThis.localStorage = { getItem: () => null, setItem: () => {} };
 const { TRACKS, allLessons, coreModulesOf } = await import(pathToFileURL(path.join(SITE, 'data/programme.js')).href);
+const { DEV_OPEN, OPEN_TRACKS } = await import(pathToFileURL(path.join(SITE, 'data/sites-apps.js')).href);
 
 const LESSONS = allLessons().filter((l) => !l.module.intro);
 const C = Object.fromEntries(TRACKS.map((t) => [t.id, { lessons: LESSONS.filter((l) => l.module.track === t.id).length, mods: coreModulesOf(t.id).length }]));
-const ALL = { lessons: LESSONS.length, mods: TRACKS.reduce((s, t) => s + C[t.id].mods, 0) };
+// Totaux de la landing : formations ouvertes seulement (Sites & Apps « bientôt », data/sites-apps.js)
+const ALL = { lessons: OPEN_TRACKS.reduce((s, id) => s + C[id].lessons, 0), mods: OPEN_TRACKS.reduce((s, id) => s + C[id].mods, 0) };
 const nL = (n) => `${n} ${n > 1 ? 'leçons' : 'leçon'}`;
 const nM = (n) => `${n} ${n > 1 ? 'modules' : 'module'}`;
 // Remplacement entre les deux groupes du motif (fonction : un chiffre collé à « $1 » ne serait pas lu comme un groupe)
@@ -25,7 +27,7 @@ const w = (text) => (_, a, b) => `${a}${text}${b}`;
 
 // [fichier, motif, remplacement] : le texte français de départ, identique à ce qu'écrit le JavaScript
 const RULES = [
-  ...TRACKS.map((t) => ['index.html', new RegExp(`(<span class="duo-n" id="duo-n-${t.id}">)[^<]*(</span>)`), w(`${nL(C[t.id].lessons)} · ${nM(C[t.id].mods)} · projet final`)]),
+  ...TRACKS.map((t) => ['index.html', new RegExp(`(<span class="duo-n" id="duo-n-${t.id}">)[^<]*(</span>)`), w(t.id === 'dev' && !DEV_OPEN ? 'Bientôt disponible' : `${nL(C[t.id].lessons)} · ${nM(C[t.id].mods)} · projet final`)]),
   ['index.html', /(id="coach-lessons">)[^<]*(<)/, w(`${ALL.lessons}`)],
   ['index.html', /(<h3 id="count-t">)[^<]*(<\/h3>)/, w(`${nL(ALL.lessons)}, ${nM(ALL.mods)}, un projet final par formation`)],
   ...[

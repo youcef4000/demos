@@ -859,3 +859,37 @@ add({
     'tix.all': 'في كل صيغة',
   },
 });
+
+// Sites & Apps « bientôt disponible » (décembre 2026, data/sites-apps.js) ; Pack complet = Créative + IA
+add({
+  fr: {
+    'meta.desc': 'Deux formations, Créative et IA (Sites & Apps bientôt), en leçons animées de 2 minutes expliquées en darija : hook, vidéo, UGC, images et vidéos IA, jusqu’à tes premiers clients.',
+    'f.full': 'Pack complet',
+    'f.full.x': 'Créative + IA',
+    'f.soon': 'Bientôt',
+    'f.soon.p': '(bientôt)',
+    'duo.soon': 'Bientôt disponible',
+  },
+  en: {
+    'meta.desc': 'Two courses, Creative and AI (Sites & Apps coming soon), in animated 2-minute lessons explained in Darija: hooks, video, UGC, AI images and videos, all the way to your first clients.',
+    'f.full': 'Complete Pack',
+    'f.full.x': 'Creative + AI',
+    'f.soon': 'Coming soon',
+    'f.soon.p': '(coming soon)',
+    'duo.soon': 'Coming soon',
+    'duo.k3': 'Course 03 · Coming soon',
+  },
+  ar: {
+    'meta.desc': 'تكوينان، الكرياتيف والذكاء الاصطناعي (المواقع والتطبيقات قريبًا)، في دروس متحركة من دقيقتين مشروحة بالدارجة: الهوك، الفيديو، UGC، الصور والفيديوهات بالذكاء الاصطناعي، حتى أول عملائك.',
+    'f.full': 'الباقة الكاملة',
+    'f.full.x': 'الكرياتيف + الذكاء الاصطناعي',
+    'f.soon': 'قريبًا',
+    'f.soon.p': '(قريبًا)',
+    'duo.soon': 'قريبًا',
+    'duo.k3': 'التكوين 03 · قريبًا',
+  },
+});
+add({
+  en: { 'faq.a3': "The Creative Course teaches you what makes an ad sell and how to produce it with your phone, CapCut and Canva. The AI Course teaches you to produce with AI (images, videos, voice, UGC), then to sell that skill. The Sites & Apps Course (building, securing and selling websites and apps with AI) is coming soon. Take the one you need, or the Complete Pack: Creative + AI." },
+  ar: { 'faq.a3': "يعلّمك تكوين الكرياتيف ما الذي يجعل الإعلان يبيع وكيف تنتجه بهاتفك وCapCut وCanva. ويعلّمك تكوين الذكاء الاصطناعي الإنتاج بالذكاء الاصطناعي (صور، فيديوهات، صوت، UGC)، ثم بيع هذه المهارة. أما تكوين المواقع والتطبيقات (صنع المواقع والتطبيقات وحمايتها وبيعها بالذكاء الاصطناعي) فسيكون متاحًا قريبًا. اختر ما تحتاجه، أو الباقة الكاملة: الكرياتيف + الذكاء الاصطناعي." },
+});

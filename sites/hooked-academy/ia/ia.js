@@ -18,6 +18,7 @@ import { mountSiteBuild } from '../assets/js/site-build.js';
 import { mountCompose } from '../assets/js/compose.js';
 import { mountPresentation } from '../assets/js/presentation.js';
 import { wilayaOptions } from '../data/wilayas.js';
+import { DEV_OPEN, OPEN_TRACKS } from '../data/sites-apps.js';
 
 // Vidéo de présentation du héro : prête avant toutes les animations
 mountPresentation(document.getElementById('pres'));
@@ -221,23 +222,13 @@ mountPresentation(document.getElementById('pres'));
   const form = $('#form');
   // Wilaya (obligatoire) : les 58, numéro et nom dans la langue de la page (data/wilayas.js)
   $('select[name="wilaya"]', form).insertAdjacentHTML('beforeend', wilayaOptions(lang).map((o) => `<option value="${o.value}">${esc(o.label)}</option>`).join(''));
-  // La formule (une formation, pack complet, pack Créative + IA), puis la formation si « une formation » :
-  // le champ caché `formation` porte l'offre envoyée au serveur (creative, ia, dev, both ou all).
-  const fSync = () => {
-    const f = $('input[name="formule"]:checked', form)?.value || 'all';
-    const s = $('input[name="solo"]:checked', form)?.value || 'ia';
-    $('#f-solo').hidden = f !== 'solo';
-    $('input[name="formation"]', form).value = f === 'solo' ? s : f;
-  };
+  // Formules : IA, Créative ou Pack complet (Créative + IA, l'offre « both ») ; Sites & Apps grisée « bientôt »
+  // tant qu'elle n'est pas ouverte (data/sites-apps.js). L'ancien pack à trois formations devient le Pack complet.
   const pickOffer = (id) => {
-    const solo = SOLO.includes(id);
-    const r = $(`input[name="formule"][value="${solo ? 'solo' : id}"]`, form);
-    if (r) r.checked = true;
-    if (solo) $(`input[name="solo"][value="${id}"]`, form).checked = true;
-    fSync();
+    const v = id === 'all' && !DEV_OPEN ? 'both' : id;
+    const r = $(`input[name="formation"][value="${v}"]`, form);
+    if (r && !r.disabled) r.checked = true;
   };
-  $$('input[name="formule"], input[name="solo"]', form).forEach((r) => r.addEventListener('change', fSync));
-  fSync();
   D.addEventListener('click', (e) => {
     const a = e.target.closest('[data-pick]');
     if (a) pickOffer(a.dataset.pick);
@@ -255,6 +246,8 @@ mountPresentation(document.getElementById('pres'));
     lessons: { creative: N['crea-lessons'], ia: N['ia-lessons'], dev: N['dev-lessons'] },
     mods: { creative: N['crea-mods'], ia: N['ia-mods'], dev: N['dev-mods'] },
     one: 'ia',
+    // les formations cochées au départ : les formations ouvertes (data/sites-apps.js)
+    initial: OPEN_TRACKS,
     cohort: settings().cohort,
     onPick: pickOffer,
   });
@@ -296,7 +289,7 @@ mountPresentation(document.getElementById('pres'));
       .catch((e2) => {
         // Serveur injoignable ou trop d'envois : la demande part sur WhatsApp, rien n'est perdu
         const wa = String(settings().whatsapp || '').replace(/\D/g, '');
-        const pack = t({ ia: 'ia.f.ia', both: 'ia.f.both', creative: 'ia.f.crea', dev: 'ia.f.dev', all: 'ia.f.all' }[data.formation] || 'ia.f.all');
+        const pack = t({ ia: 'ia.f.ia', both: DEV_OPEN ? 'ia.f.both' : 'ia.f.full', creative: 'ia.f.crea', dev: 'ia.f.dev', all: 'ia.f.all' }[data.formation] || 'ia.f.full');
         const msg = t('ia.f.waMsg', { name: data.name || '', phone: data.phone || '', pack });
         err.innerHTML = `${esc(t(e2?.status === 429 ? 'ia.f.rate' : 'ia.f.err'))} <a href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${esc(t('ia.f.wa'))}</a>`;
       })

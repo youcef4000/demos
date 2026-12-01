@@ -4,6 +4,7 @@
 // - ?plan=creative|ia|sites|pack2|pack3 : la formule à présélectionner dans le formulaire ;
 // - utm_source, utm_campaign, utm_content : lus à l'arrivée, gardés pendant la session (onglet), envoyés avec la demande.
 import { OFFRES } from '../../data/offres.js';
+import { DEV_OPEN } from '../../data/sites-apps.js';
 
 const fbq = (...args) => {
   try {
@@ -20,9 +21,10 @@ const fbq = (...args) => {
 /* ------------------------------------------------------------------ */
 
 // Valeurs de ?plan= → offre du formulaire (creative, ia, dev, both, all)
-const PLANS = { creative: 'creative', ia: 'ia', sites: 'dev', pack2: 'both', pack3: 'all' };
+// Sites & Apps pas encore ouverte (data/sites-apps.js) : ?plan=sites ne présélectionne rien, pack3 = Pack complet (Créative + IA)
+const PLANS = DEV_OPEN ? { creative: 'creative', ia: 'ia', sites: 'dev', pack2: 'both', pack3: 'all' } : { creative: 'creative', ia: 'ia', pack2: 'both', pack3: 'both' };
 // Nom de la formule dans les événements Meta : toujours en français, pour des rapports lisibles quelle que soit la langue
-const NOMS = { creative: 'Formation Créative', ia: 'Formation IA', dev: 'Formation Sites & Apps', both: 'Pack Créative + IA', all: 'Pack complet' };
+const NOMS = { creative: 'Formation Créative', ia: 'Formation IA', dev: 'Formation Sites & Apps', both: DEV_OPEN ? 'Pack Créative + IA' : 'Pack complet (Créative + IA)', all: 'Pack complet' };
 
 /** Offre demandée par ?plan= (null si absent ou inconnu : aucune présélection). */
 export function planFromUrl() {

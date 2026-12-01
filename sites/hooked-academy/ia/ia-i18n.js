@@ -816,3 +816,28 @@ add({
     'ia.lang': 'اللغة',
   },
 });
+
+// Sites & Apps « bientôt disponible » (décembre 2026, data/sites-apps.js) ; Pack complet = Créative + IA
+add({
+  fr: {
+    'ia.f.full': 'Pack complet',
+    'ia.f.full.x': 'Créative + IA',
+    'ia.f.soon': 'Bientôt',
+    'ia.sa.k': '// Et le site ? · Bientôt disponible',
+    'ia.fin.lead': 'Formation IA · Formation Créative · Sites & Apps (bientôt) · en darija',
+  },
+  en: {
+    'ia.f.full': 'Complete Pack',
+    'ia.f.full.x': 'Creative + AI',
+    'ia.f.soon': 'Coming soon',
+    'ia.sa.k': '// And the website? · Coming soon',
+    'ia.fin.lead': 'AI Course · Creative Course · Sites & Apps (coming soon) · in Darija',
+  },
+  ar: {
+    'ia.f.full': 'الباقة الكاملة',
+    'ia.f.full.x': 'الكرياتيف + الذكاء الاصطناعي',
+    'ia.f.soon': 'قريبًا',
+    'ia.sa.k': '// والموقع؟ · قريبًا',
+    'ia.fin.lead': 'تكوين الذكاء الاصطناعي · تكوين الكرياتيف · المواقع والتطبيقات (قريبًا) · بالدارجة',
+  },
+});
