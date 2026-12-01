@@ -3178,3 +3178,137 @@ details[open] > summary .rs-car {
   margin-top: 4px;
   font-size: 12.5px;
 }
+
+/* Test A/B des landings : filtre « Depuis », lignes par page et par variante, motifs de refus */
+.ab-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+.ab-h .card-k {
+  margin: 0;
+}
+.ab-since {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--mist-400);
+}
+.ab-since .in {
+  min-height: 36px;
+  padding: 4px 8px;
+  width: auto;
+}
+.ab-k {
+  margin: 14px 0 8px;
+}
+.ab-card .ab-r {
+  grid-template-columns: minmax(0, 1.4fr) repeat(5, minmax(0, 1fr));
+}
+.ab-r span small {
+  font-size: 12px;
+  color: var(--gold-300);
+}
+.ab-mo {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--mist-400);
+}
+.ab-mo span {
+  display: inline;
+  font-size: 12px;
+}
+.ab-mo b {
+  color: var(--mist-100);
+}
+@media (max-width: 760px) {
+  .ab-card .ab-r {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ab-card .ab-r a {
+    grid-column: 1 / -1;
+  }
+}
+/* Fiche d'inscription : clic WhatsApp, motif du refus */
+.wa-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #25d366;
+}
+.rf-edit {
+  margin-inline-start: 6px;
+}
+.kb-wa {
+  display: inline-grid;
+  place-items: center;
+  color: #25d366;
+}
+/* Fenêtre du motif de refus */
+.rf-dlg {
+  width: min(92vw, 440px);
+  padding: 20px 18px;
+  border: 0;
+  border-radius: 18px;
+  color: var(--mist-100);
+  background: var(--ink-850);
+  box-shadow: 0 30px 80px -20px #000, inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.rf-dlg::backdrop {
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(4px);
+}
+.rf-f {
+  display: grid;
+  gap: 12px;
+}
+.rf-f .card-k,
+.rf-x {
+  margin: 0;
+}
+.rf-x {
+  font-size: 13.5px;
+}
+.rf-m {
+  display: grid;
+  gap: 6px;
+}
+.rf-o {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.03);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  cursor: pointer;
+}
+.rf-o:has(input:checked) {
+  box-shadow: inset 0 0 0 1.5px var(--cta);
+}
+.rf-n {
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--mist-400);
+}
+.rf-err {
+  margin: 0;
+  color: var(--cta);
+  font-size: 13px;
+}
+.rf-f .acts {
+  justify-content: flex-end;
+}
+/* Le bloc A/B prend toute la largeur de la Vue d'ensemble (6 colonnes de chiffres) */
+.ov > .ab-card {
+  grid-column: 1 / -1;
+}

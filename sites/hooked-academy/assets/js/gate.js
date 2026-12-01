@@ -10,6 +10,8 @@
 // - Pixel Meta : VideoGatePlay (lancement), VideoGate50 (moitié de la vidéo), VideoGateUnlock (clic final).
 (function () {
   'use strict';
+  // moitié B du test A/B : /ia/ part tout de suite vers / (ia/early.js), l'écran s'affichera là-bas
+  if (window.__haLeaving) return;
 
   /* Réglages ---------------------------------------------------------------------------------- */
   // Vidéo de l'écran : changer seulement cette ligne (une vidéo verticale 9:16 s'affiche aussi bien)

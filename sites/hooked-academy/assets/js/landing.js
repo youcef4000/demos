@@ -8,14 +8,14 @@ import './i18n/landing.js';
 import { logoInner, markSVG, morphMark } from './brand.js';
 import { TRACKS, MODULES as ALL_MODULES, allLessons, modCode, coreModulesOf, findLesson } from '../../data/programme.js';
 import { addApplication, settings } from './store.js';
-import { api } from './api.js';
 import * as FAQ from './faq.js';
 import { OFFRES } from '../../data/offres.js';
 import { mountAssistant } from './assistant.js';
 import { mountSiteBuild } from './site-build.js';
 import { mountCompose } from './compose.js';
 import { initPWA } from './pwa.js';
-import { planFromUrl, utm, trackLead, trackContact, watchDemo } from './suivi.js';
+import { planFromUrl, utm, trackLead, watchDemo, countVisit, abVariant } from './suivi.js';
+import { waLink, armWhatsApp } from './confirmer.js';
 import { mountPresentation } from './presentation.js';
 import { OUTILS, BUDGETS, CHECKED } from '../../data/outils.js';
 import { wilayaOptions, wilayaName } from '../../data/wilayas.js';
@@ -667,10 +667,10 @@ next.addEventListener('click', () => {
   next.disabled = true;
   next.setAttribute('aria-busy', 'true');
   // Les UTM de la session partent avec la demande ; Lead seulement après la réponse OK du serveur
-  addApplication({ ...data, ...utm() })
-    .then(() => {
+  addApplication({ ...data, ...utm(), ab: abVariant('a') })
+    .then((r) => {
       trackLead(data.formation);
-      sent(data);
+      sent(data, r?.id);
     })
     .catch((e) => {
       // Serveur injoignable ou trop d'envois : l'inscription part sur WhatsApp, rien n'est perdu
@@ -683,42 +683,17 @@ next.addEventListener('click', () => {
       next.removeAttribute('aria-busy');
     });
 });
-// Après l'envoi : écran « dernière étape », confirmer sur WhatsApp avec un message déjà écrit (nom, wilaya, formule).
-// Le lien s'ouvre tout seul 4 s après l'affichage (une fois), le bouton reste là. Contact part au clic ou à l'ouverture.
-const WA_DEFAUT = '213784301814';
-const WA_DELAI = 4000;
-// Téléphone (et navigateurs intégrés Facebook / Instagram) : même onglet, wa.me ouvre l'application WhatsApp
-const tactile = () => matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-function sent(data) {
+// Après l'envoi : écran « dernière étape », confirmer sur WhatsApp avec un message déjà écrit (nom, wilaya, formule) ;
+// ouverture automatique 4 s après l'affichage (assets/js/confirmer.js)
+function sent(data, appId) {
   const name = String(data.name || '').trim();
   const first = name.split(/\s+/)[0] || '';
   const formule = offerName(data.formation);
   $('#done-t').textContent = first ? t('f.done.t', { name: first }) : t('f.done.t0');
   $('#done-x').textContent = t('f.done.x', { formule });
-  const num = String(settings().whatsapp || '').replace(/\D/g, '') || WA_DEFAUT;
-  const msg = t('f.done.waMsg', { name, wilaya: wilayaName(data.wilaya, lang), formule });
   const wa = $('#done-wa');
-  wa.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
-  let timer = 0;
-  // l'événement part d'abord, la page change ensuite (le temps que le pixel l'envoie)
-  const open = () => {
-    clearTimeout(timer);
-    if (tactile()) {
-      trackContact(data.formation);
-      setTimeout(() => (location.href = wa.href), 300);
-      return;
-    }
-    // ordinateur : nouvel onglet (WhatsApp Web) ; si le navigateur bloque l'ouverture automatique, le bouton reste là
-    const w = window.open(wa.href, '_blank');
-    if (!w) return;
-    w.opener = null;
-    trackContact(data.formation);
-  };
-  wa.addEventListener('click', (e) => {
-    e.preventDefault();
-    open();
-  });
+  wa.href = waLink(t('f.done.waMsg', { name, wilaya: wilayaName(data.wilaya, lang), formule }));
+  const start = armWhatsApp(wa, { formation: data.formation, appId });
   const done = $('#form-done');
   armSound();
   clap($('#fslate'), $('#fclapper'), {
@@ -727,10 +702,7 @@ function sent(data) {
       form.classList.add('is-done');
       done.hidden = false;
       done.focus();
-      // ouverture automatique, une seule fois, si la page est encore à l'écran
-      timer = setTimeout(() => {
-        if (document.visibilityState !== 'hidden') open();
-      }, WA_DELAI);
+      start();
     },
   });
 }
@@ -884,5 +856,5 @@ const start = () => {
 if (document.fonts?.ready) document.fonts.ready.then(start);
 else start();
 initPWA('sw.js');
-// Test A/B des landings : une visite par jour et par réseau, comptée par le serveur (page « a » ; /ia/ compte « ia »)
-api('POST', 'visit', { page: 'a' }).catch(() => {});
+// Test A/B des landings : un visiteur par page (page « a », ou « B » dans la répartition 50/50 ; /ia/ compte « ia »)
+countVisit('a');

@@ -9,15 +9,15 @@ import './ia-i18n.js';
 import { allLessons, coreModulesOf, modCode } from '../data/programme.js';
 import { OFFRES } from '../data/offres.js';
 import { addApplication, settings } from '../assets/js/store.js';
-import { planFromUrl, utm, trackLead, watchDemo } from '../assets/js/suivi.js';
-import { api } from '../assets/js/api.js';
+import { planFromUrl, utm, trackLead, watchDemo, countVisit, abVariant } from '../assets/js/suivi.js';
+import { waLink, armWhatsApp } from '../assets/js/confirmer.js';
 import * as FAQ from '../assets/js/faq.js';
 import { mountAssistant } from '../assets/js/assistant.js';
 import { initPWA } from '../assets/js/pwa.js';
 import { mountSiteBuild } from '../assets/js/site-build.js';
 import { mountCompose } from '../assets/js/compose.js';
 import { mountPresentation } from '../assets/js/presentation.js';
-import { wilayaOptions } from '../data/wilayas.js';
+import { wilayaOptions, wilayaName } from '../data/wilayas.js';
 import { DEV_OPEN, OPEN_TRACKS } from '../data/sites-apps.js';
 
 // Vidéo de présentation du héro : prête avant toutes les animations
@@ -281,10 +281,10 @@ mountPresentation(document.getElementById('pres'));
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');
     // Les UTM de la session partent avec la demande ; Lead seulement après la réponse OK du serveur
-    addApplication({ ...data, ...utm() })
-      .then(() => {
+    addApplication({ ...data, ...utm(), ab: abVariant('ia') })
+      .then((r) => {
         trackLead(data.formation);
-        sent(data);
+        sent(data, r?.id);
       })
       .catch((e2) => {
         // Serveur injoignable ou trop d'envois : la demande part sur WhatsApp, rien n'est perdu
@@ -299,15 +299,24 @@ mountPresentation(document.getElementById('pres'));
         btn.removeAttribute('aria-busy');
       });
   });
-  function sent(data) {
-    const first = String(data.name || '').trim().split(/\s+/)[0] || '';
-    $('#done-t').textContent = t('ia.f.done', { name: first ? `${isRTL ? '، ' : ', '}${first}` : '' });
+  // Après l'envoi : écran « dernière étape », confirmer sur WhatsApp (message déjà écrit, ouverture automatique
+  // 4 s après l'affichage : assets/js/confirmer.js), comme sur la landing
+  function sent(data, appId) {
+    const name = String(data.name || '').trim();
+    const first = name.split(/\s+/)[0] || '';
+    const formule = t({ ia: 'ia.f.ia', both: DEV_OPEN ? 'ia.f.both' : 'ia.f.full', creative: 'ia.f.crea', dev: 'ia.f.dev', all: 'ia.f.all' }[data.formation] || 'ia.f.full');
+    $('#done-t').textContent = t('ia.f.done', { name: first ? ` ${first}` : '' });
+    $('#done-x').textContent = t('ia.f.donex', { formule });
+    const wa = $('#done-wa');
+    wa.href = waLink(t('ia.f.dmsg', { name, wilaya: wilayaName(data.wilaya, lang), formule }));
+    const start = armWhatsApp(wa, { formation: data.formation, appId });
     const done = $('#form-done');
     const fs = $('.form-in', form);
     const show = () => {
       fs.hidden = true;
       done.hidden = false;
       done.focus({ preventScroll: true });
+      start();
     };
     if (!hasGsap || reduce) return show();
     burst($('.form-go', form));
@@ -565,8 +574,8 @@ mountPresentation(document.getElementById('pres'));
       },
     });
   }
-  // Une visite par jour et par réseau, comptée par le serveur (page « ia » ; la landing compte « a »)
-  if (!CAP) api('POST', 'visit', { page: 'ia' }).catch(() => {});
+  // Test A/B des landings : un visiteur par page (page « ia », ou « A » dans la répartition 50/50 ; la landing compte « a »)
+  if (!CAP) countVisit('ia');
   Promise.all([D.fonts ? D.fonts.ready : 0, load('basket'), load('parfum'), load('dattes')]).then(go);
   if (!CAP) {
     bot();

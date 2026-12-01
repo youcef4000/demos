@@ -5,6 +5,26 @@
 // - utm_source, utm_campaign, utm_content : lus à l'arrivée, gardés pendant la session (onglet), envoyés avec la demande.
 import { OFFRES } from '../../data/offres.js';
 import { DEV_OPEN } from '../../data/sites-apps.js';
+import { api } from './api.js';
+
+// Stockage du navigateur : peut être bloqué (navigation privée, réglages) ; la page marche sans
+const store = (kind) => ({
+  get(k) {
+    try {
+      return window[kind].getItem(k);
+    } catch {
+      return null;
+    }
+  },
+  set(k, v) {
+    try {
+      if (v == null) window[kind].removeItem(k);
+      else window[kind].setItem(k, v);
+    } catch {}
+  },
+});
+const LS = store('localStorage');
+const SS = store('sessionStorage');
 
 const fbq = (...args) => {
   try {
@@ -111,4 +131,50 @@ export function watchDemo({ lesson = '' } = {}) {
     },
     true,
   );
+}
+
+/* ------------------------------------------------------------------ */
+/* Test A/B des landings : visiteurs, équipe, variante                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Équipe : ses visites ne comptent pas. Le marqueur est posé par la connexion à admin/ ou par ?equipe=1 sur une
+ * landing (?equipe=0 le retire).
+ */
+export function isTeam() {
+  const q = new URLSearchParams(location.search).get('equipe');
+  if (q === '1') LS.set('ha-equipe', '1');
+  if (q === '0') LS.set('ha-equipe', null);
+  return LS.get('ha-equipe') === '1';
+}
+export const markTeam = () => LS.set('ha-equipe', '1');
+
+/** Identifiant anonyme du navigateur (aucune donnée personnelle) ; null si le stockage est bloqué. */
+function visitorId() {
+  let v = LS.get('ha-vid');
+  if (v && /^[A-Za-z0-9_-]{16,64}$/.test(v)) return v;
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  v = btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  LS.set('ha-vid', v);
+  return LS.get('ha-vid') === v ? v : null;
+}
+
+/**
+ * Variante de la répartition 50/50 (ia/early.js, /ia/?ab=1) pour cet onglet : « A » sur /ia/, « B » sur la landing
+ * (page « a ») ; vide hors du test.
+ */
+export function abVariant(page) {
+  const v = SS.get('ha-ab-v');
+  return (page === 'ia' && v === 'A') || (page === 'a' && v === 'B') ? v : '';
+}
+
+/** Une visite pour le test A/B (« a » = landing, « ia » = /ia/), sauf pour l'équipe. */
+export function countVisit(page) {
+  if (isTeam() || window.__haLeaving) return;
+  api('POST', 'visit', { page, vid: visitorId(), ab: abVariant(page) }).catch(() => {});
+}
+
+/** L'inscription `id` a cliqué « Confirmer sur WhatsApp » (envoi gardé même si la page part vers WhatsApp). */
+export function saveWhatsappClick(id) {
+  if (id) api('POST', `apply/${encodeURIComponent(id)}/wa`, {}, { keepalive: true, timeout: 8000 }).catch(() => {});
 }

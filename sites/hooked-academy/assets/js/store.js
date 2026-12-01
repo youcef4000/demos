@@ -299,6 +299,8 @@ export async function addApplication(form) {
     niveau: pick('niveau', 200),
     objectif: pick('objectif', 500),
     source: pick('source', 40) || 'Landing',
+    // Variante du test A/B 50/50 (assets/js/suivi.js, abVariant) : vide hors du test
+    ab: pick('ab', 1),
     website: pick('website', 200),
     // Campagne publicitaire (assets/js/suivi.js) : vides si le visiteur n'est pas arrivé par un lien UTM
     utm_source: pick('utm_source', 150),

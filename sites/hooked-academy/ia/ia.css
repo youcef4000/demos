@@ -2986,6 +2986,76 @@ main > section {
   max-width: 28em;
   color: var(--muted);
 }
+/* Écran « dernière étape » : confirmer l'inscription sur WhatsApp */
+.fd-steps {
+  list-style: none;
+  margin: 16px auto 0;
+  padding: 0;
+  max-width: 26em;
+  display: grid;
+  gap: 6px;
+  font-size: 14.5px;
+  text-align: start;
+}
+.fd-steps li {
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  color: var(--muted);
+}
+.fd-steps li.is-ok {
+  color: inherit;
+}
+.fd-steps li.is-now {
+  color: inherit;
+  font-weight: 700;
+  border-color: #25d366;
+  background: rgb(37 211 102 / 0.12);
+}
+.fd-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 26em;
+  min-height: 58px;
+  margin: 18px auto 0;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: #25d366;
+  color: #062b14;
+  font-weight: 800;
+  font-size: 17px;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgb(37 211 102 / 0.3);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.fd-wa:hover,
+.fd-wa:focus-visible {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.fd-wa:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.fd-wa svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.form-done p.fd-cod {
+  font-size: 13.5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fd-wa {
+    transition: none;
+  }
+  .fd-wa:hover,
+  .fd-wa:focus-visible {
+    transform: none;
+  }
+}
 .burst {
   position: fixed;
   z-index: 99;
