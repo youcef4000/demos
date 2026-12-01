@@ -8,6 +8,11 @@ Principe : **un seul outil par fonction**, on garde PC Compta et Excel, et **rie
 
 Un agent n'est utilisé que si la tâche demande du **jugement ou du langage**. Une règle fixe reste un workflow.
 
+Version 1.1 (retours du client du 01/12/2026, besoins R1 à R12, section 7 de [02_analyse_besoins.md](02_analyse_besoins.md)) :
+travail **dans un dossier ouvert** avec verrou, comptes à 6 chiffres, catégorie achat / charge / investissement,
+TVA récupérable, rapprochement bancaire (W10), états comptables (W11). Aucun agent supplémentaire : tout ce qui a été
+ajouté est fait de règles fixes, et le relevé Excel ou CSV se lit sans IA.
+
 ## 1. Outil retenu pour chaque tâche
 
 Les identifiants renvoient à [02_analyse_besoins.md](02_analyse_besoins.md).
@@ -38,7 +43,12 @@ Les identifiants renvoient à [02_analyse_besoins.md](02_analyse_besoins.md).
 | I9 Traçabilité | **Journal d'activité** (qui, quoi, quand) | Fonctionnalité | Enregistrement automatique |
 | I10 Format d'export | Paramètre **Format d'export PC Compta** | Fonctionnalité | Réglage sans développement |
 | I12 Dépôt des déclarations | **Jibaya'tic** ou guichet, à la main, à partir de la G50 prête à saisir | Existant | Pas d'API officielle vérifiée |
-| I13 Relevé bancaire | Rangé comme justificatif, sans écriture | Fonctionnalité | Les règlements viennent des factures |
+| I13 Relevé bancaire, R10 rapprochement | **W10** : relevé Excel ou CSV lu par une règle (0 jeton), relevé scanné lu par `lecteur_pieces` ; opérations rapprochées des factures ouvertes | Workflow (+ agent pour le scan) | Comparer montants, n° de chèque et noms = règle ; lire une image = jugement |
+| R1, R8 Un dossier à la fois, un utilisateur à la fois | **Dossier ouvert** + **verrou** (W12) | Fonctionnalité | Réservation simple, sans jugement |
+| R3, R6 Achat, charge ou investissement | Règle (mots-clés + seuil) propose, le collaborateur choisit ; l'agent `lecteur_pieces` donne aussi son avis à la lecture | Workflow + agent | Le seuil est une règle ; le doute sur un libellé est tranché par l'humain |
+| R4 Date et informations du dossier sur la facture | **W2** | Workflow | Comparaison de champs |
+| R9 TVA récupérable | **W2** + règles éditables, case sur la fiche | Workflow | Règles fiscales fixes, choix final humain |
+| R11, R12 Équilibre, grand livre, auxiliaires, balances, balance âgée | **W11** | Workflow | Sommes et regroupements |
 | B1 Site public | **Site du cabinet** (textes éditables, formulaire de contact) | Fonctionnalité | Vitrine et accès client |
 | B2 Rôles, connexion | **Comptes** associé, collaborateur, client | Fonctionnalité | Droits par rôle sur chaque route |
 | B4 Éditable depuis l'admin | **Paramètres** : textes du site, modèles, échéancier, pièces à demander (+ schémas, export, agents) | Fonctionnalité | Le cabinet change ses règles sans développeur |
@@ -56,10 +66,11 @@ imposée par un schéma, repli automatique côté serveur si le modèle décline
 | Rôle | Lire une facture, un avoir ou un état de paie et en tirer une fiche structurée |
 | Déclencheur | Dépôt d'une pièce (client ou cabinet), ou bouton « Relire avec l'agent » |
 | Entrées | L'image ou le PDF de la pièce ; raison sociale, NIF et activité du dossier ; le type annoncé par la personne qui dépose |
-| Sorties | Fiche : type, numéro, date, émetteur et destinataire (nom, NIF, RC), lignes (libellé, HT, taux de TVA), totaux HT, TVA, timbre, TTC, mode et date de paiement, **nature proposée** (prestation, revente en l'état, production, travaux, immobilisation, frais) ; pour un état de paie : brut, retenues CNAS, IRG, net, charges patronales ; **confiance** et champs incertains |
+| Sorties | Fiche : type, numéro, date, émetteur et destinataire (nom, NIF, RC, NIS, AI), lignes (libellé, HT, taux de TVA), totaux HT, TVA, timbre, TTC, mode, référence et date de paiement, **nature proposée** (prestation, revente en l'état, production, travaux, immobilisation, frais), **catégorie proposée** (achat, charge, investissement) et sa raison ; pour un état de paie : brut, retenues CNAS, IRG, net, charges patronales ; pour un **relevé bancaire scanné** : chaque opération (date, libellé, débit, crédit, référence) et les soldes initial et final ; **confiance** et champs incertains |
 | Ce qu'il ne fait pas | Il ne choisit pas de compte, ne valide pas, n'écrit rien en comptabilité, ne contacte personne |
 | Validation humaine | La fiche reste **« À valider »**. Le collaborateur la relit à côté de l'image, corrige, puis clique **« Valider la fiche »**. Sous le seuil de confiance (80 %), une alerte demande de relire chaque champ |
-| Garde-fous | Les contrôles W2 (HT + TVA + timbre = TTC, NIF, taux, doublon) tournent sur sa sortie ; une erreur bloque la validation |
+| Garde-fous | Les contrôles W2 (HT + TVA + timbre = TTC, NIF, taux, dates, informations du dossier, doublon) tournent sur sa sortie ; une erreur bloque la validation. Sa catégorie n'est qu'une proposition : rien n'est coché tant que le collaborateur n'a pas choisi. Un relevé lu se relit ligne à ligne, soldes contrôlés, avant d'entrer dans W10 |
+| Coût | Un relevé Excel ou CSV ne passe **jamais** par l'agent (0 jeton) |
 
 ### Agent `imputation_scf` — proposer un compte
 
@@ -77,14 +88,17 @@ imposée par un schéma, repli automatique côté serveur si le modèle décline
 | Code | Ce qu'il fait | Déclencheur |
 |---|---|---|
 | W1 | Achat ou vente d'après le NIF de l'émetteur | Chaque lecture ou correction de fiche |
-| W2 | Contrôles : totaux, NIF, taux 19 / 9 / 0 %, période, doublon, timbre et mode de paiement | Chaque lecture, correction, validation |
-| W3 | Journal de règlement : espèces → caisse (53), chèque, virement, carte → banque (512), à terme → aucun | Génération des écritures |
-| W4 | Écritures proposées : achats (6x / 4456 / 401), ventes (411 / 70x / 4457 / 447), règlements, paie (631 / 431 / 442 / 421 / 635) | Validation d'une fiche |
+| W2 | Contrôles : totaux, NIF, taux 19 / 9 / 0 %, comptes de 6 chiffres, dates (future, ancienne, hors période, règlement antérieur), informations du dossier sur la facture du fournisseur (NIF, raison sociale, RC, NIS, AI), catégorie choisie, TVA récupérable, doublon, timbre et mode de paiement | Chaque lecture, correction, validation |
+| W3 | Journal de règlement : espèces → caisse (530000) avec la facture ; chèque, virement, carte → banque (512000) **depuis le relevé** (W10) ; à terme → aucun | Génération des écritures |
+| W4 | Écritures proposées, comptes de 6 chiffres, comptes propres au dossier : achats (60 / 61-62 ou classe 2 ; 445660 ou 445620 ; 401000 ou 404000), ventes dans l'ordre **411000, 70x000, 445700**, 447000 ; paie (631000 / 431000 / 442000 / 421000 / 635000) ; TVA non récupérable ajoutée au coût ; libellé « fournisseur — mode de paiement » ; toute écriture déséquilibrée refusée | Validation d'une fiche |
 | W5 | Export .xlsx PC Compta des écritures validées, feuille de contrôle par journal | Bouton « Exporter vers PC Compta » |
 | W6 | G50 : TVA collectée par taux (exigibilité), déductible (biens et services, immobilisations), précompte, IRG salaires, timbre, total ; export Excel ; message au client préparé | Bouton « Préparer la G50 » ; validation par l'associé |
 | W7 | Résultat du mois par grandes masses, cumul de l'exercice | Écran Résultats ; bouton « Publier au client » |
 | W8 | Échéances du mois par dossier, état (fait, à faire, en retard), alerte si vendredi ou samedi | Écran Échéancier, tableau de bord |
 | W9 | Pièces attendues par dossier, brouillons de relance à partir des modèles | Bouton « Préparer les relances » ; chaque matin les jours choisis (5 et 12 du mois par défaut) |
+| W10 | Relevé bancaire : lecture Excel ou CSV (colonnes reconnues), contrôle solde initial + crédits − débits = solde final ; rapprochement de chaque opération avec une facture validée encore ouverte (même montant, n° de chèque, nom du tiers, dates), sinon une règle (frais, salaires, CNAS, G50, espèces), sinon compte d'attente 471000 ; écriture BQ équilibrée et lettrée, passée au clic du collaborateur ; solde du 512000 comparé au relevé à la même date | Import d'un relevé ; validation d'un relevé scanné ; bouton « Passer la sélection » |
+| W11 | États : balance générale (par compte et par classe), grand livre, auxiliaires fournisseurs et clients avec lettrage, balance âgée par tranche, équilibre général et par journal ; export Excel | Écran Grand livre et balances ; pastille d'équilibre du bandeau |
+| W12 | Verrou d'un dossier : réservé par le membre du cabinet qui y entre, gardé toutes les minutes, libéré à la sortie ou après 30 minutes sans activité ; toute route d'un dossier verrouillé répond « 423 ouvert par … » aux autres | Entrée dans un dossier ; levée par l'associé |
 
 ## 4. Rôles
 
@@ -100,6 +114,10 @@ imposée par un schéma, repli automatique côté serveur si le modèle décline
 | Valider et envoyer un message au client | Oui | Oui | Non |
 | Publier le résultat du mois | Oui | Oui | Voit le résultat publié |
 | Paramètres, comptes, journal d'activité | Oui | Non | Non |
+| Entrer dans un dossier (verrou) | Oui | Son portefeuille | — (son espace reste ouvert) |
+| **Lever le verrou d'un autre** | **Oui** | Non | Non |
+| Importer un relevé, rapprocher | Oui | Oui | Dépose le relevé (scan, Excel ou CSV) |
+| Grand livre, balances, balance âgée | Oui | Oui | Non |
 
 ## 5. Stack technique
 
@@ -166,4 +184,5 @@ Ce qui est en jeu :
 | Base | Dans le navigateur de la personne (données fictives, bouton « Réinitialiser ») | SQLite sur le serveur |
 | Connexion | Comptes de démo vérifiés dans le navigateur | Comptes réels, sessions serveur |
 | Agents | Simulés sur les pièces d'exemple | API Claude (si activés) |
+| Verrou des dossiers | Entre les onglets d'un même navigateur | Entre tous les postes du cabinet |
 | E-mails | Marqués « envoyés (démo) » | Envoyés par la boîte du cabinet |

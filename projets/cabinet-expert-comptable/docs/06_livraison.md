@@ -1,7 +1,67 @@
-# 06 — Livraison de la V1
+# 06 — Livraison de la V1 et de la V1.1
 
-Livrée le 10/11/2026. Tout le périmètre de [03_architecture.md](03_architecture.md) est construit : site public,
-application à trois rôles, deux agents IA, neuf workflows, serveur réel et démonstration en ligne.
+V1 livrée le 10/11/2026 : tout le périmètre de [03_architecture.md](03_architecture.md) — site public, application à
+trois rôles, deux agents IA, neuf workflows, serveur réel et démonstration en ligne.
+**V1.1 livrée le 01/12/2026** : les douze retours du client après utilisation (R1 à R12, section 7 de
+[02_analyse_besoins.md](02_analyse_besoins.md)), trois workflows de plus (W10 banque, W11 états, W12 verrou).
+
+## Version 1.1 — retours du client du 01/12/2026
+
+| Retour | Ce qui change | Où le voir dans la démo |
+|---|---|---|
+| R1 Ne pas voir les autres dossiers | On **ouvre** un dossier ; pièces, dépôt, écritures, banque, états, résultats, messages ne montrent que lui ; plus de sélecteur de dossier | **Dossiers clients → Ouvrir** ; bandeau « Vous travaillez dans … » |
+| R2 Comptes à 6 chiffres | Plan, schémas, écritures, règles, fiche du dossier : 6 chiffres au moins, refus sinon | **Écritures**, **Paramètres → Schémas** |
+| R3, R6 Achat, charge ou investissement | Question posée sur chaque facture d'achat, proposition avec sa raison ; investissement détecté (mots-clés et seuil) | **Pièces** → une facture d'achat |
+| R4 Date et nos informations sur la facture | Contrôles de dates ; NIF, raison sociale, RC, NIS, AI du dossier comparés à la facture | **Pièces** → Contrôles |
+| R5 Libellé fournisseur + mode de paiement | « Fournisseur — chèque n° … » ; format réglable | Fiche de la pièce ; **Paramètres → Libellés** |
+| R7 Ventes : 411, puis 70x, puis 4457 | Ordre des lignes, comptes propres au dossier | **Écritures** → journal VT ; **Modifier le dossier** |
+| R8 Un seul utilisateur par dossier | Verrou « Ouvert par … », libéré à la sortie ou après 30 min ; l'associé peut le lever | **Dossiers clients**, **Tableau de bord** |
+| R9 Circuit complet, TVA récupérable | Scan → lecture → catégorie → écritures → validation ; case « TVA récupérable » selon des règles éditables | Fiche de la pièce ; **Paramètres → TVA récupérable** |
+| R10 Relevés scannés ou Excel, rapprochement | Écran **Banque** : import Excel / CSV sans IA, relevé scanné relu, rapprochement avec les factures, compte d'attente, contrôle des soldes et du 512000 | **Banque** (dossier Atlas : relevé d'exemple) |
+| R11 Équilibre débit / crédit | Écriture déséquilibrée refusée ; pastille permanente ; onglet Équilibre | Bandeau du dossier ; **Grand livre et balances** |
+| R12 Grand livre, auxiliaires, balances, balance âgée | Écran **Grand livre et balances**, export Excel de chaque état | **Grand livre, balances** |
+
+### Parcours de présentation de la V1.1 (10 minutes)
+
+1. **Associée** → **Dossiers clients** : Numidia est « Ouvert par Lina Touati » ; **Ouvrir** Atlas. Le menu et le
+   bandeau ne parlent plus que d'Atlas ; la pastille indique « Débit = crédit ».
+2. **Pièces** → facture floue de la Biscuiterie : « achat, charge ou investissement ? » — rien n'est coché, la
+   proposition « Achat » est encadrée. Corriger le TTC, **Accepter la proposition**, lire la case « TVA récupérable »
+   et le libellé « SARL Biscuiterie des Hauts-Plateaux — chèque », **Valider la fiche** : écriture AC en comptes à
+   6 chiffres (600000, 445660, 401000), sans ligne de banque.
+3. Facture du restaurant : catégorie « Charge », l'agent d'imputation propose 625000 et dit pourquoi.
+4. **Écritures** → onglet VT : chaque vente commence par 411000, puis 700000, puis 445700.
+5. **Banque** → **Importer le relevé d'exemple** (Excel, lu sans IA) → **Enregistrer et rapprocher** : chaque chèque
+   et virement retrouve sa facture ; le prélèvement d'assurance tombe en compte d'attente 471000 → saisir 616000 →
+   **Passer la sélection** : relevé entièrement rapproché, compte 512000 égal au solde final du relevé.
+6. **Grand livre, balances** : balance équilibrée ; clic sur 616000 → son grand livre ; **Auxiliaires** fournisseurs
+   (lignes lettrées) ; **Balance âgée** clients ; **Excel**.
+7. Dans un 2e onglet, se connecter en **collaborateur** et essayer d'ouvrir Atlas : « Dossier déjà ouvert ».
+   Revenir à l'associée : **Quitter le dossier** ; le collaborateur peut entrer.
+8. **Paramètres** : onglets TVA récupérable, Seuil d'investissement, Libellés, Règles du relevé, Verrou.
+
+### Vérifications de la V1.1
+
+- `npm test` : 32 tests (dont 10 pour la V1.1 : comptes, catégorie, contrôles du fournisseur, TVA récupérable,
+  relevé Excel et CSV, rapprochement, états, verrou, relevé Excel déposé par le client, fiche de la pièce).
+- Parcours V1.1 dans Chromium sur la démo : 31 étapes vérifiées (celles ci-dessus, plus dépôt d'un relevé Excel par
+  le client et import par le collaborateur, refus d'un compte « 411 », affichage téléphone sans débordement),
+  aucune erreur JavaScript.
+- Visite de 57 écrans des trois rôles (dont tous les nouveaux) : aucune erreur, sur la démo et sur le serveur réel.
+- Serveur réel (Node, SQLite) dans Chromium avec trois personnes connectées en même temps : verrou (« ouvert par … »,
+  API refusée au second utilisateur), relevé Excel déposé par le client puis importé et rapproché par le collaborateur,
+  balance équilibrée.
+
+### Limites propres à la V1.1
+
+| Limite | Conséquence | Comment la lever |
+|---|---|---|
+| Seuil d'investissement, règles de TVA récupérable et leurs seuils « à confirmer » (H29, H30) | Une proposition peut être fausse ; le collaborateur décide toujours | Le cabinet confirme ou corrige dans **Paramètres** |
+| Paiement de la G50 dans le relevé proposé sur 445700 (H33) | À ventiler à la main (TVA, IRG, timbre) | Règle de ventilation à ajouter quand le cabinet aura confirmé ses comptes |
+| Rapprochement au montant exact | Un règlement partiel ou groupé (plusieurs factures, un chèque) n'est pas rapproché seul | Choisir la facture dans la liste ; règlement partiel et groupé en V2 si besoin |
+| Relevé Excel : colonnes reconnues par leur titre | Un export de banque aux titres inhabituels n'est pas reconnu | Envoyer un exemple d'export de la banque du client pour ajouter ses titres |
+| Verrou de la démo | Ne se voit qu'entre les onglets d'un même navigateur | Sur le serveur, le verrou vaut pour tous les postes |
+| États calculés dans l'application | Ils reflètent les écritures validées ici, pas les saisies faites directement dans PC Compta | Le bilan et la liasse restent faits dans PC Compta |
 
 ## 1. Démonstration en ligne
 
@@ -29,10 +89,11 @@ les trois premiers en un clic.
 ### Parcours de présentation conseillé (10 minutes)
 
 1. **Associé** → tableau de bord : 5 pièces à valider, G50 d'octobre par dossier.
-2. **Pièces** → facture floue de la Biscuiterie : l'agent a mal lu le TTC (confiance 62 %), le contrôle le signale ;
-   corriger, **Valider la fiche**, voir les écritures AC et BQ proposées, les valider.
-3. Facture du restaurant : aucune règle → l'agent d'imputation propose le compte 625 et dit pourquoi.
-4. **Écritures** → Atlas → **Télécharger l'Excel PC Compta**.
+2. **Dossiers clients** → **Ouvrir** Atlas, puis **Pièces** → facture floue de la Biscuiterie : l'agent a mal lu le
+   TTC (confiance 62 %), le contrôle le signale ; corriger, choisir la catégorie, **Valider la fiche**, voir
+   l'écriture AC proposée, la valider (le règlement par chèque viendra du relevé, dans **Banque**).
+3. Facture du restaurant : aucune règle → l'agent d'imputation propose le compte 625000 et dit pourquoi.
+4. **Écritures** → **Télécharger l'Excel PC Compta**.
 5. Se reconnecter en **client** → **Déposer** → pièce d'exemple « Relevé bancaire » : elle est lue, la relance devient inutile.
 6. **G50** → Djurdjura Agro : achat d'une ligne d'extraction → crédit de TVA reporté ; **Valider la G50** (associé) ;
    le message au client attend dans la **Boîte d'envoi** ; **Marquer déposée**.
@@ -53,7 +114,7 @@ les trois premiers en un clic.
 | Agents IA : prompts système, schémas, fiches | `agents/lecteur_pieces/`, `agents/imputation_scf/` |
 | Serveur réel (Node 22, SQLite, sessions, fichiers, e-mails, agents Claude, sauvegardes) | `src/` |
 | Mise en service (systemd, Caddy, `.env.example` sans clé) | `deploiement/`, `README.md` |
-| Tests | `test/` : 22 tests (`npm test`) ; parcours complet dans Chromium sur la démo et sur le serveur |
+| Tests | `test/` : 32 tests (`npm test`) ; parcours complets dans Chromium sur la démo (V1 et V1.1) et sur le serveur |
 
 ## 3. Chaque besoin de 02 et l'endroit où le voir dans la démo
 
@@ -62,7 +123,7 @@ les trois premiers en un clic.
 | E1 Dossier par client | **Dossiers** → fiche du dossier (NIF, NIS, RC, AI, régime, salariés, collaborateur) |
 | E2 Scanner et envoyer | **Déposer** (photo, scan, PDF ; pièces d'exemple dans la démo) |
 | E3 Lire HT, TVA, timbre, TTC | **Pièces** → une pièce : fiche lue par l'agent, champs incertains surlignés |
-| E4 Mode de paiement | Fiche : mode et date de règlement → écriture BQ ou CA |
+| E4 Mode de paiement | Fiche : mode et date de règlement → espèces : écriture CA ; chèque, virement, carte : écriture BQ depuis le relevé (**Banque**) |
 | E5 Trier achats et ventes | Fiche : « Classée en achat / vente » (règle du NIF) |
 | E6 Nature de l'opération | Fiche : nature proposée (prestation, revente en l'état, production, travaux…), modifiable |
 | E7 Proposer les écritures par journal | Pièce validée → écritures AC, VT, BQ, CA, PA proposées ; **Écritures** |
@@ -86,11 +147,11 @@ les trois premiers en un clic.
 | I10 Format d'export réglable | **Paramètres → Export PC Compta** |
 | I11 Validation humaine | Boîte d'envoi, écritures « proposées », G50 « préparée » |
 | I12 Prêt à saisir | G50 : écran, Excel, impression ; aucune transmission |
-| I13 Relevé bancaire | Pièce rangée comme justificatif, sans écriture |
+| I13 Relevé bancaire | **Banque** : relevé importé ou relu, rapproché des factures (V1.1) |
 | B1 Site public | Site du cabinet, formulaire → **Demandes du site** |
 | B2 Rôles, connexion | Page de connexion, menus par rôle |
 | B3 Agents IA | **Agents IA** (rôle, prompt, chiffres, interrupteur) |
-| B4 Admin éditable | **Paramètres** : textes du site, modèles de relance, échéancier, pièces à demander |
+| B4 Admin éditable | **Paramètres** : textes du site, modèles de relance, échéancier, pièces à demander ; en V1.1 TVA récupérable, seuil d'investissement, libellés, règles du relevé, verrou |
 | B5 Français, DA, JJ/MM/AAAA | Partout |
 | B6 Logiciels gardés | Export PC Compta, exports Excel, Jibaya'tic à la main |
 
@@ -100,7 +161,7 @@ les trois premiers en un clic.
 |---|---|---|---|
 | H1 | Le nom du cabinet n'est pas donné | Nom provisoire « Cabinet Mizane », coordonnées entre crochets à compléter | Paramètres → Textes du site, Coordonnées |
 | H2 | « CISI » (mémo 1, 00:05) | « Saisie comptable » : le mémo 1 décrit la saisie automatisée des pièces | — |
-| H3 | « الاروفونتونيتا » / « le venteur » (mémo 1, 00:45) | « Revente en l'état » = négoce de marchandises (comptes 600 / 700) | Paramètres → Schémas comptables |
+| H3 | « الاروفونتونيتا » / « le venteur » (mémo 1, 00:45) | « Revente en l'état » = négoce de marchandises (comptes 600000 / 700000) | Paramètres → Schémas comptables |
 | H4 | Journal « de paie ou de paiement » (mémo 1, 01:48) | Cinq journaux : achats (AC), ventes (VT), banque (BQ), caisse (CA), paie (PA) | Paramètres → Export PC Compta (codes) |
 | H5 | « Il me propose des écritures » (mémo 1, 01:05) | Écritures « proposées » jusqu'à validation ; seules les validées partent vers PC Compta | — |
 | H6 | Modèle Excel PC Compta non transmis | Colonnes Journal, Date, N° pièce, Compte, Libellé, Débit, Crédit ; dates JJ/MM/AAAA | Paramètres → Export PC Compta |
@@ -123,6 +184,9 @@ les trois premiers en un clic.
 | H23 | TAP | Plus déclarée (supprimée par la loi de finances 2024) | — |
 | H24 | Date de la démonstration | Démo figée au 10/11/2026 (G50 d'octobre, avant le 20/11/2026) | — |
 | H25 | « Résultat du mois d'août » (mémo 2, 00:41) | Exemple ou erreur de lecture : le résultat est donné chaque mois | — |
+
+Hypothèses H26 à H36 de la V1.1 (comptes à 6 chiffres, TVA, catégorie, seuil, règles fiscales, banque, verrou,
+états, libellés) : section 7 de [02_analyse_besoins.md](02_analyse_besoins.md).
 
 Choix de construction, faits pour appliquer ces hypothèses :
 
@@ -163,8 +227,10 @@ Aucune fonctionnalité n'a besoin d'un abonnement payant pour WhatsApp, Excel ou
 
 ## 7. Prochaines étapes
 
-1. Présenter la démo au client (parcours du § 1) et recueillir ses retours.
-2. Lui faire confirmer les points du § 6 de 02 (modèle PC Compta, journal de paie, logiciel de paie, dates sociales,
+1. Présenter la V1.1 au client (parcours ci-dessus) ; il a annoncé d'autres améliorations une fois l'outil en usage réel.
+2. Lui faire confirmer les points de la section 7 de 02 : seuil d'investissement, règles de TVA récupérable, comptes à
+   6 chiffres exacts de PC Compta, ventilation du paiement de la G50, délai du verrou.
+3. Lui faire confirmer les points du § 6 de 02 (modèle PC Compta, journal de paie, logiciel de paie, dates sociales,
    coordonnées, option d'hébergement).
-3. Option retenue : souscription **au nom du cabinet** (04), puis installation du serveur en suivant `README.md`.
-4. Si l'IA est retenue : demande d'autorisation de transfert à l'ANPDP, clause dans la lettre de mission, clé API.
+4. Option retenue : souscription **au nom du cabinet** (04), puis installation du serveur en suivant `README.md`.
+5. Si l'IA est retenue : demande d'autorisation de transfert à l'ANPDP, clause dans la lettre de mission, clé API.

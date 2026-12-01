@@ -27,6 +27,11 @@ et raisonnement), soit ≈ 0,04 $ ; l'agent d'imputation n'intervient que sur le
 mois). Le coût réel dépend du nombre de pièces et se lit chaque mois dans la console Anthropic ; un plafond de
 dépense mensuel peut y être fixé.
 
+Version 1.1 (01/12/2026) : **aucun abonnement nouveau**. Le rapprochement bancaire, les états, le verrou, la
+catégorie et la TVA récupérable sont des règles fixes. Un relevé bancaire reçu en **Excel ou CSV se lit sans agent IA
+(0 jeton)** ; seul un relevé papier scanné passe par l'agent de lecture, comme une facture (≈ 0,05 $ par relevé d'une
+page). Demander aux clients l'export Excel de leur banque réduit donc la dépense d'API.
+
 ## Totaux
 
 Les montants « à confirmer » (domaine, sauvegarde ICOSNET) ne sont pas inclus. Pas de conversion entre devises : le
