@@ -37,7 +37,7 @@ export async function demarrerServeur({ port = Number(process.env.PORT) || 8790,
   const log = (...a) => journal && console.log(new Date().toISOString(), ...a);
 
   // ——— Fichiers des pièces ———
-  const TYPES_OK = new Map([['image/jpeg', '.jpg'], ['image/png', '.png'], ['image/webp', '.webp'], ['image/gif', '.gif'], ['application/pdf', '.pdf']]);
+  const TYPES_OK = new Map([['image/jpeg', '.jpg'], ['image/png', '.png'], ['image/webp', '.webp'], ['image/gif', '.gif'], ['application/pdf', '.pdf'], ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.xlsx'], ['text/csv', '.csv'], ['application/vnd.ms-excel', '.csv']]);
   const cheminFichier = (ref) => join(donnees, 'fichiers', ref.replace(/[^a-zA-Z0-9_-]/g, ''));
   let demoPieces = null;
   const pieceExemple = async (id) => {
@@ -150,7 +150,7 @@ export async function demarrerServeur({ port = Number(process.env.PORT) || 8790,
     if (chemin === '/fichiers' && methode === 'POST') {
       if (!u) return json(res, 401, { erreur: 'Connexion requise.' });
       const mime = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
-      if (!TYPES_OK.has(mime)) return json(res, 415, { erreur: 'Format accepté : JPEG, PNG, WebP, GIF ou PDF.' });
+      if (!TYPES_OK.has(mime)) return json(res, 415, { erreur: 'Format accepté : JPEG, PNG, WebP, GIF, PDF, ou relevé en Excel (.xlsx) ou CSV.' });
       const octets = await lireCorps(req, 15 * 1024 * 1024);
       if (!octets.length) return json(res, 400, { erreur: 'Fichier vide.' });
       const ref = randomBytes(18).toString('base64url');

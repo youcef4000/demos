@@ -27,6 +27,7 @@ const facture = (o = {}) => ({
   emetteur: { nom: 'EURL Fournisseur', nif: '000016099999777' },
   destinataire: { nom: DOSSIER.raisonSociale, nif: DOSSIER.nif },
   nature: 'marchandises',
+  categorie: 'achat',
   lignes: [{ libelle: 'Huile 5 L', montantHT: 10000000, tauxTVA: 19 }],
   totalHT: 10000000,
   totalTVA: 1900000,
@@ -75,45 +76,53 @@ test('W2 : contrôles arithmétiques, NIF, doublon', () => {
 });
 
 test('W3 + W4 : achat de marchandises réglé en espèces → journal des achats et journal de caisse', () => {
-  const fiche = normaliserFiche(facture({ modePaiement: 'especes', timbre: 119000, totalTTC: 12019000 }), DOSSIER);
+  const fiche = normaliserFiche(facture({ modePaiement: 'especes', lignes: [{ libelle: 'Huile 5 L', montantHT: 5000000, tauxTVA: 19 }], totalHT: 5000000, totalTVA: 950000, timbre: 59500, totalTTC: 6009500 }), DOSSIER);
   const { ecritures, manquantes } = genererEcritures({ id: 'p1', dossierId: 'd1', periode: '2026-10', fiche }, DOSSIER);
   assert.deepEqual(manquantes, []);
   assert.deepEqual(ecritures.map((e) => e.journal), ['AC', 'CA']);
   for (const e of ecritures) assert.ok(equilibre(e.lignes).ok, `${e.journal} équilibrée`);
   const ac = ecritures[0].lignes;
-  assert.equal(ac.find((l) => l.compte === '600').debit, 10000000);
-  assert.equal(ac.find((l) => l.compte === '4456').debit, 1900000);
-  assert.equal(ac.find((l) => l.compte === '645').debit, 119000);
-  assert.equal(ac.find((l) => l.compte === '401').credit, 12019000);
-  assert.equal(ecritures[1].lignes.find((l) => l.compte === '53').credit, 12019000);
+  assert.equal(ac.find((l) => l.compte === '600000').debit, 5000000);
+  assert.equal(ac.find((l) => l.compte === '445660').debit, 950000);
+  assert.equal(ac.find((l) => l.compte === '645000').debit, 59500);
+  assert.equal(ac.find((l) => l.compte === '401000').credit, 6009500);
+  assert.equal(ac.at(-1).compte, '401000', 'achat : charges, TVA, puis 401');
+  assert.ok(ac.every((l) => l.libelle === 'EURL Fournisseur — espèces'), 'libellé : fournisseur et mode de paiement');
+  assert.equal(ecritures[1].lignes.find((l) => l.compte === '530000').credit, 6009500);
 });
 
 test('W4 : vente de prestation par virement, avoir, paie', () => {
   const vente = normaliserFiche(facture({ emetteur: { nom: DOSSIER.raisonSociale, nif: DOSSIER.nif }, destinataire: { nom: 'SPA Client', nif: '000016099999888' }, nature: 'prestation', lignes: [{ libelle: 'Étude', montantHT: 20000000, tauxTVA: 19 }], totalHT: 20000000, totalTVA: 3800000, totalTTC: 23800000 }), DOSSIER);
   const { ecritures } = genererEcritures({ id: 'p2', dossierId: 'd1', periode: '2026-10', fiche: vente }, DOSSIER);
-  assert.deepEqual(ecritures.map((e) => e.journal), ['VT', 'BQ']);
-  assert.equal(ecritures[0].lignes.find((l) => l.compte === '706').credit, 20000000);
-  assert.equal(ecritures[0].lignes.find((l) => l.compte === '4457').credit, 3800000);
-  assert.equal(ecritures[0].lignes.find((l) => l.compte === '411').debit, 23800000);
+  assert.deepEqual(ecritures.map((e) => e.journal), ['VT'], 'règlement par banque : il viendra du relevé');
+  assert.deepEqual(ecritures[0].lignes.map((l) => l.compte), ['411000', '706000', '445700'], 'vente : 411, puis 70x, puis 4457');
+  assert.equal(ecritures[0].lignes[0].debit, 23800000);
+  assert.equal(ecritures[0].lignes[1].credit, 20000000);
+  assert.equal(ecritures[0].lignes[2].credit, 3800000);
+  assert.deepEqual(genererEcritures({ id: 'p2', dossierId: 'd1', periode: '2026-10', fiche: vente }, DOSSIER, { reglementBanque: true }).ecritures.map((e) => e.journal), ['VT', 'BQ']);
+  const propre = genererEcritures({ id: 'p2', dossierId: 'd1', periode: '2026-10', fiche: vente }, { ...DOSSIER, comptes: { client: '411200', tvaCollectee: '445719', ventes: { prestation: '706100' } } }).ecritures[0];
+  assert.deepEqual(propre.lignes.map((l) => l.compte), ['411200', '706100', '445719'], 'comptes propres au dossier');
 
   const avoir = normaliserFiche({ ...facture({ modePaiement: 'a_terme' }), typeDoc: 'avoir' }, DOSSIER);
   const ea = genererEcritures({ id: 'p3', dossierId: 'd1', periode: '2026-10', fiche: avoir }, DOSSIER).ecritures;
   assert.equal(ea.length, 1);
-  assert.equal(ea[0].lignes.find((l) => l.compte === '600').credit, 10000000);
+  assert.equal(ea[0].lignes.find((l) => l.compte === '600000').credit, 10000000);
   assert.ok(equilibre(ea[0].lignes).ok);
 
   const paie = { typeDoc: 'etat_paie', date: '2026-10-31', paie: { brut: 30000000, cotisationsSalariales: 2700000, irg: 2850000, net: 24450000, cotisationsPatronales: 7800000 } };
   const ep = genererEcritures({ id: 'p4', dossierId: 'd1', periode: '2026-10', fiche: paie }, DOSSIER).ecritures;
   assert.equal(ep[0].journal, 'PA');
   assert.ok(equilibre(ep[0].lignes).ok);
-  assert.equal(ep[0].lignes.find((l) => l.compte === '442').credit, 2850000);
+  assert.equal(ep[0].lignes.find((l) => l.compte === '442000').credit, 2850000);
 });
 
 test('Imputation : manuel > historique > mots-clés > schéma > agent', () => {
   const f = normaliserFiche(facture({ nature: 'frais', emetteur: { nom: 'Télécom', nif: '000016099999555' }, lignes: [{ libelle: 'Forfait internet octobre', montantHT: 500000, tauxTVA: 19 }] }), DOSSIER);
-  assert.equal(imputerLigne(f.lignes[0], f).compte, '626');
-  assert.equal(imputerLigne(f.lignes[0], f, { historique: [{ nif: '000016099999555', nature: 'frais', compte: '6261' }] }).source, 'historique');
-  assert.equal(imputerLigne({ ...f.lignes[0], compte: '628' }, f).source, 'manuel');
+  assert.equal(imputerLigne(f.lignes[0], f).compte, '626000');
+  assert.equal(imputerLigne(f.lignes[0], f, { historique: [{ nif: '000016099999555', nature: 'frais', compte: '626100' }] }).source, 'historique');
+  assert.equal(imputerLigne({ ...f.lignes[0], compte: '628000' }, f).source, 'manuel');
+  const camion = normaliserFiche(facture({ nature: 'immobilisation', lignes: [{ libelle: 'Camion frigorifique 3,5 t', montantHT: 650000000, tauxTVA: 19 }] }), DOSSIER);
+  assert.equal(imputerLigne(camion.lignes[0], camion).compte, '218200');
   const g = normaliserFiche(facture({ nature: 'frais', lignes: [{ libelle: 'Divers', montantHT: 100, tauxTVA: 19 }] }), DOSSIER);
   assert.equal(imputerLigne(g.lignes[0], g, { schemas: { ...SCHEMAS_DEFAUT, achats: { ...SCHEMAS_DEFAUT.achats, frais: undefined } } }).source, 'a_proposer');
 });
@@ -198,7 +207,7 @@ test('W5 : export PC Compta — fichier .xlsx lisible', () => {
   const fiche = normaliserFiche(facture(), DOSSIER);
   const { ecritures } = genererEcritures({ id: 'p1', dossierId: 'd1', periode: '2026-10', fiche }, DOSSIER);
   const lignes = lignesExport(ecritures);
-  assert.deepEqual(lignes[0].slice(0, 4), ['AC', '2026-10-08', 'F-101', '600']);
+  assert.deepEqual(lignes[0].slice(0, 5), ['AC', '2026-10-08', 'F-101', '600000', 'EURL Fournisseur — virement']);
   const f = exportPCCompta(ecritures, DOSSIER, '2026-10', EXPORT_DEFAUT);
   assert.equal(f.nom, 'PCCOMPTA_SARL_TEST_NEGOCE_202610.xlsx');
   const dir = mkdtempSync(join(tmpdir(), 'xlsx-'));
@@ -208,7 +217,7 @@ test('W5 : export PC Compta — fichier .xlsx lisible', () => {
   assert.match(test, /No errors detected/);
   const feuille = execFileSync('unzip', ['-p', chemin, 'xl/worksheets/sheet1.xml']).toString();
   assert.match(feuille, /<v>100000.00<\/v>/);
-  assert.match(feuille, /Huile 5 L/);
+  assert.match(feuille, /EURL Fournisseur — virement/);
 });
 
 test('La démo et le serveur exécutent le même code (public/ = sites/cabinet-expert-comptable/)', () => {
