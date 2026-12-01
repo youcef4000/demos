@@ -9,7 +9,7 @@ import './ia-i18n.js';
 import { allLessons, coreModulesOf, modCode } from '../data/programme.js';
 import { OFFRES } from '../data/offres.js';
 import { addApplication, settings } from '../assets/js/store.js';
-import { planFromUrl, utm, trackLead, watchDemo, countVisit, abVariant } from '../assets/js/suivi.js';
+import { planFromUrl, utm, trackLead, watchDemo, countVisit, abVariant, trialHref } from '../assets/js/suivi.js';
 import { waLink, armWhatsApp } from '../assets/js/confirmer.js';
 import * as FAQ from '../assets/js/faq.js';
 import { mountAssistant } from '../assets/js/assistant.js';
@@ -574,6 +574,15 @@ mountPresentation(document.getElementById('pres'));
       },
     });
   }
+  // Compte démo de 24 h (hero, section inscription, écran après inscription) : le lien garde la langue, la formule
+  // choisie dans le formulaire, les UTM et l'endroit du bouton ; mis à jour au moment du clic
+  const PLAN_OF = { creative: 'creative', ia: 'ia', both: 'pack2', dev: 'sites', all: 'pack3' };
+  D.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[data-trial]');
+    if (!a) return;
+    const f = $('#form input[name="formation"]:checked')?.value;
+    a.href = trialHref('../app/', { from: a.dataset.trial, src: 'ia', lang, plan: PLAN_OF[f] });
+  }, true);
   // Test A/B des landings : un visiteur par page (page « ia », ou « A » dans la répartition 50/50 ; la landing compte « a »)
   if (!CAP) countVisit('ia');
   Promise.all([D.fonts ? D.fonts.ready : 0, load('basket'), load('parfum'), load('dattes')]).then(go);

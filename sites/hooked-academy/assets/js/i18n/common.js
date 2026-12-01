@@ -6,6 +6,7 @@ add({
   fr: {
     'status.nouvelle': 'Nouvelle',
     'status.contactee': 'Contactée',
+    'status.demo': 'Démo',
     'status.paiement': 'Paiement en attente',
     'status.validee': 'Validée',
     'status.refusee': 'Refusée',
@@ -54,6 +55,7 @@ add({
   en: {
     'status.nouvelle': 'New',
     'status.contactee': 'Contacted',
+    'status.demo': 'Demo',
     'status.paiement': 'Awaiting payment',
     'status.validee': 'Approved',
     'status.refusee': 'Declined',
@@ -102,6 +104,7 @@ add({
   ar: {
     'status.nouvelle': 'جديد',
     'status.contactee': 'تم التواصل',
+    'status.demo': 'تجربة',
     'status.paiement': 'في انتظار الدفع',
     'status.validee': 'مقبول',
     'status.refusee': 'مرفوض',

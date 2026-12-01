@@ -3312,3 +3312,11 @@ details[open] > summary .rs-car {
 .ov > .ab-card {
   grid-column: 1 / -1;
 }
+/* Carte d'un compte démo : temps restant */
+.kb-demo {
+  color: #c8b6ff;
+  font-weight: 700;
+}
+.kb-demo.is-over {
+  color: var(--mist-400);
+}

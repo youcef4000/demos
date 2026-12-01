@@ -909,6 +909,12 @@ add({
     'duo.k3': 'التكوين 03 · قريبًا',
   },
 });
+// Compte démo de 24 h : boutons du hero, de la section inscription et de l'écran après inscription
+add({
+  fr: { 'trial.cta': '🎁 Essaie la plateforme 24 h gratuitement', 'trial.line': 'Tu ne paies rien — 24 h pour voir de tes propres yeux' },
+  en: { 'trial.cta': '🎁 Try the platform free for 24 h', 'trial.line': 'You pay nothing — 24 h to see it for yourself' },
+  ar: { 'trial.cta': '🎁 جرّب المنصة 24 ساعة مجانًا', 'trial.line': 'ما تخلص والو — 24 ساعة باش تشوف بعينيك' },
+});
 add({
   en: { 'faq.a3': "The Creative Course teaches you what makes an ad sell and how to produce it with your phone, CapCut and Canva. The AI Course teaches you to produce with AI (images, videos, voice, UGC), then to sell that skill. The Sites & Apps Course (building, securing and selling websites and apps with AI) is coming soon. Take the one you need, or the Complete Pack: Creative + AI." },
   ar: { 'faq.a3': "يعلّمك تكوين الكرياتيف ما الذي يجعل الإعلان يبيع وكيف تنتجه بهاتفك وCapCut وCanva. ويعلّمك تكوين الذكاء الاصطناعي الإنتاج بالذكاء الاصطناعي (صور، فيديوهات، صوت، UGC)، ثم بيع هذه المهارة. أما تكوين المواقع والتطبيقات (صنع المواقع والتطبيقات وحمايتها وبيعها بالذكاء الاصطناعي) فسيكون متاحًا قريبًا. اختر ما تحتاجه، أو الباقة الكاملة: الكرياتيف + الذكاء الاصطناعي." },

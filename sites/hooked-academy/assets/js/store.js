@@ -40,6 +40,8 @@ const lessonTrack = (id) => (String(id).startsWith('ia') ? 'ia' : String(id).sta
 export const STATUS = {
   nouvelle: { label: 'Nouvelle', c: '#e0be55' },
   contactee: { label: 'Contactée', c: '#8fb8e8' },
+  // Compte démo de 24 h (POST /api/demo) : en cours ou terminé, suivi jusqu'à la vente
+  demo: { label: 'Démo', c: '#c8b6ff' },
   paiement: { label: 'Paiement en attente', c: '#ec7a45' },
   validee: { label: 'Validée', c: '#55b894' },
   refusee: { label: 'Refusée', c: '#8b8494' },
@@ -271,6 +273,18 @@ export async function refresh() {
     return 'offline';
   }
 }
+
+/**
+ * Compte démo de 24 h (POST /api/demo, server/plateforme.js) : le même contenu que le compte démo (les 3 premières
+ * vidéos de chaque formation), avec le prénom, la formule choisie et la fin de l'essai.
+ */
+export function startTrial({ id, until, name, formation }) {
+  const first = String(name || '').trim().split(/\s+/)[0] || 'Créateur';
+  write({ student: { ...demoAccount(), name: String(name || '').trim() || 'Compte démo', firstName: first, trial: { id, until, formation } }, demo: true, member: { faq: null, res: {} }, at: Date.now() });
+  return read().student;
+}
+/** Temps restant de l'essai de 24 h (ms, négatif une fois terminé) ; null hors essai. */
+export const trialLeft = (st) => (st?.trial?.until ? Date.parse(st.trial.until) - Date.now() : null);
 
 export function logout() {
   const c = read();

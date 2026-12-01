@@ -14,7 +14,7 @@ import { mountAssistant } from './assistant.js';
 import { mountSiteBuild } from './site-build.js';
 import { mountCompose } from './compose.js';
 import { initPWA } from './pwa.js';
-import { planFromUrl, utm, trackLead, watchDemo, countVisit, abVariant } from './suivi.js';
+import { planFromUrl, utm, trackLead, watchDemo, countVisit, abVariant, trialHref } from './suivi.js';
 import { waLink, armWhatsApp } from './confirmer.js';
 import { mountPresentation } from './presentation.js';
 import { OUTILS, BUDGETS, CHECKED } from '../../data/outils.js';
@@ -856,5 +856,14 @@ const start = () => {
 if (document.fonts?.ready) document.fonts.ready.then(start);
 else start();
 initPWA('sw.js');
+// Compte démo de 24 h (hero, section inscription, écran après inscription) : le lien garde la langue, la formule
+// choisie dans le formulaire, les UTM et l'endroit du bouton ; mis à jour au moment du clic
+const PLAN_OF = { creative: 'creative', ia: 'ia', both: 'pack2', dev: 'sites', all: 'pack3' };
+document.addEventListener('click', (e) => {
+  const a = e.target.closest?.('a[data-trial]');
+  if (!a) return;
+  const f = $('#form input[name="formation"]:checked')?.value;
+  a.href = trialHref('app/', { from: a.dataset.trial, src: 'a', lang, plan: PLAN_OF[f] });
+}, true);
 // Test A/B des landings : un visiteur par page (page « a », ou « B » dans la répartition 50/50 ; /ia/ compte « ia »)
 countVisit('a');
