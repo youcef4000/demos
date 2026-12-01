@@ -85,6 +85,17 @@ test('Fichiers : dépôt, lecture réservée au dossier, formats contrôlés', a
   const ex = srv.base.tous('pieces').find((x) => x.dossierId === 'd-atlas' && x.exemple);
   const svg = await amine.appel('GET', `/fichiers/${encodeURIComponent(ex.fichier.ref)}`);
   assert.equal(svg.headers.get('content-type'), 'image/svg+xml');
+  // Relevé de banque en Excel (V1.1) : accepté, rangé sans agent, relu en octets par le cabinet pour l'importer
+  const { classeur } = await import('../public/app/noyau/xlsx.js');
+  const xlsx = classeur([{ nom: 'Relevé', colonnes: [{ titre: 'Date' }, { titre: 'Libellé' }, { titre: 'Débit', type: 'montant' }, { titre: 'Crédit', type: 'montant' }], lignes: [['03/11/2026', 'FRAIS TENUE DE COMPTE', 150000, null]] }]);
+  const fx = await (await cl.appel('POST', '/fichiers', xlsx, { 'content-type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'x-nom': 'releve.xlsx' })).json();
+  assert.ok(fx.ref, JSON.stringify(fx));
+  const px = await (await cl.appel('POST', '/pieces', { periode: '2026-11', type: 'releve_bancaire', fichier: fx, attendreLecture: true })).json();
+  assert.equal(px.fiche.tableur, true);
+  assert.equal(px.lecture.agent, null, 'aucun appel à l’agent pour un fichier Excel');
+  const lu = await amine.appel('GET', `/fichiers/${fx.ref}`);
+  assert.equal(lu.status, 200);
+  assert.deepEqual([...new Uint8Array(await lu.arrayBuffer())].slice(0, 4), [0x50, 0x4b, 0x03, 0x04]);
 });
 
 test('Export PC Compta téléchargé en .xlsx ; un message ne part qu’après validation', async () => {
