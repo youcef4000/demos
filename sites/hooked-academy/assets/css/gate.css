@@ -144,3 +144,26 @@ html.gate-on body {
     animation: none;
   }
 }
+/* Après le déblocage : le compte démo de 24 h, en bouton secondaire sous le bouton principal */
+.gate-trial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(100%, 320px);
+  min-height: 48px;
+  margin-top: -4px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  color: #f6f2e8;
+  font-size: clamp(15px, 4vw, 17px);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45);
+}
+.gate-trial[hidden] {
+  display: none;
+}
+.gate-trial:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}

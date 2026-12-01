@@ -3321,3 +3321,31 @@ html[lang='ar'] .dvb .sb-cap-t {
     min-height: 0;
   }
 }
+/* Compte démo de 24 h : bouton secondaire (hero, section inscription, écran après inscription) */
+.join-trial {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin: 22px 0 0;
+}
+.join-trial small {
+  font-size: 13px;
+  opacity: 0.8;
+}
+.done-trial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1.5px solid currentColor;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+.done-trial:focus-visible {
+  outline: 3px solid #25d366;
+  outline-offset: 3px;
+}

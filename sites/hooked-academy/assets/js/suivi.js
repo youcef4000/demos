@@ -94,6 +94,27 @@ export function trackLead(offre) {
   fbq('track', 'Lead', { content_name: NOMS[id], value: OFFRES[id], currency: 'DZD' });
 }
 
+/** StartTrial : compte démo de 24 h créé (après la réponse OK du serveur). */
+export function trackStartTrial(offre) {
+  const id = OFFRES[offre] ? offre : 'all';
+  fbq('track', 'StartTrial', { content_name: NOMS[id] });
+}
+
+/**
+ * Lien vers le formulaire du compte démo de 24 h (app/?demo=1), avec la langue, la formule (?plan=), les UTM,
+ * la page (src : « a » = landing, « ia » = /ia/) et l'endroit du bouton (from : hero, inscription, done…).
+ */
+export function trialHref(base, { from, src, lang, plan } = {}) {
+  const q = new URLSearchParams({ demo: '1' });
+  if (lang) q.set('lang', lang);
+  const p = plan || new URLSearchParams(location.search).get('plan');
+  if (p) q.set('plan', p);
+  Object.entries(utm()).forEach(([k, v]) => v && q.set(k, v));
+  if (src) q.set('src', src);
+  if (from) q.set('from', from);
+  return `${base}?${q}`;
+}
+
 let contactSent = false;
 /** Contact : la personne ouvre WhatsApp pour confirmer son inscription (bouton ou ouverture automatique), une fois par page. */
 export function trackContact(offre) {

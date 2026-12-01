@@ -240,7 +240,19 @@ function welcomeText(st, l, code = '') {
       : tr.map((x) => `${tIn(l, 'ad.msg.pack', { p: tIn(l, `track.${x}`), d: fmt(S.trackUntil(st, x)) })}\n`).join('');
   return tIn(l, 'ad.msg.welcome', { name, url: studentUrl(l), id, code: code || '—', pack });
 }
-const contactText = (a, l) => tIn(l, 'ad.msg.contact', { name: firstOf(a.name) });
+// Fiche « Démo » : le message parle de l'essai et de sa date de fin (dans la langue du message)
+const LOCALE = { fr: 'fr-FR', en: 'en-GB', ar: 'ar-DZ' };
+const demoEnd = (a, l) => new Intl.DateTimeFormat(LOCALE[l] || 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Algiers' }).format(new Date(a.demo.until));
+const contactText = (a, l) => (a.status === 'demo' && a.demo?.until ? tIn(l, 'ad.msg.demo', { name: firstOf(a.name), date: demoEnd(a, l) }) : tIn(l, 'ad.msg.contact', { name: firstOf(a.name) }));
+/** Compte démo : « 18 h 05 restantes » ou « Démo terminée ». */
+const demoLeft = (a) => {
+  const ms = Date.parse(a.demo?.until || '') - Date.now();
+  if (!(ms > 0)) return t('ad.demo.over');
+  const m = Math.ceil(ms / 60000);
+  return t('ad.demo.left', { t: m >= 60 ? `${fmtNum(Math.floor(m / 60))} h ${String(m % 60).padStart(2, '0')}` : `${fmtNum(m)} min` });
+};
+/** Page d'origine d'une démo : « Landing IA · écran vidéo ». */
+const demoFrom = (a) => `${srcLabel(a.source)} · ${t(`ad.from.${a.demo?.from || 'app'}`)}`;
 
 /** Sélecteur de langue des messages. `pref` : langue choisie par l'inscrit sur la landing (pastille). */
 const mlSwitch = (pref = null) =>
@@ -524,7 +536,8 @@ function abBlock(d) {
   const oldDays = Object.keys(d.ab?.days || {}).filter((day) => Date.parse(`${day}T00:00:00Z`) >= since);
   const old = (k) => oldDays.reduce((n, day) => n + (Number(d.ab.days[day][k]) || 0), 0);
   const keyOf = (a) => (a.ab === 'A' || a.ab === 'B' ? a.ab : a.source === 'Landing IA' ? 'ia' : !a.source || a.source === 'Landing' ? 'a' : null);
-  const apps = d.applications.filter((a) => new Date(a.createdAt).getTime() >= since);
+  // les comptes démo ne sont pas des inscriptions du formulaire
+  const apps = d.applications.filter((a) => !a.demo && new Date(a.createdAt).getTime() >= since);
   const rows = ['a', 'ia', 'A', 'B'].map((k) => {
     const L = apps.filter((a) => keyOf(a) === k);
     const n = (st) => L.filter((a) => a.status === st).length;
@@ -644,7 +657,7 @@ function viewApps() {
         ${list
           .filter((a) => a.status === k)
           .map(
-            (a) => `<button class="kb-card" draggable="true" data-id="${esc(a.id)}" type="button" style="--c:${s.c}"><b>${esc(exText(a.name))}</b><small>${esc(exText(a.objectif) || '—')}</small><div class="kb-meta">${a.exemple ? exTag() : ''}${Date.now() - new Date(a.createdAt) < 864e5 && a.status === 'nouvelle' ? `<span class="kb-new">${t('ad.apps.new')}</span>` : ''}${a.whatsapp_clic_at ? `<span class="kb-wa" title="${esc(t('ad.f.waClick'))}">${icon('whatsapp', { size: 12 })}</span>` : ''}${fmChip(fmOf(a))}${lgOf(a) ? `<span class="kb-lg" title="${esc(`${t('ad.f.lang')} · ${lgName(lgOf(a))}`)}">${lgOf(a).toUpperCase()}</span>` : ''}<span>${esc(prLabel(a.profil))}</span>·<span>${esc(wlOf(a) || '—')}</span>·<span>${esc(ago(a.createdAt))}</span></div></button>`,
+            (a) => `<button class="kb-card" draggable="true" data-id="${esc(a.id)}" type="button" style="--c:${s.c}"><b>${esc(exText(a.name))}</b><small>${esc(exText(a.objectif) || '—')}</small><div class="kb-meta">${a.exemple ? exTag() : ''}${Date.now() - new Date(a.createdAt) < 864e5 && a.status === 'nouvelle' ? `<span class="kb-new">${t('ad.apps.new')}</span>` : ''}${a.demo ? `<span class="kb-demo${Date.parse(a.demo.until) > Date.now() ? '' : ' is-over'}" title="${esc(demoFrom(a))}">⏳ ${esc(demoLeft(a))}</span>` : ''}${a.whatsapp_clic_at ? `<span class="kb-wa" title="${esc(t('ad.f.waClick'))}">${icon('whatsapp', { size: 12 })}</span>` : ''}${fmChip(fmOf(a))}${lgOf(a) ? `<span class="kb-lg" title="${esc(`${t('ad.f.lang')} · ${lgName(lgOf(a))}`)}">${lgOf(a).toUpperCase()}</span>` : ''}<span>${esc(prLabel(a.profil))}</span>·<span>${esc(wlOf(a) || '—')}</span>·<span>${esc(ago(a.createdAt))}</span></div></button>`,
           )
           .join('')}</section>`,
       )
@@ -779,6 +792,7 @@ function openApp(id, validation = null) {
       <dt>${t('ad.f.level')}</dt><dd>${esc(exText(a.niveau) || '—')}</dd>
       <dt>${t('ad.f.goal')}</dt><dd>${esc(exText(a.objectif) || '—')}</dd>
       <dt>${t('ad.f.received')}</dt><dd>${esc(fmtDT(a.createdAt))} · ${esc(srcLabel(a.source))}${a.ab ? ` · ${esc(t('ad.ab.variant', { v: a.ab }))}` : ''}</dd>
+      ${a.demo ? `<dt>${t('ad.f.demo')}</dt><dd><b>${esc(demoLeft(a))}</b> <small class="muted">${esc(t('ad.demo.until', { d: fmtDT(a.demo.until) }))}</small></dd><dt>${t('ad.f.origin')}</dt><dd>${esc(demoFrom(a))}${a.utm_content ? ` <small class="muted" dir="ltr">${esc(a.utm_content)}</small>` : ''}</dd>` : ''}
       <dt>${t('ad.f.waClick')}</dt><dd>${a.whatsapp_clic_at ? `<span class="wa-ok">${icon('whatsapp', { size: 14 })} ${esc(fmtDT(a.whatsapp_clic_at))}</span>` : `<span class="muted">${t('ad.f.waNo')}</span>`}</dd>
       ${a.status === 'refusee' ? `<dt>${t('ad.f.refus')}</dt><dd><b>${esc(t(`ad.rf.${motifOf(a)}`))}</b>${a.refus?.note ? `<small class="muted ap-pack-x">${esc(a.refus.note)}</small>` : ''} <button class="b b--s rf-edit" type="button" data-motif>${t('ad.rf.edit')}</button></dd>` : ''}
     </dl>

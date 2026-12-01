@@ -38,7 +38,20 @@ const DEMO_OPEN = [];
 // pour leur donner envie de l'ajouter. La vidéo et la voix off seulement : PDF et ressources restent dans la formation.
 // Le compte démo n'y a pas accès. Même liste dans assets/js/store.js (PREVIEW).
 const PREVIEW = ['m2-l2', 'm2-l8', 'm3-l5', 'm7-l1', 'm10-l5', 'ia1-l2', 'ia2-l2', 'ia3-l4', 'ia5-l3', 'ia8-l3', 'dv1-l1', 'dv3-l2', 'dv4-l6', 'dv6-l2', 'dv13-l1'];
-const STATUS = ['nouvelle', 'contactee', 'paiement', 'validee', 'refusee'];
+// « demo » : compte démo de 24 h en cours ou terminé (POST /api/demo), suivi jusqu'à la vente
+const STATUS = ['nouvelle', 'contactee', 'demo', 'paiement', 'validee', 'refusee'];
+// Compte démo : 24 h, d'où il a été ouvert (écran vidéo, hero, section inscription, écran après inscription, espace étudiant)
+const DEMO_MS = 24 * 3600e3;
+const DEMO_FROM = ['gate', 'hero', 'inscription', 'done', 'space', 'app'];
+const DEMO_SOURCES = ['Landing', 'Landing IA', 'Espace étudiant'];
+// WhatsApp algérien : 05, 06 ou 07 + 8 chiffres (aussi +213 / 00213 / 213 suivi de 5, 6 ou 7)
+const dzMobile = (s) => {
+  let d = S(s, 40).replace(/\D/g, '');
+  if (d.startsWith('00213')) d = d.slice(5);
+  else if (d.startsWith('213')) d = d.slice(3);
+  if (/^[567]\d{8}$/.test(d)) d = `0${d}`;
+  return /^0[567]\d{8}$/.test(d) ? d : '';
+};
 const PROFILS = ['debutant', 'ecommercant', 'freelance', 'createur', 'agence'];
 // Packs : une formation, « both » = Créative + IA (le pack historique), « all » = les trois formations
 const PACKS = ['creative', 'ia', 'dev', 'both', 'all'];
@@ -710,6 +723,7 @@ export class Plateforme {
     }
     if (is('POST', 'apply')) return this.apply(req);
     if (is('POST', 'visit')) return this.visit(req);
+    if (is('POST', 'demo')) return this.demo(req);
     if (M === 'POST' && a === 'apply' && b && c === 'wa' && seg.length === 4) return this.waClick(req, b);
     if (is('POST', 'salt')) return this.salt(req);
     if (is('POST', 'login')) return this.loginStudent(req);
@@ -830,6 +844,58 @@ export class Plateforme {
     this.sql.exec('INSERT INTO visitors (vid, k, first, last) VALUES (?, ?, ?, ?) ON CONFLICT (vid, k) DO UPDATE SET last = excluded.last', vid, k, now, now);
     if (!this.kv('abSwitch')) this.setKv('abSwitch', now);
     return json({ ok: true });
+  }
+  /**
+   * Compte démo de 24 h : une fiche « demo » dans les inscriptions (nom, WhatsApp, wilaya, formule, page d'origine,
+   * UTM), suivie jusqu'à la vente. Même numéro : la même démo revient (pas de prolongation, même terminée).
+   * La démo elle-même (les 3 premières vidéos de chaque formation) se joue dans le navigateur (assets/js/store.js).
+   */
+  async demo(req) {
+    const ipk = this.ipKey(req);
+    if (!this.take(`demo:${ipk}`, 6, 3600e3)) fail(429, 'rate');
+    if (this.peek('demo:all') >= 800) fail(429, 'rate');
+    const v = await readJSON(req, 8 * 1024);
+    const name = S(v.name, 80);
+    const phone = dzMobile(v.phone);
+    if (name.length < 2) fail(400, 'name');
+    if (!phone) fail(400, 'phone');
+    const ws = typeof v.wilaya === 'string' || typeof v.wilaya === 'number' ? String(v.wilaya).trim() : '';
+    const wn = /^\d{1,2}$/.test(ws) ? Number(ws) : 0;
+    if (wn < 1 || wn > 58) fail(400, 'wilaya');
+    const old = this.sql.exec("SELECT v FROM apps WHERE json_extract(v, '$.demo.phone') = ? ORDER BY at DESC LIMIT 1", phone).toArray()[0];
+    if (old) {
+      const a = JSON.parse(old.v);
+      this.give(`demo:${ipk}`);
+      return json({ ok: true, id: a.id, until: a.demo.until, again: true });
+    }
+    const now = Date.now();
+    const source = DEMO_SOURCES.includes(v.source) ? v.source : 'Espace étudiant';
+    const app = {
+      id: rid('ins-', 12),
+      createdAt: iso(),
+      name,
+      phone,
+      email: '',
+      wilaya: String(wn).padStart(2, '0'),
+      city: '',
+      profil: 'debutant',
+      formation: PACKS.includes(v.formation) ? v.formation : 'both',
+      lang: LANGS.includes(v.lang) ? v.lang : 'fr',
+      niveau: '',
+      objectif: '',
+      source,
+      utm_source: S(v.utm_source, 150),
+      utm_campaign: S(v.utm_campaign, 150),
+      utm_content: S(v.utm_content, 150),
+      demo: { until: new Date(now + DEMO_MS).toISOString(), from: DEMO_FROM.includes(v.from) ? v.from : 'app', phone },
+      status: 'demo',
+      notes: [],
+      history: [{ at: iso(), status: 'demo', by: 'Compte démo 24 h' }],
+    };
+    this.sql.exec('INSERT INTO apps (id, at, v) VALUES (?, ?, ?)', app.id, now, JSON.stringify(app));
+    this.take('demo:all', 800, 864e5);
+    this.log('compte démo', `${app.id} ${app.formation}`);
+    return json({ ok: true, id: app.id, until: app.demo.until });
   }
   /** Clic sur « Confirmer sur WhatsApp » après l'inscription : la première date est gardée (7 jours au plus après l'envoi). */
   async waClick(req, id) {

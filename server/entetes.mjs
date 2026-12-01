@@ -31,9 +31,11 @@ const PERMS = 'camera=(), microphone=(), geolocation=(), payment=(), usb=()';
 
 /** En-têtes propres au fichier demandé (chemin depuis la racine du site, ex. « /admin/index.html »). */
 export function headersFor(rel) {
-  // Pages publiques (landing et /ia/) : le pixel Meta y est autorisé, nulle part ailleurs
+  // Pages publiques (landing et /ia/) : le pixel Meta y est autorisé (et sur le formulaire du compte démo de app/)
   if (rel === '/index.html' || rel === '/ia/index.html') return { 'content-security-policy': csp({ pixel: true }), 'permissions-policy': PERMS };
-  if (rel.startsWith('/app/') && rel.endsWith('.html')) return { 'content-security-policy': csp({ script: APP_INLINE }), 'permissions-policy': PERMS };
+  // Espace étudiant : le pixel est autorisé, mais chargé seulement sur le formulaire du compte démo (assets/js/app.js),
+  // jamais pour un étudiant connecté
+  if (rel.startsWith('/app/') && rel.endsWith('.html')) return { 'content-security-policy': csp({ script: APP_INLINE, pixel: true }), 'permissions-policy': PERMS };
   if (rel.startsWith('/admin/') && rel.endsWith('.html'))
     return { 'content-security-policy': csp({ frameAncestors: "'none'" }), 'permissions-policy': 'camera=(), microphone=(self), geolocation=(), payment=(), usb=()', 'x-frame-options': 'DENY' };
   if (rel.startsWith('/motion/') && rel.endsWith('.html')) return { 'content-security-policy': csp({ frames: "'none'", form: "'none'" }) };
