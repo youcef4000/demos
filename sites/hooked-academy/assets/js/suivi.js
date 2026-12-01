@@ -74,6 +74,15 @@ export function trackLead(offre) {
   fbq('track', 'Lead', { content_name: NOMS[id], value: OFFRES[id], currency: 'DZD' });
 }
 
+let contactSent = false;
+/** Contact : la personne ouvre WhatsApp pour confirmer son inscription (bouton ou ouverture automatique), une fois par page. */
+export function trackContact(offre) {
+  if (contactSent) return;
+  contactSent = true;
+  const id = OFFRES[offre] ? offre : 'all';
+  fbq('track', 'Contact', { content_name: NOMS[id] });
+}
+
 const seen = new Set();
 /** ViewContent : une fois par contenu et par page (la leçon démo, le compte démo). */
 export function trackView(name) {

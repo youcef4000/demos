@@ -460,7 +460,7 @@
       <h2 class="h2" id="join-h" data-i18n-html="join.h">Réserve ta place. <span class="nb dim">L’équipe te rappelle.</span></h2>
       <ol class="join-steps">
         <li><b>1</b><div><strong data-i18n="join.s1">Tu remplis le formulaire</strong><span data-i18n="join.s1.x">30 secondes, sans paiement en ligne.</span></div></li>
-        <li><b>2</b><div><strong data-i18n="join.s2">L’équipe te contacte sur WhatsApp</strong><span data-i18n="join.s2.x">Formule, session et paiement à la livraison.</span></div></li>
+        <li><b>2</b><div><strong data-i18n="join.s2">L’équipe te contacte sur WhatsApp</strong><span data-i18n="join.s2.x">Ta formule, tes questions et le paiement à la livraison.</span></div></li>
         <li><b>3</b><div><strong data-i18n="join.s3">Tu reçois ton accès</strong><span data-i18n="join.s3.x">Ton espace étudiant s’ouvre : module 1, leçon 1.</span></div></li>
       </ol>
     </div>
@@ -516,8 +516,15 @@
         <p class="form-err" id="form-err" role="alert"></p>
         <div class="form-done" id="form-done" hidden tabindex="-1">
           <div class="done-mark" id="done-mark"></div>
-          <h3 id="done-t">C’est dans la boîte !</h3>
-          <p data-i18n="f.done.x">Ton inscription est arrivée chez l’équipe. On te contacte sur WhatsApp pour confirmer ta formule, la session et le paiement. Ensuite, tu reçois ton code d’accès.</p>
+          <h3 id="done-t">🎉 Bravo, ton inscription est bien reçue !</h3>
+          <ol class="done-steps">
+            <li class="is-ok" data-i18n="f.done.s1">✅ Inscription</li>
+            <li class="is-now" aria-current="step" data-i18n="f.done.s2">② Confirmation sur WhatsApp (dernière étape)</li>
+            <li data-i18n="f.done.s3">③ Un court appel, et tu commences</li>
+          </ol>
+          <p id="done-x">Pour réserver ta place, confirme ton inscription sur WhatsApp. Le message est déjà écrit : appuie simplement sur Envoyer. Les inscriptions confirmées sur WhatsApp sont traitées en premier.</p>
+          <a class="done-wa" id="done-wa" href="https://wa.me/213784301814" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i18n="f.done.wa">Confirmer sur WhatsApp</span></a>
+          <p class="done-cod" data-i18n="f.done.cod">📦 Paiement à la livraison — tu ne paies rien aujourd’hui</p>
         </div>
       </form>
     </div>

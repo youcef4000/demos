@@ -79,6 +79,12 @@ export function wilayaLabel(code, lang = 'fr') {
   return w ? `${w[0]} · ${lang === 'ar' ? w[2] : w[1]}` : '';
 }
 
+/** Le nom seul (« Alger », « الجزائر ») ; chaîne vide si inconnue. */
+export function wilayaName(code, lang = 'fr') {
+  const w = WILAYAS.find((x) => x[0] === wilayaCode(code));
+  return w ? (lang === 'ar' ? w[2] : w[1]) : '';
+}
+
 /** Les options d'une liste déroulante, dans la langue de la page (le numéro d'abord). */
 export function wilayaOptions(lang = 'fr') {
   return WILAYAS.map((w) => ({ value: w[0], label: wilayaLabel(w[0], lang) }));
