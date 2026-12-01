@@ -1,6 +1,6 @@
 // Accès aux données : le serveur du cabinet (version réelle) ou la démo (tout dans le navigateur).
 // config.json vaut { "mode": "demo" } sur GitHub Pages ; le serveur répond { "mode": "serveur" } à la même adresse.
-// Les deux transports exposent les mêmes fonctions : connexion, appel, telecharger, deposerFichier, urlFichier.
+// Les deux transports exposent les mêmes fonctions : connexion, appel, telecharger, deposerFichier, urlFichier, octetsFichier.
 
 let promesse;
 export function client() {
@@ -68,6 +68,11 @@ function clientServeur() {
     },
     async urlFichier(f) {
       return `${base}/fichiers/${encodeURIComponent(f.ref)}`;
+    },
+    async octetsFichier(f) {
+      const r = await fetch(`${base}/fichiers/${encodeURIComponent(f.ref)}`, { credentials: 'same-origin' });
+      if (!r.ok) throw new ErreurAppel(r.status, 'fichier introuvable');
+      return new Uint8Array(await r.arrayBuffer());
     },
     exemples: null,
   };
