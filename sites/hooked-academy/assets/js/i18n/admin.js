@@ -337,7 +337,7 @@ add({
     'ad.msg.email': 'Identifiant (e-mail) : {v}',
     'ad.msg.phone': 'Identifiant (téléphone) : {v}',
     'ad.msg.contact':
-      'Salam {name} ! Ici l’équipe Hooked Academy. Merci pour ton inscription. On aimerait t’appeler pour te présenter la prochaine session, le tarif et le paiement à la livraison. Quel moment t’arrange ?',
+      'Salam {name} 👋 C’est Youcef de Hooked Academy. Ton inscription est bien arrivée ✅ J’aimerais t’expliquer comment démarrer, un appel de 5 minutes seulement. Pas de session à attendre : tu commences quand tu veux, et le paiement se fait à la livraison. Quand est-ce que je peux t’appeler ? 1️⃣ le matin 2️⃣ l’après-midi 3️⃣ le soir',
     'ad.msg.demoName': 'Créateur',
   },
 
@@ -672,7 +672,7 @@ add({
     'ad.msg.email': 'Login (email): {v}',
     'ad.msg.phone': 'Login (phone): {v}',
     'ad.msg.contact':
-      'Hi {name}! This is the Hooked Academy team. Thanks for signing up. We’d like to give you a quick call to walk you through the next session, the price and cash on delivery. When would suit you?',
+      'Hi {name} 👋 Youcef from Hooked Academy here. We’ve got your sign-up ✅ I’d like to explain how to get started, just a 5-minute call. There’s nothing to wait for: you start whenever you like, and you pay cash on delivery. When can I call you? 1️⃣ Morning 2️⃣ Afternoon 3️⃣ Evening',
     'ad.msg.demoName': 'creator',
   },
 
@@ -1007,7 +1007,7 @@ add({
     'ad.msg.email': 'معرّف الدخول (البريد الإلكتروني): {v}',
     'ad.msg.phone': 'معرّف الدخول (رقم الهاتف): {v}',
     'ad.msg.contact':
-      'السلام عليكم {name}! معك فريق Hooked Academy. شكرًا على تسجيلك. نودّ الاتصال بك لنعرّفك بالدورة القادمة وسعرها والدفع عند الاستلام. ما الوقت الذي يناسبك؟',
+      'السلام عليكم {name} 👋 معاك يوسف من Hooked Academy. وصلنا تسجيلك ✅ حاب نشرحلك كيفاش تبدا، مكالمة 5 دقايق برك. ماكانش دورة تستنّاها، تبدا وقتما تحب، والدفع عند الاستلام. وقتاش يناسبك نعيطلك؟ 1️⃣ الصباح 2️⃣ بعد الظهر 3️⃣ الليل',
     'ad.msg.demoName': 'أيها المبدع',
   },
 });

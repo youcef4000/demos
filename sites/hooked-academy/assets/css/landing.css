@@ -2659,6 +2659,78 @@ html[lang='ar'] .form-done h3 {
   width: 64px;
   height: 64px;
 }
+/* Écran « dernière étape » : confirmer l'inscription sur WhatsApp */
+.form-done h3 {
+  font-size: clamp(30px, 3.4vw, 52px);
+  line-height: 0.95;
+}
+.done-steps {
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+.done-steps li {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-color: color-mix(in srgb, currentColor 16%, transparent);
+  opacity: 0.7;
+}
+.done-steps li.is-ok {
+  opacity: 1;
+}
+.done-steps li.is-now {
+  opacity: 1;
+  font-weight: 700;
+  border-color: #25d366;
+  background: rgb(37 211 102 / 0.12);
+}
+.done-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: #25d366;
+  color: #062b14;
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgb(37 211 102 / 0.3);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.done-wa:hover,
+.done-wa:focus-visible {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.done-wa:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.done-wa svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.done-cod {
+  font-size: 14px;
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: reduce) {
+  .done-wa {
+    transition: none;
+  }
+  .done-wa:hover,
+  .done-wa:focus-visible {
+    transform: none;
+  }
+}
 /* Champ piège pour les robots : invisible pour les visiteurs */
 .hp {
   position: absolute;
