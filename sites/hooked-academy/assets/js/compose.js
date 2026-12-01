@@ -16,6 +16,7 @@
 // Mouvement : un retour visuel à chaque choix (chiffres qui basculent, lignes imprimées, tampon) ; rien ne bouge
 // en « mouvement réduit ».
 import { add, t, lang } from './i18n.js';
+import { DEV_OPEN, OPEN_TRACKS } from '../../data/sites-apps.js';
 
 add({
   fr: {
@@ -211,10 +212,22 @@ add({
 
 export const COURSES = ['creative', 'ia', 'dev'];
 const PACK = { both: ['creative', 'ia'], all: COURSES };
+// Formations qu'on peut choisir : Sites & Apps reste visible mais « bientôt disponible » tant qu'elle n'est pas ouverte
+const OPEN = COURSES.filter((c) => OPEN_TRACKS.includes(c));
+// La formule du haut : le pack à trois formations, ou le Pack complet (Créative + IA) tant que Sites & Apps n'est pas ouverte
+const TOP = DEV_OPEN ? 'all' : 'both';
+const oName = (id) => t(!DEV_OPEN && id === 'both' ? 'cp.o.full' : `cp.o.${id}`);
+
+// Textes de la formation « bientôt disponible » et du Pack complet (Créative + IA)
+add({
+  fr: { 'cp.soon': 'Bientôt disponible', 'cp.o.full': 'Pack complet (Créative + IA)', 'cp.u.full': 'Ajoute {x} pour {p} de plus : c’est le pack complet, et tu économises {s}.', 'cp.u.top': 'Tu as la meilleure offre : {s} d’économie et deux certificats.' },
+  en: { 'cp.soon': 'Coming soon', 'cp.o.full': 'Complete Pack (Creative + AI)', 'cp.u.full': 'Add {x} for {p} more: that’s the Complete Pack, and you save {s}.', 'cp.u.top': 'You have the best value: {s} saved and two certificates.' },
+  ar: { 'cp.soon': 'قريبًا', 'cp.o.full': 'الباقة الكاملة (الكرياتيف + الذكاء الاصطناعي)', 'cp.u.full': 'أضف {x} مقابل {p} إضافية: إنها الباقة الكاملة، وتوفّر {s}.', 'cp.u.top': 'لديك أفضل عرض: توفّر {s} وشهادتان.' },
+});
 
 /** La meilleure formule pour une sélection de formations ; null si rien n'est coché. */
 export function bestOffer(sel, P) {
-  const s = COURSES.filter((c) => sel.has(c));
+  const s = OPEN.filter((c) => sel.has(c));
   if (!s.length) return null;
   const id = s.length === 1 ? s[0] : s.includes('dev') ? 'all' : 'both';
   const inc = PACK[id] || [id];
@@ -227,7 +240,7 @@ export function bestOffer(sel, P) {
 
 /** La formule au-dessus : ce qu'elle ajoute, pour combien de plus, et ce qu'elle fait économiser. */
 export function nextOffer(o, P) {
-  if (!o || o.id === 'all') return null;
+  if (!o || o.id === TOP) return null;
   const to = o.id === 'creative' || o.id === 'ia' ? 'both' : 'all';
   const inc = PACK[to];
   const more = P[to] - o.price;
@@ -257,9 +270,9 @@ export function mountCompose(root, o) {
     const x = list.map((c) => t(`cp.x.${c}`));
     return x.length < 2 ? x.join('') : `${x.slice(0, -1).join(', ')}${t('cp.and')}${x[x.length - 1]}`;
   };
-  let sel = new Set(o.initial || COURSES);
+  let sel = new Set((o.initial || COURSES).filter((c) => OPEN.includes(c)));
   let last = null; // l'offre affichée avant le dernier choix
-  const minSolo = Math.min(...COURSES.map((c) => P[c]));
+  const minSolo = Math.min(...OPEN.map((c) => P[c]));
   const cohort = o.cohort && o.cohort.trim() === 'Prochaine session' ? t('cp.next') : (o.cohort || '').trim();
   const now = new Date();
   const two = (n) => String(n).padStart(2, '0');
@@ -272,17 +285,17 @@ export function mountCompose(root, o) {
   <div class="cp-side">
     <p class="cp-k"><span>1</span>${esc(tt('cp.k1'))}</p>
     <div class="cp-presets" role="group" aria-label="${esc(t('cp.presets'))}">
-      <button type="button" class="cp-pre is-best" data-set="all"><i>${esc(t('cp.best'))}</i><b>${esc(t('cp.o.all'))}</b><small>${esc(money(P.all))}</small></button>
-      <button type="button" class="cp-pre" data-set="both"><b>${esc(t('cp.o.both'))}</b><small>${esc(money(P.both))}</small></button>
+      ${DEV_OPEN ? `<button type="button" class="cp-pre is-best" data-set="all"><i>${esc(t('cp.best'))}</i><b>${esc(t('cp.o.all'))}</b><small>${esc(money(P.all))}</small></button>` : ''}
+      <button type="button" class="cp-pre${DEV_OPEN ? '' : ' is-best'}" data-set="both">${DEV_OPEN ? '' : `<i>${esc(t('cp.best'))}</i>`}<b>${esc(oName('both'))}</b><small>${esc(money(P.both))}</small></button>
       <button type="button" class="cp-pre" data-set="one"><b>${esc(t('cp.p.one'))}</b><small>${esc(t('cp.from', { p: money(minSolo) }))}</small></button>
     </div>
     <p class="cp-k"><span>2</span>${esc(tt('cp.k2'))}</p>
     <div class="cp-courses" role="group" aria-label="${esc(t('cp.courses'))}">
       ${COURSES.map(
-        (c) => `<button type="button" class="cp-c" data-t="${c}" aria-pressed="false">
+        (c) => `<button type="button" class="cp-c${OPEN.includes(c) ? '' : ' is-soon'}" data-t="${c}" aria-pressed="false"${OPEN.includes(c) ? '' : ' aria-disabled="true"'}>
         <span class="cp-c-band" aria-hidden="true"><i></i></span>
         <span class="cp-c-txt"><b class="cp-c-name">${esc(t(`cp.n.${c}`))}</b><span class="cp-c-goal">${esc(tt(`cp.g.${c}`))}</span><span class="cp-c-meta">${esc(t('cp.meta', { n: o.lessons[c], m: o.mods[c] }))}</span></span>
-        <span class="cp-c-end"><span class="cp-c-price">${esc(money(P[c]))}</span><span class="cp-c-state"></span></span>
+        <span class="cp-c-end"><span class="cp-c-price">${esc(OPEN.includes(c) ? money(P[c]) : t('cp.soon'))}</span><span class="cp-c-state"></span></span>
       </button>`,
       ).join('')}
     </div>
@@ -377,6 +390,11 @@ export function mountCompose(root, o) {
     const off = bestOffer(sel, P);
     for (const b of cards) {
       const c = b.dataset.t;
+      if (!OPEN.includes(c)) {
+        b.dataset.state = 'soon';
+        b.querySelector('.cp-c-state').textContent = '';
+        continue;
+      }
       const st = sel.has(c) ? 'in' : off && off.gifts.includes(c) ? 'gift' : 'out';
       b.dataset.state = st;
       b.setAttribute('aria-pressed', String(sel.has(c)));
@@ -400,7 +418,7 @@ export function mountCompose(root, o) {
       return;
     }
     const before = new Set(last ? last.inc : []);
-    $('.cp-r-name').textContent = t(`cp.o.${off.id}`);
+    $('.cp-r-name').textContent = oName(off.id);
     $('.cp-lines').innerHTML = off.inc
       .map((c, i) => {
         const gift = off.gifts.includes(c);
@@ -434,20 +452,20 @@ export function mountCompose(root, o) {
       good = off.delta <= 0;
     } else if (nx) {
       const x = names(nx.adds);
-      msg = off.id === 'both' ? tt('cp.u.dev', { p: money(nx.more), q: money(nx.alone) }) : tt(`cp.u.${nx.to}`, { x, p: money(nx.more), s: money(nx.save) });
+      msg = off.id === 'both' ? tt('cp.u.dev', { p: money(nx.more), q: money(nx.alone) }) : tt(!DEV_OPEN && nx.to === 'both' ? 'cp.u.full' : `cp.u.${nx.to}`, { x, p: money(nx.more), s: money(nx.save) });
       btn.hidden = false;
       btn.textContent = t('cp.u.add', { x });
       btn.dataset.add = nx.adds.join(',');
-    } else if (off.id === 'all') {
-      msg = tt('cp.u.best', { s: money(off.save) });
+    } else if (off.id === TOP) {
+      msg = tt(DEV_OPEN ? 'cp.u.best' : 'cp.u.top', { s: money(off.save) });
       good = true;
     }
     nudge.hidden = !msg;
     nudge.classList.toggle('is-good', good);
     nudge.querySelector('p').textContent = msg;
     if (user && msg && (!last || last.id !== off.id)) pulse(nudge, 'is-bump');
-    $('.cp-sr').textContent = off.save > 0 ? tt('cp.sr.save', { o: t(`cp.o.${off.id}`), p: money(off.price), s: money(off.save) }) : tt('cp.sr', { o: t(`cp.o.${off.id}`), p: money(off.price) });
-    if (user && off.id === 'all' && last?.id !== 'all') confetti();
+    $('.cp-sr').textContent = off.save > 0 ? tt('cp.sr.save', { o: oName(off.id), p: money(off.price), s: money(off.save) }) : tt('cp.sr', { o: oName(off.id), p: money(off.price) });
+    if (user && off.id === TOP && last?.id !== TOP) confetti();
     if (user) pulse($('.cp-paper'), 'is-tick');
     last = off;
   }
@@ -456,6 +474,7 @@ export function mountCompose(root, o) {
   cards.forEach((b) =>
     b.addEventListener('click', () => {
       const c = b.dataset.t;
+      if (!OPEN.includes(c)) return; // bientôt disponible
       if (sel.has(c)) sel.delete(c);
       else sel.add(c);
       pulse(b, 'is-bump');
@@ -465,7 +484,7 @@ export function mountCompose(root, o) {
   presets.forEach((p) =>
     p.addEventListener('click', () => {
       const k = p.dataset.set;
-      sel = new Set(k === 'one' ? [o.one || 'creative'] : PACK[k]);
+      sel = new Set(k === 'one' ? [o.one || 'creative'] : PACK[k].filter((c) => OPEN.includes(c)));
       pulse(p, 'is-bump');
       render(true);
     }),

@@ -4,6 +4,7 @@
 // progression au serveur. Le compte démo vit seulement ici, sans serveur.
 
 import { PUB } from '../../data/serveur.js';
+import { trackOpen } from '../../data/sites-apps.js';
 import { api, apiUrl, proofLogin, ApiError, derive, randomSalt } from './api.js';
 
 const ME = 'hooked-academy:me:v2';
@@ -335,8 +336,9 @@ export const viaPreview = (st, lessonId) => !!st && !isDemo(st) && st.active !==
 /** Le compte démo : accès limité à DEMO_OPEN. */
 export const isDemo = (st) => !!st && (st.demo || st.id === 'st-demo');
 /** Une leçon est-elle ouverte pour cet étudiant ? (bienvenue : tout le monde ; démo : DEMO_OPEN ; sinon : son pack, et l'aperçu offert des autres formations) */
+// Formation pas encore ouverte (data/sites-apps.js) : fermée à tous, sauf l'équipe et le formateur
 export const canAccess = (st, lessonId) =>
-  !!st && (FREE_OPEN.includes(lessonId) || (isDemo(st) ? DEMO_OPEN.includes(lessonId) : hasTrack(st, lessonTrack(lessonId)) || viaPreview(st, lessonId)));
+  !!st && (trackOpen(lessonTrack(lessonId)) || !!st.protected) && (FREE_OPEN.includes(lessonId) || (isDemo(st) ? DEMO_OPEN.includes(lessonId) : hasTrack(st, lessonTrack(lessonId)) || viaPreview(st, lessonId)));
 
 export const TODO_XP = 40;
 

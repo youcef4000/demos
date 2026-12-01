@@ -3201,6 +3201,33 @@ html[lang='ar'] .dvb .sb-cap-t {
 .seg--3 span {
   width: 100%;
 }
+/* Formules du formulaire : 2 × 2 sur téléphone, 4 de front sur grand écran */
+.seg--4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 700px) {
+  .seg--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.seg--4 span {
+  width: 100%;
+  padding: 8px 12px;
+}
+.seg--4 span small {
+  white-space: normal;
+  line-height: 1.25;
+}
+/* Formation pas encore ouverte : visible, grisée, impossible à choisir */
+.seg label.is-soon {
+  cursor: not-allowed;
+}
+.seg label.is-soon span {
+  opacity: 0.5;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, rgb(0 0 0 / 0.06) 6px 12px);
+}
 .seg--sub {
   margin-top: 8px;
 }

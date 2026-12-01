@@ -1421,3 +1421,16 @@ html[lang='ar'] .cp[data-theme='glass'] .cp-trust {
     display: none;
   }
 }
+
+/* Formation pas encore ouverte (data/sites-apps.js) : visible, grisée, « bientôt disponible » à la place du prix */
+.cp-c.is-soon {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.cp-c.is-soon .cp-c-band {
+  visibility: hidden;
+}
+.cp-c.is-soon .cp-c-price {
+  font-size: 0.85em;
+  white-space: nowrap;
+}

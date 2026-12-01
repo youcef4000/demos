@@ -412,7 +412,7 @@
   <section class="sa" id="sites-apps" aria-labelledby="sa-t">
     <div class="sa-in wrap">
       <div class="sa-copy">
-        <p class="kicker" data-scramble data-k="ia.sa.k">// Et le site ?</p>
+        <p class="kicker" data-scramble data-k="ia.sa.k">// Et le site ? · Bientôt disponible</p>
         <h2 class="h2" id="sa-t" data-split data-k="ia.sa.t">La pub attire. Le site encaisse.</h2>
         <p class="lead" data-fade data-k="ia.sa.lead">La Formation Sites & Apps t’apprend à créer, sécuriser, publier et vendre des sites et des applications avec l’IA (vibe coding) : Claude Code, GitHub, Supabase, l’hébergement et la cybersécurité, jusqu’à ton premier client.</p>
         <ul class="sa-stats" data-fade>
@@ -441,9 +441,8 @@
       <ul class="cp-static">
         <li>Formation IA : 25&#8239;000&nbsp;DA</li>
         <li>Formation Créative : 20&#8239;000&nbsp;DA</li>
-        <li>Formation Sites & Apps : 30&#8239;000&nbsp;DA</li>
-        <li>Pack Créative + IA : 35&#8239;000&nbsp;DA</li>
-        <li>Pack complet (les trois formations) : 50&#8239;000&nbsp;DA</li>
+        <li>Pack complet (Créative + IA) : 35&#8239;000&nbsp;DA</li>
+        <li>Formation Sites & Apps : bientôt disponible</li>
       </ul>
     </div>
     <div class="incall wrap" data-fade>
@@ -480,17 +479,13 @@
           <label class="fld"><span data-k="ia.f.wilaya">Wilaya</span><select name="wilaya" required autocomplete="address-level1"><option value="" disabled selected data-k="ia.f.wilaya.ph">Choisis ta wilaya</option></select></label>
           <div class="fld">
             <span id="f-pack" data-k="ia.f.pack">Choisis ta formule · accès 1 an</span>
-            <div class="seg" role="radiogroup" aria-labelledby="f-pack">
-              <label><input type="radio" name="formule" value="solo"><span><b data-k="ia.f.solo">Une formation</b><small data-h="ia.f.from"></small></span></label>
-              <label><input type="radio" name="formule" value="all" checked><span><b data-k="ia.f.all">Pack complet</b><small data-price-s="all"></small></span></label>
-              <label><input type="radio" name="formule" value="both"><span><b data-k="ia.f.both">Pack Créative + IA</b><small data-price-s="both"></small></span></label>
+            <!-- Formules (data/offres.js) ; Sites & Apps « bientôt » tant qu'elle n'est pas ouverte (data/sites-apps.js) -->
+            <div class="seg seg--4" role="radiogroup" aria-labelledby="f-pack">
+              <label><input type="radio" name="formation" value="ia"><span><b data-k="ia.f.ia">Formation IA</b><small data-price-s="ia"></small></span></label>
+              <label><input type="radio" name="formation" value="creative"><span><b data-k="ia.f.crea">Formation Créative</b><small data-price-s="creative"></small></span></label>
+              <label><input type="radio" name="formation" value="both" checked><span><b data-k="ia.f.full">Pack complet</b><small data-k="ia.f.full.x">Créative + IA</small><small data-price-s="both"></small></span></label>
+              <label class="is-soon"><input type="radio" name="formation" value="dev" disabled><span><b data-k="ia.f.dev">Formation Sites & Apps</b><small data-k="ia.f.soon">Bientôt</small></span></label>
             </div>
-            <div class="seg seg--sub" id="f-solo" role="radiogroup" aria-label="Ta formation" data-ka="aria-label:ia.f.which" hidden>
-              <label><input type="radio" name="solo" value="ia" checked><span><b data-k="ia.f.ia">Formation IA</b><small data-price-s="ia"></small></span></label>
-              <label><input type="radio" name="solo" value="creative"><span><b data-k="ia.f.crea">Formation Créative</b><small data-price-s="creative"></small></span></label>
-              <label><input type="radio" name="solo" value="dev"><span><b data-k="ia.f.dev">Formation Sites & Apps</b><small data-price-s="dev"></small></span></label>
-            </div>
-            <input type="hidden" name="formation" value="all">
           </div>
           <div class="fld">
             <span id="f-pro" data-k="ia.f.profil">Tu es…</span>
@@ -533,7 +528,7 @@
     <canvas class="fin-cv" id="fin-cv" aria-hidden="true"></canvas>
     <div class="fin-in wrap">
       <h2 class="fin-t" id="fin-t" data-split data-k="ia.fin.t">À toi de générer la suite.</h2>
-      <p class="lead" data-fade data-k="ia.fin.lead">Formation IA · Formation Créative · Sites & Apps · en darija</p>
+      <p class="lead" data-fade data-k="ia.fin.lead">Formation IA · Formation Créative · Sites & Apps (bientôt) · en darija</p>
       <a class="bt bt--lime bt--l" href="#inscription" data-magnet data-fade><span data-k="ia.cta">Réserver ma place</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
