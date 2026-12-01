@@ -45,6 +45,10 @@ const PACKS = ['creative', 'ia', 'dev', 'both', 'all'];
 const packTracks = (f) => (f === 'all' ? [...TRACKS] : ['creative', 'ia', 'dev'].includes(f) ? [f] : ['creative', 'ia']);
 // Pages du test A/B des landings (compteur de visites) : la landing (a) et la landing Formation IA (ia)
 const AB_PAGES = ['a', 'ia'];
+// Répartition 50/50 (/ia/?ab=1, ia/early.js) : A = reste sur /ia/, B = renvoyé vers la landing /
+const AB_VARIANTS = { A: 'ia', B: 'a' };
+// Motifs de refus d'une inscription (« nr » = non renseigné : les fiches refusées avant l'arrivée des motifs)
+const MOTIFS = ['inconnu', 'injoignable', 'prix', 'temps', 'voir', 'autre'];
 const CATS = ['inscription', 'formation', 'plateforme', 'ia', 'creation', 'business'];
 const AUD = ['public', 'pro', 'both'];
 const KINDS = ['pdf', 'prompt', 'link', 'image', 'file', 'audio', 'video'];
@@ -381,6 +385,8 @@ export class Plateforme {
       CREATE TABLE IF NOT EXISTS chunks (id TEXT NOT NULL, i INTEGER NOT NULL, b BLOB NOT NULL, PRIMARY KEY (id, i));
       CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS audit (at INTEGER NOT NULL, who TEXT NOT NULL, act TEXT NOT NULL, info TEXT);
+      CREATE TABLE IF NOT EXISTS visitors (vid TEXT NOT NULL, k TEXT NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (vid, k));
+      CREATE INDEX IF NOT EXISTS visitors_last ON visitors (last);
     `);
     // Une fois : les voix off déjà déposées pour des leçons payantes ne sont plus publiques
     if (!this.kv('mig:voix-membres')) {
@@ -704,6 +710,7 @@ export class Plateforme {
     }
     if (is('POST', 'apply')) return this.apply(req);
     if (is('POST', 'visit')) return this.visit(req);
+    if (M === 'POST' && a === 'apply' && b && c === 'wa' && seg.length === 4) return this.waClick(req, b);
     if (is('POST', 'salt')) return this.salt(req);
     if (is('POST', 'login')) return this.loginStudent(req);
     if (is('POST', 'logout')) return this.logout(req, 'student');
@@ -738,6 +745,7 @@ export class Plateforme {
     if (is('GET', 'admin', 'me')) return json({ ok: true });
     if (is('POST', 'admin', 'password')) return this.password(req);
     if (is('GET', 'admin', 'state')) return json(this.state());
+    if (is('GET', 'admin', 'ab')) return json(this.abStats(url));
     if (is('GET', 'admin', 'export')) return json({ exported: iso(), ...this.state(true) }, 200, { 'content-disposition': 'attachment; filename="hooked-academy-export.json"' });
     if (is('PUT', 'admin', 'settings')) return this.putSettings(req);
     // Inscriptions
@@ -794,6 +802,8 @@ export class Plateforme {
       utm_source: S(v.utm_source, 150),
       utm_campaign: S(v.utm_campaign, 150),
       utm_content: S(v.utm_content, 150),
+      // Variante du test A/B 50/50 (A = /ia/, B = landing) : seulement si elle correspond à la page d'envoi
+      ab: (v.ab === 'A' && S(v.source, 40) === 'Landing IA') || (v.ab === 'B' && (S(v.source, 40) || 'Landing') === 'Landing') ? v.ab : '',
       status: 'nouvelle',
       notes: [],
       history: [{ at: iso(), status: 'nouvelle', by: 'Formulaire' }],
@@ -802,22 +812,40 @@ export class Plateforme {
     this.take('apply:all', 1500, 864e5);
     return json({ ok: true, id: app.id });
   }
-  /** Test A/B des landings : une visite par jour, par réseau et par page (« a » = landing, « ia » = /ia/). */
+  /**
+   * Test A/B des landings : un visiteur par page (« a » = landing, « ia » = /ia/, « A » / « B » = les deux moitiés
+   * de la répartition 50/50), reconnu par un identifiant anonyme gardé dans son navigateur ; sans identifiant,
+   * un réseau par jour, comme avant. Les visites d'avant le changement de méthode restent dans kv « ab »
+   * (un réseau par jour et par page) et ne bougent plus ; « abSwitch » = l'heure de la première visite comptée ainsi.
+   */
   async visit(req) {
     const v = await readJSON(req, 1024);
     const page = AB_PAGES.includes(v.page) ? v.page : null;
     if (!page) fail(400, 'page');
-    const day = iso().slice(0, 10);
-    if (this.take(`visit:${page}:${day}:${this.ipKey(req)}`, 1, 864e5)) {
-      const ab = this.kv('ab', {});
-      const days = ab.days && typeof ab.days === 'object' ? ab.days : {};
-      const d = (days[day] ||= {});
-      d[page] = (Number(d[page]) || 0) + 1;
-      // 400 jours au plus
-      const keep = Object.keys(days).sort().slice(-400);
-      this.setKv('ab', { days: Object.fromEntries(keep.map((k) => [k, days[k]])) });
+    const ipk = this.ipKey(req);
+    if (!this.take(`visit:${ipk}`, 300, 3600e3)) return json({ ok: true });
+    const k = AB_VARIANTS[v.ab] === page ? v.ab : page;
+    const vid = typeof v.vid === 'string' && /^[A-Za-z0-9_-]{16,64}$/.test(v.vid) ? `v:${v.vid}` : `n:${ipk}:${iso().slice(0, 10)}`;
+    const now = Date.now();
+    this.sql.exec('INSERT INTO visitors (vid, k, first, last) VALUES (?, ?, ?, ?) ON CONFLICT (vid, k) DO UPDATE SET last = excluded.last', vid, k, now, now);
+    if (!this.kv('abSwitch')) this.setKv('abSwitch', now);
+    return json({ ok: true });
+  }
+  /** Clic sur « Confirmer sur WhatsApp » après l'inscription : la première date est gardée (7 jours au plus après l'envoi). */
+  async waClick(req, id) {
+    if (!this.take(`wa:${this.ipKey(req)}`, 30, 3600e3)) return json({ ok: true });
+    const a = this.app(id);
+    if (a && !a.whatsapp_clic_at && Date.now() - new Date(a.createdAt).getTime() < 7 * 864e5) {
+      a.whatsapp_clic_at = iso();
+      this.saveApp(a);
     }
     return json({ ok: true });
+  }
+  /** Visiteurs comptés par identifiant depuis `since` (ms), par page et variante ; les jours d'avant restent dans state().ab. */
+  abStats(url) {
+    const since = Number(url.searchParams.get('since')) || 0;
+    const rows = this.sql.exec('SELECT k, COUNT(*) AS n FROM visitors WHERE last >= ? GROUP BY k', since).toArray();
+    return { since, switch: this.kv('abSwitch', 0), visitors: Object.fromEntries(rows.map((r) => [r.k, Number(r.n)])) };
   }
   app(id) {
     const r = this.sql.exec('SELECT v FROM apps WHERE id = ?', String(id)).toArray()[0];
@@ -839,10 +867,20 @@ export class Plateforme {
         a.formation = v.formation;
       }
     }
+    // Refus : un motif obligatoire (et une note libre), modifiable ensuite depuis la fiche
+    const refus = () => {
+      if (!MOTIFS.includes(v.motif)) fail(400, 'motif');
+      a.refus = { motif: v.motif, note: S(v.motifNote, 300), at: iso() };
+    };
     if (v.status !== undefined) {
       if (!STATUS.includes(v.status) || v.status === 'validee') fail(400, 'status');
+      if (v.status === 'refusee' && (a.status !== 'refusee' || v.motif !== undefined)) refus();
       if (v.status !== a.status) a.history.push({ at: iso(), status: v.status, by: S(v.by, 40) || 'Équipe' });
       a.status = v.status;
+      if (a.status !== 'refusee') delete a.refus;
+    } else if (v.motif !== undefined) {
+      if (a.status !== 'refusee') fail(409, 'status');
+      refus();
     }
     const note = S(v.note, 1000);
     if (note) a.notes.push({ at: iso(), by: 'Équipe', text: note });

@@ -18,7 +18,7 @@ export class ApiError extends Error {
 }
 
 /** Appel JSON. Les écritures portent l'en-tête x-ha (le serveur refuse les requêtes venues d'autres sites). */
-export async function api(method, path, body, { timeout = 20000 } = {}) {
+export async function api(method, path, body, { timeout = 20000, keepalive = false } = {}) {
   const headers = {};
   if (method !== 'GET') headers['x-ha'] = '1';
   if (body !== undefined) headers['content-type'] = 'application/json';
@@ -26,7 +26,7 @@ export async function api(method, path, body, { timeout = 20000 } = {}) {
   const tm = setTimeout(() => ctl.abort(), timeout);
   let r;
   try {
-    r = await fetch(apiUrl(path), { method, headers, body: body === undefined ? undefined : JSON.stringify(body), credentials: 'same-origin', cache: 'no-store', signal: ctl.signal });
+    r = await fetch(apiUrl(path), { method, headers, body: body === undefined ? undefined : JSON.stringify(body), credentials: 'same-origin', cache: 'no-store', signal: ctl.signal, keepalive });
   } catch {
     throw new ApiError(0, 'network');
   } finally {

@@ -32,8 +32,11 @@ const PIXEL_ID = /^\d{6,20}$/.test(String(process.env.META_PIXEL_ID || '').trim(
 const PIXEL_JS = PIXEL_ID
   ? `// Pixel Meta de Hooked Academy (ID : variable d'environnement META_PIXEL_ID du serveur)
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '${PIXEL_ID}');
-fbq('track', 'PageView');
+// Page quittée tout de suite (moitié B du test A/B, /ia/early.js) : le PageView part sur la page d'arrivée
+if (!window.__haLeaving) {
+  fbq('init', '${PIXEL_ID}');
+  fbq('track', 'PageView');
+}
 `
   : '// Pixel Meta désactivé : META_PIXEL_ID n’est pas défini sur le serveur.\n';
 if (!PIXEL_ID && process.env.META_PIXEL_ID) console.warn('META_PIXEL_ID ignoré : il doit contenir seulement des chiffres.');

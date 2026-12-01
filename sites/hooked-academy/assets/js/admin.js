@@ -24,6 +24,7 @@ import * as V from './voix.js';
 import * as FAQ from './faq.js';
 import { initPWA, installable } from './pwa.js';
 import { match as botMatch, SURE as BOT_SURE, builtins as botBuiltins } from './assistant.js';
+import { markTeam } from './suivi.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -35,7 +36,65 @@ const LESSONS = allLessons();
 let stop = [];
 /** État du serveur (inscriptions, étudiants, contenus, fichiers, journal) ; null : pas encore chargé ou session fermée. */
 let D = null;
-const reload = async () => (D = await api('GET', 'admin/state'));
+// Test A/B : « Depuis » mémorisé dans ce navigateur ; par défaut le 1er décembre 2026 à 15 h 48, heure de Paris
+// (14 h 48 UTC), quand l'écran vidéo d'entrée est arrivé sur les landings
+const AB_SINCE0 = Date.UTC(2026, 11, 1, 14, 48);
+const abSince = () => {
+  try {
+    const v = Number(localStorage.getItem('ha-admin-ab-since'));
+    return v > 0 ? v : AB_SINCE0;
+  } catch {
+    return AB_SINCE0;
+  }
+};
+const setAbSince = (v) => {
+  try {
+    if (v === AB_SINCE0) localStorage.removeItem('ha-admin-ab-since');
+    else localStorage.setItem('ha-admin-ab-since', String(v));
+  } catch {}
+};
+const abFetch = () => api('GET', `admin/ab?since=${abSince()}`).catch(() => null);
+// L'état complet, et les visiteurs du test A/B depuis « Depuis ». Une session d'équipe ouverte : ce navigateur ne compte
+// plus ses visites des landings (assets/js/suivi.js)
+const reload = async () => {
+  const [st, abv] = await Promise.all([api('GET', 'admin/state'), abFetch()]);
+  st.abv = abv;
+  markTeam();
+  return (D = st);
+};
+// Motifs de refus (server/plateforme.js, MOTIFS) ; « nr » = non renseigné, pour les fiches refusées avant les motifs
+const MOTIFS = ['inconnu', 'injoignable', 'prix', 'temps', 'voir', 'autre'];
+const motifOf = (a) => (MOTIFS.includes(a.refus?.motif) ? a.refus.motif : 'nr');
+/** Fenêtre du motif de refus ; résout { motif, note } ou null (annulé). */
+function askMotif(a) {
+  return new Promise((resolve) => {
+    const cur = a.refus || {};
+    const dlg = document.createElement('dialog');
+    dlg.className = 'rf-dlg';
+    dlg.setAttribute('aria-labelledby', 'rf-t');
+    dlg.innerHTML = `<form class="rf-f"><p class="card-k" id="rf-t">${t('ad.rf.title')}</p><p class="muted rf-x">${esc(t('ad.rf.x', { name: exText(a.name) }))}</p><div class="rf-m" role="radiogroup">${MOTIFS.map((m) => `<label class="rf-o"><input type="radio" name="m" value="${m}" required${cur.motif === m ? ' checked' : ''}><span>${esc(t(`ad.rf.${m}`))}</span></label>`).join('')}</div><label class="rf-n"><span>${t('ad.rf.note')}</span><textarea class="in" name="note" rows="2" maxlength="300">${esc(cur.note || '')}</textarea></label><p class="rf-err" role="alert" hidden>${t('ad.rf.need')}</p><div class="acts"><button class="b b--s" type="button" data-x>${t('ad.close')}</button><button class="b b--s b--danger" type="submit">${t('ad.rf.ok')}</button></div></form>`;
+    document.body.append(dlg);
+    let out = null;
+    const f = $('form', dlg);
+    f.addEventListener('invalid', (e) => {
+      e.preventDefault();
+      $('.rf-err', dlg).hidden = false;
+    }, true);
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(f);
+      if (!MOTIFS.includes(fd.get('m'))) return ($('.rf-err', dlg).hidden = false);
+      out = { motif: fd.get('m'), note: String(fd.get('note') || '').trim().slice(0, 300) };
+      dlg.close();
+    });
+    $('[data-x]', dlg).addEventListener('click', () => dlg.close());
+    dlg.addEventListener('close', () => {
+      dlg.remove();
+      resolve(out);
+    });
+    dlg.showModal();
+  });
+}
 const enc = encodeURIComponent;
 
 /** Message d'erreur lisible pour une réponse du serveur. */
@@ -452,6 +511,48 @@ function studentPct(st) {
   return LESSONS.filter((l) => st.progress.lessons[l.id]?.done).length / LESSONS.length;
 }
 
+/**
+ * Test A/B des landings, depuis « Depuis » : visiteurs, inscriptions, clics « Confirmer sur WhatsApp », validées,
+ * refusées (et leurs motifs), taux par visiteur. Lignes : la landing (a) et /ia/ (ia) hors test, puis A (/ia/) et
+ * B (landing) de la répartition 50/50 (/ia/?ab=1). Visiteurs : un navigateur par page depuis le changement de méthode
+ * (D.abv, serveur) ; avant, les compteurs d'origine (un réseau par jour et par page, journées entières après « Depuis »).
+ */
+function abBlock(d) {
+  const since = abSince();
+  const sw = Number(d.abv?.switch) || 0;
+  const vis = d.abv?.visitors || {};
+  const oldDays = Object.keys(d.ab?.days || {}).filter((day) => Date.parse(`${day}T00:00:00Z`) >= since);
+  const old = (k) => oldDays.reduce((n, day) => n + (Number(d.ab.days[day][k]) || 0), 0);
+  const keyOf = (a) => (a.ab === 'A' || a.ab === 'B' ? a.ab : a.source === 'Landing IA' ? 'ia' : !a.source || a.source === 'Landing' ? 'a' : null);
+  const apps = d.applications.filter((a) => new Date(a.createdAt).getTime() >= since);
+  const rows = ['a', 'ia', 'A', 'B'].map((k) => {
+    const L = apps.filter((a) => keyOf(a) === k);
+    const n = (st) => L.filter((a) => a.status === st).length;
+    const visits = (Number(vis[k]) || 0) + (k === 'a' || k === 'ia' ? old(k) : 0);
+    const motifs = {};
+    for (const a of L.filter((x) => x.status === 'refusee')) motifs[motifOf(a)] = (motifs[motifOf(a)] || 0) + 1;
+    return { k, visits, apps: L.length, wa: L.filter((a) => a.whatsapp_clic_at).length, ok: n('validee'), ko: n('refusee'), motifs };
+  });
+  const test = rows.slice(2).some((r) => r.visits || r.apps);
+  const rate = (x, r) => (r.visits ? pct(x / r.visits) : '—');
+  const path = { a: '/', ia: '/ia/', A: '/ia/?ab=1', B: '/' };
+  const cell = (v, label, r, cls = '') => `<span${cls ? ` class="${cls}"` : ''}><b>${v}</b>${label}${r !== undefined ? `<small>${r}</small>` : ''}</span>`;
+  const row = (r, best) =>
+    `<div class="ab-r${r.apps && r.visits && r.apps / r.visits === best ? ' is-top' : ''}"><a href="${r.k === 'ia' || r.k === 'A' ? '../ia/' : '../'}" target="_blank" rel="noopener"><b>${t(`ad.ab.${r.k}`)}</b><small dir="ltr">${path[r.k]}</small></a>${cell(fmtNum(r.visits), t('ad.ab.visits'))}${cell(fmtNum(r.apps), t('ad.ab.apps'), rate(r.apps, r), 'ab-rate')}${cell(fmtNum(r.wa), t('ad.ab.wa'), rate(r.wa, r))}${cell(fmtNum(r.ok), t('ad.ab.ok'), rate(r.ok, r))}${cell(fmtNum(r.ko), t('ad.ab.ko'))}${
+      r.ko ? `<p class="ab-mo">${t('ad.ab.motifs')} ${[...MOTIFS, 'nr'].filter((m) => r.motifs[m]).map((m) => `<span>${esc(t(`ad.rf.${m}`))} <b>${fmtNum(r.motifs[m])}</b></span>`).join('')}</p>` : ''
+    }</div>`;
+  const group = (list) => {
+    const best = Math.max(0, ...list.map((r) => (r.visits ? r.apps / r.visits : 0)));
+    return `<div class="ab">${list.map((r) => row(r, best)).join('')}</div>`;
+  };
+  const local = new Date(since - new Date(since).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+  const notes = [t('ad.ab.how'), oldDays.length && sw ? t('ad.ab.old', { date: fmtDT(new Date(sw).toISOString()) }) : '', since < sw && !oldDays.length ? t('ad.ab.from', { date: fmtDT(new Date(sw).toISOString()) }) : '', t('ad.ab.same')].filter(Boolean);
+  return `<section class="card ab-card"><div class="ab-h"><p class="card-k">${t('ad.ab.title')}</p><label class="ab-since"><span>${t('ad.ab.since2')}</span><input class="in" id="ab-since" type="datetime-local" value="${local}">${since !== AB_SINCE0 ? `<button class="b b--s" type="button" id="ab-reset">${t('ad.ab.reset')}</button>` : ''}</label></div>
+    ${group(rows.slice(0, 2))}
+    ${test ? `<p class="card-k ab-k">${t('ad.ab.split')}</p>${group(rows.slice(2))}` : ''}
+    <p class="muted small">${notes.map(esc).join(' ')}</p></section>`;
+}
+
 function viewOverview() {
   const d = D;
   const A = d.applications;
@@ -476,26 +577,7 @@ function viewOverview() {
     const mods = coreModulesOf(id);
     return `<a class="ov-tr" href="#/programme" style="--t:${tr.color}"><span class="ov-tr-i">${icon(tr.icon, { size: 20 })}</span><span class="ov-tr-t"><b>${t(`track.${id}`)}</b><small>${plural('module', mods.length)} · ${plural('lesson', lessonsOf(id).length)}</small></span><em dir="ltr">${modCode(mods[0])}–${modCode(mods[mods.length - 1])}</em></a>`;
   });
-  // Test A/B des landings : visites comptées par le serveur, inscriptions par source, depuis le premier jour mesuré
-  const abDays = Object.keys(d.ab?.days || {}).sort();
-  const abStart = abDays[0];
-  const abSrc = (a) => (a.source === 'Landing IA' ? 'ia' : !a.source || a.source === 'Landing' ? 'a' : null);
-  const abRows = ['a', 'ia'].map((k) => {
-    const visits = abDays.reduce((n, day) => n + (Number(d.ab.days[day][k]) || 0), 0);
-    const apps = abStart ? A.filter((a) => abSrc(a) === k && S.iso(new Date(a.createdAt)) >= abStart).length : 0;
-    return { k, visits, apps, rate: visits ? apps / visits : 0 };
-  });
-  const abBest = Math.max(...abRows.map((r) => r.rate));
-  const abCard = `<section class="card ab-card"><p class="card-k">${t('ad.ab.title')}</p>${
-    abStart
-      ? `<div class="ab">${abRows
-          .map(
-            (r) =>
-              `<div class="ab-r${r.rate && r.rate === abBest ? ' is-top' : ''}"><a href="${r.k === 'a' ? '../' : '../ia/'}" target="_blank" rel="noopener"><b>${t(`ad.ab.${r.k}`)}</b><small dir="ltr">${r.k === 'a' ? '/' : '/ia/'}</small></a><span><b>${fmtNum(r.visits)}</b>${t('ad.ab.visits')}</span><span><b>${fmtNum(r.apps)}</b>${t('ad.ab.apps')}</span><span class="ab-rate"><b>${r.visits ? pct(r.rate) : '—'}</b>${t('ad.ab.rate')}</span><em><i style="transform:scaleX(${abBest ? r.rate / abBest : 0})"></i></em></div>`,
-          )
-          .join('')}</div><p class="muted small">${esc(t('ad.ab.since', { date: fmtDate(new Date(abStart), { day: 'numeric', month: 'long' }) }))}</p>`
-      : `<p class="muted small">${t('ad.ab.none')}</p>`
-  }</section>`;
+  const abCard = abBlock(d);
   shell(
     '#/',
     `<div class="ph-h"><div><h1>${t('ad.nav.overview')}</h1><p>${esc(fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' }))}</p></div><a class="b b--or b--s" href="#/inscriptions">${icon('users', { size: 16 })} ${t('ad.ov.cta')}</a></div>
@@ -522,6 +604,18 @@ function viewOverview() {
     if (!gsap()) return (el.textContent = f(n));
     const o = { v: 0 };
     gsap().to(o, { v: n, duration: 1.1, ease: 'power3.out', onUpdate: () => (el.textContent = f(Math.round(o.v))) });
+  });
+  $('#ab-since')?.addEventListener('change', async (e) => {
+    const ms = new Date(e.target.value).getTime();
+    if (!Number.isFinite(ms)) return;
+    setAbSince(ms);
+    D.abv = await abFetch();
+    viewOverview();
+  });
+  $('#ab-reset')?.addEventListener('click', async () => {
+    setAbSince(AB_SINCE0);
+    D.abv = await abFetch();
+    viewOverview();
   });
   gsap()?.from('.bars i', { scaleY: 0, duration: 0.9, ease: 'expo.out', stagger: 0.03 });
   gsap()?.from('.funnel-ad em i', { scaleX: 0, duration: 1, ease: 'expo.out', stagger: 0.06 });
@@ -550,7 +644,7 @@ function viewApps() {
         ${list
           .filter((a) => a.status === k)
           .map(
-            (a) => `<button class="kb-card" draggable="true" data-id="${esc(a.id)}" type="button" style="--c:${s.c}"><b>${esc(exText(a.name))}</b><small>${esc(exText(a.objectif) || '—')}</small><div class="kb-meta">${a.exemple ? exTag() : ''}${Date.now() - new Date(a.createdAt) < 864e5 && a.status === 'nouvelle' ? `<span class="kb-new">${t('ad.apps.new')}</span>` : ''}${fmChip(fmOf(a))}${lgOf(a) ? `<span class="kb-lg" title="${esc(`${t('ad.f.lang')} · ${lgName(lgOf(a))}`)}">${lgOf(a).toUpperCase()}</span>` : ''}<span>${esc(prLabel(a.profil))}</span>·<span>${esc(wlOf(a) || '—')}</span>·<span>${esc(ago(a.createdAt))}</span></div></button>`,
+            (a) => `<button class="kb-card" draggable="true" data-id="${esc(a.id)}" type="button" style="--c:${s.c}"><b>${esc(exText(a.name))}</b><small>${esc(exText(a.objectif) || '—')}</small><div class="kb-meta">${a.exemple ? exTag() : ''}${Date.now() - new Date(a.createdAt) < 864e5 && a.status === 'nouvelle' ? `<span class="kb-new">${t('ad.apps.new')}</span>` : ''}${a.whatsapp_clic_at ? `<span class="kb-wa" title="${esc(t('ad.f.waClick'))}">${icon('whatsapp', { size: 12 })}</span>` : ''}${fmChip(fmOf(a))}${lgOf(a) ? `<span class="kb-lg" title="${esc(`${t('ad.f.lang')} · ${lgName(lgOf(a))}`)}">${lgOf(a).toUpperCase()}</span>` : ''}<span>${esc(prLabel(a.profil))}</span>·<span>${esc(wlOf(a) || '—')}</span>·<span>${esc(ago(a.createdAt))}</span></div></button>`,
           )
           .join('')}</section>`,
       )
@@ -634,7 +728,15 @@ async function validateApp(id) {
 
 async function setStatus(id, st, by) {
   if (!S.STATUS[st]) return;
-  const r = await act(() => (st === 'validee' ? validateApp(id) : api('PATCH', `admin/apps/${enc(id)}`, { status: st, ...(by ? { by } : {}) })));
+  // Refus : motif obligatoire
+  let rf = null;
+  if (st === 'refusee') {
+    const a = D.applications.find((x) => x.id === id);
+    if (!a || a.status === 'refusee') return;
+    rf = await askMotif(a);
+    if (!rf) return;
+  }
+  const r = await act(() => (st === 'validee' ? validateApp(id) : api('PATCH', `admin/apps/${enc(id)}`, { status: st, ...(by ? { by } : {}), ...(rf ? { motif: rf.motif, motifNote: rf.note } : {}) })));
   if (!r) return;
   await reload().catch(() => {});
   toast(t('ad.apps.status', { s: esc(stLabel(st)) }));
@@ -676,7 +778,9 @@ function openApp(id, validation = null) {
       <dt>${t('ad.f.lang')}</dt><dd>${lgOf(a) ? `<span lang="${lgOf(a)}">${esc(lgName(lgOf(a)))}</span>` : '—'}</dd>
       <dt>${t('ad.f.level')}</dt><dd>${esc(exText(a.niveau) || '—')}</dd>
       <dt>${t('ad.f.goal')}</dt><dd>${esc(exText(a.objectif) || '—')}</dd>
-      <dt>${t('ad.f.received')}</dt><dd>${esc(fmtDT(a.createdAt))} · ${esc(srcLabel(a.source))}</dd>
+      <dt>${t('ad.f.received')}</dt><dd>${esc(fmtDT(a.createdAt))} · ${esc(srcLabel(a.source))}${a.ab ? ` · ${esc(t('ad.ab.variant', { v: a.ab }))}` : ''}</dd>
+      <dt>${t('ad.f.waClick')}</dt><dd>${a.whatsapp_clic_at ? `<span class="wa-ok">${icon('whatsapp', { size: 14 })} ${esc(fmtDT(a.whatsapp_clic_at))}</span>` : `<span class="muted">${t('ad.f.waNo')}</span>`}</dd>
+      ${a.status === 'refusee' ? `<dt>${t('ad.f.refus')}</dt><dd><b>${esc(t(`ad.rf.${motifOf(a)}`))}</b>${a.refus?.note ? `<small class="muted ap-pack-x">${esc(a.refus.note)}</small>` : ''} <button class="b b--s rf-edit" type="button" data-motif>${t('ad.rf.edit')}</button></dd>` : ''}
     </dl>
     <div class="acts">
       <a class="b b--s" data-wa="contact" href="#" target="_blank" rel="noopener" data-contact>${icon('whatsapp', { size: 16 })} ${t('ad.dw.contact')}</a>
@@ -702,6 +806,13 @@ function openApp(id, validation = null) {
       if (r && b.dataset.st !== 'validee') openApp(a.id);
     }),
   );
+  $('[data-motif]', dw)?.addEventListener('click', async () => {
+    const rf = await askMotif(a);
+    if (!rf || !(await act(() => api('PATCH', `admin/apps/${enc(a.id)}`, { motif: rf.motif, motifNote: rf.note }), t('ad.rf.saved')))) return;
+    await reload().catch(() => {});
+    dispose();
+    openApp(a.id);
+  });
   $('[data-newcode]', dw)?.addEventListener('click', () => {
     dispose();
     newCode(st);
