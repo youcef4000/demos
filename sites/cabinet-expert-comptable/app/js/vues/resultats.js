@@ -1,12 +1,11 @@
 // Résultat du mois (mémo 2 : « on déroule les comptes sur le résultat, on donne le résultat du mois »).
 import { h, brut, monter, icone, da, periodeFr, sur, toast, confirmer, moisCourt, vide } from '../ui.js';
-import { choixDossier, encadreHumain } from './commun.js';
+import { encadreHumain } from './commun.js';
 import { libellesGroupes } from '../../noyau/resultat.js';
 
 export default async function (el, ctx) {
   const client = ctx.u.role === 'client';
-  const dossiers = client ? [ctx.moi.dossier] : (await ctx.c.appel('GET', `/dossiers?periode=${ctx.periode}`)).dossiers;
-  const dossierId = client ? ctx.moi.dossier.id : ctx.q.dossierId || dossiers[0]?.id;
+  const dossierId = ctx.dossier;
   const r = await ctx.c.appel('GET', `/resultats?dossierId=${dossierId}&periode=${ctx.periode}`);
   const publies = new Set(r.publications.map((p) => p.periode));
   const max = Math.max(1, ...r.mois.map((m) => Math.abs(m.resultat)));
@@ -15,8 +14,7 @@ export default async function (el, ctx) {
 
   monter(
     el,
-    h`${client ? '' : h`<div class="filtres">${choixDossier(dossiers, dossierId)}</div>`}
-    ${r.mois.length
+    h`${r.mois.length
       ? h`<div class="kpis">
           <div class="kpi accent"><small>Résultat ${courant ? periodeFr(courant.periode) : ''}</small><b>${courant ? da(courant.resultat) : '—'}</b><span>${courant ? `marge ${courant.marge} %` : ''}</span></div>
           <div class="kpi"><small>Chiffre d'affaires du mois</small><b class="petit">${courant ? da(courant.groupes.ventes) : '—'}</b></div>
@@ -38,7 +36,6 @@ export default async function (el, ctx) {
         ${client ? '' : encadreHumain("Le client ne voit un mois qu'après publication par le cabinet ; le message qui l'en informe passe par la boîte d'envoi.")}`
       : h`<section class="carte">${vide(client ? 'Aucun résultat publié pour le moment.' : 'Aucune écriture validée sur cet exercice.', 'graphique')}</section>`}`,
   );
-  sur(el, 'change', '[name=dossierId]', (e) => ctx.aller(`resultats?dossierId=${e.target.value}`));
   sur(el, 'click', '[data-publier]', async () => {
     if (!(await confirmer('Publier le résultat ?', `Le résultat de ${periodeFr(ctx.periode)} (${da(courant.resultat)}) devient visible dans l'espace du client ; un message l'informant est préparé dans la boîte d'envoi.`, 'Publier'))) return;
     try {
