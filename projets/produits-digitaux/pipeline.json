@@ -1,46 +1,122 @@
 {
   "maj": "2026-12-02",
-  "taux": { "eur_dza": 285, "usd_dza": 270 },
+  "taux": {
+    "eur_dza": 285,
+    "usd_dza": 270
+  },
   "objectif_net_mensuel_dza": 1000000,
   "budget_test_jour_eur": 55,
   "produits": [
     {
-      "slug": "kit-campus-france", "nom": "Dossier Prêt — Kit Campus France 2027", "marche": ["dz"],
-      "prix": { "dz": "2 900 DA (4 900 DA après le 15/12)" }, "score": 26,
-      "statut": "brouillon-meta", "campagne": "PD · Kit Campus France 2027 · DZ · Trafic", "budget_jour_eur": 15,
+      "slug": "kit-campus-france",
+      "nom": "Dossier Prêt — Kit Campus France 2027",
+      "marche": [
+        "dz"
+      ],
+      "prix": {
+        "dz": "2 900 DA (4 900 DA après le 15/12)"
+      },
+      "score": 26,
+      "statut": "actif (lancé le 02/12, diffusion à partir du 03/12 00:00)",
+      "campagne": "PD · Kit Campus France 2027 · DZ · Trafic",
+      "budget_jour_eur": 15,
       "echeance": "Date limite Campus France ~22/12 : à pousser fort jusqu'au 20/12",
       "notes": "Mention obligatoire : guide indépendant, non affilié à Campus France."
     },
     {
-      "slug": "planner-ramadan", "nom": "Planner Ramadan 2027 FR/AR", "marche": ["dz", "eu"],
-      "prix": { "dz": "1 500 DA", "eu": "9 € (12 € plus tard)" }, "score": 24,
-      "statut": "brouillon-meta",
-      "campagne": ["PD · Planner Ramadan 2027 · DZ · Trafic (10 €/j)", "PD · Planner Ramadan 2027 · EU (FR/BE) · Trafic (15 €/j)"],
+      "slug": "planner-ramadan",
+      "nom": "Planner Ramadan 2027 FR/AR",
+      "marche": [
+        "dz",
+        "eu"
+      ],
+      "prix": {
+        "dz": "1 500 DA",
+        "eu": "9 € (12 € plus tard)"
+      },
+      "score": 24,
+      "statut": "actif (lancé le 02/12, diffusion à partir du 03/12 00:00)",
+      "campagne": [
+        "PD · Planner Ramadan 2027 · DZ · Trafic (10 €/j)",
+        "PD · Planner Ramadan 2027 · EU (FR/BE) · Trafic (15 €/j)"
+      ],
       "echeance": "Ramadan ~8/02/2027 : pic d'achat de mi-janvier à la 1re semaine",
       "notes": "Démarrer petit en décembre (apprentissage), monter le budget à partir du 10/01."
     },
     {
-      "slug": "budget-2027", "nom": "Budget & Objectifs 2027 (Google Sheets)", "marche": ["eu"],
-      "prix": { "eu": "12 € (17 € après le 31/12)" }, "score": 23,
-      "statut": "brouillon-meta", "campagne": "PD · Budget 2027 Sheets · EU (FR/BE/CH) · Trafic", "budget_jour_eur": 15,
+      "slug": "budget-2027",
+      "nom": "Budget & Objectifs 2027 (Google Sheets)",
+      "marche": [
+        "eu"
+      ],
+      "prix": {
+        "eu": "12 € (17 € après le 31/12)"
+      },
+      "score": 23,
+      "statut": "actif (lancé le 02/12, diffusion à partir du 03/12 00:00)",
+      "campagne": "PD · Budget 2027 Sheets · EU (FR/BE/CH) · Trafic",
+      "budget_jour_eur": 15,
       "echeance": "Nouvel an : pic du 26/12 au 15/01",
       "notes": "Livraison = copie du modèle Google Sheets (lien /copy)."
     }
   ],
   "idees": [
-    { "nom": "Kit TCF (Campus France / Canada) : plan 30 jours + sujets d'expression", "marche": ["dz"], "score": 24, "pourquoi": "TCF exigé pour Campus France et le Canada, forte recherche, complète le kit Campus France (bundle)." },
-    { "nom": "Planning de révision BAC 2027 + fiches méthode", "marche": ["dz"], "score": 23, "pourquoi": "Très grand public (lycéens + parents), les révisions démarrent en janvier." },
-    { "nom": "Cahier d'activités Aïd el-Fitr pour enfants (FR/AR)", "marche": ["dz", "eu"], "score": 21, "pourquoi": "Suite naturelle du planner Ramadan, vente croisée vers les mêmes acheteurs." },
-    { "nom": "Recettes Ramadan algériennes en PDF (chorba, bourek, qalb el louz)", "marche": ["dz", "eu"], "score": 20, "pourquoi": "Bundle avec le planner, attire la diaspora ; concurrence gratuite élevée." },
-    { "nom": "Kit CV + lettre format canadien (Entrée express / études)", "marche": ["dz"], "score": 20, "pourquoi": "Demande forte, mais sujet immigration : formuler sans promesse de résultat." },
-    { "nom": "Planificateur de mariage algérien (budget, trousseau, invités)", "marche": ["dz", "eu"], "score": 19, "pourquoi": "Bon panier, saison qui commence au printemps : à préparer pour mars." }
+    {
+      "nom": "Kit TCF (Campus France / Canada) : plan 30 jours + sujets d'expression",
+      "marche": [
+        "dz"
+      ],
+      "score": 24,
+      "pourquoi": "TCF exigé pour Campus France et le Canada, forte recherche, complète le kit Campus France (bundle)."
+    },
+    {
+      "nom": "Planning de révision BAC 2027 + fiches méthode",
+      "marche": [
+        "dz"
+      ],
+      "score": 23,
+      "pourquoi": "Très grand public (lycéens + parents), les révisions démarrent en janvier."
+    },
+    {
+      "nom": "Cahier d'activités Aïd el-Fitr pour enfants (FR/AR)",
+      "marche": [
+        "dz",
+        "eu"
+      ],
+      "score": 21,
+      "pourquoi": "Suite naturelle du planner Ramadan, vente croisée vers les mêmes acheteurs."
+    },
+    {
+      "nom": "Recettes Ramadan algériennes en PDF (chorba, bourek, qalb el louz)",
+      "marche": [
+        "dz",
+        "eu"
+      ],
+      "score": 20,
+      "pourquoi": "Bundle avec le planner, attire la diaspora ; concurrence gratuite élevée."
+    },
+    {
+      "nom": "Kit CV + lettre format canadien (Entrée express / études)",
+      "marche": [
+        "dz"
+      ],
+      "score": 20,
+      "pourquoi": "Demande forte, mais sujet immigration : formuler sans promesse de résultat."
+    },
+    {
+      "nom": "Planificateur de mariage algérien (budget, trousseau, invités)",
+      "marche": [
+        "dz",
+        "eu"
+      ],
+      "score": 19,
+      "pourquoi": "Bon panier, saison qui commence au printemps : à préparer pour mars."
+    }
   ],
   "a_faire_proprietaire": [
-    "Fusionner la branche sur main pour mettre les 3 boutiques en ligne (sinon les pubs pointent sur des 404).",
-    "Partager par lien les 2 PDF du dossier Drive de livraison.",
-    "Fournir le lien de paiement Stripe (EU) et le RIP/CCP à communiquer sur WhatsApp (jamais dans le dépôt).",
-    "Confirmer le numéro WhatsApp de commande.",
-    "Créer des Pages Facebook dédiées (la page actuelle est un placeholder).",
-    "Donner l'accord explicite pour activer les campagnes."
+    "Partager par lien les 2 PDF du dossier Drive de livraison (ou envoyer le PDF directement en pièce jointe WhatsApp).",
+    "Fournir une clé API Stripe valide (rk_live_… ou sk_live_…) pour créer les liens de paiement EU ; en attendant, commandes EU sur WhatsApp.",
+    "Garder le RIP/CCP prêt dans un message WhatsApp enregistré (jamais dans le dépôt).",
+    "Créer des Pages Facebook dédiées aux produits (aujourd'hui : page Bornz-Studio)."
   ]
 }
