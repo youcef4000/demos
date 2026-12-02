@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:Arial,sans-serif;background:#fff;width:1200px}
+.top{background:#f1f3f4;border-bottom:1px solid #dadce0;padding:10px 16px;display:flex;gap:10px;align-items:center;font-size:15px;color:#202124}
+.top i{width:26px;height:34px;background:#0f9d58;border-radius:3px;display:inline-block}
+table{border-collapse:collapse;font-size:13px;margin:14px 16px}
+td,th{border:1px solid #d9d9d9;padding:6px 8px;text-align:right;white-space:nowrap}
+th{background:#0f4c45;color:#fff;text-align:center}
+td:first-child{text-align:left}
+.tot td{background:#f7f1e6;font-weight:bold}
+.warn{background:#ffedcc}.over{background:#f5cccc;color:#990000;font-weight:bold}
+h1{font-size:22px;color:#0f4c45;margin:14px 16px 0}
+.tabs{display:flex;gap:2px;background:#f1f3f4;border-top:1px solid #dadce0;padding:0 12px;font-size:13px}
+.tabs span{padding:8px 14px}.tabs .on{background:#fff;color:#0f4c45;font-weight:bold;border-bottom:3px solid #0f4c45}
+</style></head><body>
+<div class="top"><i></i><b>Budget &amp; Objectifs 2027</b></div>
+<h1>Budget 2027 : tableau de bord</h1>
+<table id="t"></table>
+<div class="tabs"><span>Mode d'emploi</span><span class="on">Tableau de bord</span><span>Transactions</span><span>Paramètres</span><span>Objectifs 2027</span></div>
+<script>
+const rows=[["Salaire","Revenu",2200,[2200,2200,2200]],["Revenus complémentaires","Revenu",200,[150,260,180]],["Logement","Dépense",750,[750,750,750]],["Énergie et eau","Dépense",120,[134,128,111]],["Courses alimentaires","Dépense",380,[402,365,371]],["Transport","Dépense",150,[138,149,162]],["Abonnements","Dépense",35,[35,35,35]],["Loisirs et sorties","Dépense",120,[96,141,88]],["Restaurants et livraisons","Dépense",60,[74,58,49]],["Épargne (virements)","Dépense",300,[300,300,300]]];
+const f=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+let h='<tr><th>Catégorie</th><th>Type</th><th>Budget mensuel</th><th>Janv</th><th>Févr</th><th>Mars</th><th>Total réel</th><th>Budget annuel</th><th>% utilisé</th></tr>';
+let R=[0,0,0],D=[0,0,0];
+for(const [c,t,b,m] of rows){const tot=m.reduce((a,x)=>a+x,0),p=tot/(b*12);m.forEach((x,i)=>{(t=='Revenu'?R:D)[i]+=x});
+const cls=t=='Dépense'?(p>1?'over':p>0.9?'warn':''):'';
+h+=`<tr><td>${c}</td><td style="text-align:center">${t}</td><td>${f(b)}</td>${m.map(x=>`<td>${f(x)}</td>`).join('')}<td>${f(tot)}</td><td>${f(b*12)}</td><td class="${cls}">${Math.round(p*100)}%</td></tr>`}
+h+=`<tr class="tot"><td>Total revenus</td><td></td><td></td>${R.map(x=>`<td>${f(x)}</td>`).join('')}<td colspan=3></td></tr>`;
+h+=`<tr class="tot"><td>Total dépenses</td><td></td><td></td>${D.map(x=>`<td>${f(x)}</td>`).join('')}<td colspan=3></td></tr>`;
+h+=`<tr class="tot"><td>Taux d'épargne</td><td></td><td></td>${R.map((x,i)=>`<td>${((x-D[i]+300)/x*100).toFixed(1).replace('.',',')}%</td>`).join('')}<td colspan=3></td></tr>`;
+document.getElementById('t').innerHTML=h;
+</script></body></html>

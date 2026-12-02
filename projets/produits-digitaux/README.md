@@ -1,0 +1,90 @@
+# Produits digitaux — méthode et pipeline
+
+Système de lancement de produits **100 % numériques** (PDF, modèles Sheets/Notion, kits) pour l'Algérie (DZ)
+et l'Europe francophone (EU). Ce dossier n'est **pas publié** : les boutiques publiées vivent dans
+`sites/<slug>/`, ce dossier garde la méthode, le pipeline (`pipeline.json`) et les outils de production.
+
+> Dépôt public : ne jamais écrire ici de clé, de RIP/CCP, de lien de paiement privé, ni de chiffre de vente réel
+> nominatif. Les ID publics (pixel, page) sont acceptables, ils sont déjà visibles dans le code des pages.
+
+## Objectif et hypothèses (à recalculer avec les vrais chiffres)
+
+- Objectif : **1 000 000 DA de bénéfice net / mois**.
+- Taux imposés par le propriétaire : **1 € = 180 DA**, **1 $ = 270 DA** (différents des taux officiels et
+  du marché parallèle : à garder tels quels dans les calculs, mais à revoir si la réalité diffère).
+- Hypothèses de départ, **non mesurées** :
+  - DZ : panier 2 900 DA, coût par vente ≈ 900 DA → ≈ 2 000 DA net / vente → **≈ 500 ventes / mois**.
+  - EU : panier 19 €, coût par vente 8–12 € → ≈ 8 € net (≈ 1 440 DA) → **≈ 700 ventes / mois**.
+  - Mix réaliste : 2 à 4 mois d'itérations avant d'atteindre le rythme ; budget de scale 3 000–6 000 € / mois
+    seulement quand le ROAS mesuré est ≥ 2.
+- Budget de test actuel : **≈ 55 € / jour ≈ 9 900 DA / jour** (4 campagnes).
+
+## Routine quotidienne (veille → test → lancement)
+
+1. **Lire** `pipeline.json` et les résultats Meta d'hier (dépense, clics, coût par clic sortant, vues de page).
+2. **Décider** pour chaque produit en test (règles ci-dessous) : couper, garder, scaler, changer l'accroche.
+3. **Veille** : 5 à 10 idées nouvelles par jour, sources :
+   - Bibliothèque publicitaire Meta (DZ, FR, BE, CH), annonces actives depuis plus de 30 jours = format qui rentabilise ;
+   - tendances Etsy / Gumroad / Payhip, saisonnalité (Ramadan, Aïd, BAC, rentrée, Campus France, nouvel an) ;
+   - questions répétées dans les groupes Facebook algériens et les commentaires TikTok.
+4. **Noter** chaque idée sur la grille (sur 30). **Lancer seulement à ≥ 21**, au plus 2 nouveaux produits
+   par jour pour rester capable de les produire bien.
+5. **Recréer, jamais copier** : reprendre la *mécanique* qui marche (promesse, format, angle, prix d'appel),
+   écrire nos propres contenus, notre design, nos visuels. Aucun texte, logo ou visuel d'un concurrent.
+6. **Produire** : contenu (PDF/Sheets) → boutique `sites/<slug>/` → 3 visuels × 2 formats + 1 vidéo 13 s →
+   brouillons Meta. **Rien n'est activé sans accord explicite du propriétaire.**
+7. **Mettre à jour** `pipeline.json` et le rapport du jour.
+
+## Grille de score (chaque critère sur 5, total sur 30)
+
+| Critère | 5 = | 1 = |
+|---|---|---|
+| Demande | annonces actives nombreuses et anciennes, recherches visibles | aucun signal |
+| Urgence / saison | échéance proche et datée (date limite, fête) | aucune raison d'acheter maintenant |
+| Écart concurrentiel | peu d'offres en français/arabe, ou offres faibles | marché saturé de gratuits |
+| Effort de production (inverse) | produit en moins d'une journée | plusieurs jours |
+| Prix / marge | ≥ 2 500 DA ou ≥ 15 € crédibles | < 800 DA ou < 5 € |
+| Risque publicitaire (inverse) | aucun sujet sensible | santé, finance promise, marque tierce |
+
+## Règles de décision publicitaire
+
+Phase 1 = campagnes **Trafic** (optimisation vues de page) tant que le pixel a moins de ~50 clics de commande.
+Phase 2 = campagnes **Ventes / prospects** optimisées sur l'événement de commande (clic WhatsApp ou Stripe).
+
+| Signal (après ≥ 15 € dépensés par ensemble) | Action |
+|---|---|
+| CTR lien < 0,8 % | changer les accroches (nouvelles variantes visuelles) |
+| Coût par clic lien > 0,40 € (EU) ou > 0,15 € (DZ) | changer le visuel, pas le ciblage |
+| Vues de page → clic « Commander » < 3 % | retravailler la page (prix, preuve, FAQ) |
+| Dépense ≥ 3 × coût par vente cible et 0 vente | couper le produit |
+| Coût par vente < cible pendant 48 h | +20 % de budget toutes les 48 h |
+| Fréquence > 3 sur 7 jours | nouvelles créatives |
+
+## Livraison
+
+- DZ : paiement BaridiMob / CCP, preuve envoyée sur WhatsApp, lien de téléchargement Drive envoyé à la main.
+- EU : lien de paiement Stripe (à fournir) ; en attendant, commande sur WhatsApp.
+- Fichiers de livraison : dossier Drive « Produits digitaux — fichiers de livraison » (partage par lien à
+  activer par le propriétaire).
+
+## Outils (`outils/`)
+
+Tous s'exécutent avec le Playwright préinstallé (`node <script>`), depuis ce dossier :
+
+- `render.js in.html out.pdf` : PDF A4 depuis une page HTML (sources dans `outils/sources/`).
+- `ads.html` + `render-ads.js` : visuels statiques 1080×1350 et 1080×1920 + image OG 1200×630
+  (créer `outils/out/` avant). Ajouter un produit = ajouter une entrée dans l'objet `C`.
+- `video.html` + `render-video.js <p>` : vidéo motion 13 s, 4 scènes (accroche mot à mot / visuel / « Dedans » /
+  prix + CTA), images dans `frames-<p>/`, puis :
+  `ffmpeg -y -framerate 25 -i frames-<p>/f%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 23 -movflags +faststart video-9x16.mp4`.
+- `shot.js` : captures d'écran des pages.
+
+## Sources de l'analyse initiale (décembre 2026)
+
+- Tendances produits numériques : https://conversionproplus.com/blog/gumroad-trends-2026-what-s-selling-right-now ,
+  https://www.inkfluenceai.com/blog/best-digital-product-niches-2026 , https://creatorblade.com/blog/best-digital-products-creators-2026
+- Ramadan 2027 (début estimé ~8 février 2027) : https://www.algerie360.com/ramadan-2027-date-8-fevrier-calculs-astronomiques/ ,
+  https://observalgerie.com/2026/10/05/societe/date-du-ramadan-2027-en-algerie-ce-que-prevoient-les-calculs-astronomiques/
+- Calendrier Campus France Algérie : https://observalgerie.com/2026/09/10/immigration/visa-etudiant-en-france-voici-le-calendrier-campus-france-pour-les-etudiants-algeriens/
+- Paiement en ligne en Algérie : https://webminds.dz/blog/paiement-en-ligne-algerie-cib-dahabia.html ,
+  https://sindansolutions.com/blog/payer-en-ligne-algerie-methodes-paiement-2026/
