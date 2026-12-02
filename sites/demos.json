@@ -140,6 +140,14 @@
       "city": "Europe",
       "color": "#14213d",
       "public": false
+    },
+    {
+      "slug": "studio-produits",
+      "title": "Studio Produits (pilotage)",
+      "sector": "Outil interne · produits digitaux",
+      "city": "Algérie / Europe",
+      "color": "#2C46CF",
+      "public": false
     }
   ]
 }

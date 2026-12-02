@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; frame-src 'none'; base-uri 'self'">
+<title>Studio Produits</title>
+<meta name="description" content="Lanceur du Studio Produits : pilotage privé des produits digitaux (verdicts, agents, Meta Ads).">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F1115">
+<link rel="canonical" href="https://demos.bornzstudio.com/studio-produits/">
+<meta property="og:title" content="Studio Produits">
+<meta property="og:description" content="Pilotage des produits digitaux · DZ & EU">
+<meta property="og:url" content="https://demos.bornzstudio.com/studio-produits/">
+<meta property="og:image" content="https://demos.bornzstudio.com/studio-produits/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Studio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1115;--surface:#181B21;--ink:#ECEDEF;--mute:#9BA1AC;--line:#2A2E37;--accent:#2C46CF;--accent2:#8296FF}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+main{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:22px;
+  padding:calc(40px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.logo{width:76px;height:76px;border-radius:20px}
+h1{font-family:Sora,Inter,sans-serif;font-size:2.1rem;line-height:1.1;margin:0;letter-spacing:-.02em}
+p{margin:0;color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600;font-size:1.05rem;text-decoration:none;border:0;width:100%;cursor:pointer}
+.btn.sec{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.carte{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.carte h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0}
+ol{margin:0;padding-left:20px;color:var(--ink)}
+li{margin-bottom:4px}
+a{color:var(--accent2)}
+.liens{display:flex;flex-direction:column;gap:6px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon-192.png" alt="" width="76" height="76">
+  <div>
+    <h1>Studio Produits</h1>
+    <p style="margin-top:8px">Le centre de pilotage des produits digitaux : verdict garder ou couper, agents, budgets et pauses Meta Ads.</p>
+  </div>
+  <a class="btn" id="ouvrir" href="https://claude.ai/artifact/Fy6wrjwJhND4dBBZ1WnTtL" rel="noopener">Ouvrir le Studio</a>
+  <p style="font-size:.88rem">Les chiffres et les commandes restent privés : le Studio s'ouvre dans ton compte Claude (app Claude ou claude.ai), où il lit Meta Ads avec ta connexion.</p>
+
+  <section class="carte" id="installer">
+    <h2>Installer sur le téléphone</h2>
+    <button class="btn sec" id="btn-installer" hidden>Ajouter à l'écran d'accueil</button>
+    <div id="ios" hidden>
+      <ol><li>Dans Safari, touche le bouton Partager.</li><li>Choisis « Sur l'écran d'accueil ».</li><li>Valide « Ajouter » : l'icône Studio apparaît avec tes apps.</li></ol>
+    </div>
+    <div id="android" hidden>
+      <ol><li>Dans Chrome, ouvre le menu ⋮.</li><li>Choisis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</li></ol>
+    </div>
+    <p id="deja" hidden>Installé. Le Studio est aussi épinglé dans la barre latérale de l'app Claude.</p>
+  </section>
+
+  <section class="carte">
+    <h2>Boutiques en test</h2>
+    <div class="liens">
+      <a href="../kit-campus-france/">Kit Campus France 2027</a>
+      <a href="../planner-ramadan/">Planner Ramadan 2027 FR/AR</a>
+      <a href="../budget-2027/">Budget &amp; Objectifs 2027</a>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+  if (standalone) { document.getElementById("deja").hidden = false; }
+  else if (ios) { document.getElementById("ios").hidden = false; }
+  else { document.getElementById("android").hidden = false; }
+  var invite = null, b = document.getElementById("btn-installer");
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; b.hidden = false; document.getElementById("android").hidden = true; });
+  b.addEventListener("click", function () { if (!invite) return; invite.prompt(); invite.userChoice.finally(function () { invite = null; b.hidden = true; }); });
+  window.addEventListener("appinstalled", function () { b.hidden = true; document.getElementById("android").hidden = true; document.getElementById("deja").hidden = false; });
+})();
+</script>
+</body>
+</html>

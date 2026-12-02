@@ -72,6 +72,29 @@ Phase 2 = campagnes **Ventes / prospects** optimisées sur l'événement de comm
 - Fichiers de livraison : dossier Drive « Produits digitaux — fichiers de livraison » (partage par lien à
   activer par le propriétaire).
 
+## Studio Produits (application de pilotage)
+
+- **Application privée** (compte Claude du propriétaire, épinglée dans la barre latérale) : https://claude.ai/artifact/Fy6wrjwJhND4dBBZ1WnTtL
+  — lit Meta Ads en direct avec la connexion du propriétaire, calcule le verdict de chaque test, fait tourner les agents
+  et exécute les contrôles (pause, réactivation, budget ±20 %, arrêt général) après confirmation.
+- **Lanceur installable** (icône sur l'écran d'accueil, aucune donnée privée) : `sites/studio-produits/`
+  → https://demos.bornzstudio.com/studio-produits/
+- Les chiffres, ventes, règles et mémoires d'agents vivent dans la base privée du Studio, **jamais dans ce dépôt**.
+
+### Seuil de jugement garder / couper (règles v1, modifiables dans le Studio)
+
+Coût par vente cible = 50 % du prix (en €, prix DA ÷ 285). Seuil de jugement = 3 × cible, borné entre 20 € et 45 €
+par test (produit × marché). Premiers signaux (CTR, coût par clic, page) à 15 €. Au seuil : 0 vente → **couper** ;
+coût par vente ≤ cible → **scaler** (+20 % / 48 h) ; ≤ 1,5 × cible → **garder** ; au-delà, surveiller puis couper à 2 × le seuil.
+Garde-fou : coupe sans vente au-delà de 60 €. L'Analyste propose de nouvelles valeurs quand les vrais chiffres le justifient ;
+chaque changement adopté crée une version.
+
+### Agents
+
+Analyste, Spécialiste Meta Ads, Éclaireur (veille), Validateur (grille /30), Fabricant PDF, Intégrateur site : lancés depuis
+le Studio, chacun garde une mémoire de leçons qui grandit à chaque exécution. Producteur : la tâche Claude Code quotidienne,
+qui synchronise les ventes Stripe, traite la file de tâches du Studio (PDF, boutique, visuels, brouillons Meta) et pousse ici.
+
 ## Outils (`outils/`)
 
 Tous s'exécutent avec le Playwright préinstallé (`node <script>`), depuis ce dossier :
