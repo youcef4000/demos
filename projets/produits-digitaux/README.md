@@ -10,14 +10,15 @@ et l'Europe francophone (EU). Ce dossier n'est **pas publié** : les boutiques p
 ## Objectif et hypothèses (à recalculer avec les vrais chiffres)
 
 - Objectif : **1 000 000 DA de bénéfice net / mois**.
-- Taux imposés par le propriétaire : **1 € = 180 DA**, **1 $ = 270 DA** (différents des taux officiels et
-  du marché parallèle : à garder tels quels dans les calculs, mais à revoir si la réalité diffère).
+- Taux fixés par le propriétaire : **1 € = 285 DA**, **1 $ = 270 DA**.
+- La publicité Meta est **facturée en euros** : à 285 DA l'euro, chaque euro de pub coûte cher face à un prix en dinars.
+  Les produits DZ doivent donc avoir un coût par vente bas (ou un prix plus haut) pour rester rentables.
 - Hypothèses de départ, **non mesurées** :
-  - DZ : panier 2 900 DA, coût par vente ≈ 900 DA → ≈ 2 000 DA net / vente → **≈ 500 ventes / mois**.
-  - EU : panier 19 €, coût par vente 8–12 € → ≈ 8 € net (≈ 1 440 DA) → **≈ 700 ventes / mois**.
+  - DZ : panier 2 900 DA, coût pub par vente ≈ 5 € ≈ 1 425 DA → ≈ 1 475 DA net / vente → **≈ 680 ventes / mois**.
+  - EU : panier 19 €, coût par vente 8–12 € → ≈ 8 € net ≈ 2 280 DA → **≈ 440 ventes / mois**.
   - Mix réaliste : 2 à 4 mois d'itérations avant d'atteindre le rythme ; budget de scale 3 000–6 000 € / mois
     seulement quand le ROAS mesuré est ≥ 2.
-- Budget de test actuel : **≈ 55 € / jour ≈ 9 900 DA / jour** (4 campagnes).
+- Budget de test actuel : **≈ 55 € / jour ≈ 15 675 DA / jour** (≈ 470 000 DA / mois, 4 campagnes).
 
 ## Routine quotidienne (veille → test → lancement)
 
