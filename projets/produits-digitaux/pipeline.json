@@ -1,6 +1,6 @@
 {
   "maj": "2026-12-02",
-  "taux": { "eur_dza": 180, "usd_dza": 270 },
+  "taux": { "eur_dza": 285, "usd_dza": 270 },
   "objectif_net_mensuel_dza": 1000000,
   "budget_test_jour_eur": 55,
   "produits": [
