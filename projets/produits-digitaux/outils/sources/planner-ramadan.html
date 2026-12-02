@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Planner Ramadan 2027 — FR / AR</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink:#1d2a2a; --green:#0f4c45; --gold:#b8893a; --sand:#f7f1e6; --line:#e2d6bf; --mute:#6f7a77; --rose:#f3e3dc; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, sans-serif; color: var(--ink); font-size: 10.4pt; line-height: 1.45; }
+.page { width:210mm; height:297mm; padding:16mm 16mm 14mm; position:relative; overflow:hidden; page-break-after: always; background: #fffdf8; }
+.page:last-child { page-break-after: auto; }
+.ar { font-family: Amiri, serif; direction: rtl; font-size: 1.18em; }
+h1, h2, h3 { font-family: "Cormorant Garamond", serif; color: var(--green); margin: 0 0 2.5mm; line-height: 1.1; }
+h2 { font-size: 24pt; }
+h3 { font-size: 14pt; margin-top: 4mm; }
+.head { display:flex; justify-content:space-between; align-items:flex-end; border-bottom: 1.5px solid var(--gold); padding-bottom: 2.5mm; margin-bottom: 5mm; }
+.head .ar { font-size: 20pt; color: var(--gold); }
+.foot { position:absolute; bottom:7mm; left:16mm; right:16mm; display:flex; justify-content:space-between; font-size:7.8pt; color:var(--mute); }
+.box { background: var(--sand); border-radius: 4mm; padding: 4mm 5mm; margin: 2.5mm 0; }
+.lines div { border-bottom: 1px solid var(--line); height: 8mm; }
+table { width:100%; border-collapse: collapse; font-size: 9.4pt; }
+th, td { border: 1px solid var(--line); padding: 1.6mm 2mm; text-align: center; }
+th { background: var(--green); color: #fff; font-weight: 600; }
+td.l { text-align: left; }
+.grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.grid3 { display:grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.small { font-size: 8.6pt; color: var(--mute); }
+.cb { display:inline-block; width:4mm; height:4mm; border:1.2px solid var(--green); border-radius:1mm; vertical-align: middle; }
+.dot { display:inline-block; width:4.2mm; height:4.2mm; border:1.2px solid var(--gold); border-radius:50%; }
+/* cover */
+.cover { background: radial-gradient(circle at 70% 20%, #1c6b61 0%, #0f4c45 45%, #0a332e 100%); color: #f7efe0; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.cover h1 { color: #f3dca8; font-size: 54pt; margin: 0; }
+.cover .ar { font-size: 40pt; color: #f3dca8; margin-bottom: 4mm; }
+.moon { width: 34mm; height: 34mm; border-radius: 50%; box-shadow: 9mm -4mm 0 0 #f3dca8; margin: 0 0 12mm -9mm; }
+.cover .sub { font-size: 13pt; max-width: 140mm; opacity: .92; }
+.cover .tag { margin-top: 10mm; border: 1px solid rgba(243,220,168,.6); border-radius: 99px; padding: 2mm 6mm; font-size: 10pt; letter-spacing: .08em; text-transform: uppercase; }
+.cover .note { position:absolute; bottom: 14mm; left: 20mm; right: 20mm; font-size: 8.5pt; opacity: .75; }
+/* daily */
+.day { padding-top: 13mm; }
+.daygrid { display:grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.card { border: 1px solid var(--line); border-radius: 3mm; padding: 3mm 3.5mm; background: #fff; }
+.card h4 { margin: 0 0 2mm; font-size: 9.8pt; color: var(--green); display:flex; justify-content:space-between; }
+.card h4 .ar { font-size: 11pt; color: var(--gold); font-weight: 400; }
+.prayers { display:grid; grid-template-columns: repeat(5, 1fr); text-align:center; gap: 1mm; font-size: 8.6pt; }
+.prayers div span { display:block; margin: 1mm auto 0; }
+.water { display:flex; gap: 1.6mm; }
+.water i { width: 5.5mm; height: 8mm; border: 1.2px solid #6fa8c9; border-radius: 0 0 1.6mm 1.6mm; display:inline-block; }
+.kids td { height: 8.2mm; }
+.juz { display:grid; grid-template-columns: repeat(6, 1fr); gap: 2.5mm; }
+.juz div { border: 1.2px solid var(--gold); border-radius: 2.5mm; height: 17mm; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight: 700; color: var(--green); }
+.juz div small { font-weight: 400; font-size: 7.5pt; color: var(--mute); }
+.dua { border-right: 3px solid var(--gold); padding: 2.5mm 4mm; margin: 3mm 0; background: #fff; border-radius: 2mm; }
+.dua .ar { font-size: 16pt; line-height: 1.8; display:block; }
+.dua .fr { font-size: 9.5pt; }
+.dua .src { font-size: 8pt; color: var(--mute); }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="moon"></div>
+  <div class="ar">رمضان كريم</div>
+  <h1>Ramadan 2027</h1>
+  <p class="sub">Le planner bilingue français / arabe pour vivre le mois avec intention : prières, Coran, repas, sadaqa, habitudes et un espace pour les enfants.</p>
+  <div class="tag">Planner à imprimer · A4 · Ramadan 1448 H</div>
+  <p class="note">Le début du Ramadan est attendu vers le 8 ou le 9 février 2027 selon l'observation du croissant : les pages journalières ne portent pas de date, notez-la vous-même. Usage personnel et familial.</p>
+</section>
+
+<!-- Mode d'emploi -->
+<section class="page">
+  <div class="head"><h2>Comment utiliser ce planner</h2><span class="ar">كيف تستعمل هذا الدفتر</span></div>
+  <div class="grid2">
+    <div>
+      <h3>Avant le Ramadan</h3>
+      <p>Remplissez les pages <b>Intentions</b> et <b>Objectifs</b>, choisissez votre rythme de lecture du Coran et préparez les menus de la première semaine.</p>
+      <h3>Chaque jour</h3>
+      <p>Une page journalière (10 minutes) : prières, lecture, invocations, repas, gratitude. Imprimez-la 30 fois, ou imprimez la page modèle et reliez-les.</p>
+      <h3>Chaque semaine</h3>
+      <p>Le bilan du vendredi : ce qui a marché, ce que vous ajustez.</p>
+      <h3>Les 10 dernières nuits</h3>
+      <p>Une page dédiée pour organiser ces nuits sans vous épuiser.</p>
+    </div>
+    <div>
+      <div class="box">
+        <h3 style="margin-top:0">Ce que contient le planner</h3>
+        <ul style="padding-left:5mm; margin:0">
+          <li>Intentions et objectifs</li>
+          <li>Calendrier des 30 jours</li>
+          <li>Suivi de khatma (30 juz')</li>
+          <li>Plans de lecture : 1, 2 ou ½ khatma</li>
+          <li>Page journalière bilingue</li>
+          <li>Menus de la semaine + idées de plats algériens</li>
+          <li>Liste de courses</li>
+          <li>Suivi des habitudes</li>
+          <li>Suivi de la sadaqa et de la zakat al-fitr</li>
+          <li>Invocations (douas) avec sources</li>
+          <li>Les 10 dernières nuits</li>
+          <li>Espace enfants : tableau des étoiles</li>
+          <li>Préparatifs de l'Aïd et bilan final</li>
+        </ul>
+      </div>
+      <p class="small">Conseil : imprimez en A4, recto-verso, et rangez les pages dans un classeur ou une pochette. Vous pouvez aussi l'utiliser sur tablette avec une application d'annotation PDF.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>2</span></div>
+</section>
+
+<!-- Intentions -->
+<section class="page">
+  <div class="head"><h2>Mes intentions</h2><span class="ar">نيّتي في رمضان</span></div>
+  <p>« Les actions ne valent que par les intentions. » <span class="small">(Hadith rapporté par al-Bukhari et Muslim)</span></p>
+  <div class="dua"><span class="ar">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ</span></div>
+  <h3>Pourquoi ce Ramadan compte pour moi</h3>
+  <div class="lines"><div></div><div></div><div></div><div></div></div>
+  <h3>Mes 3 objectifs principaux</h3>
+  <table>
+    <tr><th style="width:8mm">#</th><th>Objectif</th><th>Comment je le mesure</th><th>Domaine</th></tr>
+    <tr><td>1</td><td style="height:12mm"></td><td></td><td class="small">Spirituel</td></tr>
+    <tr><td>2</td><td style="height:12mm"></td><td></td><td class="small">Famille / relations</td></tr>
+    <tr><td>3</td><td style="height:12mm"></td><td></td><td class="small">Santé / habitudes</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:4mm">
+    <div><h3>Une habitude que je veux laisser</h3><div class="lines"><div></div><div></div></div></div>
+    <div><h3>Une habitude que je veux garder après</h3><div class="lines"><div></div><div></div></div></div>
+  </div>
+  <h3>Les personnes que je veux appeler ou visiter</h3>
+  <div class="lines"><div></div><div></div><div></div></div>
+  <h3>Mes invocations personnelles</h3>
+  <div class="lines"><div></div><div></div><div></div><div></div></div>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>3</span></div>
+</section>
+
+<!-- Calendrier 30 jours -->
+<section class="page">
+  <div class="head"><h2>Calendrier du mois</h2><span class="ar">تقويم الشهر</span></div>
+  <p class="small">Notez la date grégorienne de chaque jour une fois le début du mois annoncé, ainsi que les rendez-vous (iftar en famille, invités, travail).</p>
+  <table id="cal"></table>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>4</span></div>
+</section>
+
+<!-- Khatma -->
+<section class="page">
+  <div class="head"><h2>Suivi de la khatma</h2><span class="ar">ختمة القرآن</span></div>
+  <p>Coloriez chaque juz' terminé. Choisissez votre rythme :</p>
+  <table style="margin-bottom:5mm">
+    <tr><th>Objectif</th><th>Par jour</th><th>Par prière (5 prières)</th><th>Pour qui</th></tr>
+    <tr><td class="l"><b>½ khatma</b></td><td>½ juz' (≈ 10 pages)</td><td>2 pages</td><td class="l">Débutants, journées chargées</td></tr>
+    <tr><td class="l"><b>1 khatma</b></td><td>1 juz' (≈ 20 pages)</td><td>4 pages</td><td class="l">L'objectif le plus courant</td></tr>
+    <tr><td class="l"><b>2 khatmas</b></td><td>2 juz' (≈ 40 pages)</td><td>8 pages</td><td class="l">Lecteurs réguliers</td></tr>
+  </table>
+  <div class="juz" id="juz"></div>
+  <div class="grid2" style="margin-top:6mm">
+    <div class="box"><h3 style="margin-top:0">Rattraper un retard</h3><p>Ajoutez 2 pages après chaque prière pendant 5 jours plutôt que de tout rattraper en une fois.</p></div>
+    <div class="box"><h3 style="margin-top:0">Mes sourates à mémoriser</h3><div class="lines"><div></div><div></div><div></div></div></div>
+  </div>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>5</span></div>
+</section>
+
+<!-- Page journalière modèle -->
+<section class="page day">
+  <div class="head" style="margin-top:-6mm"><h2>Jour ___ <span class="small" style="font-family:Inter">date : ____ / ____ / 2027</span></h2><span class="ar">اليوم ___ من رمضان</span></div>
+  <div class="daygrid">
+    <div class="card">
+      <h4>Prières <span class="ar">الصلوات</span></h4>
+      <div class="prayers">
+        <div>Fajr<br><span class="ar">الفجر</span><span class="cb"></span></div>
+        <div>Dhuhr<br><span class="ar">الظهر</span><span class="cb"></span></div>
+        <div>Asr<br><span class="ar">العصر</span><span class="cb"></span></div>
+        <div>Maghrib<br><span class="ar">المغرب</span><span class="cb"></span></div>
+        <div>Isha<br><span class="ar">العشاء</span><span class="cb"></span></div>
+      </div>
+      <p style="margin:2.5mm 0 0">Tarawih <span class="cb"></span> &nbsp; Sunna <span class="cb"></span> &nbsp; Witr <span class="cb"></span> &nbsp; Duha <span class="cb"></span></p>
+    </div>
+    <div class="card">
+      <h4>Coran <span class="ar">القرآن</span></h4>
+      <p>Juz' : ______ &nbsp; Pages : de ____ à ____</p>
+      <p>Verset qui m'a marqué :</p>
+      <div class="lines"><div></div><div></div></div>
+    </div>
+    <div class="card">
+      <h4>Adhkar <span class="ar">الأذكار</span></h4>
+      <p>Matin <span class="cb"></span> &nbsp; Soir <span class="cb"></span> &nbsp; Après la prière <span class="cb"></span></p>
+      <p>Istighfar ×100 <span class="cb"></span> &nbsp; Salawat ×100 <span class="cb"></span></p>
+    </div>
+    <div class="card">
+      <h4>Hydratation (iftar → shour) <span class="ar">الماء</span></h4>
+      <div class="water"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="small" style="margin-top:2mm">Un verre coché = 25 cl environ.</p>
+    </div>
+    <div class="card">
+      <h4>Menu <span class="ar">المائدة</span></h4>
+      <p>Shour : ____________________</p>
+      <p>Iftar : _____________________</p>
+      <p>Chorba / soupe : _____________</p>
+      <p>Dessert : ___________________</p>
+    </div>
+    <div class="card">
+      <h4>Bonne action du jour <span class="ar">عمل صالح</span></h4>
+      <div class="lines"><div></div><div></div></div>
+      <p>Sadaqa : ________ DA / €</p>
+    </div>
+    <div class="card">
+      <h4>Invocation du jour <span class="ar">دعاء اليوم</span></h4>
+      <div class="lines"><div></div><div></div><div></div></div>
+    </div>
+    <div class="card">
+      <h4>Gratitude <span class="ar">الحمد لله على</span></h4>
+      <div class="lines"><div></div><div></div><div></div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:4mm">
+    <h4>Note de la journée : énergie, humeur, ce que je change demain <span class="ar">ملاحظاتي</span></h4>
+    <div class="lines"><div></div><div></div></div>
+    <p style="margin:2mm 0 0">Énergie : <span class="dot"></span> <span class="dot"></span> <span class="dot"></span> <span class="dot"></span> <span class="dot"></span> &nbsp;&nbsp; Sommeil : ____ h</p>
+  </div>
+  <div class="foot"><span>Planner Ramadan 2027 · page journalière (à imprimer 30 fois)</span><span>6</span></div>
+</section>
+
+<!-- Menus -->
+<section class="page">
+  <div class="head"><h2>Menus de la semaine</h2><span class="ar">قائمة الأسبوع</span></div>
+  <p class="small">Semaine n° ___ . Préparez le dimanche : les bricks, la viande hachée et les légumes de la chorba se préparent à l'avance et se congèlent.</p>
+  <table>
+    <tr><th style="width:20mm">Jour</th><th>Shour</th><th>Entrée / chorba</th><th>Plat</th><th>Dessert / boisson</th></tr>
+    <tr><td>Samedi</td><td style="height:17mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Dimanche</td><td style="height:17mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Lundi</td><td style="height:17mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Mardi</td><td style="height:17mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Mercredi</td><td style="height:17mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Jeudi</td><td style="height:17mm"></td><td></td><td></td><td></td></tr>
+    <tr><td>Vendredi</td><td style="height:17mm"></td><td></td><td></td><td></td></tr>
+  </table>
+  <h3>Idées pour varier la table</h3>
+  <div class="grid3 small" style="color:var(--ink)">
+    <div class="box"><b>Chorbas et soupes</b><br>Chorba frik, chorba beïda, hrira, jari, soupe de lentilles, velouté de légumes.</div>
+    <div class="box"><b>Entrées</b><br>Bourek à la viande hachée, bourek au thon, bourek au poulet, mhadjeb, salade mechouia, maâkouda.</div>
+    <div class="box"><b>Plats</b><br>Tajine zitoune, lham lahlou, chtitha djedj, mtewem, dolma, gratin de légumes, poisson au four.</div>
+    <div class="box"><b>Desserts</b><br>Qalb el louz, zlabia, basboussa, crème au caramel, salade de fruits, dattes fourrées.</div>
+    <div class="box"><b>Shour léger</b><br>Mesfouf aux raisins, msemen et lben, flocons d'avoine, œufs, dattes et lait, pain complet et fromage.</div>
+    <div class="box"><b>Boissons</b><br>Cherbet citron, lben, jus d'orange pressé, eau citronnée à la menthe, infusions.</div>
+  </div>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>7</span></div>
+</section>
+
+<!-- Courses -->
+<section class="page">
+  <div class="head"><h2>Liste de courses</h2><span class="ar">قائمة المشتريات</span></div>
+  <div class="grid2" id="courses"></div>
+  <div class="box" style="margin-top:5mm"><b>Budget du mois :</b> prévu ________ &nbsp;&nbsp; dépensé ________ &nbsp;&nbsp; différence ________</div>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>8</span></div>
+</section>
+
+<!-- Habitudes -->
+<section class="page">
+  <div class="head"><h2>Suivi des habitudes</h2><span class="ar">متابعة العادات</span></div>
+  <p class="small">Cochez chaque jour réalisé. Les deux dernières lignes sont pour vos habitudes personnelles.</p>
+  <table id="habits"></table>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>9</span></div>
+</section>
+
+<!-- Sadaqa -->
+<section class="page">
+  <div class="head"><h2>Sadaqa et zakat al-fitr</h2><span class="ar">الصدقة وزكاة الفطر</span></div>
+  <table>
+    <tr><th>Date</th><th>À qui / quelle cause</th><th>Montant</th><th>Type (argent, repas, temps)</th></tr>
+    <tr><td style="height:10mm"></td><td></td><td></td><td></td></tr><tr><td style="height:10mm"></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:10mm"></td><td></td><td></td><td></td></tr><tr><td style="height:10mm"></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:10mm"></td><td></td><td></td><td></td></tr><tr><td style="height:10mm"></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:10mm"></td><td></td><td></td><td></td></tr><tr><td style="height:10mm"></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:10mm"></td><td></td><td></td><td></td></tr><tr><td style="height:10mm"></td><td></td><td></td><td></td></tr>
+    <tr><td colspan="2" style="text-align:right"><b>Total du mois</b></td><td></td><td></td></tr>
+  </table>
+  <div class="box" style="margin-top:5mm">
+    <h3 style="margin-top:0">Zakat al-fitr</h3>
+    <p>À verser pour chaque membre du foyer avant la prière de l'Aïd. Le montant est fixé chaque année : en Algérie par le ministère des Affaires religieuses, en France et en Belgique par les instances religieuses locales. Notez-le ici dès qu'il est annoncé.</p>
+    <p>Montant par personne : ________ × nombre de personnes : ____ = ________ &nbsp; Versée le : ________ <span class="cb"></span></p>
+  </div>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>10</span></div>
+</section>
+
+<!-- Douas -->
+<section class="page">
+  <div class="head"><h2>Invocations</h2><span class="ar">أدعية</span></div>
+  <div class="dua"><span class="ar">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ</span>
+    <div class="fr"><b>À la rupture du jeûne.</b> « La soif est partie, les veines sont humidifiées et la récompense est acquise, si Allah le veut. »</div>
+    <div class="src">Rapporté par Abu Dawud.</div></div>
+  <div class="dua"><span class="ar">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</span>
+    <div class="fr"><b>Pendant les dernières nuits.</b> « Ô Allah, Tu es Celui qui pardonne, Tu aimes le pardon, alors pardonne-moi. »</div>
+    <div class="src">Rapporté par at-Tirmidhi, d'après Aïcha.</div></div>
+  <div class="dua"><span class="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</span>
+    <div class="fr">« Seigneur, accorde-nous une belle part ici-bas, une belle part dans l'au-delà, et protège-nous du châtiment du Feu. »</div>
+    <div class="src">Coran, sourate al-Baqara, verset 201.</div></div>
+  <div class="dua"><span class="ar">رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي</span>
+    <div class="fr">« Seigneur, ouvre-moi ma poitrine et facilite-moi ma tâche. »</div>
+    <div class="src">Coran, sourate Ta-Ha, versets 25-26.</div></div>
+  <div class="dua"><span class="ar">رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ</span>
+    <div class="fr">« Seigneur, accepte cela de notre part, c'est Toi qui entends tout et sais tout. »</div>
+    <div class="src">Coran, sourate al-Baqara, verset 127.</div></div>
+  <h3>Mes invocations à moi</h3>
+  <div class="lines"><div></div><div></div><div></div></div>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>11</span></div>
+</section>
+
+<!-- Bilan hebdo -->
+<section class="page">
+  <div class="head"><h2>Bilans de la semaine</h2><span class="ar">مراجعة الأسبوع</span></div>
+  <div class="grid2" id="weeks"></div>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>12</span></div>
+</section>
+
+<!-- 10 dernières nuits -->
+<section class="page">
+  <div class="head"><h2>Les 10 dernières nuits</h2><span class="ar">العشر الأواخر</span></div>
+  <p>Ces nuits comptent la Nuit du Destin (Laylat al-Qadr), recherchée en particulier dans les nuits impaires. Planifiez pour tenir sur la durée : sieste l'après-midi, repas légers, objectifs réalistes.</p>
+  <table>
+    <tr><th>Nuit</th><th>Prière de nuit</th><th>Coran (pages)</th><th>Invocations</th><th>Sadaqa</th><th>Ma priorité de la nuit</th></tr>
+    <tr><td>21</td><td><span class="cb"></span></td><td></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td style="height:10mm"></td></tr>
+    <tr><td>22</td><td><span class="cb"></span></td><td></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td style="height:10mm"></td></tr>
+    <tr><td>23</td><td><span class="cb"></span></td><td></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td style="height:10mm"></td></tr>
+    <tr><td>24</td><td><span class="cb"></span></td><td></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td style="height:10mm"></td></tr>
+    <tr><td>25</td><td><span class="cb"></span></td><td></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td style="height:10mm"></td></tr>
+    <tr><td>26</td><td><span class="cb"></span></td><td></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td style="height:10mm"></td></tr>
+    <tr><td>27</td><td><span class="cb"></span></td><td></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td style="height:10mm"></td></tr>
+    <tr><td>28</td><td><span class="cb"></span></td><td></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td style="height:10mm"></td></tr>
+    <tr><td>29</td><td><span class="cb"></span></td><td></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td style="height:10mm"></td></tr>
+    <tr><td>30</td><td><span class="cb"></span></td><td></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td style="height:10mm"></td></tr>
+  </table>
+  <div class="grid2" style="margin-top:4mm">
+    <div class="box"><h3 style="margin-top:0">Organisation d'une nuit</h3><ol style="padding-left:5mm;margin:0"><li>Après l'iftar : repos 30 min</li><li>Isha + tarawih</li><li>Lecture du Coran</li><li>Repos</li><li>Prière de nuit + invocations avant le shour</li></ol></div>
+    <div class="box"><h3 style="margin-top:0">Ma liste d'invocations</h3><div class="lines"><div></div><div></div><div></div><div></div></div></div>
+  </div>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>13</span></div>
+</section>
+
+<!-- Enfants -->
+<section class="page">
+  <div class="head"><h2>Coin des enfants</h2><span class="ar">ركن الأطفال</span></div>
+  <p>Prénom : ____________________ &nbsp; Coloriez une étoile à chaque réussite. 5 étoiles = une petite récompense choisie avec les parents.</p>
+  <table class="kids" id="kids"></table>
+  <div class="grid2" style="margin-top:4mm">
+    <div class="box"><h3 style="margin-top:0">Ma sourate à apprendre</h3><div class="lines"><div></div><div></div></div></div>
+    <div class="box"><h3 style="margin-top:0">Ma récompense</h3><div class="lines"><div></div><div></div></div></div>
+  </div>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>14</span></div>
+</section>
+
+<!-- Aid -->
+<section class="page">
+  <div class="head"><h2>Préparer l'Aïd</h2><span class="ar">التحضير للعيد</span></div>
+  <div class="grid2">
+    <div>
+      <h3>Avant</h3>
+      <p><span class="cb"></span> Zakat al-fitr versée</p>
+      <p><span class="cb"></span> Vêtements de l'Aïd</p>
+      <p><span class="cb"></span> Gâteaux : liste et ingrédients</p>
+      <p><span class="cb"></span> Cadeaux pour les enfants</p>
+      <p><span class="cb"></span> Maison préparée</p>
+      <p><span class="cb"></span> Messages et appels aux proches</p>
+      <h3>Le jour J</h3>
+      <p><span class="cb"></span> Prière de l'Aïd</p>
+      <p><span class="cb"></span> Visites famille</p>
+      <p><span class="cb"></span> Appel aux proches éloignés</p>
+    </div>
+    <div>
+      <h3>Gâteaux à préparer</h3>
+      <table>
+        <tr><th>Gâteau</th><th>Quantité</th><th>Fait</th></tr>
+        <tr><td class="l">Makrout</td><td></td><td><span class="cb"></span></td></tr>
+        <tr><td class="l">Dziriettes</td><td></td><td><span class="cb"></span></td></tr>
+        <tr><td class="l">Mchewek</td><td></td><td><span class="cb"></span></td></tr>
+        <tr><td class="l">Ghribia</td><td></td><td><span class="cb"></span></td></tr>
+        <tr><td class="l">Tcharek</td><td></td><td><span class="cb"></span></td></tr>
+        <tr><td class="l" style="height:9mm"></td><td></td><td><span class="cb"></span></td></tr>
+        <tr><td class="l" style="height:9mm"></td><td></td><td><span class="cb"></span></td></tr>
+      </table>
+      <h3>Liste de visites</h3>
+      <div class="lines"><div></div><div></div><div></div><div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>15</span></div>
+</section>
+
+<!-- Bilan -->
+<section class="page">
+  <div class="head"><h2>Bilan du Ramadan</h2><span class="ar">حصاد رمضان</span></div>
+  <table>
+    <tr><th>Objectif (page 3)</th><th>Atteint ?</th><th>Ce que j'en retiens</th></tr>
+    <tr><td style="height:14mm"></td><td></td><td></td></tr>
+    <tr><td style="height:14mm"></td><td></td><td></td></tr>
+    <tr><td style="height:14mm"></td><td></td><td></td></tr>
+  </table>
+  <h3>Ce dont je suis fier(e)</h3><div class="lines"><div></div><div></div><div></div></div>
+  <h3>Ce que je garde après le Ramadan</h3><div class="lines"><div></div><div></div><div></div></div>
+  <h3>Mon plan pour les 6 jours de Chawwal</h3>
+  <p><span class="dot"></span> <span class="dot"></span> <span class="dot"></span> <span class="dot"></span> <span class="dot"></span> <span class="dot"></span></p>
+  <h3>Lettre à moi-même pour le prochain Ramadan</h3><div class="lines"><div></div><div></div><div></div><div></div></div>
+  <p class="small" style="margin-top:6mm">© 2026. Usage personnel et familial. Merci de ne pas revendre ni partager publiquement ce fichier. Les dates du Ramadan et de l'Aïd dépendent de l'observation du croissant : suivez les annonces officielles de votre pays.</p>
+  <div class="foot"><span>Planner Ramadan 2027</span><span>16</span></div>
+</section>
+
+<script>
+// calendrier
+let c = '<tr><th>Jour</th><th>Date</th><th>Note / rendez-vous</th><th>Jour</th><th>Date</th><th>Note / rendez-vous</th></tr>';
+for (let i = 1; i <= 15; i++) c += `<tr><td><b>${i}</b></td><td style="width:20mm;height:14mm"></td><td></td><td><b>${i+15}</b></td><td style="width:20mm"></td><td></td></tr>`;
+document.getElementById('cal').innerHTML = c;
+// juz
+const juzAr = ['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥','١٦','١٧','١٨','١٩','٢٠','٢١','٢٢','٢٣','٢٤','٢٥','٢٦','٢٧','٢٨','٢٩','٣٠'];
+document.getElementById('juz').innerHTML = juzAr.map((a, i) => `<div>${i+1}<small class="ar">الجزء ${a}</small></div>`).join('');
+// courses
+const cats = {'Épicerie':['Frik','Lentilles / pois chiches','Vermicelles','Feuilles de brick (dioul)','Semoule','Farine','Huile','Sucre','Dattes'],'Frais':['Viande','Poulet','Lben / lait','Fromage','Œufs','Beurre','Poisson'],'Fruits et légumes':['Tomates','Oignons','Coriandre / persil','Courgettes','Pommes de terre','Citrons','Oranges'],'Desserts et Aïd':['Amandes','Miel','Eau de fleur d\'oranger','Sésame','Noix de coco','Levure / cacao']};
+document.getElementById('courses').innerHTML = Object.entries(cats).map(([k, v]) => `<div class="card"><h4>${k}</h4>${v.map(x => `<p style="margin:0 0 1.4mm"><span class="cb"></span> ${x}</p>`).join('')}${'<p style="margin:0 0 1.4mm"><span class="cb"></span> ____________________</p>'.repeat(3)}</div>`).join('');
+// habits
+const hab = ['Prières à l\'heure','Coran','Adhkar matin / soir','Tarawih','1,5 L d\'eau','Marche 20 min','Pas de réseaux après iftar','Sadaqa','Appel à un proche','',''];
+let h = '<tr><th style="text-align:left">Habitude</th>' + Array.from({length:30}, (_, i) => `<th style="padding:1mm;font-size:7pt">${i+1}</th>`).join('') + '</tr>';
+hab.forEach(x => h += `<tr><td class="l" style="white-space:nowrap;font-size:8.6pt;height:13mm">${x || '________'}</td>${'<td style="padding:0"></td>'.repeat(30)}</tr>`);
+document.getElementById('habits').innerHTML = h;
+// weeks
+document.getElementById('weeks').innerHTML = [1,2,3,4].map(w => `<div class="card"><h4>Semaine ${w} <span class="ar">الأسبوع ${['الأول','الثاني','الثالث','الرابع'][w-1]}</span></h4><p>Ce qui a bien marché :</p><div class="lines"><div></div><div></div><div></div></div><p style="margin-top:2mm">Ce que j'ajuste :</p><div class="lines"><div></div><div></div><div></div></div><p style="margin-top:2mm">Juz' lus : ____ &nbsp; Prières à l'heure : ____ / 35</p></div>`).join('');
+// kids
+const kd = ['J\'ai aidé à mettre la table','J\'ai fait ma prière','J\'ai lu / écouté une sourate','J\'ai dit une invocation','J\'ai été patient(e)','J\'ai partagé avec quelqu\'un','J\'ai jeûné (une demi-journée compte !)'];
+let k = '<tr><th style="text-align:left">Défi</th>' + Array.from({length:10}, (_, i) => `<th>${['Sem. 1','','','','','Sem. 2','','','',''][i] || ''}</th>`).join('') + '</tr>';
+kd.forEach(x => k += `<tr><td class="l" style="font-size:9pt;height:14mm">${x}</td>${'<td style="font-size:14pt;color:#d9c08a">☆</td>'.repeat(10)}</tr>`);
+document.getElementById('kids').innerHTML = k;
+</script>
+</body>
+</html>
