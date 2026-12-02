@@ -64,7 +64,11 @@ Phase 2 = campagnes **Ventes / prospects** optimisées sur l'événement de comm
 ## Livraison
 
 - DZ : paiement BaridiMob / CCP, preuve envoyée sur WhatsApp, lien de téléchargement Drive envoyé à la main.
-- EU : lien de paiement Stripe (à fournir) ; en attendant, commande sur WhatsApp.
+- EU : lien de paiement Stripe. **Livraison automatique** : après le paiement, Stripe redirige vers
+  `sites/<slug>/merci/?f=<ID Google>&session_id={CHECKOUT_SESSION_ID}` (accès immédiat + événement pixel Purchase),
+  et la facture Stripe envoyée par e-mail contient le même lien. L'ID du fichier n'est **jamais** dans le dépôt :
+  il est seulement dans la configuration du lien de paiement Stripe. Le fichier Drive doit être partagé « lecteur, tous
+  les utilisateurs disposant du lien ».
 - Fichiers de livraison : dossier Drive « Produits digitaux — fichiers de livraison » (partage par lien à
   activer par le propriétaire).
 
