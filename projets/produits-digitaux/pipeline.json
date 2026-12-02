@@ -114,19 +114,21 @@
     }
   ],
   "a_faire_proprietaire": [
-    "Envoyer le PDF Planner Ramadan aux acheteurs Stripe (e-mail du client visible dans Stripe > Paiements), ou partager le PDF par lien pour automatiser la livraison.",
+    "Partager le PDF « Planner Ramadan 2027 FR-AR.pdf » (et le Kit Campus France) en « Lecteur — tous les utilisateurs disposant du lien » : sans ça, l'accès immédiat après paiement affiche « accès refusé ».",
+    "Stripe : Paramètres > E-mails clients > activer « Paiements réussis » pour que la facture avec le lien parte automatiquement.",
+    "Algérie : pour un accès immédiat aussi en DZ, ouvrir un compte Chargily Pay (CIB / Edahabia) ; BaridiMob/CCP reste une vérification manuelle du reçu.",
     "Créer une Page Facebook dédiée si les produits marchent (aujourd'hui : page Bornz-Studio)."
   ],
   "stripe": {
     "planner-ramadan": {
       "lien": "https://buy.stripe.com/00wdRa5Ybaz11yV5W6bEA03",
       "prix": "9 €",
-      "livraison": "PDF envoyé par e-mail à la main (e-mail du client dans Stripe)"
+      "livraison": "automatique : redirection vers /planner-ramadan/merci/ + lien dans la facture Stripe envoyée par e-mail"
     },
     "budget-2027": {
       "lien": "https://buy.stripe.com/7sY9AUcmz8qT4L7fwGbEA02",
       "prix": "12 €",
-      "livraison": "redirection automatique vers la copie du modèle Google Sheets"
+      "livraison": "automatique : redirection vers /budget-2027/merci/ + lien dans la facture Stripe envoyée par e-mail"
     },
     "a_prevoir": "Au 01/01/2027 : nouveau prix Stripe 17 € pour Budget 2027 et lien à remplacer dans sites/budget-2027/index.html ; prix Ramadan EU à 12 € à décider."
   }
