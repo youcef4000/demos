@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src 'none'; base-uri 'self'">
+<meta name="theme-color" content="#0f4c45">
+<title>Merci pour votre achat — Planner Ramadan 2027 FR/AR</title>
+<meta name="description" content="Accès à votre fichier Planner Ramadan 2027 FR/AR après paiement.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://demos.bornzstudio.com/planner-ramadan/merci/">
+<meta property="og:title" content="Merci pour votre achat">
+<meta property="og:url" content="https://demos.bornzstudio.com/planner-ramadan/merci/">
+<meta property="og:image" content="https://demos.bornzstudio.com/planner-ramadan/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a332e;--bg2:#0f4c45;--acc:#f3dca8;--txt:#e8e1cf;--titre:#f7efe0;--carte:#fffdf8;--ink:#1d2a2a;--mute:#61706d;--line:#e6dcc8}h1{font-family:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;line-height:1.55;font-size:16.5px;color:var(--txt);
+  background:radial-gradient(circle at 80% 10%,var(--bg2) 0,var(--bg) 70%);display:flex;align-items:center;padding:32px 16px}
+main{width:min(560px,100%);margin:auto}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-size:34px;font-weight:700;margin-bottom:18px}
+h1{color:var(--titre);font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;margin:0 0 .4em}
+.carte{background:var(--carte);color:var(--ink);border-radius:20px;padding:22px;margin-top:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5em;min-height:54px;padding:.9em 1.2em;border-radius:999px;font-weight:700;
+  text-decoration:none;text-align:center;font-size:1.02rem;margin-top:12px;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.principal{background:var(--acc);color:var(--bg);margin-top:0}
+.btn.wa{background:#1f9d55;color:#fff}
+.btn.lien{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.mute{color:var(--mute);font-size:.94rem;margin:14px 0 0}
+.pied{font-size:.9rem;opacity:.8;margin-top:20px}
+.pied a{color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="ok" aria-hidden="true">✓</div>
+  <h1>Merci ! Votre planner est prêt</h1>
+  <p>Paiement reçu. Votre accès est immédiat : utilisez le bouton ci-dessous. Le même lien vous est aussi envoyé par e-mail avec votre facture Stripe.</p>
+
+  <div class="carte" id="acces" hidden>
+    <a class="btn principal" id="fichier" target="_blank" rel="noopener">Télécharger le planner (PDF)</a>
+    <a class="btn wa" id="garder" target="_blank" rel="noopener">Garder le lien dans mon WhatsApp</a>
+    <p class="mute">Imprimez-le en A4, recto seul ou recto verso. Vous pouvez le réimprimer autant de fois que vous voulez pour la famille.</p>
+    <p class="mute">Le bouton WhatsApp ouvre un message avec votre lien : choisissez votre propre discussion (« Vous ») ou celle d'un proche pour le retrouver à tout moment.</p>
+  </div>
+
+  <div class="carte" id="sanslien" hidden>
+    <p style="margin:0">Votre lien de téléchargement est dans l'e-mail de confirmation envoyé par Stripe (pensez aux courriers indésirables). Vous ne le trouvez pas ? Écrivez-nous, avec l'adresse e-mail utilisée pour le paiement.</p>
+    <a class="btn wa" id="aide" target="_blank" rel="noopener">Recevoir le fichier sur WhatsApp</a>
+  </div>
+
+  <p class="pied">Une question ? <a id="contact" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a>. · <a href="../">Retour à la page du produit</a></p>
+</main>
+<script>
+(function () {
+  var C = {"produit": "Planner Ramadan 2027 FR/AR", "type": "pdf", "valeur": 9, "devise": "EUR", "whatsapp": "213558678038", "pixel": "1130563756403307"};
+  var q = new URLSearchParams(location.search);
+  var id = q.get("f") || "";
+  var valide = /^[A-Za-z0-9_-]{20,80}$/.test(id);
+  var lien = !valide ? "" : (C.type === "sheet"
+    ? "https://docs.google.com/spreadsheets/d/" + id + "/copy"
+    : "https://drive.google.com/file/d/" + id + "/view");
+  var wa = "https://wa.me/" + C.whatsapp;
+  document.getElementById("contact").href = wa + "?text=" + encodeURIComponent("Bonjour, j'ai une question sur « " + C.produit + " ».");
+  if (valide) {
+    document.getElementById("acces").hidden = false;
+    document.getElementById("fichier").href = lien;
+    document.getElementById("garder").href = "https://wa.me/?text=" + encodeURIComponent("Mon achat « " + C.produit + " » : " + lien);
+  } else {
+    document.getElementById("sanslien").hidden = false;
+    document.getElementById("aide").href = wa + "?text=" + encodeURIComponent("Bonjour, j'ai payé « " + C.produit + " » par carte. Pouvez-vous m'envoyer le fichier ? E-mail utilisé : ");
+  }
+  // Pixel Meta : un seul « Purchase » par paiement Stripe (session_id), seulement après une vraie redirection Stripe.
+  var sid = q.get("session_id") || "";
+  if (C.pixel && valide && /^cs_/.test(sid)) {
+    var deja = false;
+    try { deja = localStorage.getItem("achat:" + sid) === "1"; } catch (e) {}
+    if (!deja) {
+      !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+        t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      window.fbq("init", C.pixel);
+      window.fbq("track", "Purchase", { content_name: C.produit, value: C.valeur, currency: C.devise }, { eventID: sid });
+      try { localStorage.setItem("achat:" + sid, "1"); } catch (e) {}
+    }
+  }
+})();
+</script>
+</body>
+</html>
