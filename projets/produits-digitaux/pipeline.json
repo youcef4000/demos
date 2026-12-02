@@ -131,5 +131,10 @@
     },
     "a_prevoir": "Au 01/01/2027 : nouveau prix Stripe 17 € pour Budget 2027 et lien à remplacer dans sites/budget-2027/index.html ; prix Ramadan EU à 12 € à décider."
   },
-  "whatsapp_auto": "Écarté pour l'instant (02/12) : pas d'envoi automatique sur WhatsApp. Les MCP WhatsApp non officiels (whatsmeow) relient le numéro existant, exigent une machine allumée en permanence et risquent un bannissement du numéro de commande. Voie officielle plus tard : WhatsApp Business Platform (Cloud API) + webhook Stripe sur un petit serveur."
+  "whatsapp_auto": "Écarté pour l'instant (02/12) : pas d'envoi automatique sur WhatsApp. Les MCP WhatsApp non officiels (whatsmeow) relient le numéro existant, exigent une machine allumée en permanence et risquent un bannissement du numéro de commande. Voie officielle plus tard : WhatsApp Business Platform (Cloud API) + webhook Stripe sur un petit serveur.",
+  "studio": {
+    "app": "https://claude.ai/artifact/Fy6wrjwJhND4dBBZ1WnTtL",
+    "lanceur": "https://demos.bornzstudio.com/studio-produits/",
+    "note": "Données de pilotage (ventes, règles, agents, file de tâches) dans la base privée du Studio, pas dans le dépôt."
+  }
 }
