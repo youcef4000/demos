@@ -114,9 +114,20 @@
     }
   ],
   "a_faire_proprietaire": [
-    "Partager par lien les 2 PDF du dossier Drive de livraison (ou envoyer le PDF directement en pièce jointe WhatsApp).",
-    "Fournir une clé API Stripe valide (rk_live_… ou sk_live_…) pour créer les liens de paiement EU ; en attendant, commandes EU sur WhatsApp.",
-    "Garder le RIP/CCP prêt dans un message WhatsApp enregistré (jamais dans le dépôt).",
-    "Créer des Pages Facebook dédiées aux produits (aujourd'hui : page Bornz-Studio)."
-  ]
+    "Envoyer le PDF Planner Ramadan aux acheteurs Stripe (e-mail du client visible dans Stripe > Paiements), ou partager le PDF par lien pour automatiser la livraison.",
+    "Créer une Page Facebook dédiée si les produits marchent (aujourd'hui : page Bornz-Studio)."
+  ],
+  "stripe": {
+    "planner-ramadan": {
+      "lien": "https://buy.stripe.com/00wdRa5Ybaz11yV5W6bEA03",
+      "prix": "9 €",
+      "livraison": "PDF envoyé par e-mail à la main (e-mail du client dans Stripe)"
+    },
+    "budget-2027": {
+      "lien": "https://buy.stripe.com/7sY9AUcmz8qT4L7fwGbEA02",
+      "prix": "12 €",
+      "livraison": "redirection automatique vers la copie du modèle Google Sheets"
+    },
+    "a_prevoir": "Au 01/01/2027 : nouveau prix Stripe 17 € pour Budget 2027 et lien à remplacer dans sites/budget-2027/index.html ; prix Ramadan EU à 12 € à décider."
+  }
 }

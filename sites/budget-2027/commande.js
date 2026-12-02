@@ -7,7 +7,7 @@
      pixel: "",                          // ID du pixel Meta (vide = pas de pixel)
      marches: {
        dz: { prix: "2 900 DA", valeur: 2900, devise: "DZD", paiement: "BaridiMob ou CCP" },
-       eu: { prix: "12 €", valeur: 12, devise: "EUR", stripe: "" }   // stripe vide = commande via WhatsApp
+       eu: { prix: "12 €", valeur: 12, devise: "EUR", stripe: "", livraison: "" }   // stripe vide = commande via WhatsApp ; livraison = texte facultatif
      }
    }
 */
@@ -54,7 +54,7 @@
     document.querySelectorAll("[data-paiement]").forEach(function (el) {
       el.textContent = marche === "dz"
         ? "Paiement par " + (info.paiement || "BaridiMob ou CCP") + ". Le fichier vous est envoyé sur WhatsApp dès réception du reçu."
-        : (info.stripe ? "Paiement sécurisé par carte. Le lien du fichier vous est envoyé par e-mail après le paiement."
+        : (info.stripe ? (info.livraison || "Paiement sécurisé par carte. Le fichier vous est envoyé par e-mail après le paiement.")
                        : "Commande sur WhatsApp : nous vous envoyons le lien de paiement par carte, puis le fichier.");
     });
     document.querySelectorAll("[data-commander]").forEach(function (a) {
