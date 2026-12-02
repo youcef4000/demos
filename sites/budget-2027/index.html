@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src 'none'; base-uri 'self'">
+<meta name="theme-color" content="#14213d">
+<title>Budget & Objectifs 2027 : modèle Google Sheets | Budget mensuel automatique</title>
+<meta name="description" content="Un modèle Google Sheets pour tenir son budget 2027 : vous saisissez vos dépenses, le tableau de bord calcule le reste à vivre, l'écart au budget et le taux d'épargne. Objectifs d'épargne inclus.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://demos.bornzstudio.com/budget-2027/">
+<meta property="og:type" content="product">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Budget & Objectifs 2027 — le modèle Google Sheets">
+<meta property="og:description" content="10 minutes par semaine pour savoir où part votre argent et combien mettre de côté pour vos projets 2027.">
+<meta property="og:url" content="https://demos.bornzstudio.com/budget-2027/">
+<meta property="og:image" content="https://demos.bornzstudio.com/budget-2027/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Cpath d='M8 22V14M14 22V9M20 22v-6M26 22V11' stroke='%23fca311' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --navy:#14213d; --amber:#fca311; --ink:#18202f; --mute:#5c6577; --line:#e3e6ec; --soft:#f5f6f8; --green:#0f7b55; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background:#fff; line-height: 1.55; font-size: 16.5px; }
+img { max-width:100%; display:block; }
+.wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", Inter, sans-serif; line-height: 1.05; margin: 0 0 .5em; color: var(--navy); letter-spacing: -.01em; }
+h1 { font-size: clamp(2.2rem, 7.4vw, 4rem); color: #fff; }
+h2 { font-size: clamp(1.7rem, 4.8vw, 2.6rem); }
+h3 { font-size: 1.2rem; }
+.kicker { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #b26f00; margin-bottom: .6rem; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height: 52px; padding: .9em 1.5em; border-radius: 12px; font-weight: 700; text-decoration: none; background: var(--amber); color: var(--navy); font-size: 1.02rem; box-shadow: 0 10px 26px rgba(252,163,17,.3); transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.hero { background: var(--navy); color: #d9deea; padding: 22px 0 0; overflow: hidden; }
+.bar { display:flex; justify-content:space-between; align-items:center; margin-bottom: 40px; color:#fff; font-weight: 700; }
+.bar small { color: var(--amber); font-weight: 600; }
+.lead { font-size: 1.15rem; max-width: 36em; color: #c5cbe0; }
+.hl { color: var(--amber); }
+.cta { display:flex; flex-wrap: wrap; gap: 14px; align-items:center; margin: 1.4rem 0 2.4rem; }
+.price { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 2rem; color:#fff; }
+.price s { font-size: 1rem; font-weight: 500; color: #8f98b3; margin-left: .3rem; }
+.screen { background: #fff; border-radius: 14px 14px 0 0; padding: 8px 8px 0; box-shadow: 0 -10px 60px rgba(0,0,0,.35); max-width: 980px; margin: 0 auto; }
+.screen img { border-radius: 8px 8px 0 0; width: 100%; }
+.screen-note { text-align:center; font-size: .82rem; color: #8f98b3; padding: 10px 0 18px; }
+section { padding: 64px 0; }
+.soft { background: var(--soft); }
+.grid { display:grid; gap: 16px; }
+@media (min-width: 720px) { .g2 { grid-template-columns: repeat(2,1fr); } .g3 { grid-template-columns: repeat(3,1fr); } .g4 { grid-template-columns: repeat(4,1fr); } }
+.card { background:#fff; border:1px solid var(--line); border-radius: 16px; padding: 22px; }
+.card p { margin: 0; color: var(--mute); }
+.step { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; color: var(--amber); font-size: 2.2rem; line-height: 1; margin-bottom: .4rem; }
+.tick { list-style: none; padding:0; margin:0; }
+.tick li { padding-left: 1.9em; position: relative; margin-bottom: .7rem; }
+.tick li::before { content:"✓"; position:absolute; left:0; top:0; width: 1.35em; height: 1.35em; border-radius: 6px; background: #e6f4ee; color: var(--green); font-weight: 800; display:grid; place-items:center; font-size: .85rem; }
+.offer { background: var(--navy); color: #d9deea; border-radius: 24px; padding: 34px 24px; display:grid; gap: 24px; }
+.offer h2 { color:#fff; }
+.offer .big { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 3.4rem; color: #fff; line-height: 1; }
+.offer ul { margin:0; padding-left: 1.2em; }
+.offer .pay { font-size: .92rem; color: #aeb6cf; margin-top: .8rem; }
+@media (min-width: 820px) { .offer { grid-template-columns: 1.2fr .8fr; padding: 44px; align-items:center; } }
+details { background:#fff; border:1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
+summary { font-weight: 700; cursor: pointer; color: var(--navy); }
+details p { margin: .7rem 0 0; color: var(--mute); }
+footer { padding: 40px 0 110px; font-size: .88rem; color: var(--mute); border-top:1px solid var(--line); }
+.sticky { position: fixed; left:0; right:0; bottom:0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap: 12px; z-index: 20; backdrop-filter: blur(8px); }
+.sticky .p { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--navy); line-height: 1; }
+.sticky .p small { display:block; font-family: Inter, sans-serif; font-size: .75rem; font-weight: 500; color: var(--mute); }
+.sticky .btn { min-height: 46px; padding: .7em 1.1em; font-size: .95rem; }
+@media (min-width: 900px) { .sticky { display:none; } footer { padding-bottom: 40px; } }
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity:1; transform:none; transition:none; } .btn { transition: none; } }
+</style>
+<script>
+window.BOUTIQUE = {
+  produit: "Budget & Objectifs 2027 (Google Sheets)",
+  whatsapp: "213558678038",
+  pixel: "",
+  marches: { eu: { prix: "12 €", prixNormal: "17 €", valeur: 12, devise: "EUR", stripe: "" } }
+};
+</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar"><span>Budget & Objectifs 2027</span><small>Modèle Google Sheets</small></div>
+    <h1>En 2027, vous savez <span class="hl">où part chaque euro</span>.</h1>
+    <p class="lead">Un modèle Google Sheets prêt à l'emploi : vous notez vos dépenses, le tableau de bord calcule tout seul votre reste à vivre, l'écart à votre budget et votre taux d'épargne. Vos objectifs 2027 deviennent un montant à mettre de côté chaque mois.</p>
+    <div class="cta"><a class="btn" data-commander href="#offre">Je veux le modèle</a><span class="price"><span data-prix>12 €</span><s data-prix-barre>17 €</s></span></div>
+    <div class="screen">
+      <img src="img/apercu-tableau.webp" alt="Aperçu du tableau de bord du modèle Budget 2027 dans Google Sheets, rempli avec des données d'exemple" width="1200" height="560">
+    </div>
+    <p class="screen-note">Aperçu du tableau de bord avec des données d'exemple</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="kicker">Comment ça marche</div>
+      <h2>4 onglets, 10 minutes par semaine</h2>
+      <div class="grid g4">
+        <div class="card reveal"><div class="step">1</div><h3>Paramètres</h3><p>Votre budget mensuel par catégorie, modifiable. 20 catégories proposées et 4 lignes libres.</p></div>
+        <div class="card reveal"><div class="step">2</div><h3>Transactions</h3><p>Date, description, catégorie dans une liste, montant. Le reste se remplit seul.</p></div>
+        <div class="card reveal"><div class="step">3</div><h3>Tableau de bord</h3><p>Réel par mois et par catégorie, écart au budget, alertes à 90 % et au-delà de 100 %, graphique.</p></div>
+        <div class="card reveal"><div class="step">4</div><h3>Objectifs 2027</h3><p>Montant, date cible : le fichier calcule combien mettre de côté chaque mois.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap grid g2" style="gap:40px; align-items:center">
+      <div>
+        <div class="kicker">Ce que vous obtenez</div>
+        <h2>Un budget qui se met à jour pendant que vous saisissez</h2>
+        <ul class="tick">
+          <li>Le total réel de chaque mois, catégorie par catégorie</li>
+          <li>L'écart entre votre budget et ce que vous dépensez vraiment</li>
+          <li>Une alerte de couleur quand une catégorie dépasse 90 % puis 100 %</li>
+          <li>Votre reste à vivre et votre taux d'épargne, mois par mois</li>
+          <li>Le montant mensuel à épargner pour chaque projet (fonds d'urgence, voyage, permis, apport…)</li>
+          <li>Une comparaison automatique avec l'épargne prévue dans votre budget</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>Pour qui ?</h3>
+        <p style="margin-bottom:1rem">Pour les personnes qui veulent reprendre la main sur leur budget sans application bancaire ni abonnement : salariés, étudiants, couples, indépendants qui séparent perso et pro.</p>
+        <h3>Ce qu'il faut</h3>
+        <p>Un compte Google gratuit. Le modèle fonctionne sur ordinateur, et sur téléphone avec l'application Google Sheets.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="offre">
+    <div class="wrap">
+      <div class="offer reveal">
+        <div>
+          <div class="kicker" style="color:var(--amber)">Prix de lancement jusqu'au 31 décembre</div>
+          <h2>Budget & Objectifs 2027</h2>
+          <ul>
+            <li>Le modèle Google Sheets complet (5 onglets)</li>
+            <li>Un lien « Créer une copie » : le fichier est à vous, dans votre Drive</li>
+            <li>Mode d'emploi intégré</li>
+            <li>Aucun abonnement</li>
+          </ul>
+        </div>
+        <div>
+          <div class="big" data-prix>12 €</div>
+          <p style="margin:.3rem 0 1.2rem">ensuite <s data-prix-barre>17 €</s></p>
+          <a class="btn" data-commander href="#">Commander</a>
+          <p class="pay" data-paiement></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap" style="max-width:760px">
+      <div class="kicker">Questions fréquentes</div>
+      <h2>Avant de commander</h2>
+      <details><summary>Comment je reçois le modèle ?</summary><p>Après le paiement, vous recevez un lien. Il ouvre Google Sheets et vous propose de créer votre propre copie, enregistrée dans votre Google Drive.</p></details>
+      <details><summary>Mes données sont-elles visibles par quelqu'un ?</summary><p>Non. Votre copie vous appartient et n'est partagée avec personne, sauf si vous choisissez de la partager.</p></details>
+      <details><summary>Ça marche avec Excel ?</summary><p>Le modèle est conçu pour Google Sheets. Il peut être téléchargé au format Excel, mais certaines formules automatiques propres à Google Sheets ne fonctionneront pas.</p></details>
+      <details><summary>Je peux le réutiliser en 2028 ?</summary><p>Oui : changez l'année dans l'onglet Paramètres et le tableau de bord suit.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p>© 2026 Budget & Objectifs 2027. Produit numérique : un modèle Google Sheets, aucun envoi physique. Google Sheets est une marque de Google LLC.</p></div>
+</footer>
+
+<div class="sticky">
+  <div class="p"><span data-prix>12 €</span><small>Modèle Google Sheets</small></div>
+  <a class="btn" data-commander href="#offre">Commander</a>
+</div>
+
+<script src="commande.js"></script>
+<script>
+(function () {
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
