@@ -32,12 +32,12 @@ const TRACKS = ['creative', 'ia', 'dev'];
 // Les 3 premières vidéos de chaque formation (bienvenue et présentation de la plateforme) : ouvertes à tous,
 // au compte démo comme avant l'inscription. Le compte démo ne voit rien d'autre.
 const FREE_OPEN = ['m0-l1', 'm0-l3', 'm0-l4', 'ia0-l1', 'ia0-l5', 'ia0-l6', 'dv0-l5', 'dv0-l6', 'dv0-l7'];
-// Leçons ouvertes en plus au compte démo (aucune : il s'arrête aux 3 premières vidéos de chaque formation)
-const DEMO_OPEN = [];
-// Aperçu offert : 5 leçons de chaque formation, ouvertes aux étudiants inscrits qui n'ont pas (ou plus) cette formation,
+// Leçons ouvertes en plus au compte démo : les 3 leçons de l'aperçu offert de chaque formation. Même liste dans assets/js/store.js.
+const DEMO_OPEN = ['m1-l1', 'm2-l1', 'm2-l3', 'ia1-l3', 'ia1-l4', 'ia3-l1'];
+// Aperçu offert : 3 leçons de chaque formation (les mêmes que la démo ; Sites & Apps : 5, formation fermée), ouvertes aux étudiants inscrits qui n'ont pas (ou plus) cette formation,
 // pour leur donner envie de l'ajouter. La vidéo et la voix off seulement : PDF et ressources restent dans la formation.
-// Le compte démo n'y a pas accès. Même liste dans assets/js/store.js (PREVIEW).
-const PREVIEW = ['m2-l2', 'm2-l8', 'm3-l5', 'm7-l1', 'm10-l5', 'ia1-l2', 'ia2-l2', 'ia3-l4', 'ia5-l3', 'ia8-l3', 'dv1-l1', 'dv3-l2', 'dv4-l6', 'dv6-l2', 'dv13-l1'];
+// Même liste dans assets/js/store.js (PREVIEW).
+const PREVIEW = ['m1-l1', 'm2-l1', 'm2-l3', 'ia1-l3', 'ia1-l4', 'ia3-l1', 'dv1-l1', 'dv3-l2', 'dv4-l6', 'dv6-l2', 'dv13-l1'];
 // « demo » : compte démo de 24 h en cours ou terminé (POST /api/demo), suivi jusqu'à la vente
 const STATUS = ['nouvelle', 'contactee', 'demo', 'paiement', 'validee', 'refusee'];
 // Compte démo : 24 h, d'où il a été ouvert (écran vidéo, hero, section inscription, écran après inscription, espace étudiant)
@@ -848,7 +848,7 @@ export class Plateforme {
   /**
    * Compte démo de 24 h : une fiche « demo » dans les inscriptions (nom, WhatsApp, wilaya, formule, page d'origine,
    * UTM), suivie jusqu'à la vente. Même numéro : la même démo revient (pas de prolongation, même terminée).
-   * La démo elle-même (les 3 premières vidéos de chaque formation) se joue dans le navigateur (assets/js/store.js).
+   * La démo elle-même (la bienvenue et 3 leçons de chaque formation) se joue dans le navigateur (assets/js/store.js).
    */
   async demo(req) {
     const ipk = this.ipKey(req);

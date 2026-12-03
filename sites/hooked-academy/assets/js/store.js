@@ -11,18 +11,18 @@ const ME = 'hooked-academy:me:v2';
 const OLD = ['hooked-academy:data:v1', 'hooked-academy:session:v1', 'hooked-academy:admin:v1'];
 export const DEMO_STUDENT = { email: 'demo@hooked.academy', code: 'DEMO-2026' };
 
-/** Le compte démo ne voit que les 3 premières vidéos de chaque formation (FREE_OPEN) : aucune leçon en plus. */
-export const DEMO_OPEN = [];
+/** Le compte démo voit la bienvenue (FREE_OPEN) et les 3 mêmes leçons que l'aperçu offert (PREVIEW) dans chaque formation. Même liste : server/plateforme.js. */
+export const DEMO_OPEN = ['m1-l1', 'm2-l1', 'm2-l3', 'ia1-l3', 'ia1-l4', 'ia3-l1'];
 /** Les 3 premières vidéos de chaque formation (bienvenue, présentation de la plateforme) : ouvertes à tous, en démo comme avant l'inscription. */
 export const FREE_OPEN = ['m0-l1', 'm0-l3', 'm0-l4', 'ia0-l1', 'ia0-l5', 'ia0-l6', 'dv0-l5', 'dv0-l6', 'dv0-l7'];
 /**
- * Aperçu offert : 5 leçons de chaque formation, ouvertes aux étudiants inscrits qui n'ont pas (ou plus) la formation.
- * Une leçon par grande étape, dans l'ordre du parcours : le déclic, un résultat rapide, le « waouh », puis l'argent ;
- * chacune s'arrête là où la leçon suivante (fermée) commence. Vidéo et voix off seulement. Même liste : server/plateforme.js.
+ * Aperçu offert : 3 leçons de chaque formation (les mêmes que la démo, DEMO_OPEN), ouvertes aux étudiants inscrits
+ * qui n'ont pas (ou plus) la formation. Vidéo et voix off seulement. Même liste : server/plateforme.js.
+ * Créative : M01 L01, M02 L01, M02 L05 · IA : IA01 L03, IA01 L04, IA03 L01 · Sites & Apps : inchangé (formation fermée).
  */
 export const PREVIEW = {
-  creative: ['m2-l2', 'm2-l8', 'm3-l5', 'm7-l1', 'm10-l5'],
-  ia: ['ia1-l2', 'ia2-l2', 'ia3-l4', 'ia5-l3', 'ia8-l3'],
+  creative: ['m1-l1', 'm2-l1', 'm2-l3'],
+  ia: ['ia1-l3', 'ia1-l4', 'ia3-l1'],
   dev: ['dv1-l1', 'dv3-l2', 'dv4-l6', 'dv6-l2', 'dv13-l1'],
 };
 const PREVIEW_IDS = Object.values(PREVIEW).flat();
@@ -275,8 +275,8 @@ export async function refresh() {
 }
 
 /**
- * Compte démo de 24 h (POST /api/demo, server/plateforme.js) : le même contenu que le compte démo (les 3 premières
- * vidéos de chaque formation), avec le prénom, la formule choisie et la fin de l'essai.
+ * Compte démo de 24 h (POST /api/demo, server/plateforme.js) : le même contenu que le compte démo (la bienvenue
+ * et 3 leçons de chaque formation), avec le prénom, la formule choisie et la fin de l'essai.
  */
 export function startTrial({ id, until, name, formation }) {
   const first = String(name || '').trim().split(/\s+/)[0] || 'Créateur';

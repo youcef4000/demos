@@ -38,11 +38,12 @@ le HTML (visibles même sans JavaScript). Après avoir ajouté ou retiré une le
 - **Contrôle serveur** : les voix off des leçons (fichiers `video/voix/` et voix déposées depuis le studio) ne sont servies
   qu'à l'équipe et aux étudiants qui ont la formation, plus les leçons de l'aperçu offert.
 
-### Aperçu offert : 5 vidéos de chaque formation non achetée
+### Aperçu offert : 3 vidéos de chaque formation non achetée
 
-Un étudiant inscrit voit, dans les formations qu'il n'a jamais achetées, 5 leçons marquées « Offerte » (`PREVIEW`, même
+Un étudiant inscrit voit, dans les formations qu'il n'a jamais achetées, 3 leçons marquées « Offerte » (`PREVIEW`, même
 liste dans `server/plateforme.js` et `assets/js/store.js`) : la vidéo et la voix off, sans les PDF ni les ressources.
-Le compte démo n'y a pas accès (il reste aux 3 premières vidéos). Choix des leçons et raisons : `formations/tarifs/README.md`.
+Le compte démo a les mêmes 3 leçons (`DEMO_OPEN`), en plus de la bienvenue. Créative : M01 L01, M02 L01, M02 L05 ;
+IA : IA01 L03, IA01 L04, IA03 L01 (Sites & Apps, fermée : 5 leçons inchangées).
 
 Démo sans serveur : tout est enregistré dans le navigateur (localStorage). Les fiches marquées
 « exemple » sont fictives. Pour la production, seules les fonctions de `assets/js/store.js` sont à
