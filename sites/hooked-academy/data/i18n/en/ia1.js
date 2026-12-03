@@ -1059,6 +1059,62 @@ export default {
           "text": "Track 1, voice-over: the ElevenLabs file, laid down first (0 to 30 s)\n\nTrack 2, video shots, timed to the sentences:\n  Shot 1 · 0–3 s · [hook]\n  Shot 2 · 3–8 s · [  ]\n  Shot 3 · 8–14 s · [  ]\n  Shot 4 · 14–20 s · [  ]\n  Shot 5 · 20–26 s · [  ]\n  Shot 6 · 26–30 s · CTA card (Canva, 1080 × 1920)\n  In the longest shots: a zoom or a text to lift the pace every 2 to 3 s.\n\nTrack 3, subtitles: automatic, then proofread line by line\nTrack 4, music: under the voice, without drowning it out\n\nCheck: product identical in every shot · no distorted text · length 30 s max · test with and without sound"
         }
       ]
+    },
+    "ia1-l11": {
+      "title": "Claude and ChatGPT workshop: the tour",
+      "scenes": [
+        {
+          "sub": "Chats, projects, models, connectors and skills: the two assistants used throughout the course"
+        }
+      ],
+      "chap": [
+        {
+          "t": "Why these two assistants"
+        },
+        {
+          "t": "Claude: chats and history"
+        },
+        {
+          "t": "Projects"
+        },
+        {
+          "t": "Choose the model"
+        },
+        {
+          "t": "Connectors: Gmail, Drive…"
+        },
+        {
+          "t": "Skills"
+        },
+        {
+          "t": "Example: a skill that writes your prompts"
+        },
+        {
+          "t": "ChatGPT: plugins and skills"
+        }
+      ],
+      "key": [
+        "Claude and ChatGPT are used throughout the course: scripts, hooks, image and video prompts.",
+        "A project keeps your instructions and files: create one per brand or per client.",
+        "Connectors and skills add superpowers: reading your files, always following the same method."
+      ],
+      "quiz": [
+        {
+          "q": "What is a project in Claude for?",
+          "a": [
+            "Keeping a brand's instructions and files for all your chats",
+            "Paying less",
+            "Publishing the ad"
+          ],
+          "why": "In a project, Claude already knows your brand: you don't have to explain everything again in each chat."
+        }
+      ],
+      "todo": [
+        "Create your Claude account and your ChatGPT account",
+        "Create a project named after your shop with your product sheet",
+        "Ask for five hooks for your product",
+        "Compare Claude's answer with ChatGPT's"
+      ]
     }
   }
 };

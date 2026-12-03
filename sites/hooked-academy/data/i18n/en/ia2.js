@@ -638,6 +638,62 @@ export default {
           "text": "Change ONLY the selected area: [what needs fixing]. Everything else in the image stays strictly identical: product, label, text, colours, light, face. Same framing and same resolution."
         }
       ]
+    },
+    "ia2-l9": {
+      "title": "Workshop: a product image with AI",
+      "scenes": [
+        {
+          "sub": "The Prompt studio, correction in ChatGPT and generation in Higgsfield"
+        }
+      ],
+      "chap": [
+        {
+          "t": "The path: Prompt studio, ChatGPT, Higgsfield"
+        },
+        {
+          "t": "Prompt studio: Pro product image"
+        },
+        {
+          "t": "Have ChatGPT correct the prompt"
+        },
+        {
+          "t": "Generate the image in Higgsfield"
+        },
+        {
+          "t": "Retouch a photo and the other sheets"
+        },
+        {
+          "t": "Improve the prompt and generate again"
+        },
+        {
+          "t": "Compare the results"
+        },
+        {
+          "t": "Keep and download the best one"
+        }
+      ],
+      "key": [
+        "The Prompt studio gives you a complete prompt when you fill in a sheet: product, mood, format.",
+        "Send the prompt and your product photo to ChatGPT so it adapts it to your exact product.",
+        "Generate several images, compare them and keep only the one where the product is faithful (logo, text, colours)."
+      ],
+      "quiz": [
+        {
+          "q": "What do you judge first in a generated product image?",
+          "a": [
+            "How faithful the product is: same logo, text and colours",
+            "The number of effects",
+            "How fast it was generated"
+          ],
+          "why": "A beautiful image with a wrong product misleads the buyer: faithfulness comes first."
+        }
+      ],
+      "todo": [
+        "Fill in the “Pro product image” sheet of the Prompt studio for your product",
+        "Have ChatGPT correct the prompt with your product photo",
+        "Generate four images in Higgsfield",
+        "Keep the most faithful one and note what you would change"
+      ]
     }
   }
 };

@@ -1013,6 +1013,121 @@ export default {
         "Create a new project",
         "Import the videos you downloaded in the previous lesson"
       ]
+    },
+    "m7-l12": {
+      "title": "Claude and ChatGPT workshop: the tour",
+      "scenes": [
+        {
+          "sub": "Chats, projects, models, connectors and skills: the two assistants used throughout the course"
+        }
+      ],
+      "chap": [
+        {
+          "t": "Why these two assistants"
+        },
+        {
+          "t": "Claude: chats and history"
+        },
+        {
+          "t": "Projects"
+        },
+        {
+          "t": "Choose the model"
+        },
+        {
+          "t": "Connectors: Gmail, Drive…"
+        },
+        {
+          "t": "Skills"
+        },
+        {
+          "t": "Example: a skill that writes your prompts"
+        },
+        {
+          "t": "ChatGPT: plugins and skills"
+        }
+      ],
+      "key": [
+        "Claude and ChatGPT are used throughout the course: scripts, hooks, image and video prompts.",
+        "A project keeps your instructions and files: create one per brand or per client.",
+        "Connectors and skills add superpowers: reading your files, always following the same method."
+      ],
+      "quiz": [
+        {
+          "q": "What is a project in Claude for?",
+          "a": [
+            "Keeping a brand's instructions and files for all your chats",
+            "Paying less",
+            "Publishing the ad"
+          ],
+          "why": "In a project, Claude already knows your brand: you don't have to explain everything again in each chat."
+        }
+      ],
+      "todo": [
+        "Create your Claude account and your ChatGPT account",
+        "Create a project named after your shop with your product sheet",
+        "Ask for five hooks for your product",
+        "Compare Claude's answer with ChatGPT's"
+      ]
+    },
+    "m7-l13": {
+      "title": "ElevenLabs workshop: a voice-over in Darija",
+      "scenes": [
+        {
+          "sub": "The plans, Text to Speech in Darija, voices, Voice Changer, cloning and the link with Claude"
+        }
+      ],
+      "chap": [
+        {
+          "t": "The ElevenLabs dashboard"
+        },
+        {
+          "t": "The plans"
+        },
+        {
+          "t": "Text to Speech: writing in Darija"
+        },
+        {
+          "t": "Choose a voice from the library"
+        },
+        {
+          "t": "The model and the settings"
+        },
+        {
+          "t": "Generate and listen"
+        },
+        {
+          "t": "The Voice Changer"
+        },
+        {
+          "t": "Clone your voice"
+        },
+        {
+          "t": "Connect ElevenLabs to Claude or ChatGPT"
+        }
+      ],
+      "key": [
+        "Text to Speech reads your script: write it in Darija and pick an Algerian voice from the library.",
+        "The settings change how natural the voice sounds: generate, listen, adjust, then generate again.",
+        "The Voice Changer and cloning keep your own voice; never clone someone's voice without their consent."
+      ],
+      "quiz": [
+        {
+          "q": "For a voice-over in Darija, what do you do first?",
+          "a": [
+            "Write the script in Darija and pick an Algerian voice",
+            "Write in English and let the AI translate",
+            "Clone a celebrity's voice"
+          ],
+          "why": "The voice reads exactly what you write: a script in Darija and an Algerian voice give a natural accent."
+        }
+      ],
+      "todo": [
+        "Create your ElevenLabs account",
+        "Write two sentences of your script in Darija",
+        "Try three voices and keep the most natural one",
+        "Download the audio and place it on your video in CapCut"
+      ]
     }
   }
 };

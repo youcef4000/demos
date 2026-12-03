@@ -472,6 +472,62 @@ export default {
           "text": "My AI Course final project: a complete campaign for [real product], from analysis to creative, presented as to a real client.\nMake me a checklist of what I should prepare right now (product, photos, client information, competitors to analyse) and a schedule to hand it in within [number] weeks."
         }
       ]
+    },
+    "ia0-l7": {
+      "title": "Higgsfield workshop: the overview",
+      "scenes": [
+        {
+          "sub": "The plans, image, video and its models, audio, the link with Claude, the agent and Cinema Studio"
+        }
+      ],
+      "chap": [
+        {
+          "t": "Home and plans"
+        },
+        {
+          "t": "Generate an image"
+        },
+        {
+          "t": "Generate a video"
+        },
+        {
+          "t": "Ready-to-use templates"
+        },
+        {
+          "t": "Audio: voices and effects"
+        },
+        {
+          "t": "Connect Higgsfield to Claude"
+        },
+        {
+          "t": "The chat agent"
+        },
+        {
+          "t": "Cinema Studio and projects"
+        }
+      ],
+      "key": [
+        "Higgsfield brings several image, video and audio models together on one platform, with the same credits.",
+        "Start with a clean image of your product, then animate it into a video: it is the most reliable path.",
+        "Before generating, check the credit cost of the chosen model: a video costs far more than an image."
+      ],
+      "quiz": [
+        {
+          "q": "What is the most reliable path for a product video?",
+          "a": [
+            "A clean image of the product, then animate it into a video",
+            "One word, and generate ten videos",
+            "Generate without checking the credits"
+          ],
+          "why": "The image fixes the product as it is; the video only has to animate it, not invent it."
+        }
+      ],
+      "todo": [
+        "Create your Higgsfield account and look at the plans",
+        "Generate a first image of your product",
+        "Animate it into a 5-second video",
+        "Note the credit cost of each generation"
+      ]
     }
   }
 };

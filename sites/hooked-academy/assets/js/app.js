@@ -975,6 +975,16 @@ function pvBanner(l, track) {
   </section>`;
 }
 
+/** Atelier pratique filmé (format long) : pourquoi il dépasse 2 minutes, et ses chapitres cliquables. */
+const clock = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+function workshopCard(l) {
+  const ch = (l.chap || []).filter((c) => Number.isFinite(c.at) && c.t);
+  return `<section class="card ls-wk" aria-labelledby="wk-h">
+    <div class="ls-wk-h"><span class="ls-wk-ic">${icon('wand', { size: 20 })}</span><div><p class="card-k" id="wk-h">${t('app.wk.k')}</p><p>${t('app.wk.x')}</p></div></div>
+    ${ch.length ? `<h3 class="ls-wk-t">${t('app.wk.chap')}</h3><p class="ls-wk-tip">${t('app.wk.tip')}</p><ol class="ls-wk-ch">${ch.map((c) => `<li><button type="button" data-at="${c.at}"><time dir="ltr">${clock(c.at)}</time><span>${esc(c.t)}</span></button></li>`).join('')}</ol>` : ''}
+  </section>`;
+}
+
 function lessonCard(l, m, P) {
   const L = me.progress.lessons;
   const open = S.canAccess(me, l.id);
@@ -1001,7 +1011,7 @@ function lessonCard(l, m, P) {
       ${cur ? `<span class="lc-here">${t('app.map.here')}</span>` : ''}
     </span>
     <span class="lc-b">
-      <small class="lc-k">${bdi(lessonTag(l, m))}${l.prat ? ` · <span class="lc-prat">${t('app.map.prat')}</span>` : ''}${(lang === 'fr' && l.voice) || l.audio || (l.screen && !l.soon) ? ` · ${t('app.map.voice')}` : ''}</small>
+      <small class="lc-k">${bdi(lessonTag(l, m))}${l.prat ? ` · <span class="lc-prat">${t('app.map.prat')}</span>` : ''}${l.long ? ` · <span class="lc-prat">${t('app.wk.map')}</span>` : ''}${(lang === 'fr' && l.voice) || l.audio || (l.screen && !l.soon) ? ` · ${t('app.map.voice')}` : ''}</small>
       <b class="lc-t">${esc(l.title)}</b>
       <span class="lc-x">${esc(introOf(l))}</span>
       <span class="lc-bar" aria-hidden="true"><i style="width:${(seen * 100).toFixed(0)}%"></i></span>
@@ -1427,7 +1437,7 @@ function viewLesson(id) {
       <div class="ls-main">
         ${crumb(f)}
         <header class="ls-title">
-          <p class="ls-k"><span class="chip chip--acc">${bdi(modCode(m))} · ${lessonN(l.n)}</span>${rec.done ? `<span class="chip chip--ok">${icon('check', { size: 13, stroke: 2.6 })} ${t('app.lesson.done')}</span>` : ''}</p>
+          <p class="ls-k"><span class="chip chip--acc">${bdi(modCode(m))} · ${lessonN(l.n)}</span>${l.long ? `<span class="chip chip--wk">${icon('wand', { size: 13 })} ${t('app.wk.chip')}</span>` : ''}${rec.done ? `<span class="chip chip--ok">${icon('check', { size: 13, stroke: 2.6 })} ${t('app.lesson.done')}</span>` : ''}</p>
           <h1>${esc(l.title)}</h1>
           ${!AR && l.ar ? `<p class="ar" lang="ar">${esc(l.ar)}</p>` : ''}
         </header>
@@ -1439,6 +1449,7 @@ function viewLesson(id) {
           <span class="grow"></span>
           <button class="b b--s ${rec.done ? 'b--ok' : 'b--acc'}" id="mark" type="button" ${rec.done ? 'aria-pressed="true"' : 'aria-pressed="false"'}>${rec.done ? `${icon('check', { size: 16, stroke: 2.6 })} ${t('app.lesson.done')}` : t('app.lesson.mark')}</button>
         </div>
+        ${l.long ? workshopCard(l) : ''}
         ${pv ? pvBanner(l, track.id) : ''}
         ${tabsHTML}
         <nav class="ls-next" aria-label="${esc(t('app.lesson.nav'))}">${prev ? `<a href="#/lecon/${prev.id}" class="is-prev"><span>${back(13)} ${t('app.prev')}</span><b>${esc(prev.title)}</b></a>` : '<span></span>'}${navNext}</nav>
@@ -1518,6 +1529,25 @@ function viewLesson(id) {
     vid.addEventListener('timeupdate', () => {
       if (vid.duration && vid.currentTime / vid.duration > 0.9) markDone(true);
     });
+  }
+  // Atelier : un chapitre touché amène la vidéo à son début ; le chapitre en cours reste en surbrillance
+  const chaps = $$('.ls-wk-ch button');
+  if (vid && chaps.length) {
+    chaps.forEach((b) =>
+      b.addEventListener('click', () => {
+        vid.currentTime = Number(b.dataset.at) || 0;
+        vid.play().catch(() => {});
+        $('#player').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }),
+    );
+    const mark = () => {
+      const at = vid.currentTime;
+      let cur = -1;
+      chaps.forEach((b, i) => Number(b.dataset.at) <= at + 0.25 && (cur = i));
+      chaps.forEach((b, i) => (i === cur ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    };
+    vid.addEventListener('timeupdate', mark);
+    mark();
   }
   // Progression de visionnage (barre des cartes de leçon), enregistrée toutes les 3 s au plus
   let lastSave = 0;

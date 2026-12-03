@@ -433,6 +433,65 @@ export default {
           "text": "Voice name: [  ]\nApparent age: [  ] · Gender: [  ]\nTone: [warm / energetic / calm]\nPace: [slow / medium / fast]\nAccent and language: [Algiers Darija / Western… / French]\nSettings: stability [  ] · similarity [  ] · style [  ]\nCopy into every generation, without changing anything."
         }
       ]
+    },
+    "ia4-l6": {
+      "title": "ElevenLabs workshop: a voice-over in Darija",
+      "scenes": [
+        {
+          "sub": "The plans, Text to Speech in Darija, voices, Voice Changer, cloning and the link with Claude"
+        }
+      ],
+      "chap": [
+        {
+          "t": "The ElevenLabs dashboard"
+        },
+        {
+          "t": "The plans"
+        },
+        {
+          "t": "Text to Speech: writing in Darija"
+        },
+        {
+          "t": "Choose a voice from the library"
+        },
+        {
+          "t": "The model and the settings"
+        },
+        {
+          "t": "Generate and listen"
+        },
+        {
+          "t": "The Voice Changer"
+        },
+        {
+          "t": "Clone your voice"
+        },
+        {
+          "t": "Connect ElevenLabs to Claude or ChatGPT"
+        }
+      ],
+      "key": [
+        "Text to Speech reads your script: write it in Darija and pick an Algerian voice from the library.",
+        "The settings change how natural the voice sounds: generate, listen, adjust, then generate again.",
+        "The Voice Changer and cloning keep your own voice; never clone someone's voice without their consent."
+      ],
+      "quiz": [
+        {
+          "q": "For a voice-over in Darija, what do you do first?",
+          "a": [
+            "Write the script in Darija and pick an Algerian voice",
+            "Write in English and let the AI translate",
+            "Clone a celebrity's voice"
+          ],
+          "why": "The voice reads exactly what you write: a script in Darija and an Algerian voice give a natural accent."
+        }
+      ],
+      "todo": [
+        "Create your ElevenLabs account",
+        "Write two sentences of your script in Darija",
+        "Try three voices and keep the most natural one",
+        "Download the audio and place it on your video in CapCut"
+      ]
     }
   }
 };
