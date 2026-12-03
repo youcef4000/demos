@@ -1,23 +1,22 @@
 // Écritures par dossier, période et journal ; validation ; export Excel au modèle PC Compta (mémo 1, 01:05).
 import { h, brut, monter, icone, da, periodeFr, sur, toast, fenetre, telechargerFichier, vide, montantSaisie } from '../ui.js';
-import { choixDossier, blocEcriture, encadreHumain, JOURNAUX } from './commun.js';
+import { blocEcriture, encadreHumain, JOURNAUX } from './commun.js';
 import { lireMontant } from '../../noyau/format.js';
+import { compteValide, LONGUEUR_COMPTE } from '../../noyau/scf.js';
 
 export default async function (el, ctx) {
-  const { dossiers } = await ctx.c.appel('GET', `/dossiers?periode=${ctx.periode}`);
-  const dossierId = ctx.q.dossierId || dossiers.find((d) => d.ecritures.proposees)?.id || dossiers[0]?.id;
+  const dossierId = ctx.dossier;
   const journal = ctx.q.journal || '';
   const statut = ctx.q.statut || '';
   const q = new URLSearchParams({ dossierId, periode: ctx.periode, ...(journal ? { journal } : {}), ...(statut ? { statut } : {}) });
   const r = await ctx.c.appel('GET', `/ecritures?${q}`);
-  const dossier = dossiers.find((d) => d.id === dossierId);
+  const dossier = ctx.dossierActif;
   const proposees = r.ecritures.filter((e) => e.statut === 'proposee');
   const exportables = r.ecritures.filter((e) => e.statut !== 'proposee' && e.source !== 'reprise');
 
   monter(
     el,
     h`<div class="filtres">
-      ${choixDossier(dossiers, dossierId)}
       <div class="pastilles"><button class="pastille ${!statut ? 'actif' : ''}" data-statut="">Toutes</button><button class="pastille ${statut === 'proposee' ? 'actif' : ''}" data-statut="proposee">Proposées</button><button class="pastille ${statut === 'validee' ? 'actif' : ''}" data-statut="validee">Validées</button><button class="pastille ${statut === 'exportee' ? 'actif' : ''}" data-statut="exportee">Exportées</button></div>
     </div>
     <nav class="onglets" aria-label="Journaux"><button class="${!journal ? 'actif' : ''}" data-journal="">Tous les journaux</button>${Object.entries(JOURNAUX).map(([k, l]) => h`<button class="${journal === k ? 'actif' : ''}" data-journal="${k}">${k} · ${l.replace('Journal ', '').replace(/^de |^des /, '')}</button>`)}</nav>
@@ -48,8 +47,7 @@ export default async function (el, ctx) {
     </div>`,
   );
 
-  const naviguer = (ch) => ctx.aller(`ecritures?${new URLSearchParams({ dossierId, ...(journal ? { journal } : {}), ...(statut ? { statut } : {}), ...ch })}`);
-  sur(el, 'change', '[name=dossierId]', (e) => naviguer({ dossierId: e.target.value }));
+  const naviguer = (ch) => ctx.aller(`ecritures?${new URLSearchParams({ ...(journal ? { journal } : {}), ...(statut ? { statut } : {}), ...ch })}`);
   sur(el, 'click', '[data-journal]', (e, b) => naviguer({ journal: b.dataset.journal }));
   sur(el, 'click', '[data-statut]', (e, b) => naviguer({ statut: b.dataset.statut }));
   sur(el, 'click', '[data-valider]', async () => {
@@ -84,7 +82,16 @@ export default async function (el, ctx) {
     const ligneHtml = (l = {}) => h`<tr data-l><td><input class="saisie" name="compte" value="${l.compte || ''}" list="plan-e" style="width:90px"></td><td><input class="saisie" name="libelle" value="${l.libelle || ''}"></td><td><input class="saisie" name="debit" value="${l.debit ? montantSaisie(l.debit) : ''}" inputmode="decimal" style="width:120px"></td><td><input class="saisie" name="credit" value="${l.credit ? montantSaisie(l.credit) : ''}" inputmode="decimal" style="width:120px"></td></tr>`;
     const res = await fenetre({
       titre: `Corriger l'écriture ${ec.journal} ${ec.numeroPiece}`,
-      corps: h`<p class="petit muet">La somme des débits doit égaler celle des crédits.</p><div class="table-defile"><table class="lignes-fiche"><thead><tr><th>Compte</th><th>Libellé</th><th>Débit</th><th>Crédit</th></tr></thead><tbody id="lignes-e">${ec.lignes.map(ligneHtml)}${ligneHtml()}</tbody></table></div><datalist id="plan-e">${Object.entries(r.plan).map(([c, l]) => h`<option value="${c}">${l}</option>`)}</datalist>`,
+      verifier: (x, fen) => {
+        const ls = [...fen.querySelectorAll('[data-l]')].map((tr) => ({ compte: tr.querySelector('[name=compte]').value.trim(), debit: lireMontant(tr.querySelector('[name=debit]').value) || 0, credit: lireMontant(tr.querySelector('[name=credit]').value) || 0 })).filter((l) => l.compte || l.debit || l.credit);
+        const faux = ls.find((l) => !compteValide(l.compte));
+        if (faux) return `Compte « ${faux.compte || 'vide'} » : ${LONGUEUR_COMPTE} chiffres au moins (ex. 607000).`;
+        const d = ls.reduce((t, l) => t + l.debit, 0);
+        const c = ls.reduce((t, l) => t + l.credit, 0);
+        if (d !== c) return `Écriture déséquilibrée : débit ${montantSaisie(d)} DA, crédit ${montantSaisie(c)} DA. L'équilibre est obligatoire.`;
+        return null;
+      },
+      corps: h`<p class="petit muet">Comptes de ${LONGUEUR_COMPTE} chiffres au moins. La somme des débits doit égaler celle des crédits : l'enregistrement est refusé sinon.</p><div class="table-defile"><table class="lignes-fiche"><thead><tr><th>Compte</th><th>Libellé</th><th>Débit</th><th>Crédit</th></tr></thead><tbody id="lignes-e">${ec.lignes.map(ligneHtml)}${ligneHtml()}</tbody></table></div><datalist id="plan-e">${Object.entries(r.plan).map(([c, l]) => h`<option value="${c}">${l}</option>`)}</datalist>`,
       boutons: [{ libelle: 'Annuler', valeur: 'annuler' }, { libelle: 'Enregistrer', valeur: 'ok', classe: 'btn-primaire' }],
     });
     if (!res) return;

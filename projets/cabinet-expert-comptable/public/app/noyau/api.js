@@ -6,10 +6,13 @@
 //   - les agents IA ne font que PROPOSER (fiche lue, compte proposé) ;
 //   - les workflows ne font que PRÉPARER (relances en brouillon, G50 calculée) ;
 //   - envoyer, valider une écriture, valider une G50, publier un résultat : réservé à un membre du cabinet.
-import { periodeFr, da, nouvelId, decalerPeriode, lireMontant } from './format.js';
-import { SCHEMAS_DEFAUT, PLAN_COMPTES, JOURNAUX } from './scf.js';
-import { controler, bloquante, normaliserFiche, TYPES_PIECE } from './pieces.js';
-import { genererEcritures, historiqueImputations, imputerLigne, equilibre } from './ecritures.js';
+import { periodeFr, da, dateFr, dateHeureFr, nouvelId, decalerPeriode, lireMontant, lireDate } from './format.js';
+import { SCHEMAS_DEFAUT, PLAN_COMPTES, JOURNAUX, CATEGORIES, DEDUCTIBILITE_DEFAUT, IMMOBILISATION_DEFAUT, LIBELLES_DEFAUT, compteValide, comptesDuSchema, schemasDuDossier, LONGUEUR_COMPTE } from './scf.js';
+import { controler, bloquante, normaliserFiche, appliquerCategorie, deductibiliteTVA, TYPES_PIECE } from './pieces.js';
+import { facturesOuvertes, rapprocher, ecritureBancaire, controleSoldes, REGLES_BANQUE_DEFAUT } from './banque.js';
+import { equilibreGeneral, grandLivre, balanceGenerale, auxiliaire, balanceAgee } from './etats.js';
+import { classeur } from './xlsx.js';
+import { genererEcritures, historiqueImputations, imputerLigne, equilibre, libelleOperation } from './ecritures.js';
 import { calculerG50 } from './g50.js';
 import { resultatPeriode, resultatsExercice } from './resultat.js';
 import { ECHEANCIER_DEFAUT, echeancesDuMois } from './echeancier.js';
@@ -38,6 +41,11 @@ export const PARAMETRES = {
   export: { titre: "Format d'export PC Compta", defaut: EXPORT_DEFAUT },
   agents: { titre: 'Agents IA', defaut: { lecteur_pieces: { actif: true, seuilConfiance: 0.8 }, imputation_scf: { actif: true } } },
   relances: { titre: 'Relances automatiques', defaut: { jours: [5, 12], modeleParDefaut: 'relance_1', modeleRappel: 'relance_2' } },
+  deductibilite: { titre: 'TVA récupérable', defaut: DEDUCTIBILITE_DEFAUT },
+  immobilisation: { titre: "Seuil d'investissement", defaut: IMMOBILISATION_DEFAUT },
+  libelles: { titre: 'Libellés des écritures', defaut: LIBELLES_DEFAUT },
+  banque: { titre: 'Règles du relevé bancaire', defaut: REGLES_BANQUE_DEFAUT },
+  verrou: { titre: 'Verrou des dossiers', defaut: { minutes: 30 } },
 };
 
 const ROLES = { associe: 'Associé', collaborateur: 'Collaborateur', client: 'Client' };
@@ -72,10 +80,19 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
     if (u.role === 'collaborateur') return tous.filter((d) => d.collaborateurId === u.id);
     return tous.filter((d) => d.id === u.dossierId);
   }
-  function dossier(u, id) {
+  // Verrou : un seul membre du cabinet à la fois dans un dossier (retour du client du 01/12/2026)
+  function verrouDe(dossierId) {
+    const v = base.lire('verrous', dossierId);
+    return v && v.expire > maintenant() ? v : null;
+  }
+  function dossier(u, id, { ignorerVerrou = false } = {}) {
     const d = base.lire('dossiers', id);
     if (!d) throw introuvable('Dossier introuvable.');
     if (!dossiersVisibles(u).some((x) => x.id === id)) throw refus('Ce dossier ne fait pas partie de votre portefeuille.');
+    if (!ignorerVerrou && PERSONNEL.includes(u.role)) {
+      const v = verrouDe(id);
+      if (v && v.utilisateurId !== u.id) throw new ErreurApi(423, `Dossier ouvert par ${v.nom} depuis ${dateHeureFr(v.depuis).split(' à ')[1] || dateHeureFr(v.depuis)} : un seul utilisateur à la fois.`);
+    }
     return d;
   }
   function piece(u, id) {
@@ -123,31 +140,53 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
       manquantes: att.filter((a) => a.manquante).map((a) => a.libelle),
       ecritures: { proposees: ecr.filter((e) => e.statut === 'proposee').length, validees: ecr.filter((e) => e.statut === 'validee' || e.statut === 'exportee').length },
       g50: dec ? { id: dec.id, statut: dec.statut, total: dec.calcul.total, dateLimite: dec.calcul.dateLimite } : null,
+      verrou: (() => {
+        const v = verrouDe(d.id);
+        return v ? { utilisateurId: v.utilisateurId, nom: v.nom, depuis: v.depuis } : null;
+      })(),
+      equilibre: equilibreGeneral(ecrituresDossier(d.id)).ok,
     };
   }
 
+  const optionsFiche = () => ({ schemas: param('schemas'), immobilisation: param('immobilisation') });
+  const optionsControle = (d, periode) => ({ dossier: d, periode, autresPieces: piecesDossier(d.id), aujourdhui: aujourdhui(), regles: param('deductibilite') });
+
   // ——— Agents (propositions seulement) ———
+  const estTableur = (f) => /\.(xlsx|csv)$/i.test(f?.nom || '') || /spreadsheetml|text\/csv|ms-excel/.test(f?.mime || '');
   async function lancerLecture(p, u) {
     const reglages = param('agents').lecteur_pieces || {};
     const d = base.lire('dossiers', p.dossierId);
+    // Relevé déposé en Excel ou CSV : rien à lire par l'IA (0 jeton), il s'importe dans Banque
+    if (estTableur(p.fichier)) {
+      p.type = 'releve_bancaire';
+      p.statut = 'a_valider';
+      p.fiche = { typeDoc: 'releve_bancaire', tableur: true, lignes: [] };
+      p.lecture = { agent: null, le: maintenant(), confiance: null, remarques: ['Relevé en Excel ou CSV : à importer dans Banque, sans agent IA.'] };
+      p.controles = [];
+      return base.ecrire('pieces', p);
+    }
     p.statut = 'en_lecture';
     base.ecrire('pieces', p);
     if (reglages.actif === false || !moteurs?.lirePiece) {
       p.statut = 'a_valider';
       p.fiche = p.fiche || { typeDoc: p.type, lignes: [] };
       p.lecture = { agent: null, le: maintenant(), confiance: 0, remarques: ['Agent de lecture désactivé : fiche à remplir à la main.'] };
-      p.controles = controler(p.fiche, { dossier: d, periode: p.periode });
+      p.controles = controler(p.fiche, optionsControle(d, p.periode));
       return base.ecrire('pieces', p);
     }
     try {
       const r = await moteurs.lirePiece({ piece: p, dossier: d });
-      const fiche = normaliserFiche({ ...r.fiche, typeDoc: r.fiche?.typeDoc || p.type }, d);
+      const fiche = normaliserFiche({ ...r.fiche, typeDoc: r.fiche?.typeDoc || p.type }, d, optionsFiche());
+      if (r.fiche?.categorie && fiche.sens === 'achat') {
+        fiche.categorieProposee = r.fiche.categorie;
+        fiche.raisonCategorie = r.fiche.raisonCategorie || fiche.raisonCategorie;
+      }
       fiche.pieceId = p.id;
       const courant = base.lire('pieces', p.id) || p;
       courant.fiche = fiche;
       if (['facture_achat', 'facture_vente', 'avoir', 'etat_paie', 'releve_bancaire', 'piece_caisse'].includes(fiche.typeDoc)) courant.type = fiche.typeDoc;
       courant.lecture = { agent: 'lecteur_pieces', le: maintenant(), confiance: r.confiance ?? null, remarques: r.remarques || [], incertains: r.incertains || [], modele: r.modele || null };
-      courant.controles = controler(fiche, { dossier: d, periode: courant.periode, autresPieces: piecesDossier(d.id) });
+      courant.controles = controler(fiche, optionsControle(d, courant.periode));
       const seuil = Number(reglages.seuilConfiance ?? 0.8);
       if ((r.confiance ?? 1) < seuil) courant.controles.push({ niveau: 'alerte', code: 'confiance', message: `Lecture peu sûre (${Math.round((r.confiance || 0) * 100)} %) : relire chaque champ.` });
       courant.statut = 'a_valider';
@@ -159,7 +198,7 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
       courant.statut = 'a_valider';
       courant.fiche = courant.fiche || { typeDoc: courant.type, lignes: [] };
       courant.lecture = { agent: 'lecteur_pieces', le: maintenant(), confiance: 0, remarques: [`Lecture impossible : ${e.message}. Fiche à remplir à la main.`] };
-      courant.controles = controler(courant.fiche, { dossier: d, periode: courant.periode });
+      courant.controles = controler(courant.fiche, optionsControle(d, courant.periode));
       base.ecrire('pieces', courant);
       return courant;
     }
@@ -168,25 +207,26 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
   async function proposerEcritures(p, u) {
     const d = base.lire('dossiers', p.dossierId);
     const schemas = param('schemas');
+    const schemasD = schemasDuDossier(schemas, d);
     const historique = historiqueImputations(piecesDossier(d.id), ecrituresDossier(d.id));
     const imputations = {};
     const lignes = p.fiche.lignes || [];
     for (let i = 0; i < lignes.length; i++) {
-      const imp = imputerLigne(lignes[i], p.fiche, { schemas, historique });
+      const imp = imputerLigne(lignes[i], p.fiche, { schemas: schemasD, historique });
       if (imp.compte) {
         imputations[i] = imp;
         continue;
       }
       if (param('agents').imputation_scf?.actif === false || !moteurs?.imputer) continue;
       const r = await moteurs.imputer({ ligne: lignes[i], fiche: p.fiche, dossier: d, plan: PLAN_COMPTES, schemas });
-      if (r?.compte) {
+      if (r?.compte && compteValide(r.compte)) {
         imputations[i] = { compte: String(r.compte), source: 'agent', justification: r.justification || '', confiance: r.confiance ?? null };
         lignes[i].compte = String(r.compte);
         lignes[i].sourceCompte = 'agent';
         lignes[i].justification = r.justification || '';
       }
     }
-    const { ecritures, manquantes } = genererEcritures(p, d, { schemas, historique, imputations });
+    const { ecritures, manquantes } = genererEcritures(p, d, { schemas, historique, imputations, libelles: param('libelles'), deductibilite: param('deductibilite') });
     if (manquantes.length) throw invalide(`Compte à choisir pour la ligne ${manquantes.map((i) => i + 1).join(', ')} (aucune règle, agent indisponible).`);
     // Remplace les écritures encore proposées de cette pièce
     for (const e of base.liste('ecritures', { dossierId: d.id })) if (e.pieceId === p.id && e.statut === 'proposee') base.supprimer('ecritures', e.id);
@@ -273,9 +313,16 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
     const visible = dec && (u.role !== 'client' || ['validee', 'deposee'].includes(dec.statut));
     return { dossier: r, attendues: attendues(d, periode), declaration: visible ? { ...dec, preparePar: nomUtilisateur(dec.preparePar), validePar: nomUtilisateur(dec.validePar) } : null, resultat: u.role === 'client' && !base.lire('publications', `${d.id}|${periode}`) ? null : resultatPeriode(ecrituresDossier(d.id), periode) };
   });
-  const CHAMPS_DOSSIER = ['raisonSociale', 'forme', 'activite', 'nature', 'wilaya', 'adresse', 'nif', 'nis', 'rc', 'ai', 'regime', 'impot', 'centreImpots', 'salaries', 'caisse', 'banque', 'casnos', 'tvaSurEncaissements', 'creditTvaInitial', 'collaborateurId', 'contact', 'debutExercice', 'archive'];
+  const CHAMPS_DOSSIER = ['raisonSociale', 'forme', 'activite', 'nature', 'wilaya', 'adresse', 'nif', 'nis', 'rc', 'ai', 'regime', 'impot', 'centreImpots', 'salaries', 'caisse', 'banque', 'casnos', 'tvaSurEncaissements', 'creditTvaInitial', 'collaborateurId', 'contact', 'debutExercice', 'archive', 'comptes', 'rapprochementBancaire'];
+  function verifierComptesDossier(c) {
+    if (!c) return;
+    const liste = [c.client, c.fournisseur, c.tvaCollectee, c.tvaDeductible, c.banque, c.caisse, ...Object.values(c.ventes || {}), ...Object.values(c.achats || {})].filter(Boolean);
+    const faux = liste.find((x) => !compteValide(x));
+    if (faux) throw invalide(`Compte « ${faux} » : ${LONGUEUR_COMPTE} chiffres au moins.`);
+  }
   route('POST', '/dossiers', ['associe'], ({ u, corps }) => {
     if (!corps?.raisonSociale) throw invalide('Raison sociale obligatoire.');
+    verifierComptesDossier(corps.comptes);
     const d = { id: nouvelId('d'), creeLe: maintenant() };
     for (const k of CHAMPS_DOSSIER) if (corps[k] !== undefined) d[k] = corps[k];
     base.ecrire('dossiers', d);
@@ -284,6 +331,7 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
   });
   route('PUT', '/dossiers/:id', ['associe'], ({ u, p, corps }) => {
     const d = dossier(u, p.id);
+    verifierComptesDossier(corps.comptes);
     for (const k of CHAMPS_DOSSIER) if (corps[k] !== undefined) d[k] = corps[k];
     base.ecrire('dossiers', d);
     journaliser(u, 'Dossier modifié', d.raisonSociale);
@@ -314,8 +362,19 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
     const ecr = u.role === 'client' ? [] : ecrituresDossier(pc.dossierId).filter((e) => e.pieceId === pc.id);
     const schemas = param('schemas');
     const historique = historiqueImputations(piecesDossier(d.id), ecrituresDossier(d.id));
-    const imputations = pc.fiche?.lignes?.map((l) => imputerLigne(l, pc.fiche, { schemas, historique })) || [];
-    return { piece: pc, dossier: d, ecritures: ecr, imputations, plan: PLAN_COMPTES };
+    const imputations = pc.fiche?.lignes?.map((l) => imputerLigne(l, pc.fiche, { schemas: schemasDuDossier(schemas, d), historique })) || [];
+    const facture = ['facture_achat', 'facture_vente', 'avoir'].includes(pc.fiche?.typeDoc);
+    return {
+      piece: pc,
+      dossier: d,
+      ecritures: ecr,
+      imputations,
+      plan: PLAN_COMPTES,
+      categories: CATEGORIES,
+      // TVA récupérable (règles du cabinet) et libellé des écritures, pour la fiche
+      tva: facture && u.role !== 'client' ? deductibiliteTVA(pc.fiche, { dossier: d, regles: param('deductibilite') }) : null,
+      libelle: facture && u.role !== 'client' ? libelleOperation(pc.fiche, param('libelles')) : '',
+    };
   });
   route('POST', '/pieces', [], async ({ u, corps }) => {
     const d = dossier(u, corps.dossierId || u.dossierId);
@@ -341,13 +400,14 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
     if (corps.periode) pc.periode = periodeOuDefaut(corps.periode);
     if (corps.type && TYPES_PIECE[corps.type]) pc.type = corps.type;
     if (corps.fiche) {
-      const f = normaliserFiche({ ...corps.fiche, typeDoc: corps.fiche.typeDoc || pc.type }, d);
+      let f = normaliserFiche({ ...corps.fiche, typeDoc: corps.fiche.typeDoc || pc.type }, d, optionsFiche());
+      if (f.sens === 'achat' && corps.fiche.categorie && CATEGORIES[corps.fiche.categorie]) f = appliquerCategorie(f, corps.fiche.categorie, d);
       f.pieceId = pc.id;
       pc.fiche = f;
       pc.corrigeePar = u.id;
       pc.corrigeeLe = maintenant();
     }
-    pc.controles = controler(pc.fiche || { typeDoc: pc.type }, { dossier: d, periode: pc.periode, autresPieces: piecesDossier(d.id) });
+    pc.controles = controler(pc.fiche || { typeDoc: pc.type }, optionsControle(d, pc.periode));
     base.ecrire('pieces', pc);
     return pc;
   });
@@ -355,9 +415,19 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
     const pc = piece(u, p.id);
     if (pc.statut !== 'a_valider') throw invalide('Seule une pièce « à valider » peut être validée.');
     const d = base.lire('dossiers', pc.dossierId);
-    pc.controles = controler(pc.fiche, { dossier: d, periode: pc.periode, autresPieces: piecesDossier(d.id) });
+    pc.controles = controler(pc.fiche, optionsControle(d, pc.periode));
     if (bloquante(pc.controles)) throw invalide(`Corriger d'abord : ${pc.controles.filter((c) => c.niveau === 'erreur').map((c) => c.message).join(' ')}`);
-    const ecritures = ['releve_bancaire', 'autre'].includes(pc.fiche.typeDoc) ? [] : await proposerEcritures(pc, u);
+    if (pc.fiche.typeDoc === 'releve_bancaire' && pc.fiche.tableur) throw invalide('Relevé en Excel ou CSV : l’importer depuis Banque.');
+    if (pc.fiche.typeDoc === 'releve_bancaire') {
+      const rel = creerReleve(u, d, { periode: pc.periode, mouvements: pc.fiche.mouvements || [], soldeInitial: pc.fiche.soldeInitial ?? null, soldeFinal: pc.fiche.soldeFinal ?? null, source: 'scan', pieceId: pc.id, nom: pc.fichier?.nom });
+      pc.statut = 'validee';
+      pc.releveId = rel.id;
+      pc.valideePar = u.id;
+      pc.valideeLe = maintenant();
+      base.ecrire('pieces', pc);
+      return { piece: pc, ecritures: [], releve: rel };
+    }
+    const ecritures = ['autre'].includes(pc.fiche.typeDoc) ? [] : await proposerEcritures(pc, u);
     pc.statut = ecritures.length ? 'validee' : 'comptabilisee';
     pc.valideePar = u.id;
     pc.valideeLe = maintenant();
@@ -401,7 +471,10 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
     if (!e) throw introuvable();
     dossier(u, e.dossierId);
     if (e.statut !== 'proposee') throw invalide('Seule une écriture proposée se modifie ici.');
-    const lignes = (corps.lignes || []).map((l) => ({ compte: String(l.compte || '').trim(), libelle: String(l.libelle || '').slice(0, 120), debit: Math.max(0, Math.round(Number(l.debit) || 0)), credit: Math.max(0, Math.round(Number(l.credit) || 0)) })).filter((l) => l.compte && (l.debit || l.credit));
+    const anciennes = e.lignes || [];
+    const lignes = (corps.lignes || []).map((l, i) => ({ ...(anciennes[i]?.tiers && String(anciennes[i].compte) === String(l.compte).trim() ? { tiers: anciennes[i].tiers } : {}), compte: String(l.compte || '').trim(), libelle: String(l.libelle || '').slice(0, 120), debit: Math.max(0, Math.round(Number(l.debit) || 0)), credit: Math.max(0, Math.round(Number(l.credit) || 0)) })).filter((l) => l.compte && (l.debit || l.credit));
+    const faux = lignes.find((l) => !compteValide(l.compte));
+    if (faux) throw invalide(`Compte « ${faux.compte} » : ${LONGUEUR_COMPTE} chiffres au moins.`);
     const eq = equilibre(lignes);
     if (!eq.ok) throw invalide(`Écriture déséquilibrée : débit ${da(eq.debit)}, crédit ${da(eq.credit)}.`);
     e.lignes = lignes;
@@ -454,7 +527,7 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
   route('GET', '/export/etat-achats', PERSONNEL, ({ u, q }) => {
     const d = dossier(u, q.dossierId);
     const periode = periodeOuDefaut(q.periode);
-    const c = calculerG50({ dossier: d, periode, pieces: piecesDossier(d.id) });
+    const c = calculerG50({ dossier: d, periode, pieces: piecesDossier(d.id), deductibilite: param('deductibilite') });
     const f = exportEtatAchats(c, d, periode);
     return { telechargement: { nom: f.nom, type: TYPE_XLSX, octets: f.octets } };
   });
@@ -477,7 +550,7 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
     return { declarations: l.sort((a, b) => b.periode.localeCompare(a.periode) || noms[a.dossierId].localeCompare(noms[b.dossierId])).map((x) => ({ ...x, dossier: noms[x.dossierId], preparePar: nomUtilisateur(x.preparePar), validePar: nomUtilisateur(x.validePar) })) };
   });
   function calculer(d, periode, saisies) {
-    return calculerG50({ dossier: d, periode, pieces: piecesDossier(d.id), precedente: declarationDe(d.id, decalerPeriode(periode, -1)), saisies });
+    return calculerG50({ dossier: d, periode, pieces: piecesDossier(d.id), precedente: declarationDe(d.id, decalerPeriode(periode, -1)), saisies, deductibilite: param('deductibilite') });
   }
   route('POST', '/declarations/g50', PERSONNEL, ({ u, corps }) => {
     const d = dossier(u, corps.dossierId);
@@ -739,6 +812,213 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
     };
   });
 
+  // ——— Verrou des dossiers : un seul membre du cabinet à la fois (01/12/2026) ———
+  const dureeVerrou = () => Math.max(5, Number(param('verrou').minutes) || 30) * 60_000;
+  const expireDans = () => new Date(Date.parse(maintenant()) + dureeVerrou()).toISOString();
+  route('POST', '/dossiers/:id/ouvrir', PERSONNEL, ({ u, p }) => {
+    const d = dossier(u, p.id);
+    const v = verrouDe(d.id);
+    const nv = { id: d.id, dossierId: d.id, utilisateurId: u.id, nom: u.nom, depuis: v?.utilisateurId === u.id ? v.depuis : maintenant(), expire: expireDans() };
+    base.ecrire('verrous', nv);
+    if (!v) journaliser(u, 'Dossier ouvert', d.raisonSociale);
+    return { dossier: { id: d.id, raisonSociale: d.raisonSociale }, verrou: nv };
+  });
+  route('POST', '/dossiers/:id/garder', PERSONNEL, ({ u, p }) => {
+    const v = verrouDe(p.id);
+    if (!v || v.utilisateurId !== u.id) throw new ErreurApi(423, v ? `Dossier ouvert par ${v.nom}.` : 'Dossier fermé : le rouvrir.');
+    v.expire = expireDans();
+    base.ecrire('verrous', v);
+    return { verrou: v };
+  });
+  route('POST', '/dossiers/:id/fermer', PERSONNEL, ({ u, p }) => {
+    const v = base.lire('verrous', p.id);
+    if (v && v.utilisateurId === u.id) {
+      base.supprimer('verrous', p.id);
+      journaliser(u, 'Dossier fermé', base.lire('dossiers', p.id)?.raisonSociale || p.id);
+    }
+    return { ok: true };
+  });
+  route('POST', '/dossiers/:id/liberer', ['associe'], ({ u, p }) => {
+    const d = dossier(u, p.id, { ignorerVerrou: true });
+    const v = verrouDe(d.id);
+    if (v) {
+      base.supprimer('verrous', d.id);
+      journaliser(u, 'Verrou levé par l’associé', d.raisonSociale, `était ouvert par ${v.nom}`);
+    }
+    return { ok: true };
+  });
+
+  // ——— Banque : relevés (Excel, CSV ou scan) et rapprochement avec les factures (01/12/2026) ———
+  function creerReleve(u, d, { periode, mouvements, soldeInitial = null, soldeFinal = null, source, pieceId = null, nom = '' }) {
+    const propres = (mouvements || [])
+      .map((m) => ({ date: lireDate(m.date) || m.date, libelle: String(m.libelle || '').slice(0, 160), debit: Math.max(0, Math.round(Number(m.debit) || 0)), credit: Math.max(0, Math.round(Number(m.credit) || 0)), reference: String(m.reference || '').slice(0, 40) }))
+      .filter((m) => /^\d{4}-\d{2}-\d{2}$/.test(m.date) && (m.debit || m.credit));
+    if (!propres.length) throw invalide('Aucun mouvement dans le relevé.');
+    const rel = base.ecrire('releves', { id: nouvelId('r'), dossierId: d.id, periode, source, pieceId, nom: String(nom || '').slice(0, 120), mouvements: propres, soldeInitial: soldeInitial == null ? null : Math.round(soldeInitial), soldeFinal: soldeFinal == null ? null : Math.round(soldeFinal), creeLe: maintenant(), creePar: u.id });
+    journaliser(u, 'Relevé bancaire saisi', `${d.raisonSociale} — ${periodeFr(periode)}`, `${propres.length} mouvement(s), ${source}`);
+    return rel;
+  }
+  const soldeCompte = (dossierId, prefixe, au = null) => {
+    let s = 0;
+    for (const e of ecrituresDossier(dossierId)) if ((e.statut === 'validee' || e.statut === 'exportee') && (!au || e.date <= au)) for (const l of e.lignes) if (String(l.compte).startsWith(prefixe)) s += (l.debit || 0) - (l.credit || 0);
+    return s;
+  };
+  function etatReleve(rel) {
+    const d = base.lire('dossiers', rel.dossierId);
+    const ecr = ecrituresDossier(rel.dossierId);
+    const faites = new Map(ecr.filter((e) => e.releveId === rel.id).map((e) => [e.ligneReleve, e]));
+    const restants = rel.mouvements.map((m, index) => ({ ...m, index })).filter((m) => !faites.has(m.index));
+    const ouvertes = facturesOuvertes(piecesDossier(rel.dossierId), ecr);
+    const propositions = rapprocher({ mouvements: restants, ouvertes, regles: param('banque'), schemas: param('schemas'), dossier: d }).map((x) => ({ ...x, index: restants[x.index].index }));
+    const s = schemasDuDossier(param('schemas'), d);
+    // Comparaison avec la comptabilité à la date de la dernière opération du relevé (les relevés suivants n'y entrent pas)
+    const dateSolde = rel.mouvements.reduce((m, x) => (x.date > m ? x.date : m), '');
+    return {
+      ouvertes,
+      dateSolde,
+      comptes: { client: s.tiers.client, fournisseur: s.tiers.fournisseur, fournisseurImmo: s.tiers.fournisseurImmo, attente: s.tresorerie.attente, banque: s.tresorerie.banque },
+      plan: PLAN_COMPTES,
+      releve: rel,
+      lignes: rel.mouvements.map((m, index) => ({ ...m, index, ecriture: faites.get(index) || null, proposition: propositions.find((x) => x.index === index) || null })),
+      soldes: controleSoldes(rel),
+      soldeBanqueCompta: soldeCompte(rel.dossierId, s.tresorerie.banque, dateSolde),
+      termine: restants.length === 0,
+    };
+  }
+  route('GET', '/banque', PERSONNEL, ({ u, q }) => {
+    const d = dossier(u, q.dossierId);
+    const releves = base.liste('releves', { dossierId: d.id }).sort((a, b) => b.periode.localeCompare(a.periode) || b.creeLe.localeCompare(a.creeLe));
+    return {
+      dossier: { id: d.id, raisonSociale: d.raisonSociale },
+      releves: releves.map((r) => {
+        const faites = ecrituresDossier(d.id).filter((e) => e.releveId === r.id).length;
+        return { ...r, mouvements: undefined, nb: r.mouvements.length, rapproches: faites, soldes: controleSoldes(r) };
+      }),
+      ouvertes: facturesOuvertes(piecesDossier(d.id), ecrituresDossier(d.id)),
+      soldeBanque: soldeCompte(d.id, schemasDuDossier(param('schemas'), d).tresorerie.banque),
+      relevesScannesAValider: piecesDossier(d.id).filter((x) => (x.fiche?.typeDoc || x.type) === 'releve_bancaire' && x.statut === 'a_valider' && !x.fiche?.tableur).map((x) => ({ id: x.id, periode: x.periode, nom: x.fichier?.nom })),
+      relevesTableurAImporter: piecesDossier(d.id).filter((x) => x.fiche?.tableur && x.statut === 'a_valider').map((x) => ({ id: x.id, periode: x.periode, nom: x.fichier?.nom, fichier: x.fichier, source: x.source, recueLe: x.recueLe })),
+    };
+  });
+  route('POST', '/banque/releves', PERSONNEL, ({ u, corps }) => {
+    const d = dossier(u, corps.dossierId);
+    // Fichier Excel ou CSV déposé comme pièce (par le client ou le cabinet) : la pièce suit le relevé
+    const pc = corps.pieceId ? base.lire('pieces', corps.pieceId) : null;
+    if (corps.pieceId && (!pc || pc.dossierId !== d.id || !pc.fiche?.tableur || pc.statut !== 'a_valider')) throw invalide('Pièce de relevé introuvable ou déjà importée.');
+    const rel = creerReleve(u, d, { periode: periodeOuDefaut(corps.periode || pc?.periode), mouvements: corps.mouvements, soldeInitial: corps.soldeInitial, soldeFinal: corps.soldeFinal, source: corps.source === 'csv' ? 'csv' : 'excel', nom: corps.nom || pc?.fichier?.nom, pieceId: pc?.id || null });
+    if (pc) {
+      pc.statut = 'validee';
+      pc.releveId = rel.id;
+      pc.valideePar = u.id;
+      pc.valideeLe = maintenant();
+      base.ecrire('pieces', pc);
+    }
+    return rel;
+  });
+  route('GET', '/banque/releves/:id', PERSONNEL, ({ u, p }) => {
+    const rel = base.lire('releves', p.id);
+    if (!rel) throw introuvable('Relevé introuvable.');
+    dossier(u, rel.dossierId);
+    return etatReleve(rel);
+  });
+  route('POST', '/banque/releves/:id/valider', PERSONNEL, ({ u, p, corps }) => {
+    const rel = base.lire('releves', p.id);
+    if (!rel) throw introuvable('Relevé introuvable.');
+    const d = dossier(u, rel.dossierId);
+    const etat = etatReleve(rel);
+    const ouvertes = facturesOuvertes(piecesDossier(d.id), ecrituresDossier(d.id));
+    let n = 0;
+    for (const choix of corps.lignes || []) {
+      const ligne = etat.lignes.find((l) => l.index === Number(choix.index));
+      if (!ligne || ligne.ecriture) continue;
+      const compte = String(choix.compte || '').trim();
+      if (!compteValide(compte)) throw invalide(`Ligne du ${dateFr(ligne.date)} : compte « ${compte} » de ${LONGUEUR_COMPTE} chiffres au moins.`);
+      const facture = choix.pieceId ? ouvertes.find((f) => f.pieceId === choix.pieceId) : null;
+      if (choix.pieceId && !facture) throw invalide(`Ligne du ${dateFr(ligne.date)} : facture déjà réglée ou introuvable.`);
+      const prop = { index: ligne.index, mouvement: ligne, type: facture ? 'facture' : 'regle', facture, compte, libelle: String(choix.libelle || ligne.proposition?.libelle || ligne.libelle).slice(0, 120) };
+      const e = ecritureBancaire(prop, { dossier: d, schemas: param('schemas'), releveId: rel.id, periode: rel.periode });
+      base.ecrire('ecritures', { id: nouvelId('e'), ...e, statut: 'validee', creeLe: maintenant(), creePar: u.id, valideePar: u.id, valideeLe: maintenant() });
+      n++;
+      // Encaissement d'une vente : date de paiement réelle (TVA des prestations exigible à l'encaissement)
+      if (facture) {
+        const pc = base.lire('pieces', facture.pieceId);
+        if (pc?.fiche) {
+          pc.fiche.datePaiement = ligne.date;
+          if (!pc.fiche.modePaiement || pc.fiche.modePaiement === 'a_terme') pc.fiche.modePaiement = 'virement';
+          base.ecrire('pieces', pc);
+        }
+      }
+    }
+    if (n) journaliser(u, 'Rapprochement bancaire validé', `${d.raisonSociale} — ${periodeFr(rel.periode)}`, `${n} écriture(s) de banque`);
+    const apres = etatReleve(rel);
+    if (apres.termine && rel.pieceId) {
+      const pc = base.lire('pieces', rel.pieceId);
+      if (pc) {
+        pc.statut = 'comptabilisee';
+        base.ecrire('pieces', pc);
+      }
+    }
+    return { validees: n, ...apres };
+  });
+  route('POST', '/banque/releves/:id/soldes', PERSONNEL, ({ u, p, corps }) => {
+    const rel = base.lire('releves', p.id);
+    if (!rel) throw introuvable('Relevé introuvable.');
+    dossier(u, rel.dossierId);
+    for (const k of ['soldeInitial', 'soldeFinal']) if (corps[k] !== undefined) rel[k] = corps[k] === '' || corps[k] === null ? null : lireMontant(corps[k]);
+    base.ecrire('releves', rel);
+    return etatReleve(rel);
+  });
+
+  // ——— États comptables : grand livre, auxiliaire, balances, balance âgée, équilibre (01/12/2026) ———
+  const borne = (x) => (x && /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : undefined);
+  route('GET', '/etats/equilibre', PERSONNEL, ({ u, q }) => {
+    const d = dossier(u, q.dossierId);
+    return equilibreGeneral(ecrituresDossier(d.id));
+  });
+  route('GET', '/etats/grand-livre', PERSONNEL, ({ u, q }) => {
+    const d = dossier(u, q.dossierId);
+    return { comptes: grandLivre(ecrituresDossier(d.id), { compte: String(q.compte || '').replace(/\D/g, ''), du: borne(q.du), au: borne(q.au) }), equilibre: equilibreGeneral(ecrituresDossier(d.id)) };
+  });
+  route('GET', '/etats/balance', PERSONNEL, ({ u, q }) => {
+    const d = dossier(u, q.dossierId);
+    return balanceGenerale(ecrituresDossier(d.id), { du: borne(q.du), au: borne(q.au) });
+  });
+  route('GET', '/etats/auxiliaire', PERSONNEL, ({ u, q }) => {
+    const d = dossier(u, q.dossierId);
+    return { tiers: auxiliaire(ecrituresDossier(d.id), { type: q.type === 'clients' ? 'clients' : 'fournisseurs', du: borne(q.du), au: borne(q.au) }) };
+  });
+  route('GET', '/etats/balance-agee', PERSONNEL, ({ u, q }) => {
+    const d = dossier(u, q.dossierId);
+    return balanceAgee(ecrituresDossier(d.id), { type: q.type === 'fournisseurs' ? 'fournisseurs' : 'clients', date: borne(q.date) || aujourdhui(), delai: Number(q.delai) || 0 });
+  });
+  route('GET', '/export/etat', PERSONNEL, ({ u, q }) => {
+    const d = dossier(u, q.dossierId);
+    const ecr = ecrituresDossier(d.id);
+    const opts = { du: borne(q.du), au: borne(q.au) };
+    const M = (titre, largeur = 16) => ({ titre, type: 'montant', largeur });
+    let feuilles;
+    let nom;
+    if (q.etat === 'balance') {
+      const b = balanceGenerale(ecr, opts);
+      nom = 'BALANCE';
+      feuilles = [{ nom: 'Balance', colonnes: [{ titre: 'Compte', largeur: 10 }, { titre: 'Libellé', largeur: 42 }, M('Débit'), M('Crédit'), M('Solde débiteur'), M('Solde créditeur')], lignes: [...b.lignes.map((l) => [l.compte, l.libelle, l.debit, l.credit, l.soldeDebiteur, l.soldeCrediteur]), { valeurs: ['', 'TOTAL', b.total.debit, b.total.credit, b.total.soldeDebiteur, b.total.soldeCrediteur], gras: true }] }];
+    } else if (q.etat === 'grand-livre') {
+      const gl = grandLivre(ecr, { ...opts, compte: String(q.compte || '').replace(/\D/g, '') });
+      nom = 'GRAND_LIVRE';
+      feuilles = [{ nom: 'Grand livre', colonnes: [{ titre: 'Compte', largeur: 10 }, { titre: 'Date', type: 'date', largeur: 12 }, { titre: 'Journal', largeur: 8 }, { titre: 'Pièce', largeur: 14 }, { titre: 'Libellé', largeur: 44 }, M('Débit'), M('Crédit'), M('Solde')], lignes: gl.flatMap((c) => [{ valeurs: [c.compte, '', '', '', c.libelle, null, null, null], gras: true }, ...c.lignes.map((l) => [c.compte, l.date, l.journal, l.numeroPiece, l.libelle, l.debit, l.credit, l.solde]), { valeurs: [c.compte, '', '', '', `Total ${c.compte}`, c.debit, c.credit, c.solde], gras: true }]) }];
+    } else if (q.etat === 'auxiliaire') {
+      const t = auxiliaire(ecr, { ...opts, type: q.type === 'clients' ? 'clients' : 'fournisseurs' });
+      nom = `AUXILIAIRE_${q.type === 'clients' ? 'CLIENTS' : 'FOURNISSEURS'}`;
+      feuilles = [{ nom: 'Auxiliaire', colonnes: [{ titre: 'Tiers', largeur: 34 }, { titre: 'NIF', largeur: 18 }, { titre: 'Date', type: 'date', largeur: 12 }, { titre: 'Journal', largeur: 8 }, { titre: 'Pièce', largeur: 14 }, { titre: 'Libellé', largeur: 40 }, M('Débit'), M('Crédit'), { titre: 'Lettré', largeur: 8 }], lignes: t.flatMap((x) => [...x.lignes.map((l) => [x.nom, x.nif, l.date, l.journal, l.numeroPiece, l.libelle, l.debit, l.credit, l.lettre ? 'oui' : '']), { valeurs: [x.nom, x.nif, '', '', '', 'Solde', x.debit, x.credit, ''], gras: true }]) }];
+    } else if (q.etat === 'balance-agee') {
+      const b = balanceAgee(ecr, { type: q.type === 'fournisseurs' ? 'fournisseurs' : 'clients', date: borne(q.date) || aujourdhui() });
+      nom = `BALANCE_AGEE_${q.type === 'fournisseurs' ? 'FOURNISSEURS' : 'CLIENTS'}`;
+      feuilles = [{ nom: 'Balance âgée', colonnes: [{ titre: 'Tiers', largeur: 34 }, { titre: 'NIF', largeur: 18 }, M('Total'), M('Non échu'), M('0 à 30 j'), M('31 à 60 j'), M('61 à 90 j'), M('Plus de 90 j')], lignes: [...b.lignes.map((l) => [l.nom, l.nif, l.total, l.nonEchu, l.j30, l.j60, l.j90, l.plus90]), { valeurs: ['TOTAL', '', b.total.total, b.total.nonEchu, b.total.j30, b.total.j60, b.total.j90, b.total.plus90], gras: true }] }];
+    } else throw invalide('État inconnu.');
+    const court = d.raisonSociale.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').toUpperCase();
+    return { telechargement: { nom: `${nom}_${court}_${(q.au || aujourdhui()).replace(/-/g, '')}.xlsx`, type: TYPE_XLSX, octets: classeur(feuilles) } };
+  });
+
   // Paramètres (associé) — textes du site, modèles, échéancier, pièces à demander, schémas, export, agents
   route('GET', '/parametres', ['associe'], () => ({ cles: Object.entries(PARAMETRES).map(([cle, v]) => ({ cle, titre: v.titre })) }));
   route('GET', '/parametres/:cle', PERSONNEL, ({ p }) => {
@@ -850,6 +1130,17 @@ export function creerApi({ base, moteurs, securite = {}, horloge = () => new Dat
       for (const x of v) if (!x.libelle || !TYPES_PIECE[x.type]) throw invalide('Chaque pièce a un libellé et un type connu.');
     }
     if (cle === 'export' && (!Array.isArray(v.colonnes) || !v.colonnes.length)) throw invalide("Au moins une colonne d'export.");
+    if (cle === 'schemas') {
+      const faux = comptesDuSchema(v).find((c) => !compteValide(c));
+      if (faux) throw invalide(`Compte « ${faux} » : ${LONGUEUR_COMPTE} chiffres au moins.`);
+    }
+    if (cle === 'banque') {
+      liste(v);
+      for (const r of v) if (!r.motif || !compteValide(r.compte)) throw invalide('Chaque règle a des mots-clés et un compte de 6 chiffres au moins.');
+    }
+    if (cle === 'deductibilite') liste(v);
+    if (cle === 'immobilisation' && !(Number(v.seuil) >= 0)) throw invalide('Seuil invalide.');
+    if (cle === 'libelles' && (!v.achat || !v.vente)) throw invalide('Format de libellé manquant.');
   }
 
   function publicUtilisateur(x) {

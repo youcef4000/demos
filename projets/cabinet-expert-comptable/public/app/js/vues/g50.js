@@ -1,7 +1,7 @@
 // G50 du mois (mémo 2) : préparée par le workflow, validée par l'associé, déposée à la main sur Jibaya'tic
 // ou au guichet. Aucune transmission automatique à la DGI.
 import { h, brut, monter, icone, da, dateFr, periodeFr, badge, sur, toast, fenetre, confirmer, telechargerFichier, vide, montantSaisie } from '../ui.js';
-import { frise, encadreHumain } from './commun.js';
+import { frise, encadreHumain, exigerDossier } from './commun.js';
 import { lignesG50 } from '../../noyau/g50.js';
 import { jourSemaine, decalerPeriode } from '../../noyau/format.js';
 
@@ -36,7 +36,7 @@ export default async function (el, ctx) {
     </section>
     ${encadreHumain("La G50 est préparée par le workflow, jamais transmise automatiquement : l'associé la valide, puis elle est saisie sur Jibaya'tic ou déposée au guichet à partir de l'écran « prête à saisir ».")}`,
   );
-  sur(el, 'click', '[data-dossier]', (e, tr) => ctx.aller(`g50/${tr.dataset.dossier}`));
+  sur(el, 'click', '[data-dossier]', (e, tr) => (ctx.dossier === tr.dataset.dossier ? ctx.aller(`g50/${tr.dataset.dossier}`) : ctx.entrerDossier(tr.dataset.dossier, `g50/${tr.dataset.dossier}`)));
 }
 
 function tableauLignes(calcul) {
@@ -44,6 +44,7 @@ function tableauLignes(calcul) {
 }
 
 async function detail(el, ctx, dossierId) {
+  if (!(await exigerDossier(el, ctx, dossierId, `g50/${dossierId}`))) return;
   const r = await ctx.c.appel('GET', `/dossiers/${dossierId}?periode=${ctx.periode}`);
   const g = r.declaration;
   const d = r.dossier;

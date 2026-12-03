@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Dossier Prêt — Kit Campus France 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink:#13233a; --navy:#0c2a5b; --red:#d6333f; --sky:#e8f0fb; --mute:#5b6b80; --line:#d8e1ee; --ok:#11845b; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, sans-serif; color: var(--ink); font-size: 10.6pt; line-height: 1.5; }
+.page { width:210mm; height:297mm; padding:18mm 17mm 16mm; position:relative; overflow:hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.foot { position:absolute; bottom:8mm; left:17mm; right:17mm; display:flex; justify-content:space-between; font-size:8pt; color:var(--mute); border-top:1px solid var(--line); padding-top:2.5mm; }
+h1,h2,h3 { font-family: Fraunces, serif; color: var(--navy); margin:0 0 3mm; line-height:1.15; }
+h1 { font-size: 30pt; }
+h2 { font-size: 20pt; margin-bottom: 5mm; }
+h3 { font-size: 12.5pt; margin-top: 5mm; }
+.kicker { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--red); font-weight:700; margin-bottom:2mm; }
+p { margin: 0 0 2.6mm; }
+.box { background: var(--sky); border-radius: 4mm; padding: 4.5mm 5mm; margin: 3mm 0; }
+.box.red { background:#fdecee; }
+.box.green { background:#e7f6ef; }
+.box h3 { margin-top:0; }
+table { width:100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.6pt; }
+th, td { border:1px solid var(--line); padding: 2mm 2.5mm; text-align:left; vertical-align: top; }
+th { background: var(--navy); color:#fff; font-weight:600; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+li { margin-bottom: 1.2mm; }
+.check li { list-style: none; position: relative; padding-left: 2mm; }
+.check li::before { content:"☐"; position:absolute; left:-5mm; color: var(--navy); }
+.cols { display:grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.q { border-left: 3px solid var(--red); padding: 1mm 0 1mm 3.5mm; margin: 2.5mm 0; }
+.q b { color: var(--navy); }
+.tpl { border: 1.5px dashed #9fb3cf; border-radius: 3mm; padding: 4mm 5mm; font-size: 9.8pt; background:#fbfdff; }
+.tpl .f { background:#fff4c2; padding: 0 1mm; border-radius: 1mm; }
+.cover { background: linear-gradient(160deg, #0c2a5b 0%, #123d80 60%, #1b4f9e 100%); color:#fff; padding: 24mm 20mm; }
+.cover h1 { color:#fff; font-size: 40pt; margin-top: 30mm; }
+.cover .sub { font-size: 14pt; opacity: .9; max-width: 150mm; }
+.flag { display:flex; height:4mm; width:36mm; border-radius:1mm; overflow:hidden; margin-bottom: 8mm; }
+.flag i { flex:1; } .flag i:nth-child(1){background:#2a5bd7} .flag i:nth-child(2){background:#fff} .flag i:nth-child(3){background:#e63946}
+.badge { display:inline-block; border:1.5px solid rgba(255,255,255,.6); border-radius: 99px; padding: 1.5mm 4mm; font-size: 9.5pt; margin: 0 2mm 2mm 0; }
+.cover .bottom { position:absolute; bottom: 22mm; left:20mm; right:20mm; font-size: 9pt; opacity: .85; }
+.steps { counter-reset: s; }
+.steps > div { counter-increment: s; position:relative; padding-left: 12mm; margin-bottom: 4mm; }
+.steps > div::before { content: counter(s); position:absolute; left:0; top:0; width:8mm; height:8mm; border-radius:50%; background: var(--navy); color:#fff; font-weight:700; display:grid; place-items:center; font-size:10pt; }
+.small { font-size: 8.8pt; color: var(--mute); }
+.score td:nth-child(n+2) { text-align:center; width: 12mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. COUVERTURE -->
+<section class="page cover">
+  <div class="flag"><i></i><i></i><i></i></div>
+  <div class="kicker" style="color:#ffd2d6">Campagne Études en France 2026-2027</div>
+  <h1>Dossier Prêt</h1>
+  <p class="sub">Le kit complet pour réussir sa procédure Campus France depuis l'Algérie : projet d'études, lettres, choix des formations et entretien.</p>
+  <div style="margin-top:10mm">
+    <span class="badge">Calendrier 2026-2027</span><span class="badge">3 lettres modèles</span><span class="badge">60 questions d'entretien</span><span class="badge">12 réponses rédigées</span><span class="badge">Checklists</span>
+  </div>
+  <div class="bottom">Guide indépendant. Dossier Prêt n'est ni Campus France, ni l'Ambassade de France, ni un établissement français. Les dates et montants officiels peuvent changer : vérifiez-les toujours sur algerie.campusfrance.org avant chaque étape.</div>
+</section>
+
+<!-- 2. MODE D'EMPLOI + CALENDRIER -->
+<section class="page">
+  <div class="kicker">Avant de commencer</div>
+  <h2>Comment utiliser ce kit</h2>
+  <p>Ce kit suit l'ordre réel de la procédure. Lisez-le une fois en entier (1 h), puis travaillez section par section. Chaque section se termine par une action concrète.</p>
+  <div class="steps">
+    <div><b>Construisez votre fil rouge</b> (p. 4) : en une phrase, pourquoi cette formation, en France, maintenant. Tout le dossier et tout l'entretien en découlent.</div>
+    <div><b>Choisissez vos formations</b> (p. 5) avec la matrice « ambition / cœur / sécurité ».</div>
+    <div><b>Rédigez vos lettres</b> (p. 6 à 8) à partir des modèles, une par formation.</div>
+    <div><b>Préparez l'entretien</b> (p. 10 à 14) : 60 questions, 12 réponses rédigées, grille de simulation.</div>
+    <div><b>Préparez la suite</b> (p. 15 à 16) : ressources financières, documents, visa, logement.</div>
+  </div>
+
+  <h3>Calendrier de la campagne 2026-2027 (rentrée 2027)</h3>
+  <table>
+    <tr><th>Étape</th><th>Date annoncée</th><th>Votre action</th></tr>
+    <tr><td>Ouverture de la plateforme Études en France</td><td>1er octobre 2026</td><td>Créer son compte, remplir le parcours</td></tr>
+    <tr><td>Date limite de dépôt des dossiers hors DAP</td><td>22 décembre 2026 (prolongée, initialement 30 nov.)</td><td>Dossier complet + formations choisies + paiement</td></tr>
+    <tr><td>Date limite pour passer l'entretien Campus France</td><td>15 mars 2027</td><td>Prendre rendez-vous tôt, s'entraîner</td></tr>
+    <tr><td>Réponses des établissements</td><td>jusqu'à fin avril 2027 (selon la presse)</td><td>Suivre son compte chaque semaine</td></tr>
+    <tr><td>Choix définitif</td><td>avant le 31 mai 2027</td><td>Valider un seul « Je choisis définitivement »</td></tr>
+    <tr><td>Demande de visa étudiant</td><td>après le choix définitif</td><td>Documents prêts dès avril (p. 16)</td></tr>
+  </table>
+  <div class="box red"><b>Important :</b> ces dates viennent de la communication de Campus France Algérie et de la presse algérienne (TSA, Algérie 360, Observalgérie) à l'automne 2026. Elles peuvent être modifiées. Consultez la page « Calendrier » sur algerie.campusfrance.org et votre espace Études en France avant chaque échéance. Les procédures DAP (première année de licence) suivent un calendrier différent.</div>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>2</span></div>
+</section>
+
+<!-- 3. LES ÉTAPES -->
+<section class="page">
+  <div class="kicker">Vue d'ensemble</div>
+  <h2>La procédure en 8 étapes</h2>
+  <table>
+    <tr><th style="width:8mm">#</th><th>Étape</th><th>Ce qui est évalué</th><th>Erreur qui coûte cher</th></tr>
+    <tr><td>1</td><td>Création du compte Études en France</td><td>—</td><td>Adresse e-mail non consultée : vous ratez les convocations.</td></tr>
+    <tr><td>2</td><td>Parcours : diplômes, notes, expériences, langues</td><td>La continuité et la progression</td><td>Trous non expliqués dans le parcours (année blanche, redoublement).</td></tr>
+    <tr><td>3</td><td>Test de langue française exigé (TCF ou équivalent, selon votre situation)</td><td>Votre niveau réel</td><td>Le passer trop tard : les résultats arrivent après la date limite.</td></tr>
+    <tr><td>4</td><td>Choix des formations et lettres de motivation</td><td>La cohérence du projet</td><td>La même lettre copiée pour toutes les formations.</td></tr>
+    <tr><td>5</td><td>Paiement des frais de dossier et vérification</td><td>Pièces complètes et lisibles</td><td>Scans flous, traductions manquantes.</td></tr>
+    <tr><td>6</td><td>Entretien pédagogique Campus France</td><td>Projet, motivation, expression orale</td><td>Réciter un texte appris par cœur.</td></tr>
+    <tr><td>7</td><td>Réponses des établissements, choix définitif</td><td>—</td><td>Laisser passer la date du choix.</td></tr>
+    <tr><td>8</td><td>Visa étudiant, logement, arrivée</td><td>Ressources, hébergement</td><td>Justificatifs financiers insuffisants.</td></tr>
+  </table>
+  <div class="box">
+    <h3>Ce que l'agent Campus France cherche vraiment</h3>
+    <p>L'entretien n'est pas un examen de connaissances. L'agent rédige un avis sur trois questions :</p>
+    <ol>
+      <li><b>Le projet est-il cohérent ?</b> Le passé (diplômes), la formation demandée et le métier visé forment-ils une ligne logique ?</li>
+      <li><b>Le candidat est-il prêt ?</b> Niveau de français, connaissance de la formation et de la ville, organisation financière.</li>
+      <li><b>La motivation est-elle personnelle ?</b> Des raisons précises, vérifiables, pas des phrases générales.</li>
+    </ol>
+    <p>Chaque section de ce kit vous fait travailler l'une de ces trois questions.</p>
+  </div>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>3</span></div>
+</section>
+
+<!-- 4. FIL ROUGE -->
+<section class="page">
+  <div class="kicker">Section 1</div>
+  <h2>Votre fil rouge en une phrase</h2>
+  <p>Un dossier solide se résume en une phrase. Si vous ne pouvez pas l'écrire, l'agent ne pourra pas l'écrire non plus dans son avis.</p>
+  <div class="tpl">« Diplômé(e) en <span class="f">[votre diplôme]</span>, je veux suivre <span class="f">[la formation]</span> à <span class="f">[l'établissement / la ville]</span> parce qu'elle m'apporte <span class="f">[la compétence précise qui vous manque]</span>, pour devenir <span class="f">[métier visé]</span> dans <span class="f">[secteur / pays]</span>. »</div>
+
+  <h3>Exercice : remplissez les 5 cases</h3>
+  <table>
+    <tr><th>Question</th><th>Votre réponse (concrète, vérifiable)</th></tr>
+    <tr><td>Qu'avez-vous déjà appris ? (2 matières ou projets forts)</td><td style="height:14mm"></td></tr>
+    <tr><td>Que vous manque-t-il pour votre métier ? (une compétence précise)</td><td style="height:14mm"></td></tr>
+    <tr><td>Quel module de la formation l'apporte ? (nom exact du cours)</td><td style="height:14mm"></td></tr>
+    <tr><td>Pourquoi en France plutôt qu'en Algérie ? (un fait, pas une opinion)</td><td style="height:14mm"></td></tr>
+    <tr><td>Que ferez-vous après ? (poste, entreprise type, horizon 3 à 5 ans)</td><td style="height:14mm"></td></tr>
+  </table>
+
+  <div class="cols">
+    <div class="box green"><h3>Exemple solide</h3><p>« Licenciée en informatique de l'USTHB, je veux suivre le Master Science des données de l'Université de Lille parce que ses modules d'apprentissage automatique et de gestion de grands volumes de données complètent ma formation, pour devenir data analyst dans le secteur bancaire. »</p></div>
+    <div class="box red"><h3>Exemple faible</h3><p>« J'aime l'informatique depuis toujours et la France a un excellent système éducatif. Je veux réussir ma vie et aider mon pays. »</p><p class="small">Aucun fait, aucun module, aucun métier précis : c'est la réponse que l'agent entend toute la journée.</p></div>
+  </div>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>4</span></div>
+</section>
+
+<!-- 5. CHOIX DES FORMATIONS -->
+<section class="page">
+  <div class="kicker">Section 2</div>
+  <h2>Choisir ses formations : la matrice 2-3-2</h2>
+  <p>Vérifiez sur votre espace le nombre de formations autorisé pour votre procédure. Si vous pouvez en choisir sept, répartissez-les ainsi :</p>
+  <table>
+    <tr><th>Catégorie</th><th>Nombre</th><th>Critère</th></tr>
+    <tr><td><b>Ambition</b></td><td>2</td><td>Formations très demandées ; votre profil est juste au niveau.</td></tr>
+    <tr><td><b>Cœur</b></td><td>3</td><td>Votre profil correspond bien au public visé (mêmes prérequis, même niveau).</td></tr>
+    <tr><td><b>Sécurité</b></td><td>2</td><td>Universités moins demandées, villes moyennes, profil au-dessus des prérequis.</td></tr>
+  </table>
+  <h3>Les 6 vérifications avant d'ajouter une formation</h3>
+  <ol>
+    <li>Les <b>prérequis</b> (licence demandée, matières) correspondent à votre diplôme.</li>
+    <li>Le <b>programme</b> contient au moins deux modules que vous pouvez citer par leur nom.</li>
+    <li>La formation existe bien en <b>présentiel</b> pour la rentrée 2027 (pas seulement à distance).</li>
+    <li>Le <b>niveau de français</b> exigé est atteignable avec votre test.</li>
+    <li>Le <b>coût de la vie</b> dans la ville est compatible avec vos ressources (p. 15).</li>
+    <li>Les <b>débouchés</b> annoncés (stage, alternance, insertion) correspondent à votre métier visé.</li>
+  </ol>
+  <h3>Tableau de suivi de vos choix</h3>
+  <table>
+    <tr><th>#</th><th>Formation / établissement</th><th>Ville</th><th>Catégorie</th><th>2 modules clés</th><th>Lettre faite</th></tr>
+    <tr><td>1</td><td></td><td></td><td></td><td style="height:9mm"></td><td>☐</td></tr>
+    <tr><td>2</td><td></td><td></td><td></td><td style="height:9mm"></td><td>☐</td></tr>
+    <tr><td>3</td><td></td><td></td><td></td><td style="height:9mm"></td><td>☐</td></tr>
+    <tr><td>4</td><td></td><td></td><td></td><td style="height:9mm"></td><td>☐</td></tr>
+    <tr><td>5</td><td></td><td></td><td></td><td style="height:9mm"></td><td>☐</td></tr>
+    <tr><td>6</td><td></td><td></td><td></td><td style="height:9mm"></td><td>☐</td></tr>
+    <tr><td>7</td><td></td><td></td><td></td><td style="height:9mm"></td><td>☐</td></tr>
+  </table>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>5</span></div>
+</section>
+
+<!-- 6. LETTRE STRUCTURE -->
+<section class="page">
+  <div class="kicker">Section 3</div>
+  <h2>La lettre de motivation en 4 blocs</h2>
+  <p>Visez 1 500 à 2 500 caractères (vérifiez la limite affichée dans le champ). Une lettre par formation : au moins le bloc 2 doit changer à chaque fois.</p>
+  <table>
+    <tr><th>Bloc</th><th>Contenu</th><th>Longueur</th></tr>
+    <tr><td><b>1. Qui je suis</b></td><td>Diplôme, établissement, spécialité, un résultat ou projet concret.</td><td>2-3 phrases</td></tr>
+    <tr><td><b>2. Pourquoi cette formation</b></td><td>Deux modules cités par leur nom, ce qu'ils vous apportent, un élément propre à l'établissement (laboratoire, partenariat, stage).</td><td>4-5 phrases</td></tr>
+    <tr><td><b>3. Pourquoi maintenant et en France</b></td><td>Un fait : formation inexistante ou différente en Algérie, double compétence, secteur précis.</td><td>2-3 phrases</td></tr>
+    <tr><td><b>4. Mon projet après</b></td><td>Le métier visé, le type d'employeur, ce que vous ferez de la compétence.</td><td>2-3 phrases</td></tr>
+  </table>
+  <h3>Phrases à bannir</h3>
+  <div class="cols">
+    <ul>
+      <li>« La France est le pays des droits de l'homme. »</li>
+      <li>« Depuis mon enfance, je rêve de… »</li>
+      <li>« Votre prestigieuse université… »</li>
+    </ul>
+    <ul>
+      <li>« Je suis sérieux, motivé et dynamique. »</li>
+      <li>« Pour avoir un avenir meilleur. »</li>
+      <li>Toute phrase qui pourrait être écrite par n'importe quel candidat.</li>
+    </ul>
+  </div>
+  <h3>Phrases qui fonctionnent</h3>
+  <ul>
+    <li>« Le module <i>[nom exact]</i> répond directement à une difficulté rencontrée lors de mon stage chez <i>[entreprise]</i> : … »</li>
+    <li>« Mon mémoire de fin d'études sur <i>[sujet]</i> m'a montré que je devais approfondir <i>[compétence]</i>. »</li>
+    <li>« Le stage de <i>[durée]</i> prévu au second semestre me permettra de… »</li>
+  </ul>
+  <div class="box"><b>Astuce :</b> lisez votre lettre à voix haute. Toute phrase que vous ne pourriez pas expliquer pendant l'entretien doit être supprimée : l'agent peut vous interroger sur chaque ligne.</div>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>6</span></div>
+</section>
+
+<!-- 7. MODELES DE LETTRES -->
+<section class="page">
+  <div class="kicker">Section 3 · Modèles</div>
+  <h2>Modèle A : candidature en Master (même filière)</h2>
+  <div class="tpl">
+  <p>Titulaire d'une licence en <span class="f">[spécialité]</span> obtenue à <span class="f">[université]</span> avec la mention <span class="f">[mention]</span>, j'ai réalisé mon projet de fin d'études sur <span class="f">[sujet]</span>, ce qui m'a permis de maîtriser <span class="f">[compétence 1]</span> et <span class="f">[compétence 2]</span>.</p>
+  <p>Le Master <span class="f">[intitulé]</span> de <span class="f">[établissement]</span> correspond précisément à la suite de ce parcours. Les modules <span class="f">[module 1]</span> et <span class="f">[module 2]</span> m'apporteront <span class="f">[ce qui vous manque]</span>, que j'ai identifié comme une limite lors de <span class="f">[stage / projet]</span>. Je suis également intéressé(e) par <span class="f">[laboratoire / partenariat / stage de fin d'études]</span>, qui me permettra de mettre ces connaissances en pratique.</p>
+  <p>En Algérie, <span class="f">[fait précis : spécialité absente, approche différente, double compétence]</span>. Suivre cette formation en France me donnera <span class="f">[bénéfice concret]</span>.</p>
+  <p>À l'issue du Master, je souhaite travailler comme <span class="f">[métier]</span> dans <span class="f">[secteur]</span>, en particulier sur <span class="f">[missions]</span>. À plus long terme, <span class="f">[projet à 5 ans]</span>.</p>
+  </div>
+  <h2 style="margin-top:7mm">Modèle B : candidature en Licence 2 ou 3</h2>
+  <div class="tpl">
+  <p>Actuellement en <span class="f">[année]</span> de <span class="f">[filière]</span> à <span class="f">[université]</span>, j'ai validé les matières <span class="f">[matières]</span> avec une moyenne de <span class="f">[note]</span>, et je me suis particulièrement investi(e) dans <span class="f">[projet, club, exposé]</span>.</p>
+  <p>La Licence <span class="f">[intitulé]</span> de <span class="f">[établissement]</span> me permettra de poursuivre dans la même discipline avec <span class="f">[spécificité du programme]</span>. Les enseignements de <span class="f">[UE 1]</span> et <span class="f">[UE 2]</span> préparent directement au Master <span class="f">[Master visé]</span>, étape nécessaire pour devenir <span class="f">[métier]</span>.</p>
+  <p>Je suis conscient(e) des exigences de l'enseignement français, en particulier <span class="f">[travail personnel, contrôle continu]</span>, et je m'y prépare déjà en <span class="f">[action concrète]</span>.</p>
+  </div>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>7</span></div>
+</section>
+
+<!-- 8. MODELE C + CV -->
+<section class="page">
+  <div class="kicker">Section 3 · Modèles</div>
+  <h2>Modèle C : réorientation ou reprise d'études</h2>
+  <div class="tpl">
+  <p>Diplômé(e) en <span class="f">[ancienne filière]</span> en <span class="f">[année]</span>, j'exerce depuis <span class="f">[durée]</span> comme <span class="f">[poste]</span> chez <span class="f">[employeur]</span>. Dans ce poste, j'ai constaté que <span class="f">[besoin précis]</span>, ce qui m'a conduit(e) à me former par moi-même en <span class="f">[cours en ligne, certification]</span>.</p>
+  <p>Le <span class="f">[formation]</span> me permettra de transformer cette expérience en une double compétence <span class="f">[ancienne + nouvelle]</span>, recherchée dans <span class="f">[secteur]</span>. Les modules <span class="f">[module 1]</span> et <span class="f">[module 2]</span> sont directement liés aux missions que je réalise déjà.</p>
+  <p>Ma réorientation n'est pas un changement de cap mais une spécialisation : <span class="f">[phrase fil rouge]</span>. Après la formation, je vise un poste de <span class="f">[métier]</span>.</p>
+  </div>
+  <div class="box red"><b>Réorientation :</b> c'est le profil le plus questionné à l'entretien. Préparez la réponse à « Pourquoi changer de domaine ? » en montrant le lien entre les deux, jamais un rejet de l'ancien domaine.</div>
+
+  <h2 style="margin-top:6mm">CV au format français (1 page)</h2>
+  <table>
+    <tr><th>Rubrique</th><th>Ce qu'on attend</th></tr>
+    <tr><td>En-tête</td><td>Nom, ville, téléphone, e-mail. Photo facultative. Pas d'âge ni de situation familiale.</td></tr>
+    <tr><td>Titre</td><td>Une ligne alignée sur le projet : « Diplômé en génie civil — candidat au Master Génie urbain ».</td></tr>
+    <tr><td>Formation</td><td>Du plus récent au plus ancien, avec mention et sujet de mémoire.</td></tr>
+    <tr><td>Expériences</td><td>Stages, emplois, bénévolat : verbe d'action + résultat chiffré.</td></tr>
+    <tr><td>Compétences</td><td>Logiciels, langues avec niveau (test de langue), compétences techniques.</td></tr>
+    <tr><td>Centres d'intérêt</td><td>Deux ou trois, précis, idéalement liés au projet.</td></tr>
+  </table>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>8</span></div>
+</section>
+
+<!-- 9. ENTRETIEN DEROULEMENT -->
+<section class="page">
+  <div class="kicker">Section 4</div>
+  <h2>L'entretien : déroulement et règles</h2>
+  <p>L'entretien dure en général 15 à 20 minutes, en français, avec un agent de Campus France. Il se termine par un avis qui accompagne votre dossier.</p>
+  <h3>Les 4 temps de l'entretien</h3>
+  <table>
+    <tr><th>Temps</th><th>Durée</th><th>Ce qu'on vous demande</th></tr>
+    <tr><td>Présentation</td><td>2 min</td><td>« Présentez-vous. » : parcours, projet, sans réciter.</td></tr>
+    <tr><td>Projet d'études</td><td>6-8 min</td><td>Formations choisies, ordre, cohérence, connaissance des programmes.</td></tr>
+    <tr><td>Projet professionnel</td><td>3-5 min</td><td>Métier, débouchés, retour éventuel, plan B.</td></tr>
+    <tr><td>Organisation</td><td>2-3 min</td><td>Financement, logement, connaissance de la ville.</td></tr>
+  </table>
+  <h3>La présentation en 90 secondes (méthode P-F-P)</h3>
+  <div class="tpl">
+    <p><b>Passé (30 s) :</b> « Je m'appelle <span class="f">[prénom]</span>, j'ai <span class="f">[diplôme]</span> de <span class="f">[établissement]</span>. Pendant mes études, j'ai <span class="f">[fait marquant]</span>. »</p>
+    <p><b>Formation (30 s) :</b> « Je candidate en <span class="f">[formation]</span> parce que <span class="f">[compétence manquante]</span>. Mon premier choix est <span class="f">[établissement]</span> pour <span class="f">[raison précise]</span>. »</p>
+    <p><b>Projet (30 s) :</b> « Mon objectif est de devenir <span class="f">[métier]</span> dans <span class="f">[secteur]</span>. »</p>
+  </div>
+  <div class="cols">
+    <div class="box green"><h3>À faire</h3><ul><li>Arriver 20 min en avance, convocation et passeport en main.</li><li>Parler lentement, phrases courtes.</li><li>Dire « je ne sais pas, mais je me renseignerai » plutôt qu'inventer.</li><li>Connaître le nom de 2 modules par formation.</li></ul></div>
+    <div class="box red"><h3>À éviter</h3><ul><li>Réciter un texte appris : l'agent coupe et reformule.</li><li>Critiquer l'université algérienne.</li><li>Parler de travail, de famille en France ou d'installation définitive en premier argument.</li><li>Ne pas savoir classer ses choix.</li></ul></div>
+  </div>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>9</span></div>
+</section>
+
+<!-- 10-11. 60 QUESTIONS -->
+<section class="page">
+  <div class="kicker">Section 4 · Banque de questions</div>
+  <h2>60 questions fréquentes (1/2)</h2>
+  <div class="cols" style="font-size:9.6pt">
+    <div>
+      <h3>Présentation et parcours</h3>
+      <ol>
+        <li>Présentez-vous.</li>
+        <li>Pourquoi avez-vous choisi votre filière actuelle ?</li>
+        <li>Quelle matière avez-vous préférée ? Pourquoi ?</li>
+        <li>Parlez-moi de votre mémoire / projet de fin d'études.</li>
+        <li>Pourquoi avez-vous redoublé / eu une année blanche ?</li>
+        <li>Quelles sont vos qualités et vos défauts ?</li>
+        <li>Qu'avez-vous fait depuis l'obtention de votre diplôme ?</li>
+        <li>Avez-vous fait des stages ? Qu'avez-vous appris ?</li>
+        <li>Comment évaluez-vous votre niveau de français ?</li>
+        <li>Avez-vous déjà voyagé seul(e) ?</li>
+      </ol>
+      <h3>Projet d'études</h3>
+      <ol start="11">
+        <li>Pourquoi cette formation ?</li>
+        <li>Citez des modules de votre premier choix.</li>
+        <li>Pourquoi cet établissement en premier ?</li>
+        <li>Dans quel ordre avez-vous classé vos choix ? Pourquoi ?</li>
+        <li>Quelle différence entre vos choix 1 et 2 ?</li>
+        <li>Pourquoi pas la même formation en Algérie ?</li>
+        <li>Pourquoi la France et pas le Canada ou l'Allemagne ?</li>
+        <li>Que savez-vous du système LMD et des crédits ECTS ?</li>
+        <li>Comment se passe l'évaluation en France ?</li>
+        <li>Pourquoi un Master et pas directement un emploi ?</li>
+        <li>Votre formation demande-t-elle des prérequis ? Les avez-vous ?</li>
+        <li>Que ferez-vous si vous n'êtes admis(e) nulle part ?</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Réorientation et cas particuliers</h3>
+      <ol start="23">
+        <li>Pourquoi changer de domaine ?</li>
+        <li>Pourquoi reprendre des études après X ans de travail ?</li>
+        <li>Votre âge ne sera-t-il pas un frein ?</li>
+        <li>Pourquoi demander une formation de niveau inférieur ?</li>
+        <li>Avez-vous déjà été refusé(e) ? Qu'avez-vous changé ?</li>
+        <li>Pourquoi une formation privée et non publique ?</li>
+      </ol>
+      <h3>Ville et vie en France</h3>
+      <ol start="29">
+        <li>Que savez-vous de la ville de votre premier choix ?</li>
+        <li>Où allez-vous loger ?</li>
+        <li>Combien coûte la vie dans cette ville ?</li>
+        <li>Connaissez-vous quelqu'un en France ?</li>
+        <li>Comment allez-vous vous adapter ?</li>
+        <li>Que ferez-vous pendant votre temps libre ?</li>
+        <li>Comment se rendre à l'université depuis le logement ?</li>
+        <li>Qu'est-ce que la CAF / l'aide au logement ?</li>
+      </ol>
+      <h3>Financement</h3>
+      <ol start="37">
+        <li>Qui finance vos études ?</li>
+        <li>Quelle est la profession de votre garant ?</li>
+        <li>Combien prévoyez-vous par mois ?</li>
+        <li>Allez-vous travailler pendant vos études ?</li>
+        <li>Connaissez-vous les frais d'inscription ?</li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>10</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">Section 4 · Banque de questions</div>
+  <h2>60 questions fréquentes (2/2)</h2>
+  <div class="cols" style="font-size:9.6pt">
+    <div>
+      <h3>Projet professionnel</h3>
+      <ol start="42">
+        <li>Quel métier voulez-vous exercer ?</li>
+        <li>Décrivez une journée type dans ce métier.</li>
+        <li>Quelles entreprises recrutent ce profil ?</li>
+        <li>Quel salaire peut-on espérer ?</li>
+        <li>Où vous voyez-vous dans 5 ans ? Dans 10 ans ?</li>
+        <li>Comptez-vous rentrer en Algérie ? Pourquoi ?</li>
+        <li>Que vous apportera ce diplôme en Algérie ?</li>
+        <li>Avez-vous un plan B ?</li>
+        <li>Connaissez-vous des professionnels de ce métier ?</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Questions déstabilisantes</h3>
+      <ol start="51">
+        <li>Votre dossier est faible : pourquoi vous accepter ?</li>
+        <li>Pourquoi vos notes ont-elles baissé en 3e année ?</li>
+        <li>Votre projet ne me paraît pas cohérent. Convainquez-moi.</li>
+        <li>Si vous n'avez pas votre visa, que ferez-vous ?</li>
+        <li>Vous avez choisi des formations très différentes : pourquoi ?</li>
+        <li>Expliquez-moi ce module que vous avez cité.</li>
+        <li>Pourquoi devrions-nous vous préférer à un autre candidat ?</li>
+        <li>Avez-vous une question à me poser ?</li>
+        <li>Résumez votre projet en une phrase.</li>
+        <li>Y a-t-il quelque chose que vous voulez ajouter ?</li>
+      </ol>
+    </div>
+  </div>
+  <div class="box">
+    <h3>Méthode de réponse : F-E-L (Fait, Exemple, Lien)</h3>
+    <p><b>Fait :</b> une réponse directe en une phrase. <b>Exemple :</b> un élément concret de votre parcours. <b>Lien :</b> le rattachement à votre projet.</p>
+    <p class="small">Exemple pour « Pourquoi vos notes ont-elles baissé ? » — Fait : « J'ai travaillé à mi-temps en 3e année. » Exemple : « J'étais assistant dans un bureau d'études, ce qui m'a appris AutoCAD et la lecture de plans. » Lien : « Cette expérience est la raison pour laquelle je vise le Master Génie civil appliqué. »</p>
+  </div>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>11</span></div>
+</section>
+
+<!-- 12-13. REPONSES REDIGEES -->
+<section class="page">
+  <div class="kicker">Section 4 · Réponses rédigées</div>
+  <h2>12 réponses modèles (à adapter)</h2>
+  <p class="small">Adaptez chaque réponse à votre parcours. Ne les apprenez pas mot à mot : retenez la structure et les idées.</p>
+  <div class="q"><b>Pourquoi la France ?</b><br>« Pour trois raisons précises. D'abord, le Master <i>[nom]</i> associe <i>[compétence A]</i> et <i>[compétence B]</i>, une combinaison que je n'ai pas trouvée en Algérie. Ensuite, il inclut un stage de six mois en entreprise. Enfin, j'ai étudié en français depuis la licence, je pourrai donc suivre les cours sans perdre de temps. »</div>
+  <div class="q"><b>Pourquoi pas en Algérie ?</b><br>« J'ai étudié les masters proposés en Algérie, notamment à <i>[université]</i>. Ils sont orientés <i>[orientation]</i>, alors que mon projet demande <i>[autre orientation]</i>. Je ne critique pas la formation algérienne : c'est elle qui m'a donné les bases pour candidater aujourd'hui. »</div>
+  <div class="q"><b>Pourquoi cet établissement en premier choix ?</b><br>« Parce que son programme contient le module <i>[nom]</i>, directement lié à mon mémoire sur <i>[sujet]</i>, et parce que le laboratoire <i>[nom]</i> travaille sur ce thème. Mon deuxième choix est proche, mais sans stage obligatoire. »</div>
+  <div class="q"><b>Comptez-vous rentrer en Algérie ?</b><br>« Mon objectif est d'acquérir une compétence rare dans <i>[secteur]</i>. Après mon diplôme, je souhaite d'abord une première expérience pour la consolider, puis l'appliquer dans <i>[secteur]</i> en Algérie, où <i>[fait : projets, besoins, entreprises]</i>. »</div>
+  <div class="q"><b>Qui finance vos études ?</b><br>« Mes études sont financées par <i>[garant]</i>, <i>[profession]</i>. Nous avons prévu <i>[montant]</i> par mois, ce qui couvre le logement, estimé à <i>[montant]</i> à <i>[ville]</i>, et les dépenses courantes. Les justificatifs sont dans mon dossier. »</div>
+  <div class="q"><b>Pourquoi changer de domaine ?</b><br>« Je ne change pas de domaine, je le spécialise. Pendant <i>[expérience]</i>, j'ai constaté que <i>[besoin]</i>. Cette formation me donne la double compétence <i>[A + B]</i>, recherchée dans <i>[secteur]</i>. »</div>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>12</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">Section 4 · Réponses rédigées</div>
+  <h2>12 réponses modèles (suite)</h2>
+  <div class="q"><b>Que savez-vous de la ville ?</b><br>« <i>[Ville]</i> est une ville étudiante d'environ <i>[nombre]</i> habitants. L'université se trouve à <i>[quartier]</i>, accessible en <i>[transport]</i>. J'ai regardé les résidences du CROUS et les offres de colocation : le loyer moyen d'un studio est d'environ <i>[montant]</i>. » <span class="small">(Faites cette recherche pour chaque ville : 10 minutes suffisent.)</span></div>
+  <div class="q"><b>Où vous voyez-vous dans 5 ans ?</b><br>« Dans cinq ans, j'aurai mon Master et une première expérience de deux ou trois ans comme <i>[métier]</i>, idéalement dans <i>[type d'entreprise]</i>. Je veux être capable de <i>[mission précise]</i> de façon autonome. »</div>
+  <div class="q"><b>Si vous n'êtes admis(e) nulle part ?</b><br>« Je continuerai à me former en Algérie, avec <i>[plan B : master, emploi, certification]</i>, et je renforcerai mon dossier pour candidater de nouveau. Mon projet professionnel reste le même. »</div>
+  <div class="q"><b>Allez-vous travailler pendant vos études ?</b><br>« Mes études sont financées, je ne compte pas sur un emploi pour vivre. Si mon emploi du temps le permet, un petit travail étudiant, dans la limite autorisée, pourrait me permettre de pratiquer le français professionnel, mais ma priorité est la réussite de mon année. »</div>
+  <div class="q"><b>Votre projet ne me paraît pas cohérent.</b><br>« Je comprends la question. Le lien est le suivant : <i>[phrase fil rouge]</i>. Par exemple, <i>[un fait concret]</i>. » <span class="small">(Restez calme : cette question teste votre capacité à argumenter, pas votre projet.)</span></div>
+  <div class="q"><b>Avez-vous une question à me poser ?</b><br>« Oui : à partir de quand les établissements commencent-ils à donner leurs réponses, et comment être sûr de ne pas manquer la date du choix définitif ? » <span class="small">(Une question pratique montre que vous êtes organisé(e).)</span></div>
+  <div class="box"><b>Exercice :</b> enregistrez-vous sur téléphone en répondant à 10 questions tirées au hasard dans la liste des pages 10-11. Réécoutez, puis remplissez la grille de la page 14. Recommencez 3 fois, à 2 jours d'intervalle.</div>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>13</span></div>
+</section>
+
+<!-- 14. GRILLE SIMULATION -->
+<section class="page">
+  <div class="kicker">Section 4 · Entraînement</div>
+  <h2>Grille de simulation d'entretien</h2>
+  <p>Notez chaque critère de 1 (faible) à 4 (excellent) après chaque simulation. Visez au moins 3 partout avant le jour J.</p>
+  <table class="score">
+    <tr><th>Critère</th><th>Simu 1</th><th>Simu 2</th><th>Simu 3</th></tr>
+    <tr><td>Présentation claire en moins de 2 minutes</td><td></td><td></td><td></td></tr>
+    <tr><td>Fil rouge exprimé en une phrase</td><td></td><td></td><td></td></tr>
+    <tr><td>2 modules cités par formation</td><td></td><td></td><td></td></tr>
+    <tr><td>Classement des choix justifié</td><td></td><td></td><td></td></tr>
+    <tr><td>« Pourquoi la France » : 3 raisons concrètes</td><td></td><td></td><td></td></tr>
+    <tr><td>Métier visé précis, débouchés connus</td><td></td><td></td><td></td></tr>
+    <tr><td>Financement expliqué avec chiffres</td><td></td><td></td><td></td></tr>
+    <tr><td>Ville et logement connus</td><td></td><td></td><td></td></tr>
+    <tr><td>Réponse calme aux questions déstabilisantes</td><td></td><td></td><td></td></tr>
+    <tr><td>Français fluide, phrases courtes</td><td></td><td></td><td></td></tr>
+    <tr><td>Pas de récitation</td><td></td><td></td><td></td></tr>
+    <tr><td><b>Total / 44</b></td><td></td><td></td><td></td></tr>
+  </table>
+  <h3>Le jour de l'entretien</h3>
+  <ul class="check">
+    <li>Convocation imprimée et passeport</li>
+    <li>Originaux des diplômes et relevés de notes (selon la convocation)</li>
+    <li>Attestation du test de langue</li>
+    <li>Une feuille avec : fil rouge, vos choix classés, 2 modules par formation (à relire dans la salle d'attente)</li>
+    <li>Tenue sobre, téléphone éteint</li>
+  </ul>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>14</span></div>
+</section>
+
+<!-- 15. RESSOURCES -->
+<section class="page">
+  <div class="kicker">Section 5</div>
+  <h2>Ressources financières et budget mensuel</h2>
+  <p>Pour le visa étudiant, vous devrez justifier de ressources suffisantes pour toute l'année. L'administration française fixe un minimum mensuel (historiquement de l'ordre de 615 € par mois) : <b>vérifiez le montant en vigueur</b> sur le site du consulat ou de France-Visas avant de constituer votre dossier.</p>
+  <h3>Les modes de justification les plus courants</h3>
+  <table>
+    <tr><th>Mode</th><th>Pièces généralement demandées</th><th>Point d'attention</th></tr>
+    <tr><td>Prise en charge par un garant</td><td>Attestation de prise en charge, pièce d'identité du garant, justificatifs de revenus et relevés bancaires</td><td>Les revenus doivent être réguliers et cohérents avec le montant promis.</td></tr>
+    <tr><td>Virement / compte en France</td><td>Relevés montrant les fonds ou un ordre de virement permanent</td><td>Exigences variables : demandez la liste à jour du consulat.</td></tr>
+    <tr><td>Bourse</td><td>Attestation de bourse avec montant et durée</td><td>Joindre la traduction si nécessaire.</td></tr>
+  </table>
+  <h3>Votre budget mensuel prévisionnel</h3>
+  <table>
+    <tr><th>Poste</th><th>Grande ville (estimation)</th><th>Ville moyenne (estimation)</th><th>Votre ville</th></tr>
+    <tr><td>Logement</td><td>450-750 €</td><td>300-450 €</td><td></td></tr>
+    <tr><td>Alimentation</td><td>200-250 €</td><td>180-220 €</td><td></td></tr>
+    <tr><td>Transport</td><td>25-40 €</td><td>20-30 €</td><td></td></tr>
+    <tr><td>Téléphone, internet</td><td>15-25 €</td><td>15-25 €</td><td></td></tr>
+    <tr><td>Assurance, santé, divers</td><td>50-80 €</td><td>40-70 €</td><td></td></tr>
+    <tr><td><b>Total</b></td><td><b>740-1 145 €</b></td><td><b>555-795 €</b></td><td></td></tr>
+  </table>
+  <p class="small">Estimations indicatives à vérifier pour votre ville (sites du CROUS, annonces de colocation). Les aides au logement peuvent réduire le loyer réel une fois sur place.</p>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>15</span></div>
+</section>
+
+<!-- 16. CHECKLISTS -->
+<section class="page">
+  <div class="kicker">Section 5</div>
+  <h2>Checklists de A à Z</h2>
+  <div class="cols">
+    <div>
+      <h3>Dossier Études en France</h3>
+      <ul class="check">
+        <li>Passeport valide (scan couleur)</li>
+        <li>Diplômes et relevés de notes de toutes les années</li>
+        <li>Traductions en français si nécessaire</li>
+        <li>Attestation du test de langue</li>
+        <li>CV au format français</li>
+        <li>Une lettre de motivation par formation</li>
+        <li>Photo d'identité récente</li>
+        <li>Paiement des frais de dossier effectué</li>
+        <li>Dossier soumis avant la date limite</li>
+      </ul>
+      <h3>Après l'entretien</h3>
+      <ul class="check">
+        <li>Consulter son espace chaque semaine</li>
+        <li>Noter les réponses reçues (accepté, liste d'attente, refusé)</li>
+        <li>Faire le choix définitif avant la date limite</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Visa étudiant (à préparer dès avril)</h3>
+      <ul class="check">
+        <li>Demande en ligne sur France-Visas</li>
+        <li>Rendez-vous auprès du prestataire désigné par le consulat</li>
+        <li>Preuve d'admission (choix définitif)</li>
+        <li>Justificatifs de ressources (p. 15)</li>
+        <li>Justificatif d'hébergement ou réservation</li>
+        <li>Assurance si exigée</li>
+      </ul>
+      <h3>Arrivée en France</h3>
+      <ul class="check">
+        <li>Validation du visa en ligne dans les délais</li>
+        <li>Inscription administrative à l'université</li>
+        <li>Compte bancaire et numéro de téléphone</li>
+        <li>Demande d'aide au logement</li>
+        <li>Inscription à la sécurité sociale étudiante</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box red"><h3>Les 10 erreurs qui font perdre une année</h3>
+    <ol style="columns:2; column-gap:8mm; font-size:9.4pt">
+      <li>Commencer le dossier en décembre.</li><li>Passer le test de langue trop tard.</li><li>Une seule lettre pour toutes les formations.</li><li>Des choix sans lien entre eux.</li><li>Ne pas connaître les modules.</li><li>Réciter à l'entretien.</li><li>Financement flou.</li><li>Ignorer les e-mails de la plateforme.</li><li>Rater la date du choix définitif.</li><li>Payer un intermédiaire qui promet un visa : personne ne peut le garantir.</li>
+    </ol>
+  </div>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>16</span></div>
+</section>
+
+<!-- 17. FIN -->
+<section class="page">
+  <div class="kicker">Pour finir</div>
+  <h2>Votre plan d'action sur 14 jours</h2>
+  <table>
+    <tr><th>Jour</th><th>Action</th><th>Fait</th></tr>
+    <tr><td>J1</td><td>Lire le kit en entier, vérifier les dates officielles</td><td>☐</td></tr>
+    <tr><td>J2</td><td>Écrire son fil rouge (p. 4)</td><td>☐</td></tr>
+    <tr><td>J3-J4</td><td>Sélectionner les formations avec la matrice 2-3-2 (p. 5)</td><td>☐</td></tr>
+    <tr><td>J5-J7</td><td>Rédiger toutes les lettres (p. 6-8) et le CV</td><td>☐</td></tr>
+    <tr><td>J8</td><td>Vérifier toutes les pièces (p. 16) et soumettre</td><td>☐</td></tr>
+    <tr><td>J9</td><td>Préparer la présentation de 90 secondes (p. 9)</td><td>☐</td></tr>
+    <tr><td>J10</td><td>Simulation 1 + grille (p. 14)</td><td>☐</td></tr>
+    <tr><td>J11</td><td>Fiches ville et budget pour chaque choix (p. 15)</td><td>☐</td></tr>
+    <tr><td>J12</td><td>Simulation 2 avec un proche</td><td>☐</td></tr>
+    <tr><td>J14</td><td>Simulation 3, relecture de la feuille du jour J</td><td>☐</td></tr>
+  </table>
+  <div class="box green">
+    <h3>Une question pendant votre préparation ?</h3>
+    <p>Écrivez-nous sur WhatsApp avec votre numéro de commande : nous répondons aux questions sur l'utilisation du kit. Nous ne remplissons pas les dossiers à votre place et nous ne garantissons aucune admission ni aucun visa : personne ne peut le faire honnêtement.</p>
+  </div>
+  <p class="small" style="margin-top:8mm">© 2026 Dossier Prêt. Usage personnel uniquement : merci de ne pas partager ce fichier. Sources des dates : communications de Campus France Algérie et presse algérienne (TSA, Algérie 360, Observalgérie), automne 2026. Ce guide ne remplace pas les informations officielles d'algerie.campusfrance.org et de France-Visas.</p>
+  <div class="foot"><span>Dossier Prêt · Kit Campus France 2027</span><span>17</span></div>
+</section>
+
+</body>
+</html>
