@@ -904,6 +904,189 @@ export default {
           "text": "I’m posting this video on [TikTok / Instagram Reels / Facebook]: duration [duration], [9:16] format, burned-in subtitles, content [realistic AI-generated / not].\nGive me the export settings (resolution, frames per second, bitrate), the safe zone for text on this platform and what I must turn on to label AI-generated content."
         }
       ]
+    },
+    "ia3-l12": {
+      "title": "CapCut workshop: edit your ad from A to Z",
+      "scenes": [
+        {
+          "sub": "Install CapCut for PC, import, switch to 9:16, text, cutting, transitions, effects and export"
+        }
+      ],
+      "chap": [
+        {
+          "t": "Download CapCut from capcut.com"
+        },
+        {
+          "t": "Install and open CapCut"
+        },
+        {
+          "t": "Create a new project"
+        },
+        {
+          "t": "Import your videos"
+        },
+        {
+          "t": "The timeline and the 9:16 format"
+        },
+        {
+          "t": "Add a text"
+        },
+        {
+          "t": "Text templates"
+        },
+        {
+          "t": "Style the text, Arabic included"
+        },
+        {
+          "t": "Cut a shot"
+        },
+        {
+          "t": "Transitions, stickers and effects"
+        },
+        {
+          "t": "Export the video"
+        }
+      ],
+      "key": [
+        "CapCut for PC has more options: create a project and import all your videos at once.",
+        "Set the 9:16 format before editing, then cut each shot to keep only what matters.",
+        "Text, transitions and effects serve the message: keep only what helps understand the product, then export."
+      ],
+      "quiz": [
+        {
+          "q": "Which format do you set for a TikTok or Reels ad?",
+          "a": [
+            "16:9",
+            "9:16",
+            "It doesn't matter"
+          ],
+          "why": "9:16 fills the phone screen: it is the format of Reels, TikTok and stories."
+        }
+      ],
+      "todo": [
+        "Install CapCut for PC and create a project",
+        "Import your product videos and switch to 9:16",
+        "Cut the shots, add a text and a transition",
+        "Export your ad and watch it on your phone"
+      ]
+    },
+    "ia3-l13": {
+      "title": "Workshop: a product video with AI (1/2)",
+      "scenes": [
+        {
+          "sub": "From the Prompt studio to Higgsfield: write the video prompt, choose the camera move, generate"
+        }
+      ],
+      "chap": [
+        {
+          "t": "Higgsfield: the video space"
+        },
+        {
+          "t": "Prompt studio: AI product video"
+        },
+        {
+          "t": "Adapt the prompt with ChatGPT"
+        },
+        {
+          "t": "Generate the video in 9:16"
+        },
+        {
+          "t": "The “camera movement” block"
+        },
+        {
+          "t": "Change the move: slow push-in"
+        },
+        {
+          "t": "Generate again and watch"
+        },
+        {
+          "t": "A new version of the prompt"
+        },
+        {
+          "t": "The result"
+        }
+      ],
+      "key": [
+        "Start from your product image and a complete video prompt, then adapt it with ChatGPT.",
+        "The camera movement is a separate block of the prompt: change it without touching the rest.",
+        "Watch each generation in full before correcting: one change at a time."
+      ],
+      "quiz": [
+        {
+          "q": "The camera doesn't move the way you want. What do you change?",
+          "a": [
+            "The whole prompt",
+            "Only the camera movement block",
+            "The product"
+          ],
+          "why": "A prompt in blocks is fixed block by block: that way you know what improved the result."
+        }
+      ],
+      "todo": [
+        "Prepare your product's video prompt in the Prompt studio",
+        "Adapt it with ChatGPT from your image",
+        "Generate a 5-second video in 9:16",
+        "Change only the camera movement and generate again"
+      ]
+    },
+    "ia3-l14": {
+      "title": "Workshop: a product video with AI (2/2)",
+      "scenes": [
+        {
+          "sub": "Fix a failed video block by block: camera, character movement, product and negative prompt"
+        }
+      ],
+      "chap": [
+        {
+          "t": "The problem: a frozen model"
+        },
+        {
+          "t": "ChatGPT analyses and rewrites the camera block"
+        },
+        {
+          "t": "Generate again and compare"
+        },
+        {
+          "t": "The “character movement” block"
+        },
+        {
+          "t": "The negative prompt"
+        },
+        {
+          "t": "Generate and compare the versions"
+        },
+        {
+          "t": "Send the result back to ChatGPT"
+        },
+        {
+          "t": "Generate again"
+        },
+        {
+          "t": "The final result"
+        }
+      ],
+      "key": [
+        "Tell ChatGPT what is wrong, with the prompt you used: it fixes the right block.",
+        "The character's movement and the product's movement are described separately, second by second.",
+        "The negative prompt lists what you don't want: a distorted product, changing text, abrupt movements."
+      ],
+      "quiz": [
+        {
+          "q": "What is the negative prompt for?",
+          "a": [
+            "Listing what the video must not show",
+            "Making the video darker",
+            "Shortening the video"
+          ],
+          "why": "It rules out known defects: distortions, moving text, abrupt movements."
+        }
+      ],
+      "todo": [
+        "Take your video from the previous workshop and note what is wrong",
+        "Send the prompt and your remark to ChatGPT",
+        "Add a character movement block and a negative prompt",
+        "Generate again and compare the two versions"
+      ]
     }
   }
 };

@@ -341,6 +341,121 @@ export default {
           "text": "VIDEO (CapCut)\nResolution: 1080 × 1920 (9:16) — 1080 × 1350 for 4:5\nFrame rate: 30 fps (60 if you filmed at 60 and keep slow motion)\nFormat: MP4 (H.264)\n\nIMAGES (Canva)\nStory / Reel: 1080 × 1920 — Feed: 1080 × 1350 — Square: 1080 × 1080\nFormat: PNG for text and flat colours, JPG for photos\n\nNAMING FILES\n[product]-[format]-v[number] — e.g. leather-bag-9x16-v2\n\nFINAL CHECK\n☐ watched in full on a phone ☐ watched without sound ☐ spelling checked ☐ no text in the hidden areas"
         }
       ]
+    },
+    "m5-l5": {
+      "title": "CapCut workshop: edit your ad from A to Z",
+      "scenes": [
+        {
+          "sub": "Install CapCut for PC, import, switch to 9:16, text, cutting, transitions, effects and export"
+        }
+      ],
+      "chap": [
+        {
+          "t": "Download CapCut from capcut.com"
+        },
+        {
+          "t": "Install and open CapCut"
+        },
+        {
+          "t": "Create a new project"
+        },
+        {
+          "t": "Import your videos"
+        },
+        {
+          "t": "The timeline and the 9:16 format"
+        },
+        {
+          "t": "Add a text"
+        },
+        {
+          "t": "Text templates"
+        },
+        {
+          "t": "Style the text, Arabic included"
+        },
+        {
+          "t": "Cut a shot"
+        },
+        {
+          "t": "Transitions, stickers and effects"
+        },
+        {
+          "t": "Export the video"
+        }
+      ],
+      "key": [
+        "CapCut for PC has more options: create a project and import all your videos at once.",
+        "Set the 9:16 format before editing, then cut each shot to keep only what matters.",
+        "Text, transitions and effects serve the message: keep only what helps understand the product, then export."
+      ],
+      "quiz": [
+        {
+          "q": "Which format do you set for a TikTok or Reels ad?",
+          "a": [
+            "16:9",
+            "9:16",
+            "It doesn't matter"
+          ],
+          "why": "9:16 fills the phone screen: it is the format of Reels, TikTok and stories."
+        }
+      ],
+      "todo": [
+        "Install CapCut for PC and create a project",
+        "Import your product videos and switch to 9:16",
+        "Cut the shots, add a text and a transition",
+        "Export your ad and watch it on your phone"
+      ]
+    },
+    "m5-l6": {
+      "title": "Canva workshop: a product image and a logo",
+      "scenes": [
+        {
+          "sub": "Start from a template, customise it, download it, and create a logo with your name"
+        }
+      ],
+      "chap": [
+        {
+          "t": "Canva and its formats"
+        },
+        {
+          "t": "Find a template close to your product"
+        },
+        {
+          "t": "Customise the text and the product"
+        },
+        {
+          "t": "Download as PNG or JPG"
+        },
+        {
+          "t": "Create a logo from a template"
+        },
+        {
+          "t": "Find your designs again"
+        }
+      ],
+      "key": [
+        "Canva starts from a template: search for your type of product and pick a design close to what you want.",
+        "Replace the photo, the text and the colours: the template is only a base, the brand must be yours.",
+        "Download as PNG to keep the best quality; the same path is used to create your logo."
+      ],
+      "quiz": [
+        {
+          "q": "How do you quickly start a product image in Canva?",
+          "a": [
+            "Start from a blank page and draw everything",
+            "Find a template close to your product, then customise it",
+            "Copy a competitor's ad"
+          ],
+          "why": "A template gives you the layout; you make it unique with your photo, your text and your colours."
+        }
+      ],
+      "todo": [
+        "Find a Canva template for your type of product",
+        "Replace the photo and the text with your product's",
+        "Download the image as PNG",
+        "Create a logo from a template with your shop's name"
+      ]
     }
   }
 };

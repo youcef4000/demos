@@ -4360,6 +4360,47 @@ MODULES_1.forEach((m) => m.lessons.forEach((l) => {
   if (!l.res?.length && RES_CREATIVE[l.id]) l.res = RES_CREATIVE[l.id].map((r) => ({ ...r.fr }));
 }));
 
+// Décembre 2026 : leçons retirées à la demande du formateur, et ateliers pratiques filmés à l'écran (format long,
+// data/videos-ecran.js). Chaque atelier se place après la leçon indiquée ; dans les modules touchés, les numéros
+// affichés suivent ensuite l'ordre. Les identifiants ne changent jamais (progression des étudiants).
+const RETIRER = [
+  'm2-l2', // « Le Hook : arrêter le scroll » : même contenu que la vidéo qui la précède (Hook · Body · CTA)
+  'm2-l12', // « Le contraste : rendre ton hook irrésistible »
+  'm5-l4', // « Exporter sans perdre la qualité » : remplacée par les ateliers CapCut et Canva
+  'm7-l1', // « Trouver les pubs qui marchent » : remplacée par notre méthode (Claude et ChatGPT, puis la pratique filmée)
+];
+const ATELIERS = [
+  // [module, après la leçon, atelier, identifiant]
+  ['m5', 'm5-l3', 'atCapcut', 'm5-l5'],
+  ['m5', 'm5-l5', 'atCanva', 'm5-l6'],
+  ['m7', null, 'atClaude', 'm7-l12'], // en tête du module
+  ['m7', 'm7-l4', 'atElevenlabs', 'm7-l13'], // après « La voix off au téléphone »
+  ['ia0', 'ia0-l3', 'atHiggsfield', 'ia0-l7'], // après « Ta boîte à outils IA »
+  ['ia1', 'ia1-l6', 'atClaude', 'ia1-l11'], // la visite, avant « Atelier : ChatGPT et Claude en pratique »
+  ['ia2', 'ia2-l7', 'atImage', 'ia2-l9'],
+  ['ia3', 'ia3-l4', 'atCapcut', 'ia3-l12'], // avant « Assembler les plans IA dans CapCut »
+  ['ia3', 'ia3-l7', 'atVideo1', 'ia3-l13'],
+  ['ia3', 'ia3-l13', 'atVideo2', 'ia3-l14'],
+  ['ia4', 'ia4-l4', 'atElevenlabs', 'ia4-l6'],
+];
+{
+  const tous = [...MODULES_1, ...MODULES_IA];
+  const touches = new Set();
+  for (const m of tous) for (const l of m.lessons) if (RETIRER.includes(l.id)) (l.off = true), touches.add(m);
+  for (const [mid, apres, nom, id] of ATELIERS) {
+    const m = tous.find((x) => x.id === mid);
+    const i = apres ? m.lessons.findIndex((l) => l.id === apres) : -1;
+    if (apres && i < 0) throw new Error(`atelier ${id} : leçon ${apres} introuvable`);
+    m.lessons.splice(i + 1, 0, leconEcran(nom, id));
+    touches.add(m);
+  }
+  for (const m of touches) {
+    // On repart du plus petit numéro du module (0 pour la bienvenue de IA00), leçons retirées comprises
+    let n = Math.min(...m.lessons.map((l) => l.n).filter(Number.isFinite));
+    for (const l of m.lessons) if (!l.off) l.n = n++;
+  }
+}
+
 // Leçons retirées du parcours (off: true) : gardées dans ce fichier pour pouvoir les remettre
 export const RETIREES = [...MODULES_1, ...MODULES_IA, ...MODULES_DEV].flatMap((m) => m.lessons.filter((l) => l.off).map((l) => l.id));
 [...MODULES_1, ...MODULES_IA, ...MODULES_DEV].forEach((m) => (m.lessons = m.lessons.filter((l) => !l.off)));

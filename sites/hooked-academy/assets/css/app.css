@@ -7013,3 +7013,102 @@ details[open] .ps-pm::after {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* Atelier pratique filmé (format long) : badge, carte « pourquoi c'est plus long », chapitres cliquables */
+.chip--wk {
+  background: rgb(var(--acc-rgb) / 0.12);
+  color: var(--acc-2);
+  box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.35);
+}
+.ls-wk {
+  margin-top: 14px;
+  background:
+    radial-gradient(90% 140% at 0% 0%, rgb(var(--acc-rgb) / 0.12), transparent 60%),
+    linear-gradient(170deg, rgb(var(--fg-rgb) / 0.05), rgb(var(--fg-rgb) / 0.015));
+  box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.3);
+}
+.ls-wk-h {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 14px;
+  align-items: start;
+}
+.ls-wk-ic {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  color: var(--ink-950);
+  background: var(--acc);
+}
+.ls-wk-h .card-k {
+  margin: 0 0 4px;
+  color: var(--acc-2);
+}
+.ls-wk-h p:last-child {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mist-300);
+}
+.ls-wk-t {
+  margin: 18px 0 2px;
+  font-size: 15px;
+}
+.ls-wk-tip {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--mist-500);
+}
+.ls-wk-ch {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ls-wk-ch button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(var(--fg-rgb) / 0.04);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.ls-wk-ch button:hover {
+  background: rgb(var(--fg-rgb) / 0.08);
+}
+.ls-wk-ch button:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.ls-wk-ch button[aria-current] {
+  background: rgb(var(--acc-rgb) / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.45);
+}
+.ls-wk-ch time {
+  flex: none;
+  min-width: 46px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--acc-2);
+  background: rgb(var(--acc-rgb) / 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ls-wk-ch button {
+    transition: none;
+  }
+}
