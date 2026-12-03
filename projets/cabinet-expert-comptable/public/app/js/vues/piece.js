@@ -5,6 +5,13 @@ import { h, brut, monter, icone, da, dateFr, dateHeureFr, periodeFr, badge, sur,
 import { TYPES_PIECE, NATURES, MODES_PAIEMENT, PLAN_COMPTES, blocEcriture, frise, encadreHumain } from './commun.js';
 import { lireMontant, lireDate } from '../../noyau/format.js';
 import { totaux } from '../../noyau/pieces.js';
+import { controleSoldes } from '../../noyau/banque.js';
+
+const AIDE_CATEGORIE = {
+  achat: 'Marchandises, matières premières : stockées ou revendues (classe 60)',
+  charge: 'Service ou frais consommé : loyer, entretien, téléphone… (classe 61-62)',
+  investissement: 'Machine, véhicule, matériel, gros travaux : immobilisé (classe 2)',
+};
 
 const ETAPES = [['recue', 'Reçue'], ['a_valider', "Lue par l'agent"], ['validee', 'Fiche validée'], ['comptabilisee', 'Écritures validées'], ['exportee', 'Exportée PC Compta']];
 const FACTURES = ['facture_achat', 'facture_vente', 'avoir'];
@@ -33,7 +40,7 @@ export default async function (el, ctx) {
     monter(
       el,
       h`<div class="ligne-actions ne-pas-imprimer" style="margin-bottom:12px">
-        <a class="btn btn-fantome" href="#/pieces${client ? '' : `?statut=&dossierId=${p.dossierId}`}">${icone('retour')} ${client ? 'Mes pièces' : 'Pièces'}</a>
+        <a class="btn btn-fantome" href="#/pieces${client ? '' : '?statut='}">${icone('retour')} ${client ? 'Mes pièces' : 'Pièces'}</a>
         <span class="ecart"></span>${badge('piece', p.statut)}
       </div>
       ${frise(ETAPES, etape)}
@@ -49,6 +56,13 @@ export default async function (el, ctx) {
           </section>
           <form class="carte" id="f-fiche">
             <div class="carte-tete"><h2>Fiche de la pièce</h2>${modifiable ? h`<span class="actions"><button type="button" class="btn btn-petit" data-relire>${icone('relire')} Relire avec l'agent</button></span>` : ''}</div>
+            ${!client && f.sens === 'achat' && f.typeDoc !== 'avoir'
+              ? h`<fieldset class="${erreurs.has('categorie') ? 'en-erreur' : ''}"><legend>Cette facture est-elle un achat, une charge ou un investissement ?</legend>
+                  <div class="choix-categorie" role="radiogroup">${Object.entries(d.categories || {}).map(([k, lib]) => h`<label class="${f.categorieProposee === k ? 'propose' : ''}"><input type="radio" name="categorie" value="${k}" ${f.categorie === k ? brut('checked') : ''} ${brut(dis)}><b>${lib.split(' (')[0]}</b><small>${AIDE_CATEGORIE[k]}</small>${f.categorieProposee === k ? h`<small><b>Proposé</b>${f.raisonCategorie ? ` : ${f.raisonCategorie}` : ''}</small>` : ''}</label>`)}</div>
+                  ${modifiable && !f.categorie && f.categorieProposee ? h`<button type="button" class="btn btn-petit" data-accepter-categorie="${f.categorieProposee}">${icone('ok')} Accepter la proposition : ${(d.categories?.[f.categorieProposee] || '').split(' (')[0].toLowerCase()}</button>` : ''}
+                  ${!f.categorie ? h`<p class="tres-petit muet">Obligatoire avant validation : le choix décide du compte (60, 61-62 ou 2) et, pour un investissement, de la TVA sur immobilisations.</p>` : ''}
+                </fieldset>`
+              : ''}
             <div class="champs champs-2">
               ${sel('typeDoc', 'Type de pièce', f.typeDoc || p.type, Object.entries(TYPES_PIECE))}
               ${FACTURES.includes(f.typeDoc) ? sel('nature', "Nature de l'opération", f.nature, [['', '— à préciser —'], ...Object.entries(NATURES)], erreurs.has('nature') ? 'en-erreur' : '') : ''}
@@ -87,6 +101,7 @@ export default async function (el, ctx) {
                   <datalist id="plan">${Object.entries(PLAN_COMPTES).map(([c, l]) => h`<option value="${c}">${l}</option>`)}</datalist>
                 </fieldset>`
               : ''}
+            ${f.typeDoc === 'releve_bancaire' ? blocReleve(f, modifiable) : ''}
             ${FACTURES.includes(f.typeDoc)
               ? h`<fieldset><legend>Totaux et règlement</legend><div class="champs champs-3">
                   ${ch('totalHT', 'Total HT imprimé', montantSaisie(f.totalHT), { classe: cl('totalHT', 'ht'), mode: 'decimal', aide: `Recalculé : ${da(t.ht)}` })}
@@ -94,15 +109,26 @@ export default async function (el, ctx) {
                   ${ch('timbre', 'Droit de timbre', montantSaisie(f.timbre || 0), { mode: 'decimal' })}
                   ${ch('totalTTC', 'Total TTC imprimé', montantSaisie(f.totalTTC), { classe: cl('totalTTC', 'ttc'), mode: 'decimal', aide: `HT + TVA + timbre : ${da(t.ttc)}` })}
                   ${sel('modePaiement', 'Mode de paiement', f.modePaiement || 'a_terme', Object.entries(MODES_PAIEMENT))}
-                  ${ch('datePaiement', 'Date du règlement', dateFr(f.datePaiement), { aide: 'Espèces → caisse ; chèque, virement, carte → banque' })}
-                </div></fieldset>`
-              : ['releve_bancaire', 'autre'].includes(f.typeDoc)
+                  ${ch('datePaiement', 'Date du règlement', dateFr(f.datePaiement), { aide: 'Espèces → caisse ; chèque, virement, carte → par le relevé bancaire' })}
+                </div>
+                ${!client && f.sens === 'achat' && d.tva && t.tva
+                  ? h`<div class="encadre ${d.tva.deductible ? 'ok' : 'alerte'}">${icone('recu')}<div>
+                      <label class="case" style="margin:0"><input type="checkbox" name="tvaDeductible" ${d.tva.deductible ? brut('checked') : ''} ${brut(dis)}> <b>TVA récupérable : ${da(t.tva)}</b></label>
+                      <p class="petit">${d.tva.deductible ? `Portée au débit du compte de TVA déductible${f.categorie === 'investissement' ? ' sur immobilisations (445620)' : ' (445660)'} et reprise dans la G50.` : "Non récupérable : ajoutée au coût de l'achat, pas de TVA déductible dans la G50."}${d.tva.motifs.length ? ` Règles du cabinet : ${d.tva.motifs.join(' ; ')}.` : ''}${d.tva.force ? ' Choix manuel du cabinet.' : ''}</p>
+                      ${modifiable && (f.tvaDeductible === true || f.tvaDeductible === false) ? h`<button type="button" class="btn btn-petit btn-fantome" data-tva-auto>Revenir aux règles du cabinet</button>` : ''}
+                    </div></div>`
+                  : ''}
+                ${!client && d.libelle ? h`<p class="petit">Libellé des écritures : <b>« ${d.libelle} »</b></p>` : ''}
+                </fieldset>`
+              : f.typeDoc === 'autre'
                 ? h`<p class="petit muet">Pièce conservée comme justificatif : aucune écriture n'est générée.</p>`
                 : ''}
-            ${(p.controles || []).length ? h`<h3>Contrôles</h3><ul class="controles">${p.controles.map((c) => h`<li class="${c.niveau}">${c.message}</li>`)}</ul>` : p.statut !== 'en_lecture' ? h`<ul class="controles"><li class="ok">Contrôles passés : totaux, NIF, taux, période, doublon.</li></ul>` : ''}
-            ${modifiable
+            ${(p.controles || []).length ? h`<h3>Contrôles</h3><ul class="controles">${p.controles.map((c) => h`<li class="${c.niveau}">${c.message}</li>`)}</ul>` : p.statut !== 'en_lecture' && FACTURES.includes(f.typeDoc) ? h`<ul class="controles"><li class="ok">Contrôles passés : totaux, NIF, taux, dates, informations du dossier, doublon.</li></ul>` : ''}
+            ${modifiable && f.tableur
+              ? h`<div class="ligne-actions"><a class="btn btn-primaire" href="#/banque?importer=${p.id}">${icone('boite')} Importer ce relevé dans Banque</a><span class="ecart"></span><button type="button" class="btn btn-danger" data-rejeter>Rejeter</button></div>`
+              : modifiable
               ? h`<div class="ligne-actions">
-                  <button type="submit" class="btn btn-primaire" value="valider">${icone('ok')} Valider la fiche</button>
+                  <button type="submit" class="btn btn-primaire" value="valider">${icone('ok')} ${f.typeDoc === 'releve_bancaire' ? 'Valider le relevé et rapprocher' : 'Valider la fiche'}</button>
                   <button type="submit" class="btn" value="enregistrer">Enregistrer les corrections</button>
                   <span class="ecart"></span>
                   <button type="button" class="btn btn-danger" data-rejeter>Rejeter</button>
@@ -110,6 +136,7 @@ export default async function (el, ctx) {
                 <p class="tres-petit muet" style="margin-top:8px">Valider la fiche fait proposer les écritures ; rien n'entre en comptabilité avant leur validation.</p>`
               : ''}
           </form>
+          ${!client && p.releveId ? h`<section class="carte"><p>${icone('boite')} Relevé enregistré : <a href="#/banque/${p.releveId}">ouvrir le rapprochement bancaire</a>.</p></section>` : ''}
           ${!client && d.ecritures.length
             ? h`<section class="carte">
                 <div class="carte-tete"><h2>Écritures</h2><span class="actions">${d.ecritures.some((e) => e.statut === 'proposee') ? h`<button class="btn btn-primaire btn-petit" data-valider-ecritures>${icone('ok')} Valider les écritures</button>` : ''}</span></div>
@@ -146,6 +173,17 @@ export default async function (el, ctx) {
       f.modePaiement = v('modePaiement');
       f.datePaiement = lireDate(v('datePaiement')) || '';
     }
+    const cat = form.querySelector('[name=categorie]:checked');
+    if (cat) f.categorie = cat.value;
+    const tva = form.elements.tvaDeductible;
+    if (tva && d.tva && tva.checked !== d.tva.deductible) f.tvaDeductible = tva.checked;
+    if (form.querySelector('[data-mvt]')) {
+      f.mouvements = [...form.querySelectorAll('[data-mvt]')]
+        .map((tr) => ({ date: lireDate(tr.querySelector('[name=m-date]').value) || '', libelle: tr.querySelector('[name=m-libelle]').value.trim(), debit: lireMontant(tr.querySelector('[name=m-debit]').value) || 0, credit: lireMontant(tr.querySelector('[name=m-credit]').value) || 0, reference: tr.dataset.ref || '' }))
+        .filter((m) => m.date || m.libelle || m.debit || m.credit);
+      f.soldeInitial = v('soldeInitial') === '' ? null : lireMontant(v('soldeInitial'));
+      f.soldeFinal = v('soldeFinal') === '' ? null : lireMontant(v('soldeFinal'));
+    }
     if (form.elements['paie.brut']) {
       f.paie = {};
       for (const k of ['brut', 'cotisationsSalariales', 'irg', 'net', 'cotisationsPatronales']) f.paie[k] = lireMontant(v(`paie.${k}`)) || 0;
@@ -169,6 +207,10 @@ export default async function (el, ctx) {
       await ctx.c.appel('PUT', `/pieces/${id}`, { fiche: lireFiche(), type: lireFiche().typeDoc });
       if (action === 'valider') {
         const r = await ctx.c.appel('POST', `/pieces/${id}/valider`);
+        if (r.releve) {
+          toast(`Relevé enregistré : ${r.releve.mouvements.length} opération(s) à rapprocher avec les factures.`, 'ok');
+          return ctx.aller(`banque/${r.releve.id}`);
+        }
         toast(r.ecritures.length ? `Fiche validée : ${r.ecritures.length} écriture(s) proposée(s), à vérifier.` : 'Fiche validée et rangée.', 'ok');
       } else toast('Corrections enregistrées, contrôles relancés.');
     } catch (err) {
@@ -179,6 +221,31 @@ export default async function (el, ctx) {
   sur(el, 'change', '[name=typeDoc]', async () => {
     await ctx.c.appel('PUT', `/pieces/${id}`, { fiche: lireFiche(), type: lireFiche().typeDoc }).catch((err) => toast(err.message, 'erreur'));
     await recharger();
+  });
+  const enregistrer = async (fiche) => {
+    await ctx.c.appel('PUT', `/pieces/${id}`, { fiche, type: fiche.typeDoc }).catch((err) => toast(err.message, 'erreur'));
+    await recharger();
+  };
+  sur(el, 'change', '[name=categorie]', () => enregistrer(lireFiche()));
+  sur(el, 'click', '[data-accepter-categorie]', (e, b) => enregistrer({ ...lireFiche(), categorie: b.dataset.accepterCategorie }));
+  sur(el, 'change', '[name=tvaDeductible]', () => enregistrer(lireFiche()));
+  sur(el, 'click', '[data-tva-auto]', () => enregistrer({ ...lireFiche(), tvaDeductible: null }));
+  sur(el, 'change', '[name^=m-], [name=soldeInitial], [name=soldeFinal]', () => {
+    const z = el.querySelector('#controle-soldes');
+    if (z) monter(z, ligneControle(lireFiche()));
+  });
+  sur(el, 'click', '[data-ajout-mvt]', () => {
+    const tr = el.querySelector('[data-mvt]')?.cloneNode(true);
+    if (!tr) {
+      d.piece.fiche = { ...lireFiche(), mouvements: [{ date: '', libelle: '', debit: 0, credit: 0 }] };
+      return dessiner();
+    }
+    tr.querySelectorAll('input').forEach((i) => (i.value = ''));
+    tr.dataset.ref = '';
+    el.querySelector('#mouvements').append(tr);
+  });
+  sur(el, 'click', '[data-suppr-mvt]', (e, b) => {
+    if (el.querySelectorAll('[data-mvt]').length > 1) b.closest('tr').remove();
   });
   sur(el, 'click', '[data-ajout-ligne]', () => {
     const tr = el.querySelector('[data-ligne]')?.cloneNode(true);
@@ -235,4 +302,36 @@ export default async function (el, ctx) {
   };
   surveiller();
   return () => clearTimeout(minuterie);
+}
+
+function ligneControle(f) {
+  const c = controleSoldes({ soldeInitial: f.soldeInitial, soldeFinal: f.soldeFinal, mouvements: f.mouvements || [] });
+  if (f.soldeInitial == null || f.soldeFinal == null) return h`<p class="petit muet">Indiquer les soldes du relevé pour vérifier qu'aucune ligne ne manque.</p>`;
+  return c.ok ? h`<p class="petit"><span class="badge ok">Soldes cohérents</span> solde initial + crédits − débits = solde final (${da(f.soldeFinal)}).</p>` : h`<p class="petit"><span class="badge erreur">Écart ${da(c.ecart)}</span> solde initial + crédits − débits = ${da(c.calcule)} ≠ solde final lu ${da(f.soldeFinal)} : une ligne manque ou est mal lue.</p>`;
+}
+
+// Relevé bancaire scanné : les opérations lues par l'agent, à corriger avant le rapprochement (01/12/2026)
+function blocReleve(f, modifiable) {
+  if (f.tableur) return h`<div class="encadre info">${icone('boite')}<p>Relevé reçu en Excel ou CSV : il se lit sans agent IA. Importez-le dans <b>Banque</b> pour rapprocher chaque opération des factures déjà comptabilisées.</p></div>`;
+  const dis = modifiable ? '' : 'disabled';
+  const mvts = f.mouvements || [];
+  const tot = mvts.reduce((t, m) => ({ d: t.d + (m.debit || 0), c: t.c + (m.credit || 0) }), { d: 0, c: 0 });
+  return h`<fieldset><legend>Opérations du relevé (${mvts.length})</legend>
+    <div class="champs champs-2">
+      <label class="champ"><span>Solde initial (créditeur = positif)</span><input name="soldeInitial" value="${f.soldeInitial == null ? '' : montantSaisie(f.soldeInitial)}" inputmode="decimal" ${brut(dis)}></label>
+      <label class="champ"><span>Solde final</span><input name="soldeFinal" value="${f.soldeFinal == null ? '' : montantSaisie(f.soldeFinal)}" inputmode="decimal" ${brut(dis)}></label>
+    </div>
+    <div class="table-defile"><table class="lignes-fiche"><thead><tr><th>Date</th><th>Libellé</th><th>Débit (sortie)</th><th>Crédit (entrée)</th>${modifiable ? h`<th></th>` : ''}</tr></thead><tbody id="mouvements">
+    ${mvts.map((m) => h`<tr data-mvt data-ref="${m.reference || ''}">
+      <td style="width:110px"><input name="m-date" value="${dateFr(m.date)}" ${brut(dis)} aria-label="Date"></td>
+      <td><input name="m-libelle" value="${m.libelle || ''}" ${brut(dis)} aria-label="Libellé"></td>
+      <td class="etroit"><input name="m-debit" value="${m.debit ? montantSaisie(m.debit) : ''}" inputmode="decimal" ${brut(dis)} aria-label="Débit"></td>
+      <td class="etroit"><input name="m-credit" value="${m.credit ? montantSaisie(m.credit) : ''}" inputmode="decimal" ${brut(dis)} aria-label="Crédit"></td>
+      ${modifiable ? h`<td><button type="button" class="btn btn-petit btn-fantome" data-suppr-mvt aria-label="Supprimer l'opération">${icone('fermer')}</button></td>` : ''}
+    </tr>`)}
+    </tbody><tfoot><tr><td></td><td>Total</td><td class="num">${da(tot.d)}</td><td class="num">${da(tot.c)}</td>${modifiable ? h`<td></td>` : ''}</tr></tfoot></table></div>
+    ${modifiable ? h`<button type="button" class="btn btn-petit" data-ajout-mvt>${icone('plus')} Ajouter une opération</button>` : ''}
+    <div id="controle-soldes">${ligneControle(f)}</div>
+    <p class="tres-petit muet">À la validation, le relevé passe dans Banque : chaque opération est rapprochée d'une facture déjà comptabilisée (achat, charge, investissement, vente) ou d'une règle (frais bancaires, salaires, G50…). Rien n'est passé sans votre clic.</p>
+  </fieldset>`;
 }

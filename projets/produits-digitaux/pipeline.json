@@ -1,0 +1,140 @@
+{
+  "maj": "2026-12-02",
+  "taux": {
+    "eur_dza": 285,
+    "usd_dza": 270
+  },
+  "objectif_net_mensuel_dza": 1000000,
+  "budget_test_jour_eur": 55,
+  "produits": [
+    {
+      "slug": "kit-campus-france",
+      "nom": "Dossier Prêt — Kit Campus France 2027",
+      "marche": [
+        "dz"
+      ],
+      "prix": {
+        "dz": "2 900 DA (4 900 DA après le 15/12)"
+      },
+      "score": 26,
+      "statut": "actif (lancé le 02/12, diffusion à partir du 03/12 00:00)",
+      "campagne": "PD · Kit Campus France 2027 · DZ · Trafic",
+      "budget_jour_eur": 15,
+      "echeance": "Date limite Campus France ~22/12 : à pousser fort jusqu'au 20/12",
+      "notes": "Mention obligatoire : guide indépendant, non affilié à Campus France."
+    },
+    {
+      "slug": "planner-ramadan",
+      "nom": "Planner Ramadan 2027 FR/AR",
+      "marche": [
+        "dz",
+        "eu"
+      ],
+      "prix": {
+        "dz": "1 500 DA",
+        "eu": "9 € (12 € plus tard)"
+      },
+      "score": 24,
+      "statut": "actif (lancé le 02/12, diffusion à partir du 03/12 00:00)",
+      "campagne": [
+        "PD · Planner Ramadan 2027 · DZ · Trafic (10 €/j)",
+        "PD · Planner Ramadan 2027 · EU (FR/BE) · Trafic (15 €/j)"
+      ],
+      "echeance": "Ramadan ~8/02/2027 : pic d'achat de mi-janvier à la 1re semaine",
+      "notes": "Démarrer petit en décembre (apprentissage), monter le budget à partir du 10/01."
+    },
+    {
+      "slug": "budget-2027",
+      "nom": "Budget & Objectifs 2027 (Google Sheets)",
+      "marche": [
+        "eu"
+      ],
+      "prix": {
+        "eu": "12 € (17 € après le 31/12)"
+      },
+      "score": 23,
+      "statut": "actif (lancé le 02/12, diffusion à partir du 03/12 00:00)",
+      "campagne": "PD · Budget 2027 Sheets · EU (FR/BE/CH) · Trafic",
+      "budget_jour_eur": 15,
+      "echeance": "Nouvel an : pic du 26/12 au 15/01",
+      "notes": "Livraison = copie du modèle Google Sheets (lien /copy)."
+    }
+  ],
+  "idees": [
+    {
+      "nom": "Kit TCF (Campus France / Canada) : plan 30 jours + sujets d'expression",
+      "marche": [
+        "dz"
+      ],
+      "score": 24,
+      "pourquoi": "TCF exigé pour Campus France et le Canada, forte recherche, complète le kit Campus France (bundle)."
+    },
+    {
+      "nom": "Planning de révision BAC 2027 + fiches méthode",
+      "marche": [
+        "dz"
+      ],
+      "score": 23,
+      "pourquoi": "Très grand public (lycéens + parents), les révisions démarrent en janvier."
+    },
+    {
+      "nom": "Cahier d'activités Aïd el-Fitr pour enfants (FR/AR)",
+      "marche": [
+        "dz",
+        "eu"
+      ],
+      "score": 21,
+      "pourquoi": "Suite naturelle du planner Ramadan, vente croisée vers les mêmes acheteurs."
+    },
+    {
+      "nom": "Recettes Ramadan algériennes en PDF (chorba, bourek, qalb el louz)",
+      "marche": [
+        "dz",
+        "eu"
+      ],
+      "score": 20,
+      "pourquoi": "Bundle avec le planner, attire la diaspora ; concurrence gratuite élevée."
+    },
+    {
+      "nom": "Kit CV + lettre format canadien (Entrée express / études)",
+      "marche": [
+        "dz"
+      ],
+      "score": 20,
+      "pourquoi": "Demande forte, mais sujet immigration : formuler sans promesse de résultat."
+    },
+    {
+      "nom": "Planificateur de mariage algérien (budget, trousseau, invités)",
+      "marche": [
+        "dz",
+        "eu"
+      ],
+      "score": 19,
+      "pourquoi": "Bon panier, saison qui commence au printemps : à préparer pour mars."
+    }
+  ],
+  "a_faire_proprietaire": [
+    "Stripe : Paramètres > E-mails clients > activer « Paiements réussis » pour que la facture avec le lien parte automatiquement.",
+    "Algérie : pour un accès immédiat aussi en DZ, ouvrir un compte Chargily Pay (CIB / Edahabia) ; BaridiMob/CCP reste une vérification manuelle du reçu.",
+    "Créer une Page Facebook dédiée si les produits marchent (aujourd'hui : page Bornz-Studio)."
+  ],
+  "stripe": {
+    "planner-ramadan": {
+      "lien": "https://buy.stripe.com/00wdRa5Ybaz11yV5W6bEA03",
+      "prix": "9 €",
+      "livraison": "automatique : redirection vers /planner-ramadan/merci/ + lien dans la facture Stripe envoyée par e-mail"
+    },
+    "budget-2027": {
+      "lien": "https://buy.stripe.com/7sY9AUcmz8qT4L7fwGbEA02",
+      "prix": "12 €",
+      "livraison": "automatique : redirection vers /budget-2027/merci/ + lien dans la facture Stripe envoyée par e-mail"
+    },
+    "a_prevoir": "Au 01/01/2027 : nouveau prix Stripe 17 € pour Budget 2027 et lien à remplacer dans sites/budget-2027/index.html ; prix Ramadan EU à 12 € à décider."
+  },
+  "whatsapp_auto": "Écarté pour l'instant (02/12) : pas d'envoi automatique sur WhatsApp. Les MCP WhatsApp non officiels (whatsmeow) relient le numéro existant, exigent une machine allumée en permanence et risquent un bannissement du numéro de commande. Voie officielle plus tard : WhatsApp Business Platform (Cloud API) + webhook Stripe sur un petit serveur.",
+  "studio": {
+    "app": "https://claude.ai/artifact/Fy6wrjwJhND4dBBZ1WnTtL",
+    "lanceur": "https://demos.bornzstudio.com/studio-produits/",
+    "note": "Données de pilotage (ventes, règles, agents, file de tâches) dans la base privée du Studio, pas dans le dépôt."
+  }
+}

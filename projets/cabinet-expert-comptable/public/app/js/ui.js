@@ -58,13 +58,15 @@ export function periodes(depuis, n = 14) {
 
 // ——— Messages éphémères ———
 export function toast(message, type = '') {
-  let zone = document.querySelector('.toasts');
+  // Une fenêtre modale passe au premier plan : le message s'affiche dedans pour rester visible
+  const hote = [...document.querySelectorAll('dialog[open]')].pop() || document.body;
+  let zone = hote.querySelector(':scope > .toasts');
   if (!zone) {
     zone = document.createElement('div');
     zone.className = 'toasts';
     zone.setAttribute('role', 'status');
     zone.setAttribute('aria-live', 'polite');
-    document.body.append(zone);
+    hote.append(zone);
   }
   const t = document.createElement('div');
   t.className = `toast ${type}`;

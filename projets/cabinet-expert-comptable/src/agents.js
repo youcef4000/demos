@@ -94,6 +94,8 @@ export function creerMoteursClaude({ fichiers }) {
         modePaiement: sortie.modePaiement || 'a_terme',
         datePaiement: sortie.datePaiement || '',
         ...(sortie.paie ? { paie: sortie.paie } : {}),
+        ...(sortie.categorie ? { categorie: sortie.categorie, raisonCategorie: sortie.raisonCategorie || '' } : {}),
+        ...((sortie.mouvements || []).length ? { mouvements: sortie.mouvements.map((m) => ({ date: m.date, libelle: m.libelle, debit: m.debit || 0, credit: m.credit || 0, reference: m.reference || '' })), soldeInitial: sortie.soldeInitial ?? null, soldeFinal: sortie.soldeFinal ?? null } : {}),
       };
       return { fiche, confiance: Math.max(0, Math.min(1, Number(sortie.confiance) || 0)), incertains: sortie.incertains || [], remarques: sortie.remarques || [], modele };
     },

@@ -13,7 +13,8 @@
 //  - droit de timbre = timbre des ventes réglées en espèces du mois.
 // La TAP n'apparaît plus : supprimée par la loi de finances 2024 (art. 14).
 import { periodeDe, decalerPeriode } from './format.js';
-import { totaux } from './pieces.js';
+import { totaux, deductibiliteTVA } from './pieces.js';
+import { DEDUCTIBILITE_DEFAUT } from './scf.js';
 
 const FACTURES = ['facture_achat', 'facture_vente', 'avoir'];
 
@@ -36,7 +37,7 @@ export function dateLimiteG50(periode, jour = 20) {
  * precedente : déclaration du mois précédent (pour le précompte), ou null.
  * saisies : { precompte (forcé), irg (forcé), autres: [{ libelle, montant }] } — corrections du cabinet.
  */
-export function calculerG50({ dossier, periode, pieces, precedente = null, saisies = {} }) {
+export function calculerG50({ dossier, periode, pieces, precedente = null, saisies = {}, deductibilite = DEDUCTIBILITE_DEFAUT }) {
   const valides = pieces.filter((p) => (p.statut === 'validee' || p.statut === 'comptabilisee') && p.fiche);
   const caParTaux = { 19: 0, 9: 0 };
   let caExonere = 0;
@@ -48,6 +49,7 @@ export function calculerG50({ dossier, periode, pieces, precedente = null, saisi
   const enAttente = [];
   const detailVentes = [];
   const detailAchats = [];
+  const nonDeductible = [];
 
   for (const p of valides) {
     const f = p.fiche;
@@ -73,9 +75,13 @@ export function calculerG50({ dossier, periode, pieces, precedente = null, saisi
     } else {
       if (periodeDe(f.date) !== periode) continue;
       caAchats += signe * t.ht;
-      if (f.nature === 'immobilisation') deductibleImmo += signe * t.tva;
-      else deductibleBS += signe * t.tva;
-      detailAchats.push({ pieceId: p.id, numero: f.numero, date: f.date, tiers: f.emetteur?.nom, nif: f.emetteur?.nif, ht: signe * t.ht, tva: signe * t.tva, ttc: signe * t.ttc, nature: f.nature });
+      // TVA récupérée selon les règles fiscales du cabinet (Paramètres → TVA récupérable)
+      const ded = deductibiliteTVA(f, { dossier, regles: deductibilite });
+      if (ded.deductible) {
+        if (f.nature === 'immobilisation') deductibleImmo += signe * t.tva;
+        else deductibleBS += signe * t.tva;
+      } else if (t.tva) nonDeductible.push({ numero: f.numero, fournisseur: f.emetteur?.nom, tva: signe * t.tva, motifs: ded.motifs });
+      detailAchats.push({ pieceId: p.id, numero: f.numero, date: f.date, tiers: f.emetteur?.nom, nif: f.emetteur?.nif, ht: signe * t.ht, tva: signe * t.tva, ttc: signe * t.ttc, nature: f.nature, deductible: ded.deductible });
     }
   }
 
@@ -102,6 +108,7 @@ export function calculerG50({ dossier, periode, pieces, precedente = null, saisi
   if (saisies.irg != null && paie && saisies.irg !== irgLu) alertes.push('IRG saisi à la main, différent de l’état de paie.');
   if (saisies.precompte != null && saisies.precompte !== precompteAuto) alertes.push('Précompte saisi à la main, différent du crédit reporté de la G50 précédente.');
   if (enAttente.length) alertes.push(`${enAttente.length} facture(s) de prestation non encaissée(s) : TVA exigible à l'encaissement.`);
+  if (nonDeductible.length) alertes.push(`TVA non récupérée sur ${nonDeductible.length} achat(s) : ${nonDeductible.map((x) => `${x.numero} (${x.motifs.join(', ') || 'choix du cabinet'})`).join(' ; ')}.`);
 
   return {
     periode,
@@ -125,6 +132,7 @@ export function calculerG50({ dossier, periode, pieces, precedente = null, saisi
     autres,
     total,
     enAttente,
+    nonDeductible,
     detailVentes,
     detailAchats,
     alertes,

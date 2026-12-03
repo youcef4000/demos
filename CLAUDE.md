@@ -34,6 +34,8 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   dont les leçons vivent dans `sites/hooked-academy/data/programme-dev-*.js` (formation `dev`, leçons `dv…`).
 - Code serveur d'un projet client (hors démo) : dans `projets/<client>/` (jamais publié, ne tourne pas sur le VPS).
   Ex. `projets/maxi-gastro/` : moteur Node de synchro fournisseurs → Shopify, tests avec `npm test`.
+  Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
+  numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`).
 
 ## Hooked Academy (à part)
 

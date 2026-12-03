@@ -116,6 +116,38 @@
       "city": "Alger",
       "color": "#c7a15f",
       "public": false
+    },
+    {
+      "slug": "kit-campus-france",
+      "title": "Dossier Prêt — Kit Campus France 2027",
+      "sector": "Produit numérique · éducation",
+      "city": "Algérie",
+      "color": "#0c2a5b",
+      "public": false
+    },
+    {
+      "slug": "planner-ramadan",
+      "title": "Planner Ramadan 2027 FR/AR",
+      "sector": "Produit numérique · planner",
+      "city": "Algérie / Europe",
+      "color": "#0f4c45",
+      "public": false
+    },
+    {
+      "slug": "budget-2027",
+      "title": "Budget & Objectifs 2027 (Google Sheets)",
+      "sector": "Produit numérique · finances perso",
+      "city": "Europe",
+      "color": "#14213d",
+      "public": false
+    },
+    {
+      "slug": "studio-produits",
+      "title": "Studio Produits (pilotage)",
+      "sector": "Outil interne · produits digitaux",
+      "city": "Algérie / Europe",
+      "color": "#2C46CF",
+      "public": false
     }
   ]
 }

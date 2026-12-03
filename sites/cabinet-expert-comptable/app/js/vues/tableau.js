@@ -1,6 +1,7 @@
 // Tableau de bord du cabinet : le mois en cours, dossier par dossier.
 import { h, monter, icone, da, dateFr, periodeFr, badge, dateBloc, sur } from '../ui.js';
 import { encadreHumain } from './commun.js';
+import { badgeVerrou } from './dossiers.js';
 import { jourSemaine } from '../../noyau/format.js';
 
 const pc = (p) => (/^\d{4}-\d{2}$/.test(p) ? periodeFr(p) : p);
@@ -24,16 +25,16 @@ export default async function (el, ctx) {
     el,
     h`<p class="sous-titre">Bonjour ${ctx.u.nom.split(' ')[0]}. Période de travail : <b>${periodeFr(t.periode)}</b> — G50 à déposer et payer au plus tard le <b>${js} ${dateFr(t.dateLimiteG50)}</b>${js === 'vendredi' ? ' (prévoir le jeudi)' : ''}.</p>
     <div class="kpis">
-      <a class="kpi" href="#/pieces?statut=a_valider"><small>Pièces lues par l'agent, à valider</small><b>${i.piecesAValider}</b><span>Relire et valider les fiches</span></a>
-      <a class="kpi" href="#/ecritures?statut=proposee"><small>Écritures proposées</small><b>${i.ecrituresProposees}</b><span>Avant export vers PC Compta</span></a>
+      <a class="kpi" href="#/dossiers"><small>Pièces lues par l'agent, à valider</small><b>${i.piecesAValider}</b><span>Ouvrir le dossier pour relire et valider</span></a>
+      <a class="kpi" href="#/dossiers"><small>Écritures proposées</small><b>${i.ecrituresProposees}</b><span>Avant export vers PC Compta</span></a>
       <a class="kpi" href="#/envois"><small>Messages à valider</small><b>${i.envoisAValider}</b><span>Relances et montants G50</span></a>
       <a class="kpi accent" href="#/g50"><small>G50 ${periodeFr(t.periode)}</small><b>${i.g50.deposees} / ${i.dossiers}</b><span>déposées · ${i.g50.validees} validée(s) · ${i.g50.preparees} à valider</span></a>
     </div>
     <section class="carte">
-        <div class="carte-tete"><h2>Dossiers du mois</h2><span class="actions"><a class="btn btn-petit" href="#/relances">${icone('cloche')} Relances</a></span></div>
+        <div class="carte-tete"><h2>Dossiers du mois — cliquer pour ouvrir</h2><span class="actions"><a class="btn btn-petit" href="#/relances">${icone('cloche')} Relances</a></span></div>
         <div class="table-defile"><table class="tableau empile"><thead><tr><th>Dossier</th><th>Pièces</th><th>Manquantes</th><th>Écritures</th><th>G50</th><th class="num">À payer</th></tr></thead><tbody>
         ${t.dossiers.map((d) => h`<tr class="cliquable" data-dossier="${d.id}">
-          <td class="titre" data-l="Dossier"><b>${d.raisonSociale}</b><span class="sous">${d.collaborateur} · ${d.wilaya}</span></td>
+          <td class="titre" data-l="Dossier"><b>${d.raisonSociale}</b><span class="sous">${d.collaborateur} · ${d.wilaya}</span>${badgeVerrou(d, ctx.u.id)}</td>
           <td data-l="Pièces">${d.pieces.total}${d.pieces.aValider ? h` <span class="badge alerte">${d.pieces.aValider} à valider</span>` : ''}</td>
           <td data-l="Manquantes">${d.manquantes.length ? h`<span class="badge erreur" title="${d.manquantes.join(', ')}">${d.manquantes.length} manquante(s)</span>` : h`<span class="badge ok">Complet</span>`}</td>
           <td data-l="Écritures">${d.ecritures.proposees ? h`<span class="badge alerte">${d.ecritures.proposees} proposée(s)</span>` : h`<span class="muet">${d.ecritures.validees} validée(s)</span>`}</td>
@@ -54,5 +55,5 @@ export default async function (el, ctx) {
         </section>
       </div>`,
   );
-  sur(el, 'click', '[data-dossier]', (e, tr) => ctx.aller(`dossiers/${tr.dataset.dossier}`));
+  sur(el, 'click', '[data-dossier]', (e, tr) => ctx.entrerDossier(tr.dataset.dossier));
 }

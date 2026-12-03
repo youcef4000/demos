@@ -6,9 +6,10 @@ import { creerBaseMemoire } from '../noyau/base-memoire.js';
 import { genererDonneesDemo, COMPTES_DEMO, MAINTENANT_DEMO, lectureSimulee, imputationSimulee } from './demo-donnees.js';
 import { urlSvg } from './demo-pieces.js';
 import { TYPES_PIECE } from '../noyau/pieces.js';
+import { classeur, TYPE_XLSX } from '../noyau/xlsx.js';
 import { ErreurAppel } from './api.js';
 
-const CLE = 'cabinet-mizane-demo-v3';
+const CLE = 'cabinet-mizane-demo-v4'; // v4 : comptes à 6 chiffres, banque, verrou (01/12/2026)
 const CLE_SESSION = 'cabinet-mizane-demo-session';
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 const HUIT_HEURES = 8 * 3600_000;
@@ -224,14 +225,52 @@ export async function creerDemo() {
       }
       return '';
     },
+    /** Contenu d'un fichier déposé (relevé Excel ou CSV à importer). */
+    async octetsFichier(f) {
+      if (!f?.ref?.startsWith('idb:')) throw new Error('fichier introuvable');
+      const id = f.ref.slice(4);
+      let b = memoireFichiers.get(id);
+      if (!b) {
+        try {
+          b = await idbFaire('readonly', (s) => s.get(id));
+        } catch {}
+      }
+      if (!b) throw new Error('fichier introuvable dans ce navigateur');
+      return new Uint8Array(await b.arrayBuffer());
+    },
     /** Pièces d'exemple proposées au dépôt (factures non encore reçues du dossier). */
     exemplesDisponibles(dossierId) {
-      const deja = new Set(base.tous('pieces').map((p) => p.exemple).filter(Boolean));
+      const deja = new Set([...base.tous('pieces').map((p) => p.exemple).filter(Boolean), ...(base.param('demo')?.utilises || [])]);
       const ids = base.param('demo')?.disponibles || [];
       return ids
         .map((id) => base.lire('exemples', id))
         .filter((e) => e && e.dossierId === dossierId && !deja.has(e.id))
         .map((e) => ({ id: e.id, type: e.type, periode: e.periode, libelle: `${TYPES_PIECE[e.type]} — ${e.type === 'facture_vente' ? e.destinataire?.nom : e.emetteur?.nom || ''}`, numero: e.numero, url: urlSvg(e) }));
+    },
+    /** Relevé bancaire d'exemple au format Excel (le même que le relevé papier de la démo), pour tester l'import. */
+    releveExcelExemple(dossierId) {
+      const deja = new Set([...base.tous('pieces').map((p) => p.exemple).filter(Boolean), ...(base.param('demo')?.utilises || [])]);
+      const ex = (base.param('demo')?.disponibles || []).map((id) => base.lire('exemples', id)).find((e) => e && e.dossierId === dossierId && e.type === 'releve_bancaire' && !deja.has(e.id));
+      if (!ex) return null;
+      const d = base.lire('dossiers', dossierId);
+      const fr = (iso) => iso.split('-').reverse().join('/');
+      const octets = classeur([
+        {
+          nom: 'Relevé',
+          colonnes: [{ titre: 'Date', largeur: 12 }, { titre: 'Libellé', largeur: 46 }, { titre: 'Débit', type: 'montant', largeur: 16 }, { titre: 'Crédit', type: 'montant', largeur: 16 }, { titre: 'Référence', largeur: 14 }],
+          lignes: [
+            ['', 'Solde initial', null, ex.soldeInitial, ''],
+            ...ex.mouvements.map((m) => [fr(m.date), m.libelle, m.debit || null, m.credit || null, m.reference || '']),
+            { valeurs: ['', 'Solde final', null, ex.soldeFinal, ''], gras: true },
+          ],
+        },
+      ]);
+      return { nom: `RELEVE_${ex.periode.replace('-', '')}_${d.raisonSociale.replace(/[^A-Za-z0-9]+/g, '_').toUpperCase()}.xlsx`, type: TYPE_XLSX, octets, exempleId: ex.id, periode: ex.periode };
+    },
+    /** Le relevé d'exemple importé en Excel n'est plus proposé au dépôt (pas de doublon). */
+    marquerExempleUtilise(id) {
+      const p = base.param('demo') || {};
+      base.ecrireParam('demo', { ...p, utilises: [...new Set([...(p.utilises || []), id])] });
     },
     reinitialiser() {
       try {

@@ -129,3 +129,49 @@ Sans effet sur la V1 livrée (les hypothèses ci-dessus s'appliquent), à vérif
 4. Les dates CNAS et CASNOS retenues par le cabinet (H18).
 5. Le nom, les coordonnées et le numéro d'inscription à l'Ordre (H1).
 6. L'option d'hébergement (Algérie ou étranger) et l'accord pour l'usage d'une IA hébergée hors d'Algérie (03).
+
+## 7. Retours du client après utilisation (01/12/2026) — version 1.1
+
+Messages envoyés par l'expert-comptable après avoir utilisé la démonstration (01/12/2026, 19:29 à 20:32), transmis
+par le prestataire. Chaque demande a reçu un numéro R ; la colonne de droite dit où la voir dans la V1.1.
+
+| N° | Demande du client | Réponse dans la V1.1 | Où la voir |
+|---|---|---|---|
+| R1 | Quand on choisit un dossier pour déposer ou consulter, les autres dossiers ne doivent pas apparaître, pour ne pas déposer dans un autre dossier | On **entre** dans un dossier : pièces, dépôt, écritures, banque, états, résultats et messages ne montrent plus que lui ; plus aucun sélecteur de dossier sur ces écrans ; bandeau « Vous travaillez dans … » et bouton « Quitter le dossier » | Dossiers clients → Ouvrir |
+| R2 | Toujours des comptes à 6 chiffres | Plan de comptes, schémas, règles et écritures en comptes de **6 chiffres au moins** (401000, 445660, 512000…) ; un compte plus court est refusé partout (fiche, écriture, paramètres, fiche du dossier, banque) | Écritures, Paramètres → Schémas |
+| R3 | Lire la facture scannée et demander s'il s'agit d'un achat, d'une charge ou d'un investissement | Sur chaque facture d'achat, question **« achat, charge ou investissement ? »** : rien n'est coché d'avance, la proposition de la règle est signalée avec sa raison ; la fiche ne se valide pas sans réponse | Pièce → Fiche |
+| R4 | Vérifier la date et nos informations (celles du dossier) sur la facture du fournisseur | Contrôles : date future (bloquant), facture de plus d'un an, facture hors du mois, règlement antérieur à la facture ; NIF, raison sociale, RC, NIS et article d'imposition du dossier comparés à ceux imprimés sur la facture | Pièce → Contrôles |
+| R5 | Libellé des achats : nom du fournisseur et mode de paiement (espèces, chèque…) s'il figure sur la facture | Libellé « Fournisseur — chèque n° … / espèces / virement », le mode n'apparaît que s'il est lu sur la facture ; aperçu sur la fiche ; format réglable | Pièce → Totaux ; Paramètres → Libellés |
+| R6 | Détecter l'investissement (machine, véhicule, gros travaux) | Mots-clés d'investissement (machine, véhicule, matériel informatique, mobilier, construction, aménagement…) et **seuil de valeur unitaire** : la règle propose « investissement », compte de classe 2, fournisseur d'immobilisations 404000, TVA 445620 | Pièce → Catégorie ; Paramètres → Seuil d'investissement, Schémas |
+| R7 | Ventes et prestations : 411 au débit d'abord, puis 70x, puis 4457xx, selon le dossier, toujours en 6 chiffres | Écriture de vente dans cet ordre : 411000 (débit), 70x000 (crédit), 445700 (crédit), puis timbre ; un dossier peut avoir ses propres comptes (client, ventes, TVA, banque, caisse) | Écritures (journal VT) ; Dossier → Modifier |
+| R8 | Un seul utilisateur à la fois dans un dossier | **Verrou** : un membre du cabinet qui entre dans un dossier le réserve ; les autres voient « Ouvert par … depuis … » et ne peuvent pas y entrer ; libéré à la sortie ou après 30 minutes sans activité ; l'associé peut le lever | Dossiers clients, tableau de bord |
+| R9 | Scanner → lire → demander la catégorie → proposer les écritures avec un bon libellé → l'utilisateur valide → récupérer la TVA des achats selon les règles fiscales | Enchaînement complet sur la fiche ; case **« TVA récupérable »** calculée selon des règles éditables (NIF du fournisseur, facture adressée au dossier, espèces au-delà d'un seuil, véhicule de tourisme…) ; TVA non récupérable ajoutée au coût et absente de la G50 | Pièce ; Paramètres → TVA récupérable |
+| R10 | Relevés bancaires scannés ou en Excel : saisir les opérations de banque en rapprochement avec les factures d'achat, de service et d'investissement déjà comptabilisées | Écran **Banque** : relevé Excel ou CSV lu sans agent IA, relevé scanné lu par l'agent puis relu ; chaque opération est rapprochée d'une facture restée ouverte (montant, n° de chèque, nom du tiers, dates) ou d'une règle (frais bancaires, salaires, CNAS, G50, versement d'espèces) ; le reste va au compte d'attente ; contrôle des soldes du relevé et du compte 512000 | Banque |
+| R11 | Vérifier constamment l'équilibre débit / crédit (« règle d'or ») | Toute écriture déséquilibrée est refusée (saisie, correction, banque) ; pastille « Débit = crédit » permanente dans le bandeau du dossier ; onglet Équilibre par journal | Bandeau du dossier ; Grand livre et balances → Équilibre |
+| R12 | Consulter le grand livre, les comptes auxiliaires, les balances et la balance âgée | Écran **Grand livre et balances** : balance générale (par compte et par classe), grand livre (filtre par compte), auxiliaires fournisseurs et clients avec lettrage, balance âgée ; export Excel de chaque état | Grand livre et balances |
+
+Le client précise que d'autres améliorations viendront en travaillant réellement avec l'outil.
+
+### Hypothèses ajoutées pour la V1.1
+
+| N° | Ambiguïté | Hypothèse retenue | Où la changer |
+|---|---|---|---|
+| H26 | « Comptes à 6 chiffres » (R2) | 6 chiffres **au moins** : 411000 pour le compte collectif, sous-comptes plus longs acceptés (4110001) | Paramètres → Schémas ; fiche du dossier |
+| H27 | Comptes de TVA à 6 chiffres | 445660 TVA déductible sur biens et services, 445620 sur immobilisations, 445700 TVA collectée | Paramètres → Schémas |
+| H28 | « Achat, charge ou investissement » (R3) | Achat = biens stockés ou revendus (classe 60) ; charge = service ou frais consommé (61, 62) ; investissement = bien durable (classe 2, 404000) | — |
+| H29 | Seuil d'investissement non donné (R6) | Bien durable de plus de **30 000 DA HT l'unité** proposé en investissement — à confirmer par le cabinet | Paramètres → Seuil d'investissement |
+| H30 | « Selon les règles fiscales » (R9) | Règles actives : NIF du fournisseur absent, facture adressée à un autre NIF, paiement en espèces au-delà de **100 000 DA TTC**, véhicule de tourisme ; la règle « réception, restauration » est fournie désactivée. Les règles non vérifiées sont marquées « à confirmer » | Paramètres → TVA récupérable |
+| H31 | Règlements par banque (R10) | Les factures payées par chèque, virement ou carte ne génèrent plus d'écriture de banque à leur validation : le règlement est passé **depuis le relevé**, lettré avec la facture. Les espèces restent passées en caisse avec la facture. Un dossier sans relevé peut revenir à l'ancien fonctionnement | Fiche du dossier (case « Règlements … depuis le relevé ») |
+| H32 | Format du relevé Excel (R10) | Colonnes reconnues : Date, Libellé, Débit, Crédit ou Montant signé, Référence, Solde ; lignes « Solde initial » et « Solde final » lues | — |
+| H33 | Opérations sans facture (R10) | Frais bancaires 627000, salaires nets 421000, CNAS et CASNOS 431000, paiement G50 445700 (à ventiler), versement ou retrait d'espèces 530000 ; sinon **compte d'attente 471000**, à classer | Paramètres → Règles du relevé |
+| H34 | « Un seul utilisateur » (R8) | S'applique aux membres du cabinet ; le client garde l'accès à son espace (dépôt de pièces) pendant que le cabinet travaille ; libération après **30 minutes** sans activité | Paramètres → Verrou des dossiers |
+| H35 | Période des états (R12) | Exercice civil (du 01/01 au jour même par défaut, dates modifiables) ; balance âgée comptée depuis la date de la facture, délai de paiement saisi à l'écran | Écran Grand livre et balances |
+| H36 | Libellé « nom du fournisseur et mode de paiement » (R5) | « {fournisseur} — {mode} » pour les achats, « {client} — fact. {numero} » pour les ventes ; même libellé sur toutes les lignes de l'écriture | Paramètres → Libellés |
+
+### Points à confirmer après les retours du 01/12/2026
+
+1. Le seuil d'investissement (H29) et la liste des biens toujours immobilisés.
+2. Les règles de récupération de la TVA et leurs seuils, texte en vigueur à l'appui (H30).
+3. Les comptes à 6 chiffres exacts du plan de PC Compta, en particulier TVA, banque, caisse et compte d'attente (H26, H27, H33).
+4. La ventilation du paiement de la G50 dans le relevé (TVA, IRG, timbre) : aujourd'hui proposée sur 445700, à corriger ligne à ligne (H33).
+5. Le délai d'inactivité du verrou (H34).

@@ -41,7 +41,7 @@ function monter({ lecture } = {}) {
           modePaiement: 'cheque',
         },
       },
-    imputer: async () => ({ compte: '607', justification: 'Petite fourniture non stockée.', confiance: 0.7 }),
+    imputer: async () => ({ compte: '607000', justification: 'Petite fourniture non stockée.', confiance: 0.7 }),
     envoyer: async (e) => {
       envoyes.push(e);
       return { ok: true };
@@ -75,19 +75,23 @@ test('Parcours : dépôt client → lecture agent → validation → écritures 
   const id = dep.json.id;
   // Le client ne peut pas valider
   assert.equal((await appel(CLIENT, 'POST', `/pieces/${id}/valider`)).statut, 403);
+  // La catégorie est demandée au collaborateur : sans elle, pas de validation
+  assert.equal(dep.json.fiche.categorieProposee, 'charge');
+  assert.equal((await appel(COLLAB, 'POST', `/pieces/${id}/valider`)).statut, 400);
+  assert.equal((await appel(COLLAB, 'PUT', `/pieces/${id}`, { fiche: { ...dep.json.fiche, categorie: 'charge' } })).statut, 200);
   // Le collaborateur valide : la 2e ligne n'a pas de règle → agent d'imputation
   const val = await appel(COLLAB, 'POST', `/pieces/${id}/valider`);
   assert.equal(val.statut, 200, JSON.stringify(val.json));
   const ecr = val.json.ecritures;
-  assert.deepEqual(ecr.map((e) => e.journal), ['AC', 'BQ']);
+  assert.deepEqual(ecr.map((e) => e.journal), ['AC'], 'chèque : le règlement viendra du relevé bancaire');
   assert.ok(ecr.every((e) => e.statut === 'proposee'), 'les écritures restent proposées');
   const ac = ecr[0];
   assert.equal(ac.source, 'agent');
-  assert.ok(ac.lignes.some((l) => l.compte === '615'), 'mot-clé réparation → 615');
-  assert.ok(ac.lignes.some((l) => l.compte === '607'), 'compte proposé par l’agent');
+  assert.ok(ac.lignes.some((l) => l.compte === '615000'), 'mot-clé réparation → 615000');
+  assert.ok(ac.lignes.some((l) => l.compte === '607000'), 'compte proposé par l’agent');
   // Export impossible tant que rien n'est validé
   assert.equal((await appel(COLLAB, 'GET', '/export/pccompta?dossierId=d1&periode=2026-10')).statut, 400);
-  assert.equal((await appel(COLLAB, 'POST', '/ecritures/valider', { ids: ecr.map((e) => e.id) })).json.validees, 2);
+  assert.equal((await appel(COLLAB, 'POST', '/ecritures/valider', { ids: ecr.map((e) => e.id) })).json.validees, 1);
   const exp = await appel(COLLAB, 'GET', '/export/pccompta?dossierId=d1&periode=2026-10');
   assert.equal(exp.statut, 200);
   assert.ok(exp.fichier.octets.length > 1000);
@@ -136,7 +140,7 @@ test('Fiche fausse : la validation est bloquée tant que les erreurs ne sont pas
   assert.ok(dep.json.controles.some((c) => c.code === 'confiance'));
   assert.ok(dep.json.controles.some((c) => c.code === 'ttc'));
   assert.equal((await appel(COLLAB, 'POST', `/pieces/${dep.json.id}/valider`)).statut, 400);
-  const fiche = { ...dep.json.fiche, totalTTC: 119000 };
+  const fiche = { ...dep.json.fiche, totalTTC: 119000, categorie: 'achat' };
   const corr = await appel(COLLAB, 'PUT', `/pieces/${dep.json.id}`, { fiche });
   assert.ok(!corr.json.controles.some((c) => c.niveau === 'erreur'));
   assert.equal((await appel(COLLAB, 'POST', `/pieces/${dep.json.id}/valider`)).statut, 200);
