@@ -85,7 +85,7 @@ export function utm() {
 /* Événements Meta                                                     */
 /* ------------------------------------------------------------------ */
 
-/** Lead : à appeler seulement après une réponse OK du serveur. Une seule fois par page. */
+/** Lead : inscription qualifiée, à appeler seulement après une réponse OK du serveur. Une seule fois par page. */
 let leadSent = false;
 export function trackLead(offre) {
   if (leadSent) return;
@@ -94,25 +94,19 @@ export function trackLead(offre) {
   fbq('track', 'Lead', { content_name: NOMS[id], value: OFFRES[id], currency: 'DZD' });
 }
 
-/** StartTrial : compte démo de 24 h créé (après la réponse OK du serveur). */
-export function trackStartTrial(offre) {
-  const id = OFFRES[offre] ? offre : 'all';
-  fbq('track', 'StartTrial', { content_name: NOMS[id] });
+/** LeadNonQualifie : à la place de Lead, pour une inscription non qualifiée bien enregistrée. Une seule fois par page. */
+export function trackLeadNonQualifie() {
+  if (leadSent) return;
+  leadSent = true;
+  fbq('trackCustom', 'LeadNonQualifie');
 }
 
-/**
- * Lien vers le formulaire du compte démo de 24 h (app/?demo=1), avec la langue, la formule (?plan=), les UTM,
- * la page (src : « a » = landing, « ia » = /ia/) et l'endroit du bouton (from : hero, inscription, done…).
- */
-export function trialHref(base, { from, src, lang, plan } = {}) {
-  const q = new URLSearchParams({ demo: '1' });
-  if (lang) q.set('lang', lang);
-  const p = plan || new URLSearchParams(location.search).get('plan');
-  if (p) q.set('plan', p);
-  Object.entries(utm()).forEach(([k, v]) => v && q.set(k, v));
-  if (src) q.set('src', src);
-  if (from) q.set('from', from);
-  return `${base}?${q}`;
+/** QuizStart : la question 1 du questionnaire s'affiche (assets/js/quiz.js). Une seule fois par page. */
+let quizSent = false;
+export function trackQuizStart() {
+  if (quizSent) return;
+  quizSent = true;
+  fbq('trackCustom', 'QuizStart');
 }
 
 let contactSent = false;

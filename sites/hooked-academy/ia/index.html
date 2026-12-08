@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="../assets/css/presentation.css">
 <link rel="stylesheet" href="../assets/css/site-build.css">
 <link rel="stylesheet" href="../assets/css/compose.css">
+<link rel="stylesheet" href="../assets/css/quiz.css">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" defer></script>
@@ -118,7 +119,6 @@
         <p class="hero-sub" data-hero data-h="ia.hero.sub">Images, vidéos, voix, UGC, cinématique&nbsp;: apprends à créer tes pubs avec l’IA, puis à vendre ce savoir-faire. Des leçons de 2&nbsp;minutes, expliquées en darija, sur ton téléphone.</p>
         <div class="hero-cta" data-hero>
           <a class="bt bt--lime bt--l" href="#inscription" data-magnet><span data-k="ia.cta">Réserver ma place</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="bt bt--ghost bt--l bt--trial" href="../app/?demo=1&amp;src=ia&amp;from=hero" data-trial="hero"><span data-k="ia.trial.cta">🎁 Essaie la plateforme 24 h gratuitement</span></a>
           <a class="bt bt--ghost bt--l" href="#pipeline"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-k="ia.hero.see">Voir l’IA en action</span></a>
         </div>
         <p class="hero-note" data-hero><svg aria-hidden="true"><use href="#i-check"/></svg><span data-k="ia.hero.note">Aucun paiement en ligne : l’équipe te rappelle sur WhatsApp.</span></p>
@@ -351,7 +351,7 @@
         <p class="kicker" data-scramble data-k="ia.plat.k">// La plateforme</p>
         <h2 class="h2" id="plat-t" data-split data-k="ia.plat.t">2 minutes. Une idée. Sur ton téléphone.</h2>
         <p class="lead" data-fade data-k="ia.plat.lead">Chaque leçon est une vidéo animée, expliquée en darija, suivie de l’essentiel à retenir, d’un exercice, d’un quiz et d’un atelier avec les prompts de la leçon.</p>
-        <p class="plat-cta" data-fade><a class="bt bt--ghost" href="../app/?demo=1&amp;src=ia&amp;from=space" data-trial="space"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-k="ia.plat.demo">Essayer le compte démo</span></a><small data-k="ia.plat.limit">Démo limitée : la bienvenue et 3 leçons de chaque formation.</small></p>
+        <p class="plat-cta" data-fade><a class="bt bt--ghost" href="../?gate=0#lecon"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-k="ia.plat.lesson">Voir une leçon</span></a></p>
       </header>
       <div class="plat-track" id="plat-track">
         <div class="plat-sticky">
@@ -468,7 +468,6 @@
           <li><b>2</b><div><strong data-k="ia.join.s2">L’équipe te contacte sur WhatsApp</strong><span data-k="ia.join.s2x">Ta formule, tes questions et le paiement à la livraison.</span></div></li>
           <li><b>3</b><div><strong data-k="ia.join.s3">Tu reçois ton accès</strong><span data-k="ia.join.s3x">Ton espace étudiant s’ouvre : module 1, leçon 1.</span></div></li>
         </ol>
-        <p class="join-trial" data-fade><a class="bt bt--ghost bt--trial" href="../app/?demo=1&amp;src=ia&amp;from=inscription" data-trial="inscription"><span data-k="ia.trial.cta">🎁 Essaie la plateforme 24 h gratuitement</span></a><small data-k="ia.trial.line">Tu ne paies rien — 24 h pour voir de tes propres yeux</small></p>
       </div>
       <form class="form" id="form" novalidate>
         <div class="form-glow" aria-hidden="true"></div>
@@ -483,20 +482,10 @@
             <span id="f-pack" data-k="ia.f.pack">Choisis ta formule · accès 1 an</span>
             <!-- Formules (data/offres.js) ; Sites & Apps « bientôt » tant qu'elle n'est pas ouverte (data/sites-apps.js) -->
             <div class="seg seg--4" role="radiogroup" aria-labelledby="f-pack">
-              <label><input type="radio" name="formation" value="ia"><span><b data-k="ia.f.ia">Formation IA</b><small data-price-s="ia"></small></span></label>
+              <label><input type="radio" name="formation" value="ia" required><span><b data-k="ia.f.ia">Formation IA</b><small data-price-s="ia"></small></span></label>
               <label><input type="radio" name="formation" value="creative"><span><b data-k="ia.f.crea">Formation Créative</b><small data-price-s="creative"></small></span></label>
-              <label><input type="radio" name="formation" value="both" checked><span><b data-k="ia.f.full">Pack complet</b><small data-k="ia.f.full.x">Créative + IA</small><small data-price-s="both"></small></span></label>
+              <label><input type="radio" name="formation" value="both"><span><b data-k="ia.f.full">Pack complet</b><small data-k="ia.f.full.x">Créative + IA</small><small data-price-s="both"></small></span></label>
               <label class="is-soon"><input type="radio" name="formation" value="dev" disabled><span><b data-k="ia.f.dev">Formation Sites & Apps</b><small data-k="ia.f.soon">Bientôt</small></span></label>
-            </div>
-          </div>
-          <div class="fld">
-            <span id="f-pro" data-k="ia.f.profil">Tu es…</span>
-            <div class="chips-in" role="radiogroup" aria-labelledby="f-pro">
-              <label><input type="radio" name="profil" value="debutant" checked><span data-k="ia.f.p1">Je débute</span></label>
-              <label><input type="radio" name="profil" value="ecommercant"><span data-k="ia.f.p2">E-commerçant·e</span></label>
-              <label><input type="radio" name="profil" value="freelance"><span data-k="ia.f.p3">Freelance / CM</span></label>
-              <label><input type="radio" name="profil" value="createur"><span data-k="ia.f.p4">Créateur·rice</span></label>
-              <label><input type="radio" name="profil" value="agence"><span data-k="ia.f.p5">Agence / équipe</span></label>
             </div>
           </div>
           <label class="fld"><span data-h="ia.f.email">E-mail <em>(facultatif)</em></span><input name="email" type="email" autocomplete="email" placeholder="toi@mail.com" dir="ltr" data-ka="placeholder:ia.f.email.ph"></label>
@@ -516,8 +505,9 @@
           <p id="done-x">Pour réserver ta place, confirme ton inscription sur WhatsApp. Le message est déjà écrit : appuie simplement sur Envoyer. Les inscriptions confirmées sur WhatsApp sont traitées en premier.</p>
           <a class="fd-wa" id="done-wa" href="https://wa.me/213784301814" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-k="ia.f.dwa">Confirmer sur WhatsApp</span></a>
           <p class="fd-cod" data-k="ia.f.dcod">📦 Paiement à la livraison — tu ne paies rien aujourd’hui</p>
-          <a class="fd-trial" href="../app/?demo=1&amp;src=ia&amp;from=done" data-trial="done"><span data-k="ia.trial.cta">🎁 Essaie la plateforme 24 h gratuitement</span></a>
         </div>
+        <!-- Inscription non qualifiée (questionnaire, assets/js/quiz.js) : merci, une leçon, WhatsApp -->
+        <div class="form-done form-nq" id="form-nq" hidden tabindex="-1"></div>
       </form>
     </div>
   </section>

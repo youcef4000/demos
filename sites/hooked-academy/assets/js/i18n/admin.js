@@ -1273,3 +1273,27 @@ add({
     'ad.msg.demo': 'السلام عليكم {name} 👋 معاك فريق Hooked Academy. كيفاش لقيت المنصة؟ التجربة تاعك تكمل {date}. حاب تأكد طلبك؟ الدفع عند الاستلام.',
   },
 });
+// Démo de 24 h ouverte par l'équipe depuis la fiche d'une inscription (lien app/?essai=<clé>)
+add({
+  fr: {
+    'ad.from.admin': 'ouverte par l’équipe',
+    'ad.dw.openDemo': 'Ouvrir une démo 24 h',
+    'ad.demo.opened': 'Démo ouverte : envoie le lien sur WhatsApp',
+    'ad.f.demoLink': 'Lien de la démo',
+    'ad.msg.demoLink': 'Salam {name} 👋 C’est l’équipe Hooked Academy. Voici ton accès d’essai à la plateforme, valable jusqu’à {date} : {link}\nTu y trouves la bienvenue et 3 leçons de chaque formation. Une question ? Réponds-nous ici.',
+  },
+  en: {
+    'ad.from.admin': 'opened by the team',
+    'ad.dw.openDemo': 'Open a 24 h demo',
+    'ad.demo.opened': 'Demo opened: send the link on WhatsApp',
+    'ad.f.demoLink': 'Demo link',
+    'ad.msg.demoLink': 'Hi {name} 👋 This is the Hooked Academy team. Here is your trial access to the platform, valid until {date}: {link}\nYou’ll find the welcome and 3 lessons from each course. Any question? Just reply here.',
+  },
+  ar: {
+    'ad.from.admin': 'فتحها الفريق',
+    'ad.dw.openDemo': 'افتح تجربة 24 ساعة',
+    'ad.demo.opened': 'التجربة مفتوحة: ابعث الرابط على واتساب',
+    'ad.f.demoLink': 'رابط التجربة',
+    'ad.msg.demoLink': 'السلام عليكم {name} 👋 معاك فريق Hooked Academy. هذا رابط التجربة تاعك في المنصة، صالح حتى {date}: {link}\nتلقى فيه الترحيب و3 دروس من كل تكوين. عندك سؤال؟ جاوبنا هنا.',
+  },
+});

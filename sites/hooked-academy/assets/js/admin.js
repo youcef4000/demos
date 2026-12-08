@@ -243,7 +243,20 @@ function welcomeText(st, l, code = '') {
 // Fiche « Démo » : le message parle de l'essai et de sa date de fin (dans la langue du message)
 const LOCALE = { fr: 'fr-FR', en: 'en-GB', ar: 'ar-DZ' };
 const demoEnd = (a, l) => new Intl.DateTimeFormat(LOCALE[l] || 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Algiers' }).format(new Date(a.demo.until));
-const contactText = (a, l) => (a.status === 'demo' && a.demo?.until ? tIn(l, 'ad.msg.demo', { name: firstOf(a.name), date: demoEnd(a, l) }) : tIn(l, 'ad.msg.contact', { name: firstOf(a.name) }));
+// Démo ouverte par l'équipe (POST admin/apps/:id/demo) : le lien app/?essai=<clé>, dans la langue du message
+const demoLive = (a) => !!a.demo?.key && Date.parse(a.demo.until) > Date.now();
+const demoUrl = (a, l) => {
+  const u = new URL('../app/', location.href);
+  u.search = `?essai=${encodeURIComponent(a.demo.key)}&lang=${l}`;
+  u.hash = '';
+  return u.href;
+};
+const contactText = (a, l) =>
+  demoLive(a)
+    ? tIn(l, 'ad.msg.demoLink', { name: firstOf(a.name), date: demoEnd(a, l), link: demoUrl(a, l) })
+    : a.status === 'demo' && a.demo?.until
+      ? tIn(l, 'ad.msg.demo', { name: firstOf(a.name), date: demoEnd(a, l) })
+      : tIn(l, 'ad.msg.contact', { name: firstOf(a.name) });
 /** Compte démo : « 18 h 05 restantes » ou « Démo terminée ». */
 const demoLeft = (a) => {
   const ms = Date.parse(a.demo?.until || '') - Date.now();
@@ -537,7 +550,8 @@ function abBlock(d) {
   const old = (k) => oldDays.reduce((n, day) => n + (Number(d.ab.days[day][k]) || 0), 0);
   const keyOf = (a) => (a.ab === 'A' || a.ab === 'B' ? a.ab : a.source === 'Landing IA' ? 'ia' : !a.source || a.source === 'Landing' ? 'a' : null);
   // les comptes démo ne sont pas des inscriptions du formulaire
-  const apps = d.applications.filter((a) => !a.demo && new Date(a.createdAt).getTime() >= since);
+  // Hors fiches créées par l'ancien compte démo en libre-service (une démo ouverte par l'équipe reste une inscription)
+  const apps = d.applications.filter((a) => !(a.demo && a.demo.from !== 'admin') && new Date(a.createdAt).getTime() >= since);
   const rows = ['a', 'ia', 'A', 'B'].map((k) => {
     const L = apps.filter((a) => keyOf(a) === k);
     const n = (st) => L.filter((a) => a.status === st).length;
@@ -792,7 +806,7 @@ function openApp(id, validation = null) {
       <dt>${t('ad.f.level')}</dt><dd>${esc(exText(a.niveau) || '—')}</dd>
       <dt>${t('ad.f.goal')}</dt><dd>${esc(exText(a.objectif) || '—')}</dd>
       <dt>${t('ad.f.received')}</dt><dd>${esc(fmtDT(a.createdAt))} · ${esc(srcLabel(a.source))}${a.ab ? ` · ${esc(t('ad.ab.variant', { v: a.ab }))}` : ''}</dd>
-      ${a.demo ? `<dt>${t('ad.f.demo')}</dt><dd><b>${esc(demoLeft(a))}</b> <small class="muted">${esc(t('ad.demo.until', { d: fmtDT(a.demo.until) }))}</small></dd><dt>${t('ad.f.origin')}</dt><dd>${esc(demoFrom(a))}${a.utm_content ? ` <small class="muted" dir="ltr">${esc(a.utm_content)}</small>` : ''}</dd>` : ''}
+      ${a.demo ? `<dt>${t('ad.f.demo')}</dt><dd><b>${esc(demoLeft(a))}</b> <small class="muted">${esc(t('ad.demo.until', { d: fmtDT(a.demo.until) }))}</small></dd><dt>${t('ad.f.origin')}</dt><dd>${esc(demoFrom(a))}${a.utm_content ? ` <small class="muted" dir="ltr">${esc(a.utm_content)}</small>` : ''}</dd>${demoLive(a) ? `<dt>${t('ad.f.demoLink')}</dt><dd><a href="${esc(demoUrl(a, lgOf(a) || 'fr'))}" target="_blank" rel="noopener" dir="ltr" style="word-break:break-all">${esc(demoUrl(a, lgOf(a) || 'fr'))}</a> <button class="b b--s" type="button" data-copydemo>${icon('copy', { size: 15 })} ${t('ad.copy')}</button></dd>` : ''}` : ''}
       <dt>${t('ad.f.waClick')}</dt><dd>${a.whatsapp_clic_at ? `<span class="wa-ok">${icon('whatsapp', { size: 14 })} ${esc(fmtDT(a.whatsapp_clic_at))}</span>` : `<span class="muted">${t('ad.f.waNo')}</span>`}</dd>
       ${a.status === 'refusee' ? `<dt>${t('ad.f.refus')}</dt><dd><b>${esc(t(`ad.rf.${motifOf(a)}`))}</b>${a.refus?.note ? `<small class="muted ap-pack-x">${esc(a.refus.note)}</small>` : ''} <button class="b b--s rf-edit" type="button" data-motif>${t('ad.rf.edit')}</button></dd>` : ''}
     </dl>
@@ -800,6 +814,7 @@ function openApp(id, validation = null) {
       <a class="b b--s" data-wa="contact" href="#" target="_blank" rel="noopener" data-contact>${icon('whatsapp', { size: 16 })} ${t('ad.dw.contact')}</a>
       ${a.status !== 'contactee' && a.status !== 'validee' ? `<button class="b b--s" data-st="contactee" type="button">${t('ad.dw.markContacted')}</button>` : ''}
       ${a.status !== 'paiement' && a.status !== 'validee' ? `<button class="b b--s" data-st="paiement" type="button">${esc(stLabel('paiement'))}</button>` : ''}
+      ${a.status !== 'validee' && !demoLive(a) ? `<button class="b b--s" data-opendemo type="button">${icon('clock', { size: 15 })} ${t('ad.dw.openDemo')}</button>` : ''}
       ${a.status !== 'validee' ? `<button class="b b--ok b--s" data-st="validee" type="button">${icon('check', { size: 16 })} ${t('ad.dw.validate')}</button>` : ''}
       ${a.status !== 'refusee' ? `<button class="b b--s b--danger" data-st="refusee" type="button">${t('ad.dw.refuse')}</button>` : ''}
       <button class="b b--s b--danger b--i" data-delapp type="button" aria-label="${esc(t('ad.app.del'))}" title="${esc(t('ad.app.del'))}">${icon('x', { size: 16 })}</button>
@@ -820,6 +835,14 @@ function openApp(id, validation = null) {
       if (r && b.dataset.st !== 'validee') openApp(a.id);
     }),
   );
+  // Démo de 24 h : ouverte par l'équipe, le message « Contacter » contient alors le lien
+  $('[data-opendemo]', dw)?.addEventListener('click', async () => {
+    if (!(await act(() => api('POST', `admin/apps/${enc(a.id)}/demo`), t('ad.demo.opened')))) return;
+    await reload().catch(() => {});
+    dispose();
+    openApp(a.id);
+  });
+  $('[data-copydemo]', dw)?.addEventListener('click', () => copy(demoUrl(a, lgOf(a) || 'fr')));
   $('[data-motif]', dw)?.addEventListener('click', async () => {
     const rf = await askMotif(a);
     if (!rf || !(await act(() => api('PATCH', `admin/apps/${enc(a.id)}`, { motif: rf.motif, motifNote: rf.note }), t('ad.rf.saved')))) return;

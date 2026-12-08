@@ -30,7 +30,6 @@
       wait: '⏳ {t}',
       waitL: 'Le bouton se débloque après {t} de vidéo',
       ok: '✅ J’ai compris, voir la formation',
-      trial: '🎁 Essaie la plateforme 24 h gratuitement',
     },
     en: {
       label: 'Hooked Academy introduction',
@@ -40,7 +39,6 @@
       wait: '⏳ {t}',
       waitL: 'The button unlocks after {t} of video',
       ok: '✅ Got it, show me the course',
-      trial: '🎁 Try the platform free for 24 h',
     },
     ar: {
       label: 'تقديم Hooked Academy',
@@ -50,7 +48,6 @@
       wait: '⏳ {t}',
       waitL: 'يتفعّل الزر بعد {t} من الفيديو',
       ok: '✅ فهمت، نحب نشوف التكوين',
-      trial: '🎁 جرّب المنصة 24 ساعة مجانًا',
     },
   };
 
@@ -118,7 +115,6 @@
       '</div>' +
       '<p class="gate-line"></p>' +
       '<button class="gate-go" type="button" disabled></button>' +
-      '<a class="gate-trial" hidden></a>' +
       '</div>';
     var video = gate.querySelector('video');
     var play = gate.querySelector('.gate-play');
@@ -131,17 +127,6 @@
     fs.setAttribute('aria-label', T.fs);
     fs.title = T.fs;
     gate.querySelector('.gate-line').textContent = T.line;
-    // Après le déblocage : le formulaire du compte démo de 24 h (app/?demo=1), avec la langue, la formule et les UTM
-    var trial = gate.querySelector('.gate-trial');
-    trial.textContent = T.trial;
-    var tq = ['demo=1', 'lang=' + lang];
-    ['plan', 'utm_source', 'utm_campaign', 'utm_content'].forEach(function (k) {
-      var v = q.get(k);
-      if (v) tq.push(k + '=' + encodeURIComponent(v));
-    });
-    tq.push('src=' + (/\/ia\//.test(location.pathname) ? 'ia' : 'a'), 'from=gate');
-    trial.href = '/app/?' + tq.join('&');
-
     // Le reste de la page : flouté (CSS), inerte et sans défilement tant que l'écran est là
     var others = [];
     for (var i = 0; i < document.body.children.length; i++) {
@@ -190,7 +175,6 @@
         localStorage.setItem(KEY, '1');
       } catch (e) {}
       go.className += ' is-ok';
-      trial.hidden = false;
       render();
     };
     render();

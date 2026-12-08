@@ -40,11 +40,13 @@ const lessonTrack = (id) => (String(id).startsWith('ia') ? 'ia' : String(id).sta
 export const STATUS = {
   nouvelle: { label: 'Nouvelle', c: '#e0be55' },
   contactee: { label: 'Contactée', c: '#8fb8e8' },
-  // Compte démo de 24 h (POST /api/demo) : en cours ou terminé, suivi jusqu'à la vente
+  // Compte démo de 24 h (ouvert par l'équipe depuis la fiche) : en cours ou terminé, suivi jusqu'à la vente
   demo: { label: 'Démo', c: '#c8b6ff' },
   paiement: { label: 'Paiement en attente', c: '#ec7a45' },
   validee: { label: 'Validée', c: '#55b894' },
   refusee: { label: 'Refusée', c: '#8b8494' },
+  // Questionnaire : simple curiosité, pas encore prêt(e) ou pas de budget (assets/js/quiz.js)
+  non_qualifiee: { label: 'Non qualifiée', c: '#6f7a86' },
 };
 export const PROFILS = {
   debutant: 'Je débute',
@@ -320,6 +322,11 @@ export async function addApplication(form) {
     utm_source: pick('utm_source', 150),
     utm_campaign: pick('utm_campaign', 150),
     utm_content: pick('utm_content', 150),
+    // Questionnaire avant le formulaire (assets/js/quiz.js) : le serveur calcule aussi la qualification
+    q_activite: pick('q_activite', 20),
+    q_objectif: pick('q_objectif', 20),
+    q_delai: pick('q_delai', 20),
+    q_budget: pick('q_budget', 20),
   });
 }
 

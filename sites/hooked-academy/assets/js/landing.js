@@ -14,7 +14,8 @@ import { mountAssistant } from './assistant.js';
 import { mountSiteBuild } from './site-build.js';
 import { mountCompose } from './compose.js';
 import { initPWA } from './pwa.js';
-import { planFromUrl, utm, trackLead, watchDemo, countVisit, abVariant, trialHref } from './suivi.js';
+import { planFromUrl, utm, trackLead, trackLeadNonQualifie, watchDemo, countVisit, abVariant } from './suivi.js';
+import { mountQuiz, nonQualifiedHTML, qualifies } from './quiz.js';
 import { waLink, armWhatsApp } from './confirmer.js';
 import { mountPresentation } from './presentation.js';
 import { OUTILS, BUDGETS, CHECKED } from '../../data/outils.js';
@@ -604,16 +605,14 @@ $$('#mq button').forEach((b) =>
 );
 
 /* ------------------------------------------------------------------ */
-/* Casting : « C'est moi » choisit le profil du formulaire              */
+/* Casting : « C'est moi » ouvre le questionnaire, ce profil pré-surligné */
 /* ------------------------------------------------------------------ */
 
 $$('.role-me').forEach((b) =>
   b.addEventListener('click', () => {
-    const v = b.dataset.profil;
-    const radio = $(`#form input[name="profil"][value="${v}"]`);
-    if (radio) radio.checked = true;
     $$('.role-me').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     goTo('#inscription');
+    if (!quiz.answers()) quiz.open({ pre: { q_activite: b.dataset.profil } });
   }),
 );
 
@@ -634,6 +633,15 @@ const next = $('#form-next');
 const prev = $('#form-prev');
 const err = $('#form-err');
 let stepI = 0;
+// Questionnaire de 4 écrans avant le formulaire (assets/js/quiz.js) : les champs s'affichent une fois les réponses données
+const quiz = mountQuiz({
+  form,
+  hide: [steps[0], $('.form-nav', form)],
+  onDone: () => {
+    goTo(form);
+    if (fine) setTimeout(() => $('input', steps[0])?.focus({ preventScroll: true }), 700);
+  },
+});
 function showStep(i, focus = false) {
   stepI = i;
   steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
@@ -651,7 +659,9 @@ function validStep(i) {
     if (!f.checkValidity()) {
       f.classList.add('is-bad');
       f.focus();
-      const name = f.closest('label')?.querySelector('span')?.textContent?.replace(/\(.*\)/, '').trim();
+      // Boutons radio (formule) : le nom du groupe, pas celui de la première option
+      const group = f.type === 'radio' && document.getElementById(f.closest('[aria-labelledby]')?.getAttribute('aria-labelledby') || '');
+      const name = (group || f.closest('label')?.querySelector('span'))?.textContent?.replace(/\(.*\)/, '').replace(/·.*$/, '').trim();
       err.textContent = f.type === 'checkbox' ? t('f.err.check') : t('f.err.field', { name });
       return false;
     }
@@ -662,15 +672,25 @@ next.addEventListener('click', () => {
   if (!validStep(stepI)) return;
   if (stepI < steps.length - 1) return showStep(stepI + 1, true);
   if (next.disabled) return;
+  // Sans les 4 réponses (ne devrait pas arriver : le formulaire reste verrouillé), le questionnaire d'abord
+  const q = quiz.answers();
+  if (!q) return quiz.open();
   const data = Object.fromEntries(new FormData(form).entries());
   data.lang = lang;
   next.disabled = true;
   next.setAttribute('aria-busy', 'true');
-  // Les UTM de la session partent avec la demande ; Lead seulement après la réponse OK du serveur
-  addApplication({ ...data, ...utm(), ab: abVariant('a') })
+  // Les UTM de la session et les réponses partent avec la demande ; le profil est la réponse à la question 1.
+  // Pixel seulement après la réponse OK du serveur : Lead si qualifiée, LeadNonQualifie sinon
+  addApplication({ ...data, ...q, profil: q.q_activite, ...utm(), ab: abVariant('a') })
     .then((r) => {
-      trackLead(data.formation);
-      sent(data, r?.id);
+      quiz.finish();
+      if (r?.qualifiee ?? qualifies(q)) {
+        trackLead(data.formation);
+        sent(data, r?.id);
+      } else {
+        trackLeadNonQualifie();
+        sentNQ();
+      }
     })
     .catch((e) => {
       // Serveur injoignable ou trop d'envois : l'inscription part sur WhatsApp, rien n'est perdu
@@ -703,6 +723,20 @@ function sent(data, appId) {
       done.hidden = false;
       done.focus();
       start();
+    },
+  });
+}
+// Inscription non qualifiée : merci, « Voir une leçon » et WhatsApp (pas de confirmation automatique)
+function sentNQ() {
+  const nq = $('#form-nq');
+  nq.innerHTML = nonQualifiedHTML({ lesson: '#lecon' });
+  armSound();
+  clap($('#fslate'), $('#fclapper'), {
+    sound: true,
+    onShut: () => {
+      form.classList.add('is-done');
+      nq.hidden = false;
+      nq.focus();
     },
   });
 }
@@ -856,14 +890,5 @@ const start = () => {
 if (document.fonts?.ready) document.fonts.ready.then(start);
 else start();
 initPWA('sw.js');
-// Compte démo de 24 h (hero, section inscription, écran après inscription) : le lien garde la langue, la formule
-// choisie dans le formulaire, les UTM et l'endroit du bouton ; mis à jour au moment du clic
-const PLAN_OF = { creative: 'creative', ia: 'ia', both: 'pack2', dev: 'sites', all: 'pack3' };
-document.addEventListener('click', (e) => {
-  const a = e.target.closest?.('a[data-trial]');
-  if (!a) return;
-  const f = $('#form input[name="formation"]:checked')?.value;
-  a.href = trialHref('app/', { from: a.dataset.trial, src: 'a', lang, plan: PLAN_OF[f] });
-}, true);
 // Test A/B des landings : un visiteur par page (page « a », ou « B » dans la répartition 50/50 ; /ia/ compte « ia »)
 countVisit('a');

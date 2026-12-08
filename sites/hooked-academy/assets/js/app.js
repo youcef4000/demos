@@ -5,9 +5,7 @@
 // Textes de l'interface : assets/js/i18n/app.js (+ i18n/common.js pour niveaux, badges, formations).
 
 import { LAB } from '../../data/hooked-lab.js';
-import { trackOpen, DEV_OPEN } from '../../data/sites-apps.js';
-import { wilayaOptions } from '../../data/wilayas.js';
-import { planFromUrl, utm, trackStartTrial } from './suivi.js';
+import { trackOpen } from '../../data/sites-apps.js';
 import { lang, LANG, LANGS, isRTL, locale, t, switcher, bindSwitchers, fmtNum, fmtDate } from './i18n.js';
 import './i18n/common.js';
 import './i18n/app.js';
@@ -340,11 +338,6 @@ function viewLogin() {
         <p class="login-err" id="lerr" role="alert" aria-live="assertive"></p>
         <button class="b b--or b--l" id="lsub" type="submit"><span class="spin" aria-hidden="true"></span><span class="b-t">${t('app.login.submit')}</span></button>
       </form>
-      <div class="login-demo">
-        <span class="login-demo-ic">${icon('eye', { size: 20 })}</span>
-        <div><b>${t('app.login.demo.title')}</b><p>${t('app.trial.loginText')}</p></div>
-        <button class="b b--s" id="ldemo" type="button"><span class="b-t">${t('app.trial.cta')}</span></button>
-      </div>
       <p class="muted login-foot">${t('app.login.noaccount')} <a href="${RESERVE}">${t('app.cta.reserve')}</a></p>
     </section>
     <aside class="login-art" id="lart" aria-hidden="true">
@@ -411,10 +404,6 @@ function viewLogin() {
     if (location.hash !== '#/' && location.hash !== '') location.hash = '#/';
     else route();
   });
-  // Compte démo : le formulaire de l'essai de 24 h
-  $('#ldemo').addEventListener('click', () => {
-    location.hash = '#/essai';
-  });
   const art = $('#lart');
   // Grand écran : l'extrait réel de la leçon 1 tourne en boucle, sans le son
   if (getComputedStyle(art).display !== 'none') {
@@ -431,7 +420,6 @@ function viewLogin() {
 /* Compte démo de 24 h                                                 */
 /* ------------------------------------------------------------------ */
 
-const TRIAL_PACKS = DEV_OPEN ? ['creative', 'ia', 'dev', 'both', 'all'] : ['creative', 'ia', 'both'];
 const trialPack = (f) => t({ creative: 'track.creative', ia: 'track.ia', dev: 'app.trial.dev', both: 'app.trial.both', all: 'app.trial.all' }[f] || 'app.trial.both');
 const tactile = () => matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 /** Lien WhatsApp « confirmer ma commande » (réglages ; 213784301814 si vide). Téléphone : même onglet, wa.me ouvre l'application. */
@@ -467,100 +455,33 @@ function tickTrial() {
   }, 30000);
 }
 
-/** Pixel Meta sur cette page seulement (le formulaire de l'essai, visiteur non connecté) : pour StartTrial. */
-function loadPixel() {
-  if (window.fbq || $('script[data-pixel]')) return;
-  const sc = document.createElement('script');
-  sc.src = '../meta-pixel.js';
-  sc.dataset.pixel = '1';
-  document.head.append(sc);
+/**
+ * Ancien lien du compte démo en libre-service (app/?demo=1, #/essai) : fermé. Retour à la landing d'où vient le
+ * visiteur (src=ia : /ia/), avec la langue, la formule et les UTM. Aucun compte n'est créé.
+ */
+function toLanding() {
+  const q = new URLSearchParams(location.search);
+  const out = new URLSearchParams();
+  for (const k of ['lang', 'plan', 'utm_source', 'utm_campaign', 'utm_content']) if (q.get(k)) out.set(k, q.get(k));
+  if (!out.has('lang') && lang !== 'fr') out.set('lang', lang);
+  const qs = String(out);
+  location.replace(`${q.get('src') === 'ia' ? '../ia/' : '../'}${qs ? `?${qs}` : ''}`);
 }
 
-/** Formulaire du compte démo de 24 h : nom, WhatsApp, wilaya, formule (?plan=), puis la démo s'ouvre. */
-function viewTrial() {
-  setTitle(t('app.trial.title'));
-  loadPixel();
-  const q = new URLSearchParams(location.search);
-  const pre = planFromUrl() || 'both';
-  const packs = DEV_OPEN ? TRIAL_PACKS : [...TRIAL_PACKS.slice(0, 2), 'dev', 'both'];
-  root.innerHTML = `
-  <div class="login trial">
-    <section class="login-box">
-      <div class="login-top"><a class="ha-logo" href="../">${logoInner()}</a>${switcher('lang-sw')}</div>
-      <div class="login-intro">
-        <p class="card-k">${t('app.trial.kicker')}</p>
-        <h1>${t('app.trial.h')}</h1>
-        <p class="muted">${t('app.trial.lead')}</p>
-      </div>
-      <form class="login-f" id="tf" novalidate>
-        <div class="fld"><label class="lbl" for="tf-n">${t('app.trial.name')}</label><input class="in" id="tf-n" name="name" autocomplete="name" required maxlength="80"></div>
-        <div class="fld"><label class="lbl" for="tf-p">${t('app.trial.phone')}</label><input class="in in--ltr" id="tf-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="0550123456" dir="ltr"><p class="fld-h">${t('app.trial.phoneH')}</p></div>
-        <div class="fld"><label class="lbl" for="tf-w">${t('app.trial.wilaya')}</label><select class="in" id="tf-w" name="wilaya" required><option value="">${t('app.trial.wilayaPh')}</option>${wilayaOptions(lang)
-          .map((o) => `<option value="${o.value}">${esc(o.label)}</option>`)
-          .join('')}</select></div>
-        <fieldset class="fld trial-packs"><legend class="lbl">${t('app.trial.pack')}</legend>${packs
-          .map((f) => {
-            const off = !TRIAL_PACKS.includes(f);
-            return `<label class="trial-pk${off ? ' is-off' : ''}"><input type="radio" name="formation" value="${f}"${off ? ' disabled' : f === pre ? ' checked' : ''}><span>${esc(trialPack(f))}${off ? ` <small>${t('app.soon.chip')}</small>` : ''}</span></label>`;
-          })
-          .join('')}</fieldset>
-        <p class="login-err" id="terr" role="alert" aria-live="assertive"></p>
-        <button class="b b--or b--l" id="tsub" type="submit"><span class="spin" aria-hidden="true"></span><span class="b-t">${t('app.trial.go')}</span></button>
-        <p class="muted trial-free">${t('app.trial.free')}</p>
-      </form>
-      <p class="muted login-foot">${t('app.trial.have')} <a href="#/" id="tlogin">${t('app.trial.login')}</a></p>
-    </section>
-  </div>`;
-  const f = $('#tf');
-  const err = $('#terr');
-  $('#tlogin').addEventListener('click', (e) => {
-    e.preventDefault();
-    history.replaceState(null, '', `${location.pathname}${lang !== 'fr' ? `?lang=${lang}` : ''}#/`);
-    viewLogin();
-  });
-  f.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const d = Object.fromEntries(new FormData(f).entries());
-    const phone = String(d.phone || '').replace(/[\s.-]/g, '');
-    const bad = (k, el) => {
-      err.textContent = t(k);
-      el?.focus();
-    };
-    if (String(d.name || '').trim().length < 2) return bad('app.trial.err.name', $('#tf-n'));
-    if (!/^(?:\+?213|00213|0)[567]\d{8}$/.test(phone)) return bad('app.trial.err.phone', $('#tf-p'));
-    if (!d.wilaya) return bad('app.trial.err.wilaya', $('#tf-w'));
-    if (!TRIAL_PACKS.includes(d.formation)) return bad('app.trial.err.pack');
-    err.textContent = '';
-    const btn = $('#tsub');
-    btn.disabled = true;
-    btn.classList.add('is-busy');
-    const src = q.get('src');
+/**
+ * Démo de 24 h ouverte par l'équipe depuis la fiche d'une inscription (lien app/?essai=<clé> envoyé sur WhatsApp) :
+ * le serveur renvoie la démo de cette inscription, rien n'est créé ici. Un vrai compte connecté n'est pas remplacé.
+ */
+async function openTrial(key) {
+  const clean = () => history.replaceState(null, '', `${location.pathname}${lang !== 'fr' ? `?lang=${lang}` : ''}#/`);
+  if (!me || S.isDemo(me)) {
     try {
-      const r = await api('POST', 'demo', {
-        name: String(d.name).trim(),
-        phone,
-        wilaya: d.wilaya,
-        formation: d.formation,
-        lang,
-        source: src === 'ia' ? 'Landing IA' : src === 'a' ? 'Landing' : 'Espace étudiant',
-        from: q.get('from') || 'app',
-        ...utm(),
-      });
-      // StartTrial : seulement pour une démo créée (pas pour une démo déjà ouverte avec ce numéro)
-      if (!r.again) trackStartTrial(d.formation);
-      me = S.startTrial({ id: r.id, until: r.until, name: d.name, formation: d.formation });
-      setTimeout(() => {
-        history.replaceState(null, '', `${location.pathname}${lang !== 'fr' ? `?lang=${lang}` : ''}#/`);
-        route();
-      }, r.again ? 0 : 400);
-    } catch (x) {
-      btn.disabled = false;
-      btn.classList.remove('is-busy');
-      err.textContent = t(x?.status === 429 ? 'app.trial.err.rate' : x?.code === 'phone' ? 'app.trial.err.phone' : x?.code === 'wilaya' ? 'app.trial.err.wilaya' : x?.status === 400 ? 'app.trial.err.name' : 'app.trial.err.net');
-    }
-  });
-  const g = G();
-  if (g) g.from('.login-box > *', { y: 18, autoAlpha: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'all' });
+      const r = await api('POST', 'demo/open', { key });
+      me = S.startTrial({ id: r.id, until: r.until, name: r.name, formation: r.formation });
+    } catch {}
+  }
+  clean();
+  route();
 }
 
 /** L'essai de 24 h est terminé : confirmer sa commande sur WhatsApp (paiement à la livraison). */
@@ -2169,14 +2090,15 @@ async function route() {
   closeMenus();
   refreshMe();
   const h = location.hash || '#/';
-  // Compte démo de 24 h : ?demo=1 (boutons des landings et de l'écran vidéo) ou #/essai ouvre le formulaire,
-  // pour un visiteur non connecté (ou encore sur l'ancien compte démo sans durée)
-  const wantTrial = new URLSearchParams(location.search).has('demo') || h === '#/essai';
-  if (wantTrial && !demoTried && (!me || (S.isDemo(me) && !me.trial))) {
+  const sp = new URLSearchParams(location.search);
+  // Démo de 24 h ouverte par l'équipe : app/?essai=<clé>
+  if (sp.get('essai') && !demoTried) {
     demoTried = true;
-    return viewTrial();
+    return openTrial(sp.get('essai'));
   }
-  if (!me) return h === '#/essai' ? viewTrial() : viewLogin();
+  // Ancien compte démo en libre-service (?demo=1, #/essai) : fermé, retour à la landing. Une démo en cours continue.
+  if ((sp.has('demo') || h === '#/essai') && (!me || (S.isDemo(me) && !me.trial))) return toLanding();
+  if (!me) return viewLogin();
   if (ticket !== routing) return;
   // Essai terminé : seulement l'écran de fin (confirmer sur WhatsApp)
   if (me.trial && S.trialLeft(me) <= 0) return viewTrialEnd();

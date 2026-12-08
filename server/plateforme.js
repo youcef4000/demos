@@ -38,12 +38,23 @@ const DEMO_OPEN = ['m1-l1', 'm2-l1', 'm2-l3', 'ia1-l3', 'ia1-l4', 'ia3-l1'];
 // pour leur donner envie de l'ajouter. La vidéo et la voix off seulement : PDF et ressources restent dans la formation.
 // Même liste dans assets/js/store.js (PREVIEW).
 const PREVIEW = ['m1-l1', 'm2-l1', 'm2-l3', 'ia1-l3', 'ia1-l4', 'ia3-l1', 'dv1-l1', 'dv3-l2', 'dv4-l6', 'dv6-l2', 'dv13-l1'];
-// « demo » : compte démo de 24 h en cours ou terminé (POST /api/demo), suivi jusqu'à la vente
-const STATUS = ['nouvelle', 'contactee', 'demo', 'paiement', 'validee', 'refusee'];
-// Compte démo : 24 h, d'où il a été ouvert (écran vidéo, hero, section inscription, écran après inscription, espace étudiant)
+// « demo » : compte démo de 24 h en cours ou terminé, suivi jusqu'à la vente ; « non_qualifiee » : inscription envoyée
+// avec des réponses du questionnaire qui ne qualifient pas (curiosité, pas encore, pas de budget)
+const STATUS = ['nouvelle', 'contactee', 'demo', 'paiement', 'validee', 'refusee', 'non_qualifiee'];
+// Compte démo : 24 h, ouvert par l'équipe depuis la fiche d'une inscription (POST /api/admin/apps/:id/demo).
+// Les anciennes démos (ouvertes en libre-service jusqu'au 8 déc. 2026) gardent leur origine (gate, hero…).
 const DEMO_MS = 24 * 3600e3;
-const DEMO_FROM = ['gate', 'hero', 'inscription', 'done', 'space', 'app'];
-const DEMO_SOURCES = ['Landing', 'Landing IA', 'Espace étudiant'];
+// Questionnaire avant le formulaire (assets/js/quiz.js) : une valeur par question
+const QUIZ = {
+  q_activite: ['ecommercant', 'freelance', 'createur', 'agence', 'debutant'],
+  q_objectif: ['ventes', 'services', 'contenu', 'curiosite'],
+  q_delai: ['semaine', 'mois', 'plus_tard'],
+  q_budget: ['oui', 'oui_appel', 'non'],
+};
+// Non qualifiée : simple curiosité, pas encore prêt(e) ou pas de budget (même règle dans assets/js/quiz.js)
+const qualifies = (q) => !(q.q_objectif === 'curiosite' || q.q_delai === 'plus_tard' || q.q_budget === 'non');
+// Colonnes ajoutées à la table des inscriptions (NULL pour les inscriptions d'avant le questionnaire)
+const APP_COLUMNS = [['q_activite', 'TEXT'], ['q_objectif', 'TEXT'], ['q_delai', 'TEXT'], ['q_budget', 'TEXT'], ['qualifiee', 'BOOLEAN'], ['utm_source', 'TEXT'], ['utm_campaign', 'TEXT'], ['utm_content', 'TEXT']];
 // WhatsApp algérien : 05, 06 ou 07 + 8 chiffres (aussi +213 / 00213 / 213 suivi de 5, 6 ou 7)
 const dzMobile = (s) => {
   let d = S(s, 40).replace(/\D/g, '');
@@ -401,6 +412,13 @@ export class Plateforme {
       CREATE TABLE IF NOT EXISTS visitors (vid TEXT NOT NULL, k TEXT NOT NULL, first INTEGER NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (vid, k));
       CREATE INDEX IF NOT EXISTS visitors_last ON visitors (last);
     `);
+    // Colonnes du questionnaire et des UTM, ajoutées aux bases créées avant elles (les lignes existantes restent à NULL)
+    const cols = new Set(this.sql.exec("SELECT name FROM pragma_table_info('apps')").toArray().map((r) => r.name));
+    for (const [c, type] of APP_COLUMNS)
+      if (!cols.has(c))
+        try {
+          this.sql.exec(`ALTER TABLE apps ADD COLUMN ${c} ${type}`);
+        } catch {}
     // Une fois : les voix off déjà déposées pour des leçons payantes ne sont plus publiques
     if (!this.kv('mig:voix-membres')) {
       for (const r of this.docs('voix')) {
@@ -723,7 +741,8 @@ export class Plateforme {
     }
     if (is('POST', 'apply')) return this.apply(req);
     if (is('POST', 'visit')) return this.visit(req);
-    if (is('POST', 'demo')) return this.demo(req);
+    if (is('POST', 'demo')) return this.demoClosed();
+    if (is('POST', 'demo', 'open')) return this.demoOpen(req);
     if (M === 'POST' && a === 'apply' && b && c === 'wa' && seg.length === 4) return this.waClick(req, b);
     if (is('POST', 'salt')) return this.salt(req);
     if (is('POST', 'login')) return this.loginStudent(req);
@@ -765,6 +784,7 @@ export class Plateforme {
     // Inscriptions
     if (M === 'PATCH' && b === 'apps' && c && !d) return this.patchApp(req, c);
     if (M === 'POST' && b === 'apps' && c && d === 'validate') return this.validate(req, c);
+    if (M === 'POST' && b === 'apps' && c && d === 'demo' && seg.length === 5) return this.openDemo(c);
     if (M === 'DELETE' && b === 'apps' && c && !d) return this.deleteApp(c);
     // Étudiants
     if (is('POST', 'admin', 'students')) return this.addStudent(req);
@@ -798,6 +818,10 @@ export class Plateforme {
     const ws = typeof v.wilaya === 'string' || typeof v.wilaya === 'number' ? String(v.wilaya).trim() : '';
     const wn = /^\d{1,2}$/.test(ws) ? Number(ws) : 0;
     if (wn < 1 || wn > 58) fail(400, 'wilaya');
+    // Questionnaire : les quatre réponses ensemble, ou aucune (ancienne page restée en cache)
+    const q = Object.keys(QUIZ).every((k) => QUIZ[k].includes(v[k])) ? Object.fromEntries(Object.keys(QUIZ).map((k) => [k, v[k]])) : null;
+    const ok = q ? qualifies(q) : true;
+    const status = ok ? 'nouvelle' : 'non_qualifiee';
     const app = {
       id: rid('ins-', 12),
       createdAt: iso(),
@@ -806,9 +830,11 @@ export class Plateforme {
       email: normEmail(v.email),
       wilaya: String(wn).padStart(2, '0'),
       city: S(v.city, 60),
-      profil: PROFILS.includes(v.profil) ? v.profil : 'debutant',
+      // Le profil est la réponse à la question 1 ; sans questionnaire (ancienne page en cache), le champ profil s'il existe
+      profil: q ? q.q_activite : PROFILS.includes(v.profil) ? v.profil : '',
       formation: PACKS.includes(v.formation) ? v.formation : 'both',
       lang: LANGS.includes(v.lang) ? v.lang : 'fr',
+      ...(q ? { ...q, qualifiee: ok } : {}),
       niveau: S(v.niveau, 200),
       objectif: S(v.objectif, 500),
       source: S(v.source, 40) || 'Landing',
@@ -818,13 +844,27 @@ export class Plateforme {
       utm_content: S(v.utm_content, 150),
       // Variante du test A/B 50/50 (A = /ia/, B = landing) : seulement si elle correspond à la page d'envoi
       ab: (v.ab === 'A' && S(v.source, 40) === 'Landing IA') || (v.ab === 'B' && (S(v.source, 40) || 'Landing') === 'Landing') ? v.ab : '',
-      status: 'nouvelle',
+      status,
       notes: [],
-      history: [{ at: iso(), status: 'nouvelle', by: 'Formulaire' }],
+      history: [{ at: iso(), status, by: 'Formulaire' }],
     };
-    this.sql.exec('INSERT INTO apps (id, at, v) VALUES (?, ?, ?)', app.id, Date.now(), JSON.stringify(app));
+    const nul = (x) => x || null;
+    this.sql.exec(
+      'INSERT INTO apps (id, at, v, q_activite, q_objectif, q_delai, q_budget, qualifiee, utm_source, utm_campaign, utm_content) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      app.id,
+      Date.now(),
+      JSON.stringify(app),
+      nul(q?.q_activite),
+      nul(q?.q_objectif),
+      nul(q?.q_delai),
+      nul(q?.q_budget),
+      q ? (ok ? 1 : 0) : null,
+      nul(app.utm_source),
+      nul(app.utm_campaign),
+      nul(app.utm_content),
+    );
     this.take('apply:all', 1500, 864e5);
-    return json({ ok: true, id: app.id });
+    return json({ ok: true, id: app.id, qualifiee: q ? ok : null });
   }
   /**
    * Test A/B des landings : un visiteur par page (« a » = landing, « ia » = /ia/, « A » / « B » = les deux moitiés
@@ -846,56 +886,44 @@ export class Plateforme {
     return json({ ok: true });
   }
   /**
-   * Compte démo de 24 h : une fiche « demo » dans les inscriptions (nom, WhatsApp, wilaya, formule, page d'origine,
-   * UTM), suivie jusqu'à la vente. Même numéro : la même démo revient (pas de prolongation, même terminée).
-   * La démo elle-même (la bienvenue et 3 leçons de chaque formation) se joue dans le navigateur (assets/js/store.js).
+   * Ancien compte démo en libre-service (app/?demo=1) : fermé. Plus aucun compte n'est créé ici ; l'espace étudiant
+   * renvoie vers la landing. Les démos s'ouvrent depuis la fiche d'une inscription (openDemo) ; celles déjà ouvertes
+   * continuent jusqu'à leur fin (elles se jouent dans le navigateur, assets/js/store.js).
    */
-  async demo(req) {
-    const ipk = this.ipKey(req);
-    if (!this.take(`demo:${ipk}`, 6, 3600e3)) fail(429, 'rate');
-    if (this.peek('demo:all') >= 800) fail(429, 'rate');
-    const v = await readJSON(req, 8 * 1024);
-    const name = S(v.name, 80);
-    const phone = dzMobile(v.phone);
-    if (name.length < 2) fail(400, 'name');
-    if (!phone) fail(400, 'phone');
-    const ws = typeof v.wilaya === 'string' || typeof v.wilaya === 'number' ? String(v.wilaya).trim() : '';
-    const wn = /^\d{1,2}$/.test(ws) ? Number(ws) : 0;
-    if (wn < 1 || wn > 58) fail(400, 'wilaya');
-    const old = this.sql.exec("SELECT v FROM apps WHERE json_extract(v, '$.demo.phone') = ? ORDER BY at DESC LIMIT 1", phone).toArray()[0];
-    if (old) {
-      const a = JSON.parse(old.v);
-      this.give(`demo:${ipk}`);
-      return json({ ok: true, id: a.id, until: a.demo.until, again: true });
-    }
+  demoClosed() {
+    fail(410, 'closed');
+  }
+  /**
+   * L'équipe ouvre un compte démo de 24 h depuis la fiche d'une inscription : un lien app/?essai=<clé> à envoyer
+   * sur WhatsApp. Une démo en cours garde sa fin (pas de prolongation) ; une démo terminée peut être rouverte.
+   */
+  openDemo(id) {
+    const a = this.app(id);
+    if (!a) fail(404, 'not_found');
+    if (a.status === 'validee') fail(409, 'validated');
     const now = Date.now();
-    const source = DEMO_SOURCES.includes(v.source) ? v.source : 'Espace étudiant';
-    const app = {
-      id: rid('ins-', 12),
-      createdAt: iso(),
-      name,
-      phone,
-      email: '',
-      wilaya: String(wn).padStart(2, '0'),
-      city: '',
-      profil: 'debutant',
-      formation: PACKS.includes(v.formation) ? v.formation : 'both',
-      lang: LANGS.includes(v.lang) ? v.lang : 'fr',
-      niveau: '',
-      objectif: '',
-      source,
-      utm_source: S(v.utm_source, 150),
-      utm_campaign: S(v.utm_campaign, 150),
-      utm_content: S(v.utm_content, 150),
-      demo: { until: new Date(now + DEMO_MS).toISOString(), from: DEMO_FROM.includes(v.from) ? v.from : 'app', phone },
-      status: 'demo',
-      notes: [],
-      history: [{ at: iso(), status: 'demo', by: 'Compte démo 24 h' }],
-    };
-    this.sql.exec('INSERT INTO apps (id, at, v) VALUES (?, ?, ?)', app.id, now, JSON.stringify(app));
-    this.take('demo:all', 800, 864e5);
-    this.log('compte démo', `${app.id} ${app.formation}`);
-    return json({ ok: true, id: app.id, until: app.demo.until });
+    if (a.demo && Date.parse(a.demo.until) > now) {
+      if (!a.demo.key) a.demo.key = rid('', 20);
+    } else {
+      a.demo = { until: new Date(now + DEMO_MS).toISOString(), from: 'admin', phone: dzMobile(a.phone), key: rid('', 20) };
+      this.log('compte démo', `${a.id} ${a.formation}`);
+    }
+    if (['nouvelle', 'contactee', 'non_qualifiee'].includes(a.status)) {
+      a.history.push({ at: iso(), status: 'demo', by: 'Équipe' });
+      a.status = 'demo';
+    }
+    this.saveApp(a);
+    return json({ app: a });
+  }
+  /** Lien envoyé par l'équipe (app/?essai=<clé>) : la démo de cette inscription, sans rien créer. */
+  async demoOpen(req) {
+    if (!this.take(`demoopen:${this.ipKey(req)}`, 30, 3600e3)) fail(429, 'rate');
+    const v = await readJSON(req, 1024);
+    const key = typeof v.key === 'string' && /^[a-z2-7]{20}$/.test(v.key) ? v.key : '';
+    const r = key && this.sql.exec("SELECT v FROM apps WHERE json_extract(v, '$.demo.key') = ? LIMIT 1", key).toArray()[0];
+    if (!r) fail(404, 'not_found');
+    const a = JSON.parse(r.v);
+    return json({ ok: true, id: a.id, until: a.demo.until, name: a.name, formation: a.formation });
   }
   /** Clic sur « Confirmer sur WhatsApp » après l'inscription : la première date est gardée (7 jours au plus après l'envoi). */
   async waClick(req, id) {

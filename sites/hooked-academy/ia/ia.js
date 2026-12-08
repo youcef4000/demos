@@ -9,7 +9,8 @@ import './ia-i18n.js';
 import { allLessons, coreModulesOf, modCode } from '../data/programme.js';
 import { OFFRES } from '../data/offres.js';
 import { addApplication, settings } from '../assets/js/store.js';
-import { planFromUrl, utm, trackLead, watchDemo, countVisit, abVariant, trialHref } from '../assets/js/suivi.js';
+import { planFromUrl, utm, trackLead, trackLeadNonQualifie, watchDemo, countVisit, abVariant } from '../assets/js/suivi.js';
+import { mountQuiz, nonQualifiedHTML, qualifies } from '../assets/js/quiz.js';
 import { waLink, armWhatsApp } from '../assets/js/confirmer.js';
 import * as FAQ from '../assets/js/faq.js';
 import { mountAssistant } from '../assets/js/assistant.js';
@@ -57,6 +58,8 @@ mountPresentation(document.getElementById('pres'));
   const CAP = /[?&]capture\b/.test(location.search);
   const isSmall = () => innerWidth < 900;
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  // Défilement doux (Lenis, à la souris) : créé avec les animations, utilisé aussi après le questionnaire
+  let lenisRef = null;
 
   function rng(seed) {
     let a = seed >>> 0;
@@ -252,6 +255,17 @@ mountPresentation(document.getElementById('pres'));
     onPick: pickOffer,
   });
 
+  // Questionnaire de 4 écrans avant le formulaire (assets/js/quiz.js) : les champs s'affichent une fois les réponses données
+  const quiz = mountQuiz({
+    form,
+    hide: [$('.form-in', form)],
+    onDone: () => {
+      if (lenisRef) lenisRef.scrollTo(form, { offset: -16, duration: 1 });
+      else scrollTo({ top: form.getBoundingClientRect().top + scrollY - 16, behavior: reduce ? 'auto' : 'smooth' });
+      if (fine) setTimeout(() => $('input[name="name"]', form)?.focus({ preventScroll: true }), 700);
+    },
+  });
+
   let sending = false;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -262,6 +276,8 @@ mountPresentation(document.getElementById('pres'));
     mark(f.name, f.name.value.trim().length >= 2);
     mark(f.phone, /^[\d\s+().-]{8,}$/.test(f.phone.value.trim()) && f.phone.value.replace(/\D/g, '').length >= 9);
     mark(f.wilaya, /^\d{2}$/.test(f.wilaya.value));
+    // Formule : aucune n'est cochée d'avance (sauf ?plan=)
+    if (!$('input[name="formation"]:checked', form)) bad.push($('input[name="formation"]:not(:disabled)', form));
     if (f.email.value.trim()) mark(f.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()));
     const ok = f.ok.checked;
     if (bad.length || !ok) {
@@ -272,6 +288,9 @@ mountPresentation(document.getElementById('pres'));
     }
     err.textContent = '';
     if (sending) return;
+    // Sans les 4 réponses (ne devrait pas arriver : le formulaire reste verrouillé), le questionnaire d'abord
+    const q = quiz.answers();
+    if (!q) return quiz.open();
     const data = Object.fromEntries(new FormData(form).entries());
     delete data.ok;
     data.lang = lang;
@@ -280,11 +299,18 @@ mountPresentation(document.getElementById('pres'));
     sending = true;
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');
-    // Les UTM de la session partent avec la demande ; Lead seulement après la réponse OK du serveur
-    addApplication({ ...data, ...utm(), ab: abVariant('ia') })
+    // Les UTM de la session et les réponses partent avec la demande ; le profil est la réponse à la question 1.
+    // Pixel seulement après la réponse OK du serveur : Lead si qualifiée, LeadNonQualifie sinon
+    addApplication({ ...data, ...q, profil: q.q_activite, ...utm(), ab: abVariant('ia') })
       .then((r) => {
-        trackLead(data.formation);
-        sent(data, r?.id);
+        quiz.finish();
+        if (r?.qualifiee ?? qualifies(q)) {
+          trackLead(data.formation);
+          sent(data, r?.id);
+        } else {
+          trackLeadNonQualifie();
+          sentNQ();
+        }
       })
       .catch((e2) => {
         // Serveur injoignable ou trop d'envois : la demande part sur WhatsApp, rien n'est perdu
@@ -299,6 +325,37 @@ mountPresentation(document.getElementById('pres'));
         btn.removeAttribute('aria-busy');
       });
   });
+  // Le formulaire, devenu plus court après l'envoi, revient à l'écran s'il en est sorti
+  function reveal(el) {
+    const r = el.getBoundingClientRect();
+    if (r.top >= 0 && r.top < innerHeight - 120) return;
+    const top = Math.max(0, r.top + scrollY - 90);
+    if (lenisRef) lenisRef.scrollTo(top, { immediate: true });
+    else scrollTo({ top });
+  }
+  // Inscription non qualifiée : merci, « Voir une leçon » (la leçon de la landing) et WhatsApp
+  function sentNQ() {
+    const nq = $('#form-nq');
+    nq.innerHTML = nonQualifiedHTML({ lesson: '../?gate=0#lecon' });
+    const fs = $('.form-in', form);
+    const show = () => {
+      fs.hidden = true;
+      nq.hidden = false;
+      nq.focus({ preventScroll: true });
+      reveal(form);
+    };
+    if (!hasGsap || reduce) return show();
+    burst($('.form-go', form));
+    gsap.to(fs, {
+      autoAlpha: 0,
+      y: -10,
+      duration: 0.35,
+      onComplete: () => {
+        show();
+        gsap.from(nq, { autoAlpha: 0, y: 20, scale: 0.96, duration: 0.6, ease: 'back.out(1.6)' });
+      },
+    });
+  }
   // Après l'envoi : écran « dernière étape », confirmer sur WhatsApp (message déjà écrit, ouverture automatique
   // 4 s après l'affichage : assets/js/confirmer.js), comme sur la landing
   function sent(data, appId) {
@@ -316,6 +373,7 @@ mountPresentation(document.getElementById('pres'));
       fs.hidden = true;
       done.hidden = false;
       done.focus({ preventScroll: true });
+      reveal(form);
       start();
     };
     if (!hasGsap || reduce) return show();
@@ -574,15 +632,6 @@ mountPresentation(document.getElementById('pres'));
       },
     });
   }
-  // Compte démo de 24 h (hero, section inscription, écran après inscription) : le lien garde la langue, la formule
-  // choisie dans le formulaire, les UTM et l'endroit du bouton ; mis à jour au moment du clic
-  const PLAN_OF = { creative: 'creative', ia: 'ia', both: 'pack2', dev: 'sites', all: 'pack3' };
-  D.addEventListener('click', (e) => {
-    const a = e.target.closest?.('a[data-trial]');
-    if (!a) return;
-    const f = $('#form input[name="formation"]:checked')?.value;
-    a.href = trialHref('../app/', { from: a.dataset.trial, src: 'ia', lang, plan: PLAN_OF[f] });
-  }, true);
   // Test A/B des landings : un visiteur par page (page « ia », ou « A » dans la répartition 50/50 ; la landing compte « a »)
   if (!CAP) countVisit('ia');
   Promise.all([D.fonts ? D.fonts.ready : 0, load('basket'), load('parfum'), load('dattes')]).then(go);
@@ -635,6 +684,7 @@ mountPresentation(document.getElementById('pres'));
     let lenis = null;
     if (fine && !CAP && window.Lenis) {
       lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+      lenisRef = lenis;
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add((t) => lenis.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
