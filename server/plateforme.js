@@ -54,7 +54,26 @@ const QUIZ = {
 // Non qualifiée : simple curiosité, pas encore prêt(e) ou pas de budget (même règle dans assets/js/quiz.js)
 const qualifies = (q) => !(q.q_objectif === 'curiosite' || q.q_delai === 'plus_tard' || q.q_budget === 'non');
 // Colonnes ajoutées à la table des inscriptions (NULL pour les inscriptions d'avant le questionnaire)
-const APP_COLUMNS = [['q_activite', 'TEXT'], ['q_objectif', 'TEXT'], ['q_delai', 'TEXT'], ['q_budget', 'TEXT'], ['qualifiee', 'BOOLEAN'], ['utm_source', 'TEXT'], ['utm_campaign', 'TEXT'], ['utm_content', 'TEXT']];
+const APP_COLUMNS = [['q_activite', 'TEXT'], ['q_objectif', 'TEXT'], ['q_delai', 'TEXT'], ['q_budget', 'TEXT'], ['qualifiee', 'BOOLEAN'], ['utm_source', 'TEXT'], ['utm_campaign', 'TEXT'], ['utm_content', 'TEXT'], ['event_id', 'TEXT'], ['fbp', 'TEXT'], ['fbc', 'TEXT'], ['ip', 'TEXT'], ['user_agent', 'TEXT'], ['event_source_url', 'TEXT'], ['meta_log', 'TEXT']];
+// API Conversions de Meta : identifiants du navigateur (cookies _fbp / _fbc du pixel), adresse IP et navigateur gardés
+// dans les colonnes de la table apps (pas dans la fiche lue par l'espace équipe), envoyés à Meta comme le fait le pixel.
+// meta_log : journal des envois (type, date, réponse de Meta), dans sa colonne pour qu'aucune écriture de la fiche ne l'efface.
+const FB_RE = /^fb\.\d\.\d{10,13}\.[A-Za-z0-9_.-]{1,500}$/;
+const fbId = (v) => (typeof v === 'string' && FB_RE.test(v.trim()) ? v.trim() : '');
+const ipOk = (v) => {
+  const x = String(v || '').trim().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/i, '');
+  return /^\d{1,3}(\.\d{1,3}){3}$/.test(x) || (/^[0-9a-f:]{2,39}$/i.test(x) && x.includes(':')) ? x : '';
+};
+const META_LOG = 20;
+const withMeta = (r) => {
+  const a = JSON.parse(r.v);
+  delete a.meta;
+  try {
+    const m = r.meta_log ? JSON.parse(r.meta_log) : null;
+    if (Array.isArray(m) && m.length) a.meta = m;
+  } catch {}
+  return a;
+};
 // WhatsApp algérien : 05, 06 ou 07 + 8 chiffres (aussi +213 / 00213 / 213 suivi de 5, 6 ou 7)
 const dzMobile = (s) => {
   let d = S(s, 40).replace(/\D/g, '');
@@ -392,8 +411,13 @@ export class Plateforme {
    * options : base (« /hooked-academy » ou « » à la racine d'un domaine), origins (autres pages autorisées),
    *           setupHash (empreinte du code d'installation), ip(req) (adresse du visiteur, donnée par l'hébergeur)
    */
-  constructor(store, { base = '', origins = [], setupHash = SETUP, ip = () => '', suivi = null } = {}) {
+  constructor(store, { base = '', origins = [], setupHash = SETUP, ip = () => '', suivi = null, meta = null, formules = null } = {}) {
     this.store = store;
+    // API Conversions de Meta : { pixel, token, version, test } (server/index.mjs) ; sans jeton ni pixel, rien n'est envoyé
+    this.meta = meta?.token && /^\d{6,20}$/.test(String(meta.pixel || '')) ? { pixel: String(meta.pixel), token: String(meta.token), version: meta.version || 'v24.0', test: meta.test || '' } : null;
+    // Prix de base et noms des formules (sites/hooked-academy/data/formules.js), les mêmes que ceux du pixel du navigateur
+    this.prix = formules?.PRIX && typeof formules.PRIX === 'object' ? formules.PRIX : {};
+    this.noms = formules?.NOMS_META && typeof formules.NOMS_META === 'object' ? formules.NOMS_META : {};
     // Motifs proposés pour un nouveau refus (les anciens restent lisibles dans les fiches) ; « note » : texte obligatoire
     const mr = Array.isArray(suivi?.MOTIFS_REFUS) ? suivi.MOTIFS_REFUS.filter((m) => m && KEY_RE.test(m.k)) : null;
     this.motifOk = mr ? (k) => mr.some((m) => m.k === k && !m.ancien) : (k) => KEY_RE.test(String(k || ''));
@@ -793,6 +817,8 @@ export class Plateforme {
     if (M === 'PATCH' && b === 'apps' && c && !d) return this.patchApp(req, c);
     if (M === 'POST' && b === 'apps' && c && d === 'validate') return this.validate(req, c);
     if (M === 'POST' && b === 'apps' && c && d === 'demo' && seg.length === 5) return this.openDemo(c);
+    if (M === 'POST' && b === 'apps' && c && d === 'meta' && seg.length === 5) return this.metaRetry(req, c);
+    if (M === 'GET' && b === 'apps' && c && d === 'meta' && seg.length === 5) return json({ meta: this.metaLog(c), configured: !!this.meta });
     if (M === 'DELETE' && b === 'apps' && c && !d) return this.deleteApp(c);
     // Étudiants
     if (is('POST', 'admin', 'students')) return this.addStudent(req);
@@ -856,9 +882,24 @@ export class Plateforme {
       notes: [],
       history: [{ at: iso(), status, by: 'Formulaire' }],
     };
+    // Pour l'API Conversions de Meta : le même event_id que le Lead du navigateur (dédoublonnage), les cookies du pixel,
+    // l'adresse et le navigateur du visiteur, la page d'envoi (même site seulement)
+    const url = new URL(req.url);
+    let page = '';
+    try {
+      const u = new URL(S(v.source_url, 1000));
+      if ((u.protocol === 'https:' || u.protocol === 'http:') && u.host === url.host) page = `${u.origin}${u.pathname}${u.search}`;
+    } catch {}
+    let fbc = fbId(v.fbc);
+    // Pas de cookie _fbc mais un fbclid dans l'adresse de la page : fbc au format de Meta (fb.1.<ms>.<fbclid>)
+    if (!fbc && page) {
+      const clid = new URL(page).searchParams.get('fbclid') || '';
+      if (/^[A-Za-z0-9_.-]{1,500}$/.test(clid)) fbc = `fb.1.${Date.now()}.${clid}`;
+    }
+    const tech = { event_id: crypto.randomUUID(), fbp: fbId(v.fbp), fbc, ip: ipOk(this.ipOf(req)), user_agent: S(req.headers.get('user-agent') || '', 512), event_source_url: page || `${url.origin}${this.P}/` };
     const nul = (x) => x || null;
     this.sql.exec(
-      'INSERT INTO apps (id, at, v, q_activite, q_objectif, q_delai, q_budget, qualifiee, utm_source, utm_campaign, utm_content) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO apps (id, at, v, q_activite, q_objectif, q_delai, q_budget, qualifiee, utm_source, utm_campaign, utm_content, event_id, fbp, fbc, ip, user_agent, event_source_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       app.id,
       Date.now(),
       JSON.stringify(app),
@@ -870,9 +911,17 @@ export class Plateforme {
       nul(app.utm_source),
       nul(app.utm_campaign),
       nul(app.utm_content),
+      tech.event_id,
+      nul(tech.fbp),
+      nul(tech.fbc),
+      nul(tech.ip),
+      nul(tech.user_agent),
+      tech.event_source_url,
     );
     this.take('apply:all', 1500, 864e5);
-    return json({ ok: true, id: app.id, qualifiee: q ? ok : null });
+    // Lead serveur : inscriptions qualifiées seulement, envoyé après la réponse (un échec de Meta ne bloque rien)
+    if (q && ok) this.metaSend('Lead', app.id).catch(() => {});
+    return json({ ok: true, id: app.id, qualifiee: q ? ok : null, event_id: tech.event_id });
   }
   /**
    * Test A/B des landings : un visiteur par page (« a » = landing, « ia » = /ia/, « A » / « B » = les deux moitiés
@@ -949,12 +998,14 @@ export class Plateforme {
     const rows = this.sql.exec('SELECT k, COUNT(*) AS n FROM visitors WHERE last >= ? GROUP BY k', since).toArray();
     return { since, switch: this.kv('abSwitch', 0), visitors: Object.fromEntries(rows.map((r) => [r.k, Number(r.n)])) };
   }
+  /** Fiche d'inscription, avec le journal des envois à Meta (a.meta, colonne meta_log : jamais réécrit par saveApp). */
   app(id) {
-    const r = this.sql.exec('SELECT v FROM apps WHERE id = ?', String(id)).toArray()[0];
-    return r ? JSON.parse(r.v) : null;
+    const r = this.sql.exec('SELECT v, meta_log FROM apps WHERE id = ?', String(id)).toArray()[0];
+    return r ? withMeta(r) : null;
   }
   saveApp(a) {
-    this.sql.exec('UPDATE apps SET v = ? WHERE id = ?', JSON.stringify(a), a.id);
+    const { meta, ...v } = a;
+    this.sql.exec('UPDATE apps SET v = ? WHERE id = ?', JSON.stringify(v), a.id);
   }
   async patchApp(req, id) {
     const a = this.app(id);
@@ -1027,7 +1078,9 @@ export class Plateforme {
       a.status = 'validee';
       a.studentId = st.id;
       this.saveApp(a);
-      return json({ app: a, student: st, code, renewed: !code });
+      // Paiement reçu : un Purchase à l'API Conversions de Meta, un seul par fiche (envoi en arrière-plan)
+      this.metaSend('Purchase', a.id).catch(() => {});
+      return json({ app: this.app(a.id) || a, student: st, code, renewed: !code });
     };
     if (row) {
       const st = this.student(row.id);
@@ -1058,6 +1111,106 @@ export class Plateforme {
     this.saveStudent(st, await this.mac(`code:${code}`));
     this.log('validation', `${a.id} → ${st.id}`);
     return done(st, code);
+  }
+  /**
+   * API Conversions de Meta : envoie le Lead (inscription qualifiée) ou le Purchase (fiche validée = paiement reçu) de
+   * l'inscription `id`. Chaque envoi est noté (colonne meta_log, lue dans la fiche : a.meta) et dans le journal.
+   * Lead et Purchase partent une seule fois ; un envoi raté peut repartir (même event_id : Meta ne compte qu'une fois).
+   * Ne lève jamais d'erreur : retourne l'entrée du journal, ou null si rien n'est envoyé.
+   * Aucune donnée personnelle en clair : téléphone, pays et identifiant de la fiche sont hachés (SHA-256).
+   */
+  async metaSend(type, id) {
+    const M = this.meta;
+    const a = this.app(id);
+    if (!M || !a) return null;
+    const log = this.metaLog(a.id);
+    const last = log.filter((x) => x.type === type).at(-1);
+    // Déjà reçu par Meta, ou en cours (moins de 2 minutes) : rien de plus
+    if (last && (last.st === 'ok' || (last.st === 'pending' && Date.now() - Date.parse(last.at) < 120e3))) return null;
+    if (type === 'Lead' && a.qualifiee !== true) return null;
+    if (type === 'Purchase' && a.status !== 'validee') return null;
+    const row = this.sql.exec('SELECT event_id, fbp, fbc, ip, user_agent, event_source_url FROM apps WHERE id = ?', a.id).toArray()[0] || {};
+    if (type === 'Lead' && !row.event_id) return null;
+    const f = PACKS.includes(a.formation) ? a.formation : 'both';
+    const value = Number(this.kv('settings', {})?.offres?.[f]) > 0 ? Number(this.kv('settings', {}).offres[f]) : Number(this.prix[f]) || 0;
+    const entry = { k: rid('m', 8), type, at: iso(), st: 'pending', event_id: type === 'Purchase' ? `purchase_${a.id}` : row.event_id, ...(M.test ? { test: true } : {}) };
+    // Noté avant l'envoi (dans la même tâche que l'appel) : deux validations rapprochées n'envoient pas deux Purchase
+    this.setMetaLog(a.id, [...log, entry]);
+    let st = 'err';
+    let msg = '';
+    try {
+      const dz = dzMobile(a.phone);
+      const ph = dz ? `213${dz.slice(1)}` : normPhone(a.phone);
+      const user_data = {
+        ...(ph ? { ph: [await sha(ph)] } : {}),
+        country: [await sha('dz')],
+        external_id: [await sha(a.id)],
+        ...(row.ip ? { client_ip_address: row.ip } : {}),
+        ...(row.user_agent ? { client_user_agent: row.user_agent } : {}),
+        ...(row.fbp ? { fbp: row.fbp } : {}),
+        ...(row.fbc ? { fbc: row.fbc } : {}),
+      };
+      const custom_data = { content_name: this.noms[f] || f, value, currency: 'DZD' };
+      const event =
+        type === 'Lead'
+          ? { event_name: 'Lead', event_time: Math.floor(Date.parse(a.createdAt) / 1000), event_id: entry.event_id, action_source: 'website', event_source_url: row.event_source_url || undefined, user_data, custom_data }
+          : { event_name: 'Purchase', event_time: Math.floor(Date.now() / 1000), event_id: entry.event_id, action_source: 'system_generated', user_data, custom_data };
+      if (type === 'Purchase') entry.value = value;
+      const res = await fetch(`https://graph.facebook.com/${M.version}/${M.pixel}/events`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        // Jeton dans le corps (jamais dans l'adresse : elle peut finir dans des journaux)
+        body: JSON.stringify({ data: [event], access_token: M.token, ...(M.test ? { test_event_code: M.test } : {}) }),
+        signal: AbortSignal.timeout(15e3),
+      });
+      const out = await res.json().catch(() => null);
+      if (res.ok && Number(out?.events_received) >= 1) {
+        st = 'ok';
+        if (Array.isArray(out.messages) && out.messages.length) msg = out.messages.map((m) => (typeof m === 'string' ? m : JSON.stringify(m))).join(' · ');
+        if (out.fbtrace_id) entry.trace = String(out.fbtrace_id).slice(0, 64);
+      } else {
+        const e = out?.error || {};
+        msg = [e.message || (res.ok ? `Aucun événement reçu par Meta (events_received : ${out?.events_received ?? '—'})` : `HTTP ${res.status}`), e.error_user_title, e.error_user_msg].filter(Boolean).join(' — ');
+        if (e.code) msg += ` (code ${e.code}${e.error_subcode ? `/${e.error_subcode}` : ''})`;
+        if (e.fbtrace_id) entry.trace = String(e.fbtrace_id).slice(0, 64);
+      }
+    } catch (e) {
+      msg = e?.name === 'TimeoutError' ? 'Meta ne répond pas (15 s)' : `Envoi impossible : ${e?.cause?.code || e?.message || e}`;
+    }
+    // Le jeton ne doit jamais ressortir, même dans un message d'erreur
+    msg = String(msg).split(M.token).join('•••').slice(0, 500);
+    const done = { ...entry, st, ...(msg ? { msg } : {}), done: iso() };
+    const now = this.metaLog(a.id);
+    this.setMetaLog(a.id, now.some((x) => x.k === entry.k) ? now.map((x) => (x.k === entry.k ? done : x)) : [...now, done]);
+    this.log('meta', `${a.id} ${type} ${st === 'ok' ? 'reçu' : `erreur : ${msg}`}${M.test ? ' (test)' : ''}`, 'serveur');
+    return done;
+  }
+  /** Journal des envois à Meta d'une inscription (colonne meta_log), 20 derniers. */
+  metaLog(id) {
+    try {
+      const v = JSON.parse(this.sql.exec('SELECT meta_log FROM apps WHERE id = ?', id).toArray()[0]?.meta_log || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch {
+      return [];
+    }
+  }
+  setMetaLog(id, list) {
+    this.sql.exec('UPDATE apps SET meta_log = ? WHERE id = ?', JSON.stringify(list.slice(-META_LOG)), id);
+  }
+  /** Fiche : renvoyer un Lead ou un Purchase que Meta n'a pas reçu (même event_id : jamais compté deux fois). */
+  async metaRetry(req, id) {
+    const a = this.app(id);
+    if (!a) fail(404, 'not_found');
+    if (!this.meta) fail(409, 'meta_off');
+    const v = await readJSON(req, 1024);
+    const type = v.type === 'Lead' || v.type === 'Purchase' ? v.type : '';
+    if (!type) fail(400, 'type');
+    if (type === 'Purchase' && a.status !== 'validee') fail(409, 'status');
+    if (type === 'Lead' && a.qualifiee !== true) fail(409, 'not_qualified');
+    if (type === 'Lead' && !this.sql.exec('SELECT event_id FROM apps WHERE id = ?', a.id).toArray()[0]?.event_id) fail(409, 'no_event');
+    const r = await this.metaSend(type, a.id);
+    if (!r) fail(409, 'already');
+    return json({ app: this.app(a.id), meta: r });
   }
   deleteApp(id) {
     if (!this.app(id)) fail(404, 'not_found');
@@ -1304,14 +1457,14 @@ export class Plateforme {
   /* --------------------------- espace équipe ----------------------- */
 
   state(full = false) {
-    const apps = this.sql.exec('SELECT v FROM apps ORDER BY at DESC LIMIT 5000').toArray().map((r) => JSON.parse(r.v));
+    const apps = this.sql.exec('SELECT v, meta_log FROM apps ORDER BY at DESC LIMIT 5000').toArray().map(withMeta);
     const students = this.sql.exec('SELECT v FROM students ORDER BY at DESC LIMIT 5000').toArray().map((r) => JSON.parse(r.v));
     students.unshift(this.student(TRAINER.id));
     const res = {};
     for (const r of this.docs('res')) res[r.id] = JSON.parse(r.v);
     const files = this.sql.exec('SELECT id, name, type, size, scope, at, lesson FROM files ORDER BY at DESC').toArray();
     const audit = this.sql.exec(`SELECT at, who, act, info FROM audit ORDER BY at DESC LIMIT ${full ? 2000 : 60}`).toArray();
-    return { ...this.publicData(), settings: { ...DEFAULTS, ...this.kv('settings', {}) }, faqAll: this.kv('faq'), applications: apps, students, res, files, audit, ab: this.kv('ab', { days: {} }) };
+    return { ...this.publicData(), settings: { ...DEFAULTS, ...this.kv('settings', {}) }, faqAll: this.kv('faq'), applications: apps, students, res, files, audit, ab: this.kv('ab', { days: {} }), meta: { configured: !!this.meta, test: !!this.meta?.test } };
   }
   async putSettings(req) {
     const v = await readJSON(req);

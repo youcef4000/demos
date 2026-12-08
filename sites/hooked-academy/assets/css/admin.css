@@ -3511,3 +3511,59 @@ span.fm.dup {
     transition: none;
   }
 }
+
+/* Fiche d'inscription : envois à l'API Conversions de Meta (Lead, Purchase, journal) */
+.capi {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.capi-l {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.capi-l > b {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  min-width: 70px;
+}
+.capi-ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+.capi-err {
+  color: var(--danger);
+  font-weight: 600;
+}
+.capi-msg {
+  flex-basis: 100%;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.capi-test {
+  --fm: #8b8494;
+  font-size: 11px;
+}
+.capi-b {
+  min-height: 34px;
+}
+.capi-log summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--mist-400);
+}
+.capi-log ol {
+  margin: 6px 0 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.capi-log small {
+  display: block;
+  overflow-wrap: anywhere;
+}

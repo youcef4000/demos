@@ -2,9 +2,13 @@
 // - événements du pixel Meta (le pixel lui-même et son PageView viennent de /meta-pixel.js, servi par le serveur
 //   à partir de META_PIXEL_ID ; sans ID, window.fbq n'existe pas et rien n'est envoyé) ;
 // - ?plan=creative|ia|sites|pack2|pack3 : la formule à présélectionner dans le formulaire ;
-// - utm_source, utm_campaign, utm_content : lus à l'arrivée, gardés pendant la session (onglet), envoyés avec la demande.
+// - utm_source, utm_campaign, utm_content : lus à l'arrivée, gardés pendant la session (onglet), envoyés avec la demande ;
+// - identifiants Meta (cookies _fbp / _fbc du pixel, fbclid de l'adresse d'arrivée) envoyés avec la demande : le serveur
+//   renvoie le même Lead à l'API Conversions de Meta (server/plateforme.js, metaSend), avec le même event_id.
 import { OFFRES } from '../../data/offres.js';
 import { DEV_OPEN } from '../../data/sites-apps.js';
+// Nom de la formule dans les événements Meta (le même que celui envoyé par le serveur à l'API Conversions)
+import { NOMS_META as NOMS } from '../../data/formules.js';
 import { api } from './api.js';
 
 // Stockage du navigateur : peut être bloqué (navigation privée, réglages) ; la page marche sans
@@ -43,8 +47,6 @@ const fbq = (...args) => {
 // Valeurs de ?plan= → offre du formulaire (creative, ia, dev, both, all)
 // Sites & Apps pas encore ouverte (data/sites-apps.js) : ?plan=sites ne présélectionne rien, pack3 = Pack complet (Créative + IA)
 const PLANS = DEV_OPEN ? { creative: 'creative', ia: 'ia', sites: 'dev', pack2: 'both', pack3: 'all' } : { creative: 'creative', ia: 'ia', pack2: 'both', pack3: 'both' };
-// Nom de la formule dans les événements Meta : toujours en français, pour des rapports lisibles quelle que soit la langue
-const NOMS = { creative: 'Formation Créative', ia: 'Formation IA', dev: 'Formation Sites & Apps', both: DEV_OPEN ? 'Pack Créative + IA' : 'Pack complet (Créative + IA)', all: 'Pack complet' };
 
 /** Offre demandée par ?plan= (null si absent ou inconnu : aucune présélection). */
 export function planFromUrl() {
@@ -82,16 +84,62 @@ export function utm() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Identifiants Meta (API Conversions)                                 */
+/* ------------------------------------------------------------------ */
+
+const FBCLID_KEY = 'hooked-academy:fbclid';
+// À l'arrivée par une publicité (?fbclid=…) : le clic et son heure, gardés pendant la session (l'adresse peut changer)
+(function captureFbclid() {
+  try {
+    const id = new URLSearchParams(location.search).get('fbclid');
+    if (id && /^[A-Za-z0-9_.-]{1,500}$/.test(id)) sessionStorage.setItem(FBCLID_KEY, JSON.stringify({ id, t: Date.now() }));
+  } catch {}
+})();
+
+const cookie = (k) => {
+  try {
+    const m = document.cookie.match(new RegExp(`(?:^|;\\s*)${k}=([^;]+)`));
+    return m ? decodeURIComponent(m[1]) : '';
+  } catch {
+    return '';
+  }
+};
+
+/**
+ * Envoyés avec la demande d'inscription : fbp (cookie _fbp), fbc (cookie _fbc, sinon le fbclid de l'arrivée au format
+ * fb.1.<heure>.<fbclid>) et l'adresse de la page. Vides si le pixel n'est pas chargé ou les cookies sont bloqués.
+ */
+export function metaIds() {
+  let fbc = cookie('_fbc');
+  if (!fbc) {
+    try {
+      const c = JSON.parse(sessionStorage.getItem(FBCLID_KEY) || 'null');
+      if (c?.id && Number.isFinite(c.t)) fbc = `fb.1.${c.t}.${c.id}`;
+    } catch {}
+  }
+  let page = '';
+  try {
+    page = location.href.split('#')[0];
+  } catch {}
+  return { fbp: cookie('_fbp').slice(0, 600), fbc: fbc.slice(0, 600), source_url: page.slice(0, 1000) };
+}
+
+/* ------------------------------------------------------------------ */
 /* Événements Meta                                                     */
 /* ------------------------------------------------------------------ */
 
-/** Lead : inscription qualifiée, à appeler seulement après une réponse OK du serveur. Une seule fois par page. */
+/**
+ * Lead : inscription qualifiée, à appeler seulement après une réponse OK du serveur. Une seule fois par page.
+ * eventID : celui que le serveur a envoyé à l'API Conversions avec le même Lead (Meta ne le compte qu'une fois).
+ */
 let leadSent = false;
-export function trackLead(offre) {
+export function trackLead(offre, eventID) {
   if (leadSent) return;
   leadSent = true;
   const id = OFFRES[offre] ? offre : 'all';
-  fbq('track', 'Lead', { content_name: NOMS[id], value: OFFRES[id], currency: 'DZD' });
+  const params = { content_name: NOMS[id], value: OFFRES[id], currency: 'DZD' };
+  if (eventID) fbq('track', 'Lead', params, { eventID: String(eventID) });
+  else fbq('track', 'Lead', params);
 }
 
 /** LeadNonQualifie : à la place de Lead, pour une inscription non qualifiée bien enregistrée. Une seule fois par page. */

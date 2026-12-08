@@ -14,7 +14,7 @@ import { mountAssistant } from './assistant.js';
 import { mountSiteBuild } from './site-build.js';
 import { mountCompose } from './compose.js';
 import { initPWA } from './pwa.js';
-import { planFromUrl, utm, trackLead, trackLeadNonQualifie, watchDemo, countVisit, abVariant } from './suivi.js';
+import { planFromUrl, utm, metaIds, trackLead, trackLeadNonQualifie, watchDemo, countVisit, abVariant } from './suivi.js';
 import { mountQuiz, nonQualifiedHTML, qualifies } from './quiz.js';
 import { waLink, armWhatsApp } from './confirmer.js';
 import { mountPresentation } from './presentation.js';
@@ -679,13 +679,14 @@ next.addEventListener('click', () => {
   data.lang = lang;
   next.disabled = true;
   next.setAttribute('aria-busy', 'true');
-  // Les UTM de la session et les réponses partent avec la demande ; le profil est la réponse à la question 1.
-  // Pixel seulement après la réponse OK du serveur : Lead si qualifiée, LeadNonQualifie sinon
-  addApplication({ ...data, ...q, profil: q.q_activite, ...utm(), ab: abVariant('a') })
+  // Les UTM de la session, les identifiants Meta et les réponses partent avec la demande ; le profil est la réponse à la
+  // question 1. Pixel seulement après la réponse OK du serveur : Lead si qualifiée (avec l'event_id du Lead que le
+  // serveur envoie aussi à l'API Conversions), LeadNonQualifie sinon
+  addApplication({ ...data, ...q, profil: q.q_activite, ...utm(), ...metaIds(), ab: abVariant('a') })
     .then((r) => {
       quiz.finish();
       if (r?.qualifiee ?? qualifies(q)) {
-        trackLead(data.formation);
+        trackLead(data.formation, r?.event_id);
         sent(data, r?.id);
       } else {
         trackLeadNonQualifie();

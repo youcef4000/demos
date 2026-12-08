@@ -66,6 +66,10 @@ services:
       TRUST_PROXY: "1"
       # Pixel Meta des pages publiques : l'ID se met dans /opt/hooked/.env (META_PIXEL_ID=…), jamais dans le dépôt
       META_PIXEL_ID: "${META_PIXEL_ID:-}"
+      # API Conversions de Meta : jeton, version de l'API, code de test (facultatif), dans /opt/hooked/.env aussi
+      META_CAPI_TOKEN: "${META_CAPI_TOKEN:-}"
+      META_API_VERSION: "${META_API_VERSION:-}"
+      META_TEST_EVENT_CODE: "${META_TEST_EVENT_CODE:-}"
     volumes:
       - academy-data:/data
   caddy:

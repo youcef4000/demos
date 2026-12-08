@@ -7,7 +7,8 @@
 //
 // Variables : PORT (3000), SITE_DIR (../sites/hooked-academy), DATA_DIR (./data), BASE (« » : site à la racine
 // du domaine), TRUST_PROXY (1 derrière Coolify/Traefik : adresse IP et https lus dans X-Forwarded-*),
-// SETUP_HASH (empreinte d'un nouveau code d'installation, sinon celle de plateforme.js).
+// SETUP_HASH (empreinte d'un nouveau code d'installation, sinon celle de plateforme.js), META_PIXEL_ID (pixel Meta),
+// META_CAPI_TOKEN, META_API_VERSION, META_TEST_EVENT_CODE (API Conversions de Meta, voir plus bas).
 
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
@@ -40,6 +41,20 @@ if (!window.__haLeaving) {
 `
   : '// Pixel Meta désactivé : META_PIXEL_ID n’est pas défini sur le serveur.\n';
 if (!PIXEL_ID && process.env.META_PIXEL_ID) console.warn('META_PIXEL_ID ignoré : il doit contenir seulement des chiffres.');
+// API Conversions de Meta (Lead des inscriptions qualifiées, Purchase à la validation, envoyés par le serveur au même pixel).
+// Jeton : META_CAPI_TOKEN, seulement dans /opt/hooked/.env du VPS (jamais dans le dépôt ni dans les pages) ;
+// META_API_VERSION (ex. v24.0) ; META_TEST_EVENT_CODE : code de « Tester les événements », à retirer après les tests.
+// Sans jeton (ou sans META_PIXEL_ID), rien n'est envoyé et les fiches affichent « Meta non configuré ».
+const env = (k) => String(process.env[k] || '').trim();
+const META = {
+  pixel: PIXEL_ID,
+  token: /^[A-Za-z0-9_|.-]{20,600}$/.test(env('META_CAPI_TOKEN')) ? env('META_CAPI_TOKEN') : '',
+  version: /^v\d{1,3}\.\d{1,2}$/.test(env('META_API_VERSION')) ? env('META_API_VERSION') : 'v24.0',
+  test: /^[A-Za-z0-9_-]{1,64}$/.test(env('META_TEST_EVENT_CODE')) ? env('META_TEST_EVENT_CODE') : '',
+};
+if (env('META_CAPI_TOKEN') && !META.token) console.warn('META_CAPI_TOKEN ignoré : format inattendu.');
+if (env('META_API_VERSION') && META.version !== env('META_API_VERSION')) console.warn(`META_API_VERSION ignorée (format attendu : v24.0) : ${META.version} utilisée.`);
+console.log(META.token && PIXEL_ID ? `API Conversions de Meta : active (pixel ${PIXEL_ID}, ${META.version}${META.test ? ', mode test' : ''})` : 'API Conversions de Meta : non configurée (META_CAPI_TOKEN ou META_PIXEL_ID absent)');
 
 /* ------------------------------------------------------------------ */
 /* Base SQLite (même interface que le stockage d'un Durable Object)    */
@@ -94,7 +109,12 @@ const suivi = await import(pathToFileURL(path.join(SITE, 'data/suivi-inscription
   console.warn('data/suivi-inscriptions.js illisible :', e?.message || e);
   return null;
 });
-const app = new Plateforme({ sql, transactionSync }, { base: BASE, setupHash: SETUP_HASH, ip: (r) => r.headers.get('x-ha-ip') || '', suivi });
+// Prix de base et noms des formules (data/formules.js), les mêmes que ceux du pixel du navigateur
+const formules = await import(pathToFileURL(path.join(SITE, 'data/formules.js')).href).catch((e) => {
+  console.warn('data/formules.js illisible :', e?.message || e);
+  return null;
+});
+const app = new Plateforme({ sql, transactionSync }, { base: BASE, setupHash: SETUP_HASH, ip: (r) => r.headers.get('x-ha-ip') || '', suivi, meta: META, formules });
 
 // Premier démarrage : la FAQ du site (publique) et les questions pro (server/faq-pro.json, réservées aux membres)
 if (!app.kv('faq')) {

@@ -68,7 +68,9 @@ et relance l'installateur.
 |---|---|
 | `PageView` | à chaque page publique |
 | `ViewContent` | « Voir une leçon » / lecture de la leçon démo (landing), clic sur « Essayer le compte démo » (`content_name` : `Leçon démo` ou `Compte démo`) |
-| `Lead` | après une inscription acceptée par le serveur, jamais au simple clic : `content_name` = la formule, `value` = son prix en DA, `currency: 'DZD'` |
+| `QuizStart` | la question 1 du questionnaire s'affiche |
+| `Lead` | après une inscription **qualifiée** acceptée par le serveur, jamais au simple clic : `content_name` = la formule, `value` = son prix en DA, `currency: 'DZD'`, et `eventID` = celui du Lead envoyé par le serveur (section 5) |
+| `LeadNonQualifie` | à la place de `Lead`, pour une inscription non qualifiée |
 
 Liens des publicités : `?plan=creative|ia|sites|pack2|pack3` présélectionne la formule du formulaire
 (`pack2` = Créative + IA, `pack3` = pack complet), `?lang=fr|en|ar` ouvre la page dans la langue, et
@@ -82,6 +84,57 @@ réelle (`GATE_SECONDS`), ou tout de suite si la vidéo ne démarre pas (10 s), 
 Vidéo et image : `GATE_VIDEO_SRC` et `GATE_VIDEO_POSTER` en tête du fichier (une vidéo 9:16 marche aussi).
 Un visiteur qui a débloqué l'écran ne le revoit pas ; `?gate=0` le coupe (pour tester la page).
 Pixel : `VideoGatePlay` (lancement), `VideoGate50` (moitié de la vidéo), `VideoGateUnlock` (clic sur le bouton débloqué).
+
+## 5. API Conversions de Meta (ventes et Leads envoyés par le serveur)
+
+Le serveur envoie lui-même au pixel (`server/plateforme.js`, `metaSend`) :
+
+- **`Lead`** : inscription qualifiée, au moment de l'envoi du formulaire, avec le même `event_id` que le Lead du
+  navigateur : Meta le reçoit des deux côtés et ne le compte qu'une fois. Rien pour une inscription non qualifiée.
+- **`Purchase`** : quand une fiche passe à « Validée » (= paiement reçu), **une seule fois par fiche** même si le statut
+  change ensuite : `event_id` = `purchase_<id de la fiche>`, `value` = prix de la formule (Réglages), `currency: 'DZD'`.
+
+Envoyé à Meta : téléphone (213…), pays et identifiant de la fiche **hachés en SHA-256** ; adresse IP, navigateur et
+cookies `_fbp` / `_fbc` du visiteur, comme le pixel. Jamais de nom, d'e-mail ni de numéro en clair. Un envoi raté ou
+lent ne bloque jamais une inscription ni une validation. Chaque fiche (`/admin/` → Inscriptions) affiche
+« Envoyé à Meta ✓ », le message d'erreur exact de Meta (bouton « Renvoyer », même `event_id`), ou « Meta non configuré ».
+
+Mise en place, une fois :
+
+1. Gestionnaire d'événements Meta → ton pixel → **Paramètres** → **API Conversions** → « Générer un jeton d'accès ».
+   Le jeton ne va **que** dans `/opt/hooked/.env` sur le VPS : jamais dans le dépôt, un chat, un e-mail ou une capture.
+2. Pour tester : Gestionnaire d'événements → **Tester les événements** → copie le code de test (ex. `TEST12345`).
+3. Dans le terminal du VPS, ouvre le fichier (rien ne reste dans l'historique du terminal) :
+
+   ```bash
+   nano /opt/hooked/.env
+   ```
+
+   ajoute ces trois lignes (ton jeton, ton code de test) :
+
+   ```text
+   META_CAPI_TOKEN=le_jeton_généré
+   META_API_VERSION=v24.0
+   META_TEST_EVENT_CODE=TEST12345
+   ```
+
+   enregistre (Ctrl+O, Entrée, Ctrl+X), puis :
+
+   ```bash
+   chmod 600 /opt/hooked/.env
+   bash /opt/hooked/demos/server/installer-vps.sh hooked-academy.tech
+   cd /opt/hooked && docker compose logs academy | grep "API Conversions"
+   ```
+
+   La dernière commande doit afficher `API Conversions de Meta : active (pixel …, v24.0, mode test)`.
+4. Test : une inscription qualifiée sur le site → « Tester les événements » montre un `Lead` reçu du navigateur et du
+   serveur, dédoublonné. Passe une fiche de test « Pack » à « Validée » → un `Purchase` de 35 000 DZD ; la repasser à
+   « Validée » n'en envoie pas un second. (La validation crée un compte étudiant : désactive-le après le test.)
+5. **Après les tests** : supprime la ligne `META_TEST_EVENT_CODE` de `/opt/hooked/.env` et relance l'installateur
+   (commande du point 3). Tant qu'elle est là, la fiche affiche une pastille « test » à côté de chaque envoi.
+
+`META_API_VERSION` vide = `v24.0`. Pour changer de jeton : même méthode. Sans `META_CAPI_TOKEN` (ou sans
+`META_PIXEL_ID`), rien n'est envoyé et le site marche comme avant.
 
 ---
 

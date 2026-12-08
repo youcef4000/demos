@@ -710,6 +710,33 @@ function dupMap(apps) {
 }
 const stChip = (k) => `<span class="fm st-chip" style="--fm:${S.STATUS[k]?.c || 'var(--mist-400)'}">${esc(stLabel(k))}</span>`;
 const qChip = (a) => (qualOf(a) ? `<span class="fm q-chip" data-q="${qualOf(a)}">${t(qualOf(a) === 'oui' ? 'ad.q.yes' : 'ad.q.no')}</span>` : '—');
+// API Conversions de Meta (server/plateforme.js, metaSend) : dernier envoi du Lead et du Purchase, journal des envois
+const capiOf = (a, type) => (Array.isArray(a.meta) ? a.meta.filter((x) => x.type === type).at(-1) : null);
+const capiPending = (x) => x?.st === 'pending' && Date.now() - Date.parse(x.at) < 120e3;
+const capiNum = (n) => Number(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ');
+function capiLine(a, type) {
+  const x = capiOf(a, type);
+  const send = (k) => `<button class="b b--s capi-b" type="button" data-capi-send="${type}">${t(k)}</button>`;
+  const test = x?.test ? ` <span class="fm q-chip capi-test">${t('ad.capi.test')}</span>` : '';
+  let body;
+  if (x?.st === 'ok') body = `<span class="capi-ok">${t('ad.capi.ok')}</span>${test} <small class="muted">${esc(fmtDT(x.done || x.at))}${x.value ? ` · <span dir="ltr">${capiNum(x.value)} DZD</span>` : ''}</small>`;
+  else if (capiPending(x)) body = `<span class="muted">${t('ad.capi.pending')}</span>${test}`;
+  else if (x) body = `<span class="capi-err">${t('ad.capi.err')}</span>${test} <small class="muted">${esc(fmtDT(x.done || x.at))}</small><span class="capi-msg" dir="auto">${esc(x.msg || t('ad.capi.lost'))}</span>${send('ad.capi.retry')}`;
+  else if (type === 'Lead') body = a.qualifiee === true ? `<span class="muted">${t('ad.capi.none')}</span>${send('ad.capi.send')}` : `<span class="muted">${t(a.qualifiee === false ? 'ad.capi.nq' : 'ad.capi.noQuiz')}</span>`;
+  else body = a.status === 'validee' ? `<span class="muted">${t('ad.capi.none')}</span>${send('ad.capi.send')}` : `<span class="muted">${t('ad.capi.atVal')}</span>`;
+  return `<p class="capi-l"><b dir="ltr">${type}</b> ${body}</p>`;
+}
+function capiCell(a) {
+  const log = Array.isArray(a.meta) ? a.meta : [];
+  const list = log.length
+    ? `<details class="capi-log"><summary>${t('ad.capi.log', { n: log.length })}</summary><ol>${[...log]
+        .reverse()
+        .map((x) => `<li><b dir="ltr">${esc(x.type)}</b> · ${esc(fmtDT(x.at))} · ${x.st === 'ok' ? t('ad.capi.ok') : capiPending(x) ? t('ad.capi.pending') : `${t('ad.capi.err')} <span dir="auto">${esc(x.msg || t('ad.capi.lost'))}</span>`}${x.test ? ` (${t('ad.capi.test')})` : ''}<small class="muted" dir="ltr">event_id ${esc(x.event_id || '—')}${x.trace ? ` · fbtrace_id ${esc(x.trace)}` : ''}</small></li>`)
+        .join('')}</ol></details>`
+    : '';
+  if (!D.meta?.configured) return `<span class="muted">${t('ad.capi.off')}</span>${list}`;
+  return `${capiLine(a, 'Lead')}${capiLine(a, 'Purchase')}${list}`;
+}
 const dupBadge = (a, dups, link = true) => {
   const o = dups.get(a.id);
   if (!o) return '';
@@ -1037,6 +1064,7 @@ function openApp(id, validation = null) {
       ${payAt ? `<dt>${t('ad.f.payAt')}</dt><dd>${esc(fmtDT(payAt))}</dd>` : ''}
       ${okAt ? `<dt>${t('ad.f.okAt')}</dt><dd>${esc(fmtDT(okAt))}</dd>` : ''}
       <dt>${t('ad.f.waClick')}</dt><dd>${a.whatsapp_clic_at ? `<span class="wa-ok">${icon('whatsapp', { size: 14 })} ${esc(fmtDT(a.whatsapp_clic_at))}</span>` : `<span class="muted">${t('ad.f.waNo')}</span>`}</dd>
+      <dt>${t('ad.f.capi')}</dt><dd class="capi" data-capi>${capiCell(a)}</dd>
       ${a.status === 'refusee' ? `<dt>${t('ad.f.refus')}</dt><dd><b>${esc(t(`ad.rf.${motifOf(a)}`))}</b>${a.refus?.note ? `<small class="muted ap-pack-x">${esc(a.refus.note)}</small>` : ''} <button class="b b--s rf-edit" type="button" data-motif>${t('ad.rf.edit')}</button></dd>` : ''}
     </dl>
     <div class="acts">
@@ -1064,6 +1092,40 @@ function openApp(id, validation = null) {
       if (r && b.dataset.st !== 'validee') openApp(a.id);
     }),
   );
+  // Meta : renvoyer un envoi raté ; un envoi en cours se met à jour tout seul tant que la fiche est ouverte
+  const capiBind = () =>
+    $$('[data-capi-send]', dw).forEach((b) =>
+      b.addEventListener('click', async () => {
+        b.disabled = true;
+        try {
+          const r = await api('POST', `admin/apps/${enc(a.id)}/meta`, { type: b.dataset.capiSend });
+          if (r?.meta?.st === 'ok') toast(`${icon('check', { size: 16 })} ${t('ad.capi.ok')}`);
+          else toast(`${icon('bell', { size: 16 })} ${esc(t('ad.capi.err'))} ${esc(r?.meta?.msg || '')}`, 6000);
+          if (r?.app) a.meta = r.app.meta;
+        } catch (e) {
+          if (e?.status === 401 && e.code === 'auth') return act(() => Promise.reject(e));
+          toast(`${icon('bell', { size: 16 })} ${esc(['meta_off', 'already', 'no_event', 'not_qualified', 'status'].includes(e?.code) ? t(`ad.capi.e.${e.code}`) : errText(e))}`, 5000);
+        }
+        const cell = $('[data-capi]', dw);
+        if (cell) cell.innerHTML = capiCell(a);
+        capiBind();
+      }),
+    );
+  capiBind();
+  const capiPoll = (n = 0) => {
+    if (n > 5 || !(capiPending(capiOf(a, 'Lead')) || capiPending(capiOf(a, 'Purchase')))) return;
+    setTimeout(async () => {
+      if (!dw.isConnected) return;
+      const r = await api('GET', `admin/apps/${enc(a.id)}/meta`).catch(() => null);
+      if (!r || !dw.isConnected) return;
+      a.meta = r.meta;
+      const cell = $('[data-capi]', dw);
+      if (cell) cell.innerHTML = capiCell(a);
+      capiBind();
+      capiPoll(n + 1);
+    }, [1500, 2500, 4000, 8000, 15000, 30000][n]);
+  };
+  capiPoll();
   // Démo de 24 h : ouverte par l'équipe, le message « Contacter » contient alors le lien
   $('[data-opendemo]', dw)?.addEventListener('click', async () => {
     if (!(await act(() => api('POST', `admin/apps/${enc(a.id)}/demo`), t('ad.demo.opened')))) return;

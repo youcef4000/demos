@@ -327,6 +327,10 @@ export async function addApplication(form) {
     q_objectif: pick('q_objectif', 20),
     q_delai: pick('q_delai', 20),
     q_budget: pick('q_budget', 20),
+    // API Conversions de Meta (assets/js/suivi.js, metaIds) : cookies du pixel et page d'envoi, vides sans pixel
+    fbp: pick('fbp', 600),
+    fbc: pick('fbc', 600),
+    source_url: pick('source_url', 1000),
   });
 }
 
