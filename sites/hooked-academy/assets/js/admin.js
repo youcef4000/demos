@@ -1756,7 +1756,7 @@ function viewProgramme() {
 
 const LANG_NAME = { fr: 'Français', en: 'English', ar: 'العربية' };
 // Champs de scène qui ne sont pas du texte affiché (couleurs, pictogrammes, cadrages, minutage…)
-const ED_SKIP = new Set(['type', 'c', 'icon', 'art', 'bg', 'align', 'mode', 'tone', 'style', 'shot', 'mood', 'kind', 'swatch', 'from', 'moves', 'd', 'at', 'id', 'app', 'k', 'r']);
+const ED_SKIP = new Set(['type', 'c', 'icon', 'art', 'bg', 'align', 'mode', 'tone', 'style', 'shot', 'mood', 'kind', 'swatch', 'from', 'moves', 'd', 'at', 'id', 'app', 'k', 'r', 'img']);
 const edLabel = (k) => (typeof k === 'number' ? fmtNum(k + 1) : has(`ad.ed.f.${k}`) ? t(`ad.ed.f.${k}`) : k);
 const clone = (x) => JSON.parse(JSON.stringify(x ?? null));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);

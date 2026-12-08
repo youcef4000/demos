@@ -20,6 +20,67 @@ const arP = (ar, cls = 'ar-line') => (ar && lang !== 'ar' ? `<p class="${cls}" l
 const head = (sc) =>
   sc.title || sc.kicker ? `<header class="s-head">${kicker(sc.kicker)}${sc.title ? `<h2 class="s-title">${words(sc.title)}</h2>` : ''}${arP(sc.ar, 's-ar')}</header>` : '';
 
+/* ------------------------------------------------------------------ */
+/* Exemples en photo (leçons de tournage)                              */
+/* ------------------------------------------------------------------ */
+// `img` sur une carte (cards), un côté (compare) ou la scène (steps, checklist, big : photo à droite).
+// Valeur : 'nom' (assets/img/exemples/nom.webp) ou { src, move, grid, focus: [x %, y %], tag }.
+// move : 'push' (avancer), 'pull' (reculer), 'pan' (glisser de côté), 'reveal' (caché puis dévoilé) ;
+// sans move, un lent zoom. Tout est calé sur la timeline : la vidéo reste pilotable à l'image près.
+const exSrc = (n) => new URL(`../assets/img/exemples/${n}.webp`, import.meta.url).href;
+const exOpt = (p) => (typeof p === 'string' ? { src: p } : p || null);
+function exPhoto(p, cls = '') {
+  const o = exOpt(p);
+  if (!o) return '';
+  const at = o.at || o.focus;
+  return `<figure class="ex ${cls} ${o.move ? `mv-${o.move}` : ''}">
+      <div class="ex-in"><img src="${exSrc(o.src)}" alt="" decoding="async" draggable="false"${at ? ` style="transform-origin:${at[0]}% ${at[1]}%"` : ''}></div>
+      ${o.move === 'reveal' ? '<i class="ex-veil" aria-hidden="true"></i>' : ''}
+      ${o.grid ? '<i class="ex-grid" aria-hidden="true"><b></b><b></b><b></b><b></b></i>' : ''}
+      ${o.focus ? `<i class="ex-focus" style="left:${o.focus[0]}%;top:${o.focus[1]}%" aria-hidden="true"><b>AE/AF</b></i>` : ''}
+      ${o.tag ? `<figcaption class="ex-tag">${esc(o.tag)}</figcaption>` : ''}
+    </figure>`;
+}
+/** Anime une photo d'exemple : entrée, puis son mouvement en boucle jusqu'à la fin de la scène. */
+function exAnim(tl, fig, p, t, d) {
+  const o = exOpt(p);
+  if (!fig || !o) return;
+  const img = $(fig, 'img');
+  const end = Math.max(t + 1, d - 0.2);
+  const loop = (fn, len = 3.4, gap = 0.7) => {
+    for (let a = t + 0.6; a + len <= end; a += len + gap) fn(a, len);
+  };
+  if (o.move === 'push') loop((a, len) => tl.fromTo(img, { scale: 1 }, { scale: 1.45, duration: len, ease: 'power1.inOut' }, a));
+  else if (o.move === 'pull') loop((a, len) => tl.fromTo(img, { scale: 1.5 }, { scale: 1, duration: len, ease: 'power1.inOut' }, a));
+  else if (o.move === 'pan') loop((a, len) => tl.fromTo(img, { xPercent: 0 }, { xPercent: -26, duration: len, ease: 'power1.inOut' }, a));
+  else if (o.move === 'reveal') {
+    const veil = $(fig, '.ex-veil');
+    loop((a, len) => {
+      tl.fromTo(veil, { xPercent: 0 }, { xPercent: 105, duration: len * 0.6, ease: 'power2.inOut' }, a + len * 0.25);
+      tl.fromTo(img, { scale: 1.12 }, { scale: 1, duration: len, ease: 'power1.out' }, a);
+    });
+  } else tl.fromTo(img, { scale: 1.02 }, { scale: 1.1, duration: Math.max(1, end - t), ease: 'none' }, t);
+  const f = $(fig, '.ex-focus');
+  if (f) {
+    tl.fromTo(f, { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, t + 1.2);
+    tl.fromTo($(f, 'b'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, t + 2.2);
+  }
+  const g = $$(fig, '.ex-grid b');
+  if (g.length) tl.fromTo(g, { scale: 0 }, { scale: 1, duration: 0.6, stagger: 0.1, ease: 'power2.out' }, t + 0.6);
+}
+/** Photo d'exemple à droite de la scène (steps, checklist, big). */
+function exSide(root, sc) {
+  if (!sc.img) return null;
+  root.classList.add('has-side');
+  root.insertAdjacentHTML('beforeend', exPhoto(sc.img, 'ex-side'));
+  return $(root, '.ex-side');
+}
+function exSideIn(tl, fig, sc, d) {
+  if (!fig) return;
+  tl.fromTo(fig, { autoAlpha: 0, x: 120, rotateY: -18 }, { autoAlpha: 1, x: 0, rotateY: 0, duration: 1, ease: 'expo.out' }, 0.35);
+  exAnim(tl, fig, sc.img, 0.5, d);
+}
+
 function enterHead(tl, root, t0 = 0) {
   const k = $(root, '.s-head .kick');
   if (k) tl.fromTo(k, { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'expo.out' }, t0);
@@ -59,13 +120,15 @@ export function title(root, sc, d, ctx) {
 }
 
 export function big(root, sc, d) {
-  root.innerHTML = `<div class="b-wrap ${sc.align === 'left' ? 'is-left' : ''}">
+  root.innerHTML = `<div class="b-wrap ${sc.align === 'left' || sc.img ? 'is-left' : ''}">
       ${kicker(sc.kicker)}
       <p class="b-text ${sc.size ? `is-${sc.size}` : ''}">${words(sc.text)}</p>
       ${arP(sc.ar, 'b-ar')}
       ${sc.sub ? `<p class="b-sub">${rich(sc.sub)}</p>` : ''}
     </div>`;
+  const side = exSide(root, sc);
   const tl = G().timeline();
+  exSideIn(tl, side, sc, d);
   const k = $(root, '.kick');
   if (k) tl.fromTo(k, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5 }, 0);
   const n = $$(root, '.b-text .wi').length;
@@ -138,12 +201,12 @@ export function stat(root, sc, d) {
 export function cards(root, sc, d) {
   const items = sc.items || [];
   root.innerHTML = `${head(sc)}
-    <div class="cd-row cols-${sc.cols || items.length} ${items.some((it) => it.sub) ? '' : 'is-big'} ${sc.stamp ? 'has-stamp' : ''}">
+    <div class="cd-row cols-${sc.cols || items.length} ${items.some((it) => it.sub) ? '' : 'is-big'} ${sc.stamp ? 'has-stamp' : ''} ${items.some((it) => it.img) ? 'has-ex' : ''}">
       ${items
         .map(
           (it, i) => `<article class="cd" style="--c:${col(it.c)}">
             <span class="cd-n">${pad2(i + 1)}</span>
-            <div class="cd-ico">${it.art ? product(it.art) : icon(it.icon || 'spark', { size: 64, stroke: 1.6 })}</div>
+            ${it.img ? exPhoto(it.img, 'cd-ex') : `<div class="cd-ico">${it.art ? product(it.art) : icon(it.icon || 'spark', { size: 64, stroke: 1.6 })}</div>`}
             <h3 class="cd-t">${rich(it.label)}</h3>
             ${arP(it.ar, 'cd-ar')}
             ${it.sub ? `<p class="cd-s">${rich(it.sub)}</p>` : ''}
@@ -158,7 +221,8 @@ export function cards(root, sc, d) {
   $$(root, '.cd').forEach((c, i) => {
     const t = at(items[i], i, base, sc.step ?? 0.22);
     tl.fromTo(c, { autoAlpha: 0, y: 120, rotateX: -55, scale: 0.9 }, { autoAlpha: 1, y: 0, rotateX: 0, scale: 1, duration: 0.9, ease: 'expo.out' }, t);
-    tl.fromTo($(c, '.cd-ico'), { scale: 0.4, rotate: -20 }, { scale: 1, rotate: 0, duration: 0.9, ease: 'back.out(2.2)' }, t + 0.1);
+    if (items[i].img) exAnim(tl, $(c, '.ex'), items[i].img, t + 0.1, d);
+    else tl.fromTo($(c, '.cd-ico'), { scale: 0.4, rotate: -20 }, { scale: 1, rotate: 0, duration: 0.9, ease: 'back.out(2.2)' }, t + 0.1);
     tl.fromTo(c, { '--glow': 1 }, { '--glow': 0, duration: 1.4, ease: 'power2.out' }, t + 0.2);
   });
   const s = $(root, '.cd-stamp');
@@ -218,8 +282,10 @@ export function steps(root, sc, d) {
         )
         .join('')}
     </ol>`;
+  const side = exSide(root, sc);
   const tl = G().timeline();
   enterHead(tl, root, 0);
+  exSideIn(tl, side, sc, d);
   const base = sc.title ? 0.5 : 0.2;
   const step = sc.step ?? Math.min(1.2, Math.max(0.35, (d - base - 2) / Math.max(1, items.length)));
   tl.fromTo($(root, '.sp-line'), { [hz ? 'scaleX' : 'scaleY']: 0 }, { [hz ? 'scaleX' : 'scaleY']: 1, duration: Math.max(0.8, step * items.length), ease: 'none' }, base);
@@ -242,8 +308,10 @@ export function checklist(root, sc, d) {
         })
         .join('')}
     </ul>`;
+  const side = exSide(root, sc);
   const tl = G().timeline();
   enterHead(tl, root, 0);
+  exSideIn(tl, side, sc, d);
   const base = sc.title ? 0.6 : 0.2;
   const step = sc.step ?? Math.min(1.4, Math.max(0.45, (d - base - 1.5) / Math.max(1, items.length)));
   $$(root, '.ck-i').forEach((li, i) => {
@@ -263,10 +331,10 @@ export function compare(root, sc, d) {
       .map((t) => `<li><span class="cp-ic">${icon(tone === 'bad' ? 'x' : 'check', { size: 30, stroke: 2.4 })}</span><span>${rich(t)}</span></li>`)
       .join('');
   root.innerHTML = `${head(sc)}
-    <div class="cp">
-      <section class="cp-s is-${L.tone || 'bad'}"><h3>${rich(L.title || tr('mo.cp.before'))}</h3>${L.text ? `<p class="cp-txt">${rich(L.text)}</p>` : ''}<ul>${list(L, L.tone || 'bad')}</ul></section>
+    <div class="cp ${L.img || R.img ? 'has-ex' : ''}">
+      <section class="cp-s is-${L.tone || 'bad'}">${exPhoto(L.img, 'cp-ex')}<h3>${rich(L.title || tr('mo.cp.before'))}</h3>${L.text ? `<p class="cp-txt">${rich(L.text)}</p>` : ''}<ul>${list(L, L.tone || 'bad')}</ul></section>
       <div class="cp-vs" aria-hidden="true">VS</div>
-      <section class="cp-s is-${R.tone || 'good'}"><h3>${rich(R.title || tr('mo.cp.after'))}</h3>${R.text ? `<p class="cp-txt">${rich(R.text)}</p>` : ''}<ul>${list(R, R.tone || 'good')}</ul></section>
+      <section class="cp-s is-${R.tone || 'good'}">${exPhoto(R.img, 'cp-ex')}<h3>${rich(R.title || tr('mo.cp.after'))}</h3>${R.text ? `<p class="cp-txt">${rich(R.text)}</p>` : ''}<ul>${list(R, R.tone || 'good')}</ul></section>
     </div>`;
   const tl = G().timeline();
   enterHead(tl, root, 0);
@@ -278,7 +346,9 @@ export function compare(root, sc, d) {
   tl.fromTo($(root, '.cp-vs'), { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(3)' }, tb - 0.2);
   tl.fromTo(b, { autoAlpha: 0, x: 120, rotateY: -25 }, { autoAlpha: 1, x: 0, rotateY: 0, duration: 0.9, ease: 'expo.out' }, tb);
   tl.fromTo($$(b, 'li, .cp-txt'), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.25 }, tb + 0.5);
-  tl.to(a, { opacity: 0.55, filter: 'saturate(0.4)', duration: 0.8 }, tb + 0.4);
+  if (L.img) exAnim(tl, $(a, '.ex'), L.img, base + 0.2, d);
+  if (R.img) exAnim(tl, $(b, '.ex'), R.img, tb + 0.2, d);
+  tl.to(a, { opacity: L.img ? 0.8 : 0.55, filter: 'saturate(0.4)', duration: 0.8 }, tb + 0.4);
   return tl;
 }
 

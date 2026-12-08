@@ -3087,3 +3087,208 @@
   font-weight: 700;
   unicode-bidi: plaintext;
 }
+
+/* Exemples en photo (leçons de tournage) : cartes, comparaison, photo à droite de la scène */
+.ex {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+  isolation: isolate;
+}
+.ex-in,
+.ex-in img {
+  position: absolute;
+  inset: 0;
+}
+.ex-in img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.ex.mv-push .ex-in img {
+  transform-origin: 66% 54%;
+}
+.ex.mv-pull .ex-in img {
+  transform-origin: 66% 54%;
+}
+.ex.mv-pan .ex-in img {
+  width: 135%;
+  max-width: none;
+}
+.ex-veil {
+  position: absolute;
+  inset: -4% -4% -4% -4%;
+  z-index: 1;
+  background: radial-gradient(120% 90% at 30% 60%, rgb(40 32 22 / 0.98), rgb(8 7 6 / 0.98));
+  filter: blur(6px);
+  border-radius: 0 40% 40% 0;
+}
+.ex-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ex-grid b {
+  position: absolute;
+  background: rgb(255 255 255 / 0.75);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+}
+.ex-grid b:nth-child(1),
+.ex-grid b:nth-child(2) {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform-origin: 50% 0;
+}
+.ex-grid b:nth-child(1) {
+  left: 33.33%;
+}
+.ex-grid b:nth-child(2) {
+  left: 66.66%;
+}
+.ex-grid b:nth-child(3),
+.ex-grid b:nth-child(4) {
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: 0 50%;
+}
+.ex-grid b:nth-child(3) {
+  top: 33.33%;
+}
+.ex-grid b:nth-child(4) {
+  top: 66.66%;
+}
+.ex-focus {
+  position: absolute;
+  z-index: 2;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border: 3px solid #ffd23f;
+  border-radius: 6px;
+}
+.ex-focus b {
+  position: absolute;
+  left: 50%;
+  top: -58px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #ffd23f;
+  color: #111;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ex-tag {
+  position: absolute;
+  z-index: 3;
+  left: 18px;
+  bottom: 16px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: rgb(0 0 0 / 0.65);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  color: #fff;
+}
+
+/* Cartes avec photo */
+.cd-row.has-ex .cd {
+  min-height: 0;
+  padding: 0 0 34px;
+  overflow: hidden;
+}
+.cd-row.has-ex .cd-ex {
+  aspect-ratio: 16 / 11;
+  margin-bottom: 26px;
+  border-radius: 30px 30px 0 0;
+}
+.cd-row.has-ex.cols-4 .cd-ex {
+  aspect-ratio: 4 / 3;
+}
+.cd-row.has-ex .cd-n {
+  z-index: 4;
+  top: 18px;
+  right: 18px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+}
+.cd-row.has-ex .cd-t,
+.cd-row.has-ex .cd-ar,
+.cd-row.has-ex .cd-s {
+  padding: 0 32px;
+}
+.cd-row.has-ex .cd-t {
+  font-size: 50px;
+}
+.cd-row.has-ex .cd-s {
+  margin-top: 12px !important;
+  font-size: 30px;
+}
+.cd-row.has-ex.cols-4 .cd-t {
+  font-size: 42px;
+}
+.cd-row.has-ex.cols-4 .cd-s {
+  font-size: 27px;
+}
+
+/* Comparaison avec photos */
+.cp.has-ex .cp-s {
+  padding: 0 0 40px;
+  overflow: hidden;
+}
+.cp.has-ex .cp-ex {
+  aspect-ratio: 16 / 8.2;
+  margin-bottom: 26px;
+  border-radius: 34px 34px 0 0;
+}
+.cp.has-ex .cp-s h3 {
+  font-size: 50px;
+  margin-bottom: 18px !important;
+  padding: 0 44px;
+}
+.cp.has-ex .cp-s ul {
+  gap: 12px;
+  padding: 0 44px;
+}
+.cp.has-ex .cp-s li {
+  font-size: 34px;
+}
+
+/* Photo à droite de la scène */
+.sc.has-side {
+  padding-right: 930px;
+}
+.ex-side {
+  position: absolute;
+  right: 150px;
+  top: 250px;
+  width: 720px;
+  aspect-ratio: 4 / 3;
+  border-radius: 34px;
+  box-shadow:
+    0 40px 90px -40px rgb(0 0 0 / 0.95),
+    inset 0 0 0 2px rgb(255 255 255 / 0.08);
+}
+.sc-checklist.has-side .s-head,
+.sc-checklist.has-side .ck {
+  width: auto;
+  margin-left: 0;
+}
+.sc-checklist.has-side .ck-i {
+  font-size: 44px;
+}
+.sc-big.has-side .b-text {
+  font-size: 80px;
+}
+.cp.has-ex .cp-ex .ex-in img {
+  object-position: 50% 15%;
+}

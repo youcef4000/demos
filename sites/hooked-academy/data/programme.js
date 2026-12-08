@@ -3221,22 +3221,23 @@ const MODULES_1 = [
             type: 'cards',
             title: 'La lumière *naturelle*',
             items: [
-              { icon: 'sun', label: 'La fenêtre', sub: 'Face à toi, ou de côté', c: 'gold' },
-              { icon: 'clock', label: 'Le bon moment', sub: 'En journée, sans soleil direct', c: 'hook' },
-              { icon: 'frame', label: 'Le carton blanc', sub: 'Un réflecteur qui éclaire les ombres', c: 'body' },
+              { icon: 'sun', label: 'La fenêtre', sub: 'Face à toi, ou de côté', c: 'gold', img: 'l1-fenetre' },
+              { icon: 'clock', label: 'Le bon moment', sub: 'En journée, sans soleil direct', c: 'hook', img: 'l1-moment' },
+              { icon: 'frame', label: 'Le carton blanc', sub: 'Un réflecteur qui éclaire les ombres', c: 'body', img: 'l1-carton' },
             ],
             say: 'La meilleure lumière est gratuite : une fenêtre, face à toi ou de côté. Filme en journée, sans soleil direct, qui fait des ombres dures. Et de l’autre côté, un carton blanc renvoie la lumière dans les ombres.',
           },
           {
             type: 'compare',
             title: 'À *éviter*',
-            left: { title: 'Le piège', tone: 'bad', items: ['Dos à la fenêtre : contre-jour', 'Le néon du plafond : ombres sous les yeux'] },
-            right: { title: 'La solution', tone: 'good', items: ['Face à la fenêtre', 'Une seule couleur de lumière'] },
+            left: { title: 'Le piège', tone: 'bad', img: 'l1-piege', items: ['Dos à la fenêtre : contre-jour', 'Le néon du plafond : ombres sous les yeux'] },
+            right: { title: 'La solution', tone: 'good', img: 'l1-face', items: ['Face à la fenêtre', 'Une seule couleur de lumière'] },
             say: 'Dos à la fenêtre, tu deviens une silhouette sombre. Le néon du plafond creuse des ombres sous les yeux. Et ne mélange pas lumière du jour et ampoule jaune : une seule couleur de lumière.',
           },
           {
             type: 'steps',
             title: 'L’éclairage *3 points*, simplement',
+            img: 'l1-3points',
             items: [
               { k: '1', label: 'La principale', sub: 'La plus forte, à 45° devant toi', c: 'gold' },
               { k: '2', label: 'Le débouchage', sub: 'De l’autre côté, plus douce : ton carton blanc', c: 'hook' },
@@ -3247,6 +3248,7 @@ const MODULES_1 = [
           {
             type: 'checklist',
             title: 'Une *lampe LED* simple',
+            img: 'l1-led',
             items: ['*Diffusée* : un tissu blanc devant, à bonne distance', 'Placée *un peu au-dessus* des yeux', 'Même *couleur* que la pièce, si elle se règle', { t: 'Un anneau lumineux face à un flacon brillant', bad: true }],
             say: 'Le soir, une simple lampe LED suffit. Diffuse-la avec un tissu blanc, à bonne distance, un peu au-dessus des yeux. Règle sa couleur comme la pièce, si elle se règle. Et attention aux reflets sur les flacons brillants.',
           },
@@ -3286,16 +3288,17 @@ const MODULES_1 = [
             type: 'cards',
             title: 'Les *valeurs de plan*',
             items: [
-              { icon: 'user', label: 'Plan moyen', sub: 'La personne en entier : tenue, silhouette', c: 'gold' },
-              { icon: 'smile', label: 'Plan rapproché', sub: 'De la poitrine à la tête : le face caméra', c: 'hook' },
-              { icon: 'eye', label: 'Gros plan', sub: 'Le visage : l’émotion, la réaction', c: 'body' },
-              { icon: 'search', label: 'Plan de détail', sub: 'Bouchon, texture, couture, cadran', c: 'cta' },
+              { icon: 'user', label: 'Plan moyen', sub: 'La personne en entier : tenue, silhouette', c: 'gold', img: 'l2-moyen' },
+              { icon: 'smile', label: 'Plan rapproché', sub: 'De la poitrine à la tête : le face caméra', c: 'hook', img: 'l2-rapproche' },
+              { icon: 'eye', label: 'Gros plan', sub: 'Le visage : l’émotion, la réaction', c: 'body', img: 'l2-gros' },
+              { icon: 'search', label: 'Plan de détail', sub: 'Bouchon, texture, couture, cadran', c: 'cta', img: 'l2-detail' },
             ],
             say: 'Le plan moyen montre la personne en entier : idéal pour un vêtement. Le plan rapproché, de la poitrine à la tête : le face caméra. Le gros plan, le visage. Et le plan de détail : le bouchon, la texture, le cadran.',
           },
           {
             type: 'big',
             kicker: 'La règle des tiers',
+            img: { src: 'l2-bien', grid: true },
             text: 'Les yeux sur *la ligne du haut*.',
             sub: 'Active la grille : le produit sur un croisement de lignes',
             say: 'La règle des tiers : active la grille de ton appareil photo, deux lignes et deux colonnes. Place les yeux sur la ligne du haut, et le produit sur un croisement de lignes. L’image respire.',
@@ -3303,8 +3306,8 @@ const MODULES_1 = [
           {
             type: 'compare',
             title: 'L’*espace* autour du sujet',
-            left: { title: 'Mal cadré', tone: 'bad', items: ['Le nez collé au bord du cadre', 'Trop de vide au-dessus de la tête'] },
-            right: { title: 'Bien cadré', tone: 'good', items: ['De l’espace du côté du regard', 'Les yeux vers le tiers du haut'] },
+            left: { title: 'Mal cadré', tone: 'bad', img: 'l2-mal', items: ['Le nez collé au bord du cadre', 'Trop de vide au-dessus de la tête'] },
+            right: { title: 'Bien cadré', tone: 'good', img: { src: 'l2-bien', grid: true }, items: ['De l’espace du côté du regard', 'Les yeux vers le tiers du haut'] },
             say: 'L’espace de regard : si la personne regarde vers la gauche, laisse de l’espace à gauche, sinon elle semble bloquée par le bord. Et pas trop de vide au-dessus de la tête.',
           },
           {
@@ -3343,10 +3346,10 @@ const MODULES_1 = [
             type: 'cards',
             title: 'Quatre mouvements, *quatre effets*',
             items: [
-              { icon: 'zoom', label: 'Push-in', sub: 'Avancer vers le produit : le désir', c: 'hook' },
-              { icon: 'crop', label: 'Pull-out', sub: 'Reculer : on découvre le contexte', c: 'gold' },
-              { icon: 'move', label: 'Travelling latéral', sub: 'Glisser de côté : la découverte', c: 'body' },
-              { icon: 'eye', label: 'Révélation', sub: 'Caché, puis dévoilé : la surprise', c: 'cta' },
+              { icon: 'zoom', label: 'Push-in', sub: 'Avancer vers le produit : le désir', c: 'hook', img: { src: 'l3-scene', move: 'push' } },
+              { icon: 'crop', label: 'Pull-out', sub: 'Reculer : on découvre le contexte', c: 'gold', img: { src: 'l3-scene', move: 'pull' } },
+              { icon: 'move', label: 'Travelling latéral', sub: 'Glisser de côté : la découverte', c: 'body', img: { src: 'l3-scene', move: 'pan' } },
+              { icon: 'eye', label: 'Révélation', sub: 'Caché, puis dévoilé : la surprise', c: 'cta', img: { src: 'l3-scene', move: 'reveal' } },
             ],
             say: 'Le push-in : tu avances vers le produit, ça crée le désir. Le pull-out : tu recules, on découvre le contexte. Le travelling latéral : tu glisses de côté, le long d’une table. Et la révélation : le produit caché, puis dévoilé.',
           },
@@ -3360,6 +3363,7 @@ const MODULES_1 = [
           {
             type: 'steps',
             title: 'Bouger *proprement*',
+            img: 'l3-tenue',
             items: [
               { k: '1', label: 'À deux mains', sub: 'Coudes collés au corps', c: 'gold' },
               { k: '2', label: 'Genoux fléchis', sub: 'Des petits pas glissés', c: 'hook' },
@@ -3371,6 +3375,7 @@ const MODULES_1 = [
           {
             type: 'checklist',
             title: 'Sans *gimbal*',
+            img: 'l3-livre',
             items: ['La *stabilisation* activée, selon ton téléphone', 'L’objectif *principal* (1×), pas le zoom numérique', 'Le téléphone sur un livre, *glissé* sur une table', { t: 'Marcher vite, bras tendus', bad: true }],
             say: 'Un gimbal aide, mais il est facultatif. Active la stabilisation, reste sur l’objectif principal, et pour un travelling propre, pose le téléphone sur un livre que tu fais glisser sur une table.',
           },
@@ -3409,6 +3414,7 @@ const MODULES_1 = [
           {
             type: 'steps',
             title: 'Avant *chaque* tournage',
+            img: 'l4-lentille',
             items: [
               { k: '1', label: 'Lentille propre', sub: 'Un chiffon doux et sec', c: 'gold' },
               { k: '2', label: 'Mode avion', sub: 'Ni appel ni notification', c: 'hook' },
@@ -3430,6 +3436,7 @@ const MODULES_1 = [
           {
             type: 'big',
             kicker: 'Le réglage qui change tout',
+            img: { src: 'l3-scene', focus: [66, 53] },
             text: 'Verrouille *la mise au point* et *l’exposition*.',
             sub: 'Appui long sur le sujet, puis ajuste la luminosité',
             say: 'En automatique, l’image s’éclaircit ou s’assombrit dès qu’une main passe. Verrouille la mise au point et l’exposition : souvent, un appui long sur le sujet, puis tu ajustes la luminosité. Sinon, cherche le mode Pro.',
@@ -3476,21 +3483,23 @@ const MODULES_1 = [
             type: 'cards',
             title: 'Un son *propre* au tournage',
             items: [
-              { icon: 'mic', label: 'Micro-cravate', sub: 'Sur la poitrine, près de la bouche', c: 'gold' },
-              { icon: 'phone', label: 'Sans micro', sub: 'Le téléphone proche de toi', c: 'hook' },
-              { icon: 'home', label: 'Une pièce calme', sub: 'Des tissus, clim et ventilateur coupés', c: 'body' },
+              { icon: 'mic', label: 'Micro-cravate', sub: 'Sur la poitrine, près de la bouche', c: 'gold', img: 'l5-cravate' },
+              { icon: 'phone', label: 'Sans micro', sub: 'Le téléphone proche de toi', c: 'hook', img: 'l5-sansmicro' },
+              { icon: 'home', label: 'Une pièce calme', sub: 'Des tissus, clim et ventilateur coupés', c: 'body', img: 'l5-piece' },
             ],
             say: 'Une belle image avec un son qui résonne, ça fait amateur. Un micro-cravate, accroché sur la poitrine, change tout. Sans micro, rapproche le téléphone. Et filme dans une pièce calme, climatiseur coupé.',
           },
           {
             type: 'checklist',
             title: 'Le *décor*',
+            img: 'l5-decor',
             items: ['Un fond *simple* et rangé', 'Une touche des *couleurs de ta marque*', 'Un lieu *lié à l’usage* : salle de bain, cuisine', 'Le sujet *décollé du mur*'],
             say: 'Le décor : un fond simple et rangé. Une touche des couleurs de ta marque. Un lieu lié à l’usage : la salle de bain pour une crème, la cuisine pour un robot. Et décolle-toi du mur, pour éviter les ombres.',
           },
           {
             type: 'steps',
             title: 'Le *packshot* maison',
+            img: 'l5-packshot',
             items: [
               { k: '1', label: 'Un fond uni', sub: 'Une grande feuille courbée, du mur à la table', c: 'gold' },
               { k: '2', label: 'Près d’une fenêtre', sub: 'La lumière arrive de côté', c: 'hook' },
@@ -3503,9 +3512,9 @@ const MODULES_1 = [
             type: 'cards',
             title: 'Les *plans de coupe* (B-roll)',
             items: [
-              { icon: 'gift', label: 'Les mains', sub: 'Ouvrir, appliquer, porter', c: 'gold' },
-              { icon: 'search', label: 'Les détails', sub: 'Texture, couture, cadran, étiquette', c: 'hook' },
-              { icon: 'home', label: 'L’ambiance', sub: 'Le produit dans sa vraie vie', c: 'body' },
+              { icon: 'gift', label: 'Les mains', sub: 'Ouvrir, appliquer, porter', c: 'gold', img: 'l5-mains' },
+              { icon: 'search', label: 'Les détails', sub: 'Texture, couture, cadran, étiquette', c: 'hook', img: 'l5-details' },
+              { icon: 'home', label: 'L’ambiance', sub: 'Le produit dans sa vraie vie', c: 'body', img: 'l5-ambiance' },
             ],
             say: 'Enfin, les plans de coupe, le B-roll : les mains qui utilisent le produit, les détails, l’ambiance. Filmes-en une dizaine, de trois à cinq secondes : au montage, ils couvrent les coupes et nourrissent le rythme.',
           },
@@ -4502,7 +4511,7 @@ function merge(base, ov) {
 const TXT = (v) => typeof v === 'string' && v.trim() !== '';
 // Seuls les textes affichés changent : ni le type, ni le minutage, ni les couleurs, pictogrammes, cadrages
 // ou repères internes d'une scène (l'animation et la voix off sont calées dessus). Même liste que l'éditeur.
-const FIXED = new Set(['type', 'd', 'at', 'id', 'icon', 'c', 'art', 'bg', 'align', 'mode', 'tone', 'style', 'shot', 'mood', 'kind', 'swatch', 'from', 'moves', 'app', 'k', 'r']);
+const FIXED = new Set(['type', 'd', 'at', 'id', 'icon', 'c', 'art', 'bg', 'align', 'mode', 'tone', 'style', 'shot', 'mood', 'kind', 'swatch', 'from', 'moves', 'app', 'k', 'r', 'img']);
 /** Textes d'une scène : seules les chaînes changent, la structure reste. */
 function mergeText(base, ov) {
   if (ov == null) return base;
