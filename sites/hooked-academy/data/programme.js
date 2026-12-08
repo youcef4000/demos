@@ -2691,7 +2691,7 @@ const MODULES_1 = [
             sub: 'Un angle problème, un angle bénéfice, un angle offre',
             say: 'Enfin, écris trois versions avec trois angles : le problème, le bénéfice, l’offre. Tu les testes, et ce sont les résultats qui choisissent, pas toi.',
           },
-          { type: 'outro', say: 'Leçon suivante : décliner une gagnante en cinq variantes.' },
+          { type: 'outro', say: 'Leçon suivante : le brief UGC.' },
         ],
         key: [
           'Sur Meta : texte principal, titre, description (pas toujours affichée). Sur TikTok : une ligne courte.',
@@ -4368,6 +4368,19 @@ const RETIRER = [
   'm2-l12', // « Le contraste : rendre ton hook irrésistible »
   'm5-l4', // « Exporter sans perdre la qualité » : remplacée par les ateliers CapCut et Canva
   'm7-l1', // « Trouver les pubs qui marchent » : remplacée par notre méthode (Claude et ChatGPT, puis la pratique filmée)
+  // Décembre 2026, deuxième passe (demande du formateur)
+  'm7-l8', // « Décliner une gagnante : 5 variantes »
+  'ia3-l8', // « Tuer le « look IA » »
+  'ia3-l9', // « Modifier une vidéo au lieu de la refaire »
+  'ia3-l10', // « Le bon modèle au bon prix »
+  'ia3-l11', // « Exporter pour TikTok, Instagram et Facebook »
+  'ia4-l5', // « La fiche voix verrouillée »
+  'ia5-l6', // « Faire parler l'avatar en darija »
+  'ia5-l7', // « Avatar et produit verrouillés dans une vidéo »
+  'ia6-l5', // « Projet : un spot cinématique de 15 s »
+  'ia6-l7', // « La pub format podcast »
+  'ia7-l4', // « 10 variantes d'une pub en 30 minutes »
+  'ia8-l9', // « La pub « face du patron » »
 ];
 const ATELIERS = [
   // [module, après la leçon, atelier, identifiant]

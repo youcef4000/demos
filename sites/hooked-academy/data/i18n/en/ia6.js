@@ -157,7 +157,7 @@ export default {
         "Paste it into ChatGPT with the video’s storyboard prompt: 5 shots",
         "Check each shot: size, move, light, duration, image prompt",
         "Check that the total is 15 seconds and the last shot carries the CTA",
-        "Keep this storyboard: you’ll use it for your end-of-module cinematic spot"
+        "Keep this storyboard: you’ll use it for your final project"
       ],
       "res": [
         {

@@ -22,7 +22,7 @@ export const VOIX = {
   "ia2-l5": {"audio": "video/voix/ia2-l5.m4a", "d": [5.36, 14.07, 8.0, 5.7]},
   "ia2-l6": {"audio": "video/voix/ia2-l6.m4a", "d": [5.92, 11.28, 7.12, 4.79]},
   "ia2-l7": {"audio": "video/voix/ia2-l7.m4a", "d": [9.59, 13.2, 13.68, 15.75, 13.92, 4.8]},
-  "ia3-l1": {"audio": "video/voix/ia3-l1.m4a", "d": [4.2, 12.56, 8.79, 4.66]},
+  "ia3-l1": {"audio": "video/voix/ia3-l1.m4a", "d": [4.2, 12.56, 8.79, 2.5]},
   "ia3-l2": {"audio": "video/voix/ia3-l2.m4a", "d": [4.2, 14.64, 6, 4.2]},
   "ia3-l3": {"audio": "video/voix/ia3-l3.m4a", "d": [7.35, 15.68, 6.87, 6.95]},
   "ia3-l4": {"audio": "video/voix/ia3-l4.m4a", "d": [6.0, 11.44, 10.72, 4.72]},

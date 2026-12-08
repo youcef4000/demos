@@ -1235,7 +1235,7 @@ export const MODULES_IA = [
           'Colle-le dans ChatGPT avec le prompt storyboard de la vidéo : 5 plans',
           'Vérifie chaque plan : taille, mouvement, lumière, durée, prompt image',
           'Vérifie que le total fait 15 secondes et que le dernier plan porte le CTA',
-          'Garde ce storyboard : il sert pour ton spot cinématique de fin de module',
+          'Garde ce storyboard : il te servira pour ton projet final',
         ],
       },
       {
@@ -1291,7 +1291,7 @@ export const MODULES_IA = [
           { type: 'steps', title: 'Un plan *cinéma*, pas à pas', items: [{ k: '1', label: 'Pars de ton storyboard', sub: 'Un plan, une intention', c: 'gold' }, { k: '2', label: 'Choisis un préréglage', sub: 'Push-in, orbit, travelling…', c: 'cta' }, { k: '3', label: 'Ajoute ton image validée', sub: 'Issue de ta vraie photo', c: 'hook' }, { k: '4', label: 'Génère et compare', sub: 'Une variable à la fois', c: 'body' }], say: 'Pour un plan cinéma : pars de ton storyboard, un plan, une intention. Choisis un préréglage de caméra au lieu de tout décrire. Ajoute ton image validée, issue de ta vraie photo. Puis génère, compare, et garde le meilleur.' },
           { type: 'compare', title: 'Marketing Studio : *gain de temps*, pas pilote automatique', left: { title: 'Le piège', tone: 'bad', items: ['Publier la vidéo telle quelle', 'Un avatar présenté comme un vrai client'] }, right: { title: 'Le réflexe pro', tone: 'good', items: ['Vérifier le produit plan par plan', 'Mention IA, aucun faux avis'] }, say: 'Marketing Studio peut générer une pub produit ou une vidéo style UGC depuis ta photo. Gain de temps, pas pilote automatique : vérifie ton produit plan par plan, et jamais d’avatar présenté comme un vrai client.' },
           { type: 'checklist', title: 'Les *crédits*', items: ['Chaque génération *consomme des crédits*', 'Teste avec un modèle *moins cher*', 'Le premium pour la *version finale*', { t: 'Lancer un modèle premium pour un simple essai', bad: true }], say: 'Higgsfield fonctionne avec des crédits : chaque génération en consomme, plus ou moins selon le modèle et la durée. Teste ton idée avec un modèle moins cher, garde le premium pour la version finale, et vérifie la page tarifs.' },
-          { type: 'outro', say: 'Leçon suivante : ton projet cinématique.' },
+          { type: 'outro', say: 'Module suivant : tester et analyser tes créatives.' },
         ],
         key: ['Higgsfield regroupe plusieurs modèles : Cinema Studio pour des plans au rendu cinéma (caméra, objectif, mouvement), des apps prêtes à l’emploi, Marketing Studio pour les pubs produit et l’UGC — selon l’offre.', 'Toujours partir de ton image validée et vérifier le produit plan par plan ; un avatar n’est jamais présenté comme un vrai client.', 'Système de crédits : teste avec un modèle moins cher, garde le premium pour la version finale, vérifie la page tarifs.'],
         quiz: [{ q: 'Marketing Studio te génère une vidéo style UGC. Avant de la livrer, tu…', a: ['La publies directement', 'Vérifies le produit plan par plan et ce qui est dit', 'Ajoutes un avis client inventé'], ok: 1, why: 'L’outil fait gagner du temps, mais c’est toi qui garantis un produit fidèle et un discours honnête.' }, { q: 'Pour tester une idée de plan, tu utilises…', a: ['Le modèle le plus cher', 'Un modèle moins cher, puis le premium pour la version finale', 'Tous les modèles en même temps'], ok: 1, why: 'Tes crédits servent d’abord à valider l’idée, ensuite à soigner le rendu.' }],
