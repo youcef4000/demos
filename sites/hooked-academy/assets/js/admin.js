@@ -9,7 +9,8 @@
 
 import { OFFRES } from '../../data/offres.js';
 import { wilayaLabel } from '../../data/wilayas.js';
-import { LANGS, lang, isRTL, locale, t, tIn, has, fmtNum, fmtDate, switcher, bindSwitchers } from './i18n.js';
+import { MOTIFS_REFUS, AGES } from '../../data/suivi-inscriptions.js';
+import { LANGS, lang, isRTL, locale, t, tIn, has, add, fmtNum, fmtDate, switcher, bindSwitchers } from './i18n.js';
 import './i18n/common.js';
 import { plural, exText } from './i18n/admin.js';
 import './i18n/admin-serveur.js';
@@ -62,29 +63,46 @@ const reload = async () => {
   markTeam();
   return (D = st);
 };
-// Motifs de refus (server/plateforme.js, MOTIFS) ; « nr » = non renseigné, pour les fiches refusées avant les motifs
-const MOTIFS = ['inconnu', 'injoignable', 'prix', 'temps', 'voir', 'autre'];
+// Motifs de refus : la seule liste est data/suivi-inscriptions.js (le serveur refuse les autres valeurs). Leurs libellés
+// deviennent les textes « ad.rf.<motif> » ; « nr » = non renseigné, pour les fiches refusées avant les motifs
+const MOTIFS = MOTIFS_REFUS.map((m) => m.k);
+const MOTIFS_NEW = MOTIFS_REFUS.filter((m) => !m.ancien);
+add(Object.fromEntries(LANGS.map(({ code }) => [code, Object.fromEntries(MOTIFS_REFUS.map((m) => [`ad.rf.${m.k}`, m[code] || m.fr]))])));
 const motifOf = (a) => (MOTIFS.includes(a.refus?.motif) ? a.refus.motif : 'nr');
-/** Fenêtre du motif de refus ; résout { motif, note } ou null (annulé). */
+/** Fenêtre du motif de refus (obligatoire) ; résout { motif, note } ou null (annulé). « Autre » : précision obligatoire. */
 function askMotif(a) {
   return new Promise((resolve) => {
     const cur = a.refus || {};
     const dlg = document.createElement('dialog');
     dlg.className = 'rf-dlg';
     dlg.setAttribute('aria-labelledby', 'rf-t');
-    dlg.innerHTML = `<form class="rf-f"><p class="card-k" id="rf-t">${t('ad.rf.title')}</p><p class="muted rf-x">${esc(t('ad.rf.x', { name: exText(a.name) }))}</p><div class="rf-m" role="radiogroup">${MOTIFS.map((m) => `<label class="rf-o"><input type="radio" name="m" value="${m}" required${cur.motif === m ? ' checked' : ''}><span>${esc(t(`ad.rf.${m}`))}</span></label>`).join('')}</div><label class="rf-n"><span>${t('ad.rf.note')}</span><textarea class="in" name="note" rows="2" maxlength="300">${esc(cur.note || '')}</textarea></label><p class="rf-err" role="alert" hidden>${t('ad.rf.need')}</p><div class="acts"><button class="b b--s" type="button" data-x>${t('ad.close')}</button><button class="b b--s b--danger" type="submit">${t('ad.rf.ok')}</button></div></form>`;
+    dlg.innerHTML = `<form class="rf-f" novalidate><p class="card-k" id="rf-t">${t('ad.rf.title')}</p><p class="muted rf-x">${esc(t('ad.rf.x', { name: exText(a.name) }))}</p><div class="rf-m" role="radiogroup" aria-labelledby="rf-t" aria-required="true">${MOTIFS_NEW.map((m) => `<label class="rf-o"><input type="radio" name="m" value="${m.k}"${cur.motif === m.k ? ' checked' : ''}${m.note ? ' data-note' : ''}><span>${esc(t(`ad.rf.${m.k}`))}</span></label>`).join('')}</div><label class="rf-n"><span data-nl>${t('ad.rf.note')}</span><textarea class="in" name="note" rows="2" maxlength="300">${esc(cur.note || '')}</textarea></label><p class="rf-err" role="alert" hidden></p><div class="acts"><button class="b b--s" type="button" data-x>${t('ad.close')}</button><button class="b b--s b--danger" type="submit">${t('ad.rf.ok')}</button></div></form>`;
     document.body.append(dlg);
     let out = null;
     const f = $('form', dlg);
-    f.addEventListener('invalid', (e) => {
-      e.preventDefault();
-      $('.rf-err', dlg).hidden = false;
-    }, true);
+    const err = $('.rf-err', dlg);
+    const ta = $('textarea', dlg);
+    const needNote = () => !!$('input[name="m"]:checked', dlg)?.hasAttribute('data-note');
+    const sync = () => {
+      $('[data-nl]', dlg).textContent = t(needNote() ? 'ad.rf.noteReq' : 'ad.rf.note');
+      ta.required = needNote();
+      err.hidden = true;
+    };
+    sync();
+    $$('input[name="m"]', dlg).forEach((r) => r.addEventListener('change', sync));
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(f);
-      if (!MOTIFS.includes(fd.get('m'))) return ($('.rf-err', dlg).hidden = false);
-      out = { motif: fd.get('m'), note: String(fd.get('note') || '').trim().slice(0, 300) };
+      const m = MOTIFS_NEW.find((x) => x.k === fd.get('m'));
+      const note = String(fd.get('note') || '').trim().slice(0, 300);
+      const stop = (msg, el) => {
+        err.textContent = t(msg);
+        err.hidden = false;
+        el?.focus();
+      };
+      if (!m) return stop('ad.rf.need', $('input[name="m"]', dlg));
+      if (m.note && !note) return stop('ad.rf.noteNeed', ta);
+      out = { motif: m.k, note };
       dlg.close();
     });
     $('[data-x]', dlg).addEventListener('click', () => dlg.close());
@@ -654,28 +672,170 @@ function viewOverview() {
 /* ------------------------------------------------------------------ */
 
 let filter = '';
+// Filtres des inscriptions (statut, qualifiée, pub, âge) : le temps de la session ; « ∅ » = non renseigné / sans pub
+const F = { st: '', q: '', pub: '', age: '' };
+const NA = '∅';
+// Vue (tableau ou kanban) et début de la période du récapitulatif : mémorisés dans ce navigateur
+const AV_KEY = 'ha-admin-apps-view';
+const RC_KEY = 'ha-admin-recap-since';
+// Récapitulatif replié ou ouvert (par défaut : ouvert sur ordinateur, replié sur téléphone)
+const RC_OPEN = 'ha-admin-recap-open';
+const rcOpen = () => (ls.get(RC_OPEN) ? ls.get(RC_OPEN) === '1' : matchMedia('(min-width: 900px)').matches);
+const apView = () => (ls.get(AV_KEY) === 'kanban' ? 'kanban' : 'table');
+
+// Questionnaire avant le formulaire (assets/js/quiz.js) : colonne → question (textes « qz.q1 »… de common.js)
+const QZ = { q_activite: 'q1', q_objectif: 'q2', q_delai: 'q3', q_budget: 'q4' };
+const qzShort = (a) => Object.keys(QZ).filter((k) => a[k]).map((k) => (has(`ad.qz.s.${a[k]}`) ? t(`ad.qz.s.${a[k]}`) : a[k]));
+const qzFull = (k, v) => (v && has(`qz.${QZ[k]}.${v}`) ? t(`qz.${QZ[k]}.${v}`) : v || '—');
+// « oui » / « non » ; vide pour les inscriptions d'avant le questionnaire
+const qualOf = (a) => (a.qualifiee === true ? 'oui' : a.qualifiee === false ? 'non' : '');
+const pubOf = (a) => String(a.utm_content || '').trim();
+const ageOf = (a) => (AGES.includes(a.age) ? a.age : '');
+// Date du passage dans une étape : enregistrée par le serveur, sinon la dernière fois dans l'historique (fiches plus anciennes)
+const stepAt = (a, st, key) => a[key] || [...(a.history || [])].reverse().find((h) => h.status === st)?.at || '';
+// Doublons : même numéro WhatsApp (9 derniers chiffres) dans une autre inscription → id → autres fiches
+const phone9 = (p) => {
+  const d = String(p || '').replace(/\D/g, '');
+  return d.length >= 9 ? d.slice(-9) : '';
+};
+function dupMap(apps) {
+  const by = new Map();
+  for (const a of apps) {
+    const k = phone9(a.phone);
+    if (k) by.set(k, [...(by.get(k) || []), a]);
+  }
+  const out = new Map();
+  for (const L of by.values()) if (L.length > 1) for (const a of L) out.set(a.id, L.filter((x) => x !== a));
+  return out;
+}
+const stChip = (k) => `<span class="fm st-chip" style="--fm:${S.STATUS[k]?.c || 'var(--mist-400)'}">${esc(stLabel(k))}</span>`;
+const qChip = (a) => (qualOf(a) ? `<span class="fm q-chip" data-q="${qualOf(a)}">${t(qualOf(a) === 'oui' ? 'ad.q.yes' : 'ad.q.no')}</span>` : '—');
+const dupBadge = (a, dups, link = true) => {
+  const o = dups.get(a.id);
+  if (!o) return '';
+  const tip = esc(t('ad.dup.t', { name: o.map((x) => exText(x.name)).join(', ') }));
+  return link ? `<button class="fm dup" type="button" data-dup="${esc(o[0].id)}" title="${tip}">${t('ad.dup')}</button>` : `<span class="fm dup" title="${tip}">${t('ad.dup')}</span>`;
+};
+const qzCell = (a) => {
+  const s = qzShort(a);
+  return s.length ? `<small class="qz-sum">${s.map(esc).join(' · ')}</small>` : '—';
+};
+const motifCell = (a) => (a.status === 'refusee' ? `<small class="muted ap-motif">${esc(t(`ad.rf.${motifOf(a)}`))}</small>` : '');
+
+/** Début de la période du récapitulatif (AAAA-MM-JJ) : choisi dans ce navigateur, sinon il y a 7 jours. */
+function recapSince() {
+  const v = ls.get(RC_KEY);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return v;
+  const dt = new Date();
+  dt.setDate(dt.getDate() - 6);
+  return S.iso(dt);
+}
+// Étapes atteintes (même si la fiche a avancé depuis) : l'état actuel ou un passage dans l'historique
+const REACHED = { contact: ['contactee', 'demo', 'paiement', 'validee'], pay: ['paiement', 'validee'] };
+const reached = (a, sts) => sts.includes(a.status) || (a.history || []).some((h) => sts.includes(h.status));
+/**
+ * Récapitulatif depuis une date, par pub (utm_content) : inscriptions, qualifiées, contactées, paiement en attente,
+ * validées et taux qualifiées → validées. Hors exemples et fiches des anciennes démos en libre-service.
+ */
+function recapBlock(d, dups) {
+  const day = recapSince();
+  const from = new Date(`${day}T00:00:00`).getTime();
+  const L = d.applications.filter((a) => !a.exemple && !(a.demo && a.demo.from !== 'admin') && new Date(a.createdAt).getTime() >= from);
+  const stat = (A) => {
+    const q = A.filter((a) => a.qualifiee === true);
+    return {
+      n: A.length,
+      q: q.length,
+      c: A.filter((a) => reached(a, REACHED.contact)).length,
+      p: A.filter((a) => reached(a, REACHED.pay)).length,
+      ok: A.filter((a) => a.status === 'validee').length,
+      rate: q.length ? q.filter((a) => a.status === 'validee').length / q.length : null,
+    };
+  };
+  const groups = new Map();
+  for (const a of L) groups.set(pubOf(a), [...(groups.get(pubOf(a)) || []), a]);
+  const rows = [...groups.entries()].sort((x, y) => (!x[0]) - !y[0] || y[1].length - x[1].length || x[0].localeCompare(y[0])).map(([k, A]) => ({ k, ...stat(A) }));
+  const pubBtn = (k) => `<button class="rc-pub" type="button" data-rcpub="${esc(k || NA)}" title="${esc(t('ad.rc.filter'))}"${k ? ' dir="ltr"' : ''}>${k ? esc(k) : t('ad.flt.noPub')}</button>`;
+  const tr = (r, total = false) =>
+    `<tr${total ? ' class="rc-total"' : ''}><th scope="row">${total ? t('ad.rc.total') : pubBtn(r.k)}</th><td>${fmtNum(r.n)}</td><td><b>${fmtNum(r.q)}</b></td><td>${fmtNum(r.c)}</td><td>${fmtNum(r.p)}</td><td><b>${fmtNum(r.ok)}</b></td><td>${r.rate === null ? '—' : pct(r.rate)}</td></tr>`;
+  const dupN = L.filter((a) => dups.has(a.id)).length;
+  const all = stat(L);
+  return `<details class="card rc-card" id="rc"${rcOpen() ? ' open' : ''}><summary class="ab-h"><p class="card-k">${t('ad.rc.title')}</p><span class="rc-sum">${esc(t('ad.rc.sum', { n: fmtNum(all.n), q: fmtNum(all.q), ok: fmtNum(all.ok), date: fmtD(`${day}T12:00:00`) }))}</span></summary>
+    <label class="ab-since rc-since"><span>${t('ad.rc.since')}</span><input class="in" id="rc-since" type="date" value="${day}" max="${S.iso()}"></label>
+    ${
+      L.length
+        ? `<div class="scroll-x"><table class="tbl rc-tbl"><thead><tr><th>${t('ad.th.pub')}</th><th>${t('ad.rc.apps')}</th><th>${t('ad.rc.qual')}</th><th>${t('ad.rc.contact')}</th><th>${t('ad.rc.pay')}</th><th>${t('ad.rc.ok')}</th><th>${t('ad.rc.rate')}</th></tr></thead><tbody>${rows.map((r) => tr(r)).join('')}</tbody>${rows.length > 1 ? `<tfoot>${tr(all, true)}</tfoot>` : ''}</table></div>`
+        : `<p class="muted">${t('ad.rc.empty')}</p>`
+    }
+    <p class="muted small">${esc(t('ad.rc.how'))}${dupN ? ` ${esc(t('ad.rc.dups', { n: fmtNum(dupN) }))}` : ''}</p></details>`;
+}
+
+/** Tableau des inscriptions (et ses cartes sur téléphone) : un clic ouvre la fiche, le badge « Doublon » l'autre fiche. */
+function appsTable(list, dups) {
+  if (!list.length) return `<p class="card muted ap-none">${t('ad.flt.none')}</p>`;
+  const name = (a) => `<button class="ap-n" type="button" data-open="${esc(a.id)}">${esc(exText(a.name))}</button>`;
+  const rows = list
+    .map(
+      (a) =>
+        `<tr data-open="${esc(a.id)}"><td>${name(a)}${a.exemple ? ` ${exTag()}` : ''} ${dupBadge(a, dups)}<br><small class="muted" dir="ltr">${esc(a.phone || '—')}</small></td><td>${stChip(a.status)}${motifCell(a) ? `<br>${motifCell(a)}` : ''}</td><td><span title="${esc(fmtDT(a.createdAt))}">${esc(fmtD(a.createdAt))}</span></td><td>${pubOf(a) ? `<span class="ap-pub" dir="ltr">${esc(pubOf(a))}</span>` : '—'}</td><td>${qChip(a)}</td><td>${qzCell(a)}</td><td>${esc(ageOf(a) || '—')}</td><td>${fmChip(fmOf(a)) || '—'}</td><td>${esc(wlOf(a) || '—')}</td></tr>`,
+    )
+    .join('');
+  const cards = list
+    .map(
+      (a) =>
+        `<div class="card stu-card ap-card" data-open="${esc(a.id)}"><div class="stu-h">${name(a)}<span>${stChip(a.status)}</span></div>${motifCell(a)}<p class="ap-l">${dupBadge(a, dups)}${a.exemple ? exTag() : ''}<span>${t('ad.th.pub')} <b dir="ltr">${esc(pubOf(a) || '—')}</b></span><span>${t('ad.th.qualif')} ${qChip(a)}</span><span>${t('ad.th.age')} <b>${esc(ageOf(a) || '—')}</b></span></p>${qzShort(a).length ? qzCell(a) : ''}<small class="muted">${esc(fmtDT(a.createdAt))} · ${esc(wlOf(a) || '—')}</small></div>`,
+    )
+    .join('');
+  return `<div class="card tbl-wrap scroll-x"><table class="tbl ap-tbl"><thead><tr><th>${t('ad.th.name')}</th><th>${t('ad.th.status')}</th><th>${t('ad.th.date')}</th><th>${t('ad.th.pub')}</th><th>${t('ad.th.qualif')}</th><th>${t('ad.th.answers')}</th><th>${t('ad.th.age')}</th><th>${t('ad.f.formation')}</th><th>${t('ad.f.wilaya')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="stu-cards ap-cards">${cards}</div>`;
+}
+
 function viewApps() {
   const d = D;
   const q = fold(filter);
+  const dups = dupMap(d.applications);
+  const okF = (a) =>
+    (!F.st || a.status === F.st) &&
+    (!F.q || (F.q === NA ? !qualOf(a) : qualOf(a) === F.q)) &&
+    (!F.pub || (F.pub === NA ? !pubOf(a) : pubOf(a) === F.pub)) &&
+    (!F.age || (F.age === NA ? !ageOf(a) : ageOf(a) === F.age));
   const list = d.applications.filter(
-    (a) => !q || fold(`${a.name} ${exText(a.name)} ${a.email} ${a.phone} ${a.wilaya || ''} ${wilayaLabel(a.wilaya, 'fr')} ${wilayaLabel(a.wilaya, 'ar')} ${a.city} ${exText(a.city)} ${a.objectif} ${exText(a.objectif)} ${fmLabel(fmOf(a), true)} ${lgName(lgOf(a))}`).includes(q),
+    (a) =>
+      okF(a) &&
+      (!q ||
+        fold(`${a.name} ${exText(a.name)} ${a.email} ${a.phone} ${a.wilaya || ''} ${wilayaLabel(a.wilaya, 'fr')} ${wilayaLabel(a.wilaya, 'ar')} ${a.city} ${exText(a.city)} ${a.objectif} ${exText(a.objectif)} ${fmLabel(fmOf(a), true)} ${lgName(lgOf(a))} ${pubOf(a)} ${a.utm_campaign || ''} ${qzShort(a).join(' ')}`).includes(q)),
   );
-  shell(
-    '#/inscriptions',
-    `<div class="ph-h"><div><h1>${t('ad.nav.apps')}</h1><p>${t('ad.apps.lead')}</p></div><button class="b b--s" id="csv" type="button">${icon('download', { size: 16 })} ${t('ad.apps.csv')}</button></div>
-    ${exBanner(d)}
-    <div class="tools"><input class="in" id="flt" type="search" placeholder="${esc(t('ad.apps.search'))}" value="${esc(filter)}" aria-label="${esc(t('ad.apps.searchL'))}"></div>
-    <div class="kb">${Object.entries(S.STATUS)
-      .map(
-        ([k, s]) => `<section class="kb-col" data-st="${k}" style="--c:${s.c}" aria-label="${esc(stLabel(k))}"><div class="kb-h"><i></i>${esc(stLabel(k))}<span>${fmtNum(list.filter((a) => a.status === k).length)}</span></div>
+  const view = apView();
+  const active = !!(F.st || F.q || F.pub || F.age || q);
+  // Pubs vues dans les inscriptions, la plus fréquente d'abord
+  const pubs = new Map();
+  for (const a of d.applications) if (pubOf(a)) pubs.set(pubOf(a), (pubs.get(pubOf(a)) || 0) + 1);
+  if (F.pub && F.pub !== NA && !pubs.has(F.pub)) pubs.set(F.pub, 0);
+  const sel = (k, label, opts) => `<select class="in flt-s${F[k] ? ' is-on' : ''}" data-flt="${k}" aria-label="${esc(label)}">${opts.map(([v, l]) => `<option value="${esc(v)}"${v === F[k] ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const filters = [
+    sel('st', t('ad.flt.statusL'), [['', t('ad.flt.status')], ...Object.keys(S.STATUS).map((k) => [k, k === 'validee' ? `${stLabel(k)} ${t('ad.st.paidHelp')}` : stLabel(k)])]),
+    sel('q', t('ad.th.qualif'), [['', t('ad.flt.qualif')], ['oui', t('ad.flt.qYes')], ['non', t('ad.flt.qNo')], [NA, t('ad.flt.qNa')]]),
+    sel('pub', t('ad.th.pub'), [['', t('ad.flt.pub')], ...[...pubs.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([p, n]) => [p, `${p} (${fmtNum(n)})`]), [NA, t('ad.flt.noPub')]]),
+    sel('age', t('ad.th.age'), [['', t('ad.flt.age')], ...AGES.map((x) => [x, x]), [NA, t('ad.flt.ageNa')]]),
+  ].join('');
+  const kanban = `<div class="kb">${Object.entries(S.STATUS)
+    .map(
+      ([k, s]) => `<section class="kb-col" data-st="${k}" style="--c:${s.c}" aria-label="${esc(stLabel(k))}"><div class="kb-h"><i></i>${esc(stLabel(k))}${k === 'validee' ? `<small class="kb-help">${t('ad.st.paidHelp')}</small>` : ''}<span>${fmtNum(list.filter((a) => a.status === k).length)}</span></div>
         ${list
           .filter((a) => a.status === k)
           .map(
-            (a) => `<button class="kb-card" draggable="true" data-id="${esc(a.id)}" type="button" style="--c:${s.c}"><b>${esc(exText(a.name))}</b><small>${esc(exText(a.objectif) || '—')}</small><div class="kb-meta">${a.exemple ? exTag() : ''}${Date.now() - new Date(a.createdAt) < 864e5 && a.status === 'nouvelle' ? `<span class="kb-new">${t('ad.apps.new')}</span>` : ''}${a.demo ? `<span class="kb-demo${Date.parse(a.demo.until) > Date.now() ? '' : ' is-over'}" title="${esc(demoFrom(a))}">⏳ ${esc(demoLeft(a))}</span>` : ''}${a.whatsapp_clic_at ? `<span class="kb-wa" title="${esc(t('ad.f.waClick'))}">${icon('whatsapp', { size: 12 })}</span>` : ''}${fmChip(fmOf(a))}${lgOf(a) ? `<span class="kb-lg" title="${esc(`${t('ad.f.lang')} · ${lgName(lgOf(a))}`)}">${lgOf(a).toUpperCase()}</span>` : ''}<span>${esc(prLabel(a.profil))}</span>·<span>${esc(wlOf(a) || '—')}</span>·<span>${esc(ago(a.createdAt))}</span></div></button>`,
+            (a) => `<button class="kb-card" draggable="true" data-id="${esc(a.id)}" type="button" style="--c:${s.c}"><b>${esc(exText(a.name))}</b><small>${esc(exText(a.objectif) || qzShort(a).join(' · ') || '—')}</small><div class="kb-meta">${a.exemple ? exTag() : ''}${dupBadge(a, dups, false)}${Date.now() - new Date(a.createdAt) < 864e5 && a.status === 'nouvelle' ? `<span class="kb-new">${t('ad.apps.new')}</span>` : ''}${a.demo ? `<span class="kb-demo${Date.parse(a.demo.until) > Date.now() ? '' : ' is-over'}" title="${esc(demoFrom(a))}">⏳ ${esc(demoLeft(a))}</span>` : ''}${a.whatsapp_clic_at ? `<span class="kb-wa" title="${esc(t('ad.f.waClick'))}">${icon('whatsapp', { size: 12 })}</span>` : ''}${fmChip(fmOf(a))}${lgOf(a) ? `<span class="kb-lg" title="${esc(`${t('ad.f.lang')} · ${lgName(lgOf(a))}`)}">${lgOf(a).toUpperCase()}</span>` : ''}<span>${esc(prLabel(a.profil))}</span>·<span>${esc(wlOf(a) || '—')}</span>·<span>${esc(ago(a.createdAt))}</span></div></button>`,
           )
           .join('')}</section>`,
-      )
-      .join('')}</div>`,
+    )
+    .join('')}</div>`;
+  shell(
+    '#/inscriptions',
+    `<div class="ph-h"><div><h1>${t('ad.nav.apps')}</h1><p>${t(view === 'kanban' ? 'ad.apps.lead' : 'ad.apps.leadT')}</p></div><div class="ap-hb"><div class="fq-tabs fq-tabs--s" role="group" aria-label="${esc(t('ad.apv.label'))}">${['table', 'kanban'].map((v) => `<button type="button" data-apv="${v}" aria-pressed="${view === v}">${t(`ad.apv.${v}`)}</button>`).join('')}</div><button class="b b--s" id="csv" type="button">${icon('download', { size: 16 })} ${t('ad.apps.csv')}</button></div></div>
+    ${exBanner(d)}
+    ${recapBlock(d, dups)}
+    <div class="tools"><input class="in" id="flt" type="search" placeholder="${esc(t('ad.apps.search'))}" value="${esc(filter)}" aria-label="${esc(t('ad.apps.searchL'))}">${filters}${active ? `<span class="flt-n" role="status">${esc(t('ad.flt.count', { n: fmtNum(list.length), total: fmtNum(d.applications.length) }))}</span><button class="b b--s" type="button" id="flt-reset">${t('ad.flt.reset')}</button>` : ''}</div>
+    ${view === 'kanban' ? kanban : appsTable(list, dups)}`,
   );
   const flt = $('#flt');
   flt.addEventListener('input', () => {
@@ -686,6 +846,50 @@ function viewApps() {
     f.focus();
     f.setSelectionRange(pos, pos);
   });
+  $$('[data-flt]').forEach((s) =>
+    s.addEventListener('change', () => {
+      F[s.dataset.flt] = s.value;
+      viewApps();
+      $(`[data-flt="${s.dataset.flt}"]`)?.focus();
+    }),
+  );
+  $('#flt-reset')?.addEventListener('click', () => {
+    Object.keys(F).forEach((k) => (F[k] = ''));
+    filter = '';
+    viewApps();
+    $('#flt')?.focus();
+  });
+  $$('[data-apv]').forEach((b) =>
+    b.addEventListener('click', () => {
+      ls.set(AV_KEY, b.dataset.apv);
+      viewApps();
+      $(`[data-apv="${b.dataset.apv}"]`)?.focus();
+    }),
+  );
+  $('#rc')?.addEventListener('toggle', (e) => ls.set(RC_OPEN, e.target.open ? '1' : '0'));
+  $('#rc-since')?.addEventListener('change', (e) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) return;
+    ls.set(RC_KEY, e.target.value);
+    viewApps();
+    $('#rc-since')?.focus();
+  });
+  // Une ligne du récapitulatif : filtre le tableau sur cette pub
+  $$('[data-rcpub]').forEach((b) =>
+    b.addEventListener('click', () => {
+      F.pub = b.dataset.rcpub;
+      viewApps();
+      $('[data-flt="pub"]')?.focus();
+    }),
+  );
+  // Tableau : clic sur une ligne (ou son nom) → la fiche ; sur « Doublon » → l'autre fiche
+  $$('.ap-tbl, .ap-cards').forEach((box) =>
+    box.addEventListener('click', (e) => {
+      const dup = e.target.closest('[data-dup]');
+      if (dup) return openApp(dup.dataset.dup);
+      const row = e.target.closest('[data-open]');
+      if (row && !e.target.closest('a, select, input')) openApp(row.dataset.open);
+    }),
+  );
   $$('.kb-card').forEach((c) => {
     c.addEventListener('click', () => openApp(c.dataset.id));
     c.addEventListener('dragstart', (e) => {
@@ -704,11 +908,15 @@ function viewApps() {
       e.preventDefault();
       col.classList.remove('is-over');
       const id = e.dataTransfer.getData('text/plain');
+      const a = d.applications.find((x) => x.id === id);
+      // Validée = paiement reçu : on le confirme avant de déposer une carte dans la colonne
+      if (col.dataset.st === 'validee' && a && a.status !== 'validee' && !confirm(t('ad.val.c', { name: exText(a.name) }))) return;
       setStatus(id, col.dataset.st);
     });
   });
   $('#csv').addEventListener('click', () => {
-    const H = ['date', 'name', 'wa', 'email', 'wilaya', 'city', 'profil', 'formation', 'lang', 'level', 'goal', 'status', 'ex'].map((k) => t(`ad.csv.${k}`));
+    const H = ['date', 'name', 'wa', 'email', 'wilaya', 'city', 'profil', 'formation', 'lang', 'level', 'goal', 'status', 'ex', 'pub', 'utmSource', 'utmCampaign', 'qualif', 'qActivite', 'qObjectif', 'qDelai', 'qBudget', 'age', 'motif', 'payAt', 'okAt', 'dup'].map((k) => t(`ad.csv.${k}`));
+    const yn = (v) => (v === 'oui' ? t('ad.csv.yes') : v === 'non' ? t('ad.csv.no') : '');
     const rows = [H].concat(
       d.applications.map((a) => [
         fmtDT(a.createdAt),
@@ -724,6 +932,16 @@ function viewApps() {
         exText(a.objectif),
         stLabel(a.status),
         a.exemple ? t('ad.csv.yes') : '',
+        pubOf(a),
+        a.utm_source || '',
+        a.utm_campaign || '',
+        yn(qualOf(a)),
+        ...Object.keys(QZ).map((k) => (a[k] ? (has(`ad.qz.s.${a[k]}`) ? t(`ad.qz.s.${a[k]}`) : a[k]) : '')),
+        ageOf(a),
+        a.status === 'refusee' ? `${t(`ad.rf.${motifOf(a)}`)}${a.refus?.note ? ` — ${a.refus.note}` : ''}` : '',
+        stepAt(a, 'paiement', 'paiement_at') ? fmtDT(stepAt(a, 'paiement', 'paiement_at')) : '',
+        stepAt(a, 'validee', 'validee_at') ? fmtDT(stepAt(a, 'validee', 'validee_at')) : '',
+        dups.has(a.id) ? t('ad.csv.yes') : '',
       ]),
     );
     // Une case qui commence par = + - @ (ou tabulation) serait une formule dans Excel : on la neutralise
@@ -733,7 +951,7 @@ function viewApps() {
     };
     download(`${t('ad.csv.file')}-hooked-academy-${S.iso()}.csv`, '﻿' + rows.map((r) => r.map(cell).join(';')).join('\n'), 'text/csv');
   });
-  gsap()?.from('.kb-card', { y: 20, autoAlpha: 0, duration: 0.5, stagger: 0.03, ease: 'expo.out', clearProps: 'transform,opacity,visibility' });
+  if (view === 'kanban') gsap()?.from('.kb-card', { y: 20, autoAlpha: 0, duration: 0.5, stagger: 0.03, ease: 'expo.out', clearProps: 'transform,opacity,visibility' });
 }
 
 /**
@@ -780,9 +998,13 @@ function openApp(id, validation = null) {
   const access = st && !st.protected && (validation || a.status === 'validee');
   const code = validation?.code || '';
   const S0 = S.STATUS[a.status] || { c: 'var(--mist-400)' };
+  // Même numéro WhatsApp dans d'autres inscriptions, et dates des étapes (fiches plus anciennes : l'historique)
+  const others = dupMap(d.applications).get(a.id) || [];
+  const payAt = stepAt(a, 'paiement', 'paiement_at');
+  const okAt = a.status === 'validee' ? stepAt(a, 'validee', 'validee_at') : '';
   const { dw, dispose } = drawer(
     t('ad.dw.label', { name: exText(a.name) }),
-    `${drawerHead(`${esc(stLabel(a.status))}${a.exemple ? ` · ${t('ad.ex.tag')}` : ''}`, exText(a.name), S0.c)}
+    `${drawerHead(`${esc(stLabel(a.status))}${a.status === 'validee' ? ` ${t('ad.st.paidHelp')}` : ''}${a.exemple ? ` · ${t('ad.ex.tag')}` : ''}`, exText(a.name), S0.c)}
     ${mlSwitch(lgOf(a))}
     ${
       access && code
@@ -793,20 +1015,27 @@ function openApp(id, validation = null) {
     }
     <dl class="dl">
       <dt>${t('ad.f.wa')}</dt><dd dir="ltr">${esc(a.phone || '—')}</dd>
+      ${others.length ? `<dt><span class="fm dup">${t('ad.dup')}</span></dt><dd class="ap-dups">${others.map((x) => `<button class="b b--s" type="button" data-goapp="${esc(x.id)}">${esc(exText(x.name))} · ${esc(fmtD(x.createdAt))} · ${esc(stLabel(x.status))}</button>`).join('')}<small class="muted ap-pack-x">${t('ad.f.dupX')}</small></dd>` : ''}
       <dt>${t('ad.f.email')}</dt><dd dir="ltr">${esc(a.email || '—')}</dd>
       <dt>${t('ad.f.wilaya')}</dt><dd>${esc(wlOf(a) || '—')}</dd>
       ${a.city ? `<dt>${t('ad.f.city')}</dt><dd>${esc(exText(a.city))}</dd>` : ''}
       <dt>${t('ad.f.profil')}</dt><dd>${esc(prLabel(a.profil))}</dd>
+      <dt><label for="ap-age">${t('ad.f.age')}</label></dt><dd><select class="in ap-pack" id="ap-age" data-age><option value="">—</option>${AGES.map((x) => `<option value="${x}"${ageOf(a) === x ? ' selected' : ''}>${x}</option>`).join('')}</select><small class="muted ap-pack-x">${t('ad.f.ageHint')}</small></dd>
       <dt>${t('ad.f.formation')}</dt><dd>${
         a.status === 'validee'
           ? fmChip(fmOf(a), true) || '—'
           : `<select class="in ap-pack" data-pack aria-label="${esc(t('ad.pack.label'))}">${['creative', 'ia', 'dev', 'both', 'all'].map((f) => `<option value="${f}"${fmOf(a) === f ? ' selected' : ''}>${esc(fmLabel(f, true))}</option>`).join('')}</select><small class="muted ap-pack-x">${t('ad.pack.hint')}</small>`
       }${a.asked && a.asked !== a.formation ? `<small class="muted ap-pack-x">${t('ad.pack.asked', { p: esc(fmLabel(a.asked, true)) })}</small>` : ''}</dd>
       <dt>${t('ad.f.lang')}</dt><dd>${lgOf(a) ? `<span lang="${lgOf(a)}">${esc(lgName(lgOf(a)))}</span>` : '—'}</dd>
-      <dt>${t('ad.f.level')}</dt><dd>${esc(exText(a.niveau) || '—')}</dd>
-      <dt>${t('ad.f.goal')}</dt><dd>${esc(exText(a.objectif) || '—')}</dd>
+      ${a.niveau ? `<dt>${t('ad.f.level')}</dt><dd>${esc(exText(a.niveau))}</dd>` : ''}
+      ${a.objectif ? `<dt>${t('ad.f.goal')}</dt><dd>${esc(exText(a.objectif))}</dd>` : ''}
+      <dt>${t('ad.f.qualif')}</dt><dd>${qChip(a)}</dd>
+      ${Object.keys(QZ).map((k) => `<dt>${t(`ad.f.${k}`)}</dt><dd>${esc(qzFull(k, a[k]))}</dd>`).join('')}
+      <dt>${t('ad.f.pub')}</dt><dd>${pubOf(a) ? `<span dir="ltr">${esc(pubOf(a))}</span>` : '—'}${a.utm_source || a.utm_campaign ? `<small class="muted ap-pack-x" dir="ltr">${esc([a.utm_source, a.utm_campaign].filter(Boolean).join(' · '))}</small>` : ''}</dd>
       <dt>${t('ad.f.received')}</dt><dd>${esc(fmtDT(a.createdAt))} · ${esc(srcLabel(a.source))}${a.ab ? ` · ${esc(t('ad.ab.variant', { v: a.ab }))}` : ''}</dd>
       ${a.demo ? `<dt>${t('ad.f.demo')}</dt><dd><b>${esc(demoLeft(a))}</b> <small class="muted">${esc(t('ad.demo.until', { d: fmtDT(a.demo.until) }))}</small></dd><dt>${t('ad.f.origin')}</dt><dd>${esc(demoFrom(a))}${a.utm_content ? ` <small class="muted" dir="ltr">${esc(a.utm_content)}</small>` : ''}</dd>${demoLive(a) ? `<dt>${t('ad.f.demoLink')}</dt><dd><a href="${esc(demoUrl(a, lgOf(a) || 'fr'))}" target="_blank" rel="noopener" dir="ltr" style="word-break:break-all">${esc(demoUrl(a, lgOf(a) || 'fr'))}</a> <button class="b b--s" type="button" data-copydemo>${icon('copy', { size: 15 })} ${t('ad.copy')}</button></dd>` : ''}` : ''}
+      ${payAt ? `<dt>${t('ad.f.payAt')}</dt><dd>${esc(fmtDT(payAt))}</dd>` : ''}
+      ${okAt ? `<dt>${t('ad.f.okAt')}</dt><dd>${esc(fmtDT(okAt))}</dd>` : ''}
       <dt>${t('ad.f.waClick')}</dt><dd>${a.whatsapp_clic_at ? `<span class="wa-ok">${icon('whatsapp', { size: 14 })} ${esc(fmtDT(a.whatsapp_clic_at))}</span>` : `<span class="muted">${t('ad.f.waNo')}</span>`}</dd>
       ${a.status === 'refusee' ? `<dt>${t('ad.f.refus')}</dt><dd><b>${esc(t(`ad.rf.${motifOf(a)}`))}</b>${a.refus?.note ? `<small class="muted ap-pack-x">${esc(a.refus.note)}</small>` : ''} <button class="b b--s rf-edit" type="button" data-motif>${t('ad.rf.edit')}</button></dd>` : ''}
     </dl>
@@ -843,6 +1072,20 @@ function openApp(id, validation = null) {
     openApp(a.id);
   });
   $('[data-copydemo]', dw)?.addEventListener('click', () => copy(demoUrl(a, lgOf(a) || 'fr')));
+  // Âge (pendant l'appel) : enregistré dès qu'il est choisi
+  $('[data-age]', dw)?.addEventListener('change', async (e) => {
+    if (!(await act(() => api('PATCH', `admin/apps/${enc(a.id)}`, { age: e.target.value }), t('ad.age.saved')))) return;
+    await reload().catch(() => {});
+    dispose();
+    openApp(a.id);
+  });
+  // Doublon : ouvrir l'autre fiche
+  $$('[data-goapp]', dw).forEach((b) =>
+    b.addEventListener('click', () => {
+      dispose();
+      openApp(b.dataset.goapp);
+    }),
+  );
   $('[data-motif]', dw)?.addEventListener('click', async () => {
     const rf = await askMotif(a);
     if (!rf || !(await act(() => api('PATCH', `admin/apps/${enc(a.id)}`, { motif: rf.motif, motifNote: rf.note }), t('ad.rf.saved')))) return;

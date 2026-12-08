@@ -71,8 +71,10 @@ const packTracks = (f) => (f === 'all' ? [...TRACKS] : ['creative', 'ia', 'dev']
 const AB_PAGES = ['a', 'ia'];
 // Répartition 50/50 (/ia/?ab=1, ia/early.js) : A = reste sur /ia/, B = renvoyé vers la landing /
 const AB_VARIANTS = { A: 'ia', B: 'a' };
-// Motifs de refus d'une inscription (« nr » = non renseigné : les fiches refusées avant l'arrivée des motifs)
-const MOTIFS = ['inconnu', 'injoignable', 'prix', 'temps', 'voir', 'autre'];
+// Motifs de refus et tranches d'âge : sites/hooked-academy/data/suivi-inscriptions.js (passé par server/index.mjs).
+// Sans ce fichier, seule la forme de la valeur est vérifiée.
+const KEY_RE = /^[a-z_]{2,24}$/;
+const AGE_RE = /^\d{2}(-\d{2}|\+)$/;
 const CATS = ['inscription', 'formation', 'plateforme', 'ia', 'creation', 'business'];
 const AUD = ['public', 'pro', 'both'];
 const KINDS = ['pdf', 'prompt', 'link', 'image', 'file', 'audio', 'video'];
@@ -390,8 +392,14 @@ export class Plateforme {
    * options : base (« /hooked-academy » ou « » à la racine d'un domaine), origins (autres pages autorisées),
    *           setupHash (empreinte du code d'installation), ip(req) (adresse du visiteur, donnée par l'hébergeur)
    */
-  constructor(store, { base = '', origins = [], setupHash = SETUP, ip = () => '' } = {}) {
+  constructor(store, { base = '', origins = [], setupHash = SETUP, ip = () => '', suivi = null } = {}) {
     this.store = store;
+    // Motifs proposés pour un nouveau refus (les anciens restent lisibles dans les fiches) ; « note » : texte obligatoire
+    const mr = Array.isArray(suivi?.MOTIFS_REFUS) ? suivi.MOTIFS_REFUS.filter((m) => m && KEY_RE.test(m.k)) : null;
+    this.motifOk = mr ? (k) => mr.some((m) => m.k === k && !m.ancien) : (k) => KEY_RE.test(String(k || ''));
+    this.motifNote = (k) => !!mr?.some((m) => m.k === k && m.note);
+    const ages = Array.isArray(suivi?.AGES) ? suivi.AGES.map(String) : null;
+    this.ageOk = ages ? (x) => ages.includes(x) : (x) => AGE_RE.test(String(x || ''));
     this.sql = store.sql;
     this.P = base.replace(/\/$/, '');
     this.origins = origins;
@@ -963,13 +971,25 @@ export class Plateforme {
     }
     // Refus : un motif obligatoire (et une note libre), modifiable ensuite depuis la fiche
     const refus = () => {
-      if (!MOTIFS.includes(v.motif)) fail(400, 'motif');
-      a.refus = { motif: v.motif, note: S(v.motifNote, 300), at: iso() };
+      if (!this.motifOk(v.motif)) fail(400, 'motif');
+      const note = S(v.motifNote, 300);
+      if (this.motifNote(v.motif) && !note) fail(400, 'motif_note');
+      a.refus = { motif: v.motif, note, at: iso() };
     };
+    // Âge (pendant l'appel) : une tranche de la liste, ou vide pour l'effacer
+    if (v.age !== undefined) {
+      if (v.age === '' || v.age === null) delete a.age;
+      else if (this.ageOk(v.age)) a.age = String(v.age);
+      else fail(400, 'age');
+    }
     if (v.status !== undefined) {
       if (!STATUS.includes(v.status) || v.status === 'validee') fail(400, 'status');
       if (v.status === 'refusee' && (a.status !== 'refusee' || v.motif !== undefined)) refus();
-      if (v.status !== a.status) a.history.push({ at: iso(), status: v.status, by: S(v.by, 40) || 'Équipe' });
+      if (v.status !== a.status) {
+        a.history.push({ at: iso(), status: v.status, by: S(v.by, 40) || 'Équipe' });
+        // Date du (dernier) passage en « Paiement en attente », affichée dans la fiche et exportée
+        if (v.status === 'paiement') a.paiement_at = iso();
+      }
       a.status = v.status;
       if (a.status !== 'refusee') delete a.refus;
     } else if (v.motif !== undefined) {
@@ -979,7 +999,7 @@ export class Plateforme {
     const note = S(v.note, 1000);
     if (note) a.notes.push({ at: iso(), by: 'Équipe', text: note });
     this.saveApp(a);
-    this.log('inscription', `${a.id} ${a.status}${note ? ' + note' : ''}`);
+    this.log('inscription', `${a.id} ${a.status}${note ? ' + note' : ''}${v.age !== undefined ? ' + âge' : ''}`);
     return json({ app: a });
   }
   /**
@@ -1000,7 +1020,10 @@ export class Plateforme {
     const tracks = packTracks(a.formation);
     const settings = this.kv('settings', {});
     const done = (st, code) => {
-      if (a.status !== 'validee') a.history.push({ at: iso(), status: 'validee', by: 'Équipe' });
+      if (a.status !== 'validee') {
+        a.history.push({ at: iso(), status: 'validee', by: 'Équipe' });
+        a.validee_at = iso();
+      }
       a.status = 'validee';
       a.studentId = st.id;
       this.saveApp(a);

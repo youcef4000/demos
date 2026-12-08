@@ -3320,3 +3320,194 @@ details[open] > summary .rs-car {
 .kb-demo.is-over {
   color: var(--mist-400);
 }
+
+/* ----- Inscriptions : tableau, filtres, récapitulatif par pub, doublons ----- */
+.ap-hb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tools .flt-s {
+  flex: 0 1 auto;
+  min-width: 150px;
+  width: auto;
+}
+.tools .flt-s.is-on {
+  box-shadow: inset 0 0 0 1.5px var(--gold-300);
+}
+.flt-n {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mist-400);
+}
+.q-chip[data-q='oui'] {
+  --fm: #55b894;
+}
+.q-chip[data-q='non'] {
+  --fm: #8b8494;
+}
+.fm.dup {
+  --fm: #ec7a45;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+span.fm.dup {
+  cursor: help;
+}
+.fm.dup:focus-visible,
+.ap-n:focus-visible,
+.rc-pub:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+}
+.ap-n {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 750;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.ap-n:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ap-tbl tbody tr {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.ap-tbl tbody tr:hover td {
+  background: rgb(255 255 255 / 0.025);
+}
+.ap-tbl td {
+  white-space: nowrap;
+}
+.ap-tbl td:first-child,
+.ap-tbl td:nth-child(6) {
+  white-space: normal;
+}
+.qz-sum {
+  display: inline-block;
+  max-width: 260px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--mist-300);
+}
+.ap-pub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold-300);
+}
+.ap-motif {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11.5px;
+}
+.ap-card {
+  cursor: pointer;
+  gap: 8px;
+}
+.ap-l {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--mist-400);
+}
+.ap-l b {
+  color: var(--mist-200, inherit);
+}
+.ap-none {
+  padding: 18px;
+}
+.ap-dups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kb-help {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mist-400);
+}
+.rc-card {
+  margin-bottom: 14px;
+}
+.rc-card .small {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.rc-tbl td,
+.rc-tbl th {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rc-tbl tbody th,
+.rc-tbl tfoot th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: inherit;
+  font-size: 13.5px;
+}
+.rc-tbl tfoot td,
+.rc-tbl tfoot th {
+  font-weight: 800;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+}
+.rc-pub {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--gold-300);
+  cursor: pointer;
+  text-align: start;
+}
+.rc-pub:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rc-card > summary {
+  margin-bottom: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.rc-card > summary::-webkit-details-marker {
+  display: none;
+}
+.rc-card > summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-inline-start: auto;
+  border: solid var(--mist-400);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.rc-card[open] > summary::after {
+  transform: rotate(-135deg);
+}
+.rc-card[open] > summary {
+  margin-bottom: 10px;
+}
+.rc-sum {
+  font-size: 12.5px;
+  color: var(--mist-400);
+}
+.rc-since {
+  margin-bottom: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-card > summary::after {
+    transition: none;
+  }
+}

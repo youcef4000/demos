@@ -15,7 +15,7 @@ import { stat, readFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { brotliCompressSync, gzipSync, constants as Z } from 'node:zlib';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { Plateforme } from './plateforme.js';
 import { headersFor } from './entetes.mjs';
@@ -88,7 +88,13 @@ const clientIp = (req) => {
   return req.socket.remoteAddress || '';
 };
 const SETUP_HASH = /^[0-9a-f]{64}$/.test(process.env.SETUP_HASH || '') ? process.env.SETUP_HASH : undefined;
-const app = new Plateforme({ sql, transactionSync }, { base: BASE, setupHash: SETUP_HASH, ip: (r) => r.headers.get('x-ha-ip') || '' });
+// Motifs de refus et tranches d'âge : une seule liste, dans le site (data/suivi-inscriptions.js, lue aussi par /admin/).
+// Fichier absent ou cassé : le serveur démarre quand même (il vérifie alors seulement la forme des valeurs).
+const suivi = await import(pathToFileURL(path.join(SITE, 'data/suivi-inscriptions.js')).href).catch((e) => {
+  console.warn('data/suivi-inscriptions.js illisible :', e?.message || e);
+  return null;
+});
+const app = new Plateforme({ sql, transactionSync }, { base: BASE, setupHash: SETUP_HASH, ip: (r) => r.headers.get('x-ha-ip') || '', suivi });
 
 // Premier démarrage : la FAQ du site (publique) et les questions pro (server/faq-pro.json, réservées aux membres)
 if (!app.kv('faq')) {
