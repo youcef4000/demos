@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-24T01:31:06.311Z",
+  "generated": "2026-12-08T17:25:15.627Z",
   "lessons": {
     "m0-l1": [
       {
@@ -323,44 +323,6 @@
         "file": "liens.txt"
       }
     ],
-    "m2-l2": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/m2-l2/01-fiche-de-la-leçon.fr.pdf",
-        "size": 187416
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/m2-l2/01-lesson-sheet.en.pdf",
-        "size": 175189
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/m2-l2/01-ملخص-الدرس.ar.pdf",
-        "size": 152221
-      },
-      {
-        "kind": "link",
-        "title": "CapCut",
-        "url": "https://www.capcut.com/capcut_pc_web/fission_receive?code=ifMmSl17713579&lng=fr-FR",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "ChatGPT",
-        "url": "https://chatgpt.com/",
-        "file": "liens.txt"
-      }
-    ],
     "m2-l11": [
       {
         "kind": "pdf",
@@ -385,44 +347,6 @@
         "lang": "ar",
         "path": "ressources/m2-l11/01-ملخص-الدرس.ar.pdf",
         "size": 182194
-      },
-      {
-        "kind": "link",
-        "title": "CapCut",
-        "url": "https://www.capcut.com/capcut_pc_web/fission_receive?code=ifMmSl17713579&lng=fr-FR",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "ChatGPT",
-        "url": "https://chatgpt.com/",
-        "file": "liens.txt"
-      }
-    ],
-    "m2-l12": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/m2-l12/01-fiche-de-la-leçon.fr.pdf",
-        "size": 222548
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/m2-l12/01-lesson-sheet.en.pdf",
-        "size": 206449
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/m2-l12/01-ملخص-الدرس.ar.pdf",
-        "size": 169489
       },
       {
         "kind": "link",
@@ -1373,82 +1297,6 @@
         "file": "liens.txt"
       }
     ],
-    "m5-l4": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/m5-l4/01-fiche-de-la-leçon.fr.pdf",
-        "size": 188761
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/m5-l4/01-lesson-sheet.en.pdf",
-        "size": 181492
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/m5-l4/01-ملخص-الدرس.ar.pdf",
-        "size": 149254
-      },
-      {
-        "kind": "link",
-        "title": "CapCut",
-        "url": "https://www.capcut.com/capcut_pc_web/fission_receive?code=ifMmSl17713579&lng=fr-FR",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Canva",
-        "url": "https://www.canva.com/",
-        "file": "liens.txt"
-      }
-    ],
-    "m7-l1": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/m7-l1/01-fiche-de-la-leçon.fr.pdf",
-        "size": 204154
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/m7-l1/01-lesson-sheet.en.pdf",
-        "size": 185212
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/m7-l1/01-ملخص-الدرس.ar.pdf",
-        "size": 156117
-      },
-      {
-        "kind": "link",
-        "title": "Meta Ad Library",
-        "url": "https://www.facebook.com/ads/library/",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "TikTok Creative Center",
-        "url": "https://ads.tiktok.com/business/creativecenter/",
-        "file": "liens.txt"
-      }
-    ],
     "m7-l10": [
       {
         "kind": "pdf",
@@ -1750,44 +1598,6 @@
         "kind": "link",
         "title": "TikTok Creative Center",
         "url": "https://ads.tiktok.com/business/creativecenter/",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Meta Ad Library",
-        "url": "https://www.facebook.com/ads/library/",
-        "file": "liens.txt"
-      }
-    ],
-    "m7-l8": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/m7-l8/01-fiche-de-la-leçon.fr.pdf",
-        "size": 209789
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/m7-l8/01-lesson-sheet.en.pdf",
-        "size": 195316
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/m7-l8/01-ملخص-الدرس.ar.pdf",
-        "size": 159282
-      },
-      {
-        "kind": "link",
-        "title": "CapCut",
-        "url": "https://www.capcut.com/capcut_pc_web/fission_receive?code=ifMmSl17713579&lng=fr-FR",
         "file": "liens.txt"
       },
       {
@@ -3889,158 +3699,6 @@
         "file": "liens.txt"
       }
     ],
-    "ia3-l8": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia3-l8/01-fiche-de-la-leçon.fr.pdf",
-        "size": 181653
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia3-l8/01-lesson-sheet.en.pdf",
-        "size": 175163
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia3-l8/01-ملخص-الدرس.ar.pdf",
-        "size": 154799
-      },
-      {
-        "kind": "link",
-        "title": "Gemini · Nano Banana",
-        "url": "https://gemini.google.com/",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "CapCut",
-        "url": "https://www.capcut.com/capcut_pc_web/fission_receive?code=ifMmSl17713579&lng=fr-FR",
-        "file": "liens.txt"
-      }
-    ],
-    "ia3-l9": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia3-l9/01-fiche-de-la-leçon.fr.pdf",
-        "size": 176964
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia3-l9/01-lesson-sheet.en.pdf",
-        "size": 168406
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia3-l9/01-ملخص-الدرس.ar.pdf",
-        "size": 136571
-      },
-      {
-        "kind": "link",
-        "title": "Veo 3.1 · Flow",
-        "url": "https://labs.google/flow",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Kling",
-        "url": "https://klingai.com/",
-        "file": "liens.txt"
-      }
-    ],
-    "ia3-l10": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia3-l10/01-fiche-de-la-leçon.fr.pdf",
-        "size": 180991
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia3-l10/01-lesson-sheet.en.pdf",
-        "size": 165555
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia3-l10/01-ملخص-الدرس.ar.pdf",
-        "size": 138023
-      },
-      {
-        "kind": "link",
-        "title": "Veo 3.1 · Flow",
-        "url": "https://labs.google/flow",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Kling",
-        "url": "https://klingai.com/",
-        "file": "liens.txt"
-      }
-    ],
-    "ia3-l11": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia3-l11/01-fiche-de-la-leçon.fr.pdf",
-        "size": 190536
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia3-l11/01-lesson-sheet.en.pdf",
-        "size": 183373
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia3-l11/01-ملخص-الدرس.ar.pdf",
-        "size": 148430
-      },
-      {
-        "kind": "link",
-        "title": "CapCut",
-        "url": "https://www.capcut.com/capcut_pc_web/fission_receive?code=ifMmSl17713579&lng=fr-FR",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "TikTok Creative Center",
-        "url": "https://ads.tiktok.com/business/creativecenter/",
-        "file": "liens.txt"
-      }
-    ],
     "ia4-l1": [
       {
         "kind": "pdf",
@@ -4191,44 +3849,6 @@
         "lang": "ar",
         "path": "ressources/ia4-l4/01-ملخص-الدرس.ar.pdf",
         "size": 186001
-      },
-      {
-        "kind": "link",
-        "title": "ElevenLabs",
-        "url": "https://try.elevenlabs.io/hbtya37nta0b",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "CapCut",
-        "url": "https://www.capcut.com/capcut_pc_web/fission_receive?code=ifMmSl17713579&lng=fr-FR",
-        "file": "liens.txt"
-      }
-    ],
-    "ia4-l5": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia4-l5/01-fiche-de-la-leçon.fr.pdf",
-        "size": 177898
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia4-l5/01-lesson-sheet.en.pdf",
-        "size": 162565
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia4-l5/01-ملخص-الدرس.ar.pdf",
-        "size": 137456
       },
       {
         "kind": "link",
@@ -4635,82 +4255,6 @@
         "file": "liens.txt"
       }
     ],
-    "ia5-l6": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia5-l6/01-fiche-de-la-leçon.fr.pdf",
-        "size": 170831
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia5-l6/01-lesson-sheet.en.pdf",
-        "size": 170731
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia5-l6/01-ملخص-الدرس.ar.pdf",
-        "size": 142235
-      },
-      {
-        "kind": "link",
-        "title": "ElevenLabs",
-        "url": "https://try.elevenlabs.io/hbtya37nta0b",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Higgsfield",
-        "url": "https://higgsfield.ai/?fpr=youcef-dc0219",
-        "file": "liens.txt"
-      }
-    ],
-    "ia5-l7": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia5-l7/01-fiche-de-la-leçon.fr.pdf",
-        "size": 167403
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia5-l7/01-lesson-sheet.en.pdf",
-        "size": 156410
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia5-l7/01-ملخص-الدرس.ar.pdf",
-        "size": 144387
-      },
-      {
-        "kind": "link",
-        "title": "ElevenLabs",
-        "url": "https://try.elevenlabs.io/hbtya37nta0b",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Higgsfield",
-        "url": "https://higgsfield.ai/?fpr=youcef-dc0219",
-        "file": "liens.txt"
-      }
-    ],
     "ia6-l1": [
       {
         "kind": "pdf",
@@ -4901,82 +4445,6 @@
         "file": "liens.txt"
       }
     ],
-    "ia6-l5": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia6-l5/01-fiche-de-la-leçon.fr.pdf",
-        "size": 179603
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia6-l5/01-lesson-sheet.en.pdf",
-        "size": 174683
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia6-l5/01-ملخص-الدرس.ar.pdf",
-        "size": 157986
-      },
-      {
-        "kind": "link",
-        "title": "Higgsfield",
-        "url": "https://higgsfield.ai/?fpr=youcef-dc0219",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "CapCut",
-        "url": "https://www.capcut.com/capcut_pc_web/fission_receive?code=ifMmSl17713579&lng=fr-FR",
-        "file": "liens.txt"
-      }
-    ],
-    "ia6-l7": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia6-l7/01-fiche-de-la-leçon.fr.pdf",
-        "size": 172074
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia6-l7/01-lesson-sheet.en.pdf",
-        "size": 160387
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia6-l7/01-ملخص-الدرس.ar.pdf",
-        "size": 143343
-      },
-      {
-        "kind": "link",
-        "title": "ChatGPT",
-        "url": "https://chatgpt.com/",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "CapCut",
-        "url": "https://www.capcut.com/capcut_pc_web/fission_receive?code=ifMmSl17713579&lng=fr-FR",
-        "file": "liens.txt"
-      }
-    ],
     "ia7-l1": [
       {
         "kind": "pdf",
@@ -5065,44 +4533,6 @@
         "lang": "ar",
         "path": "ressources/ia7-l3/01-ملخص-الدرس.ar.pdf",
         "size": 158742
-      },
-      {
-        "kind": "link",
-        "title": "CapCut",
-        "url": "https://www.capcut.com/capcut_pc_web/fission_receive?code=ifMmSl17713579&lng=fr-FR",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Meta Ad Library",
-        "url": "https://www.facebook.com/ads/library/",
-        "file": "liens.txt"
-      }
-    ],
-    "ia7-l4": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia7-l4/01-fiche-de-la-leçon.fr.pdf",
-        "size": 176730
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia7-l4/01-lesson-sheet.en.pdf",
-        "size": 166694
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia7-l4/01-ملخص-الدرس.ar.pdf",
-        "size": 148256
       },
       {
         "kind": "link",
@@ -5455,44 +4885,6 @@
         "lang": "ar",
         "path": "ressources/ia8-l8/01-ملخص-الدرس.ar.pdf",
         "size": 162018
-      },
-      {
-        "kind": "link",
-        "title": "ChatGPT",
-        "url": "https://chatgpt.com/",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Canva",
-        "url": "https://www.canva.com/",
-        "file": "liens.txt"
-      }
-    ],
-    "ia8-l9": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia8-l9/01-fiche-de-la-leçon.fr.pdf",
-        "size": 183224
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia8-l9/01-lesson-sheet.en.pdf",
-        "size": 173197
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia8-l9/01-ملخص-الدرس.ar.pdf",
-        "size": 143780
       },
       {
         "kind": "link",
