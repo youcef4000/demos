@@ -1,3 +1,5 @@
+import contenu from './contenu.js';
+
 // Ce qui entoure les recettes : pays, gestes, SOS cuisine, parcours, astuces.
 
 export const PAYS = {
@@ -21,7 +23,7 @@ export const PAYS = {
 
 // Gestes : une boucle vidéo de quelques secondes (dossier video/, si le fichier existe) et trois repères.
 // `v: true` signale qu'une boucle est fournie ; sinon la fiche s'affiche avec son illustration.
-export const GESTES = [
+export const GESTES = contenu.gestes || [
   {
     id: 'petrir', v: true,
     t: { fr: 'Pétrir une pâte', ar: 'عجن العجينة', en: 'Kneading dough' },
@@ -115,7 +117,7 @@ export const GESTES = [
 ];
 
 // SOS cuisine : un symptôme, sa cause, comment rattraper, comment l'éviter.
-export const SOS = [
+export const SOS = contenu.sos || [
   { id: 'gateau-retombe', cat: 'gateaux',
     t: { fr: 'Mon gâteau est retombé', ar: 'الكعكة هبطت', en: 'My cake sank' },
     why: { fr: 'Le four a été ouvert trop tôt, ou le gâteau est sorti avant d’être cuit au cœur. Trop de levure produit le même effet.', ar: 'فُتح الفرن مبكراً أو أُخرجت الكعكة قبل أن ينضج وسطها. كثرة الخميرة تعطي النتيجة نفسها.', en: 'The oven was opened too early, or the cake came out before the centre was cooked. Too much raising agent does the same.' },
@@ -199,7 +201,7 @@ export const SOS = [
 ];
 
 // Parcours : une suite de gestes ('g') et de recettes ('r') à faire dans l'ordre.
-export const PARCOURS = [
+export const PARCOURS = contenu.parcours || [
   { id: 'premiers-pas', niveau: 1,
     t: { fr: 'Premiers pas', ar: 'الخطوات الأولى', en: 'First steps' },
     d: { fr: 'Cinq recettes faciles pour prendre confiance.', ar: 'خمس وصفات سهلة لاكتساب الثقة.', en: 'Five easy recipes to build confidence.' },
@@ -227,7 +229,7 @@ export const PARCOURS = [
 ];
 
 // Astuces : une par jour sur l'accueil.
-export const ASTUCES = [
+export const ASTUCES = contenu.astuces || [
   { fr: 'Salez l’eau des pâtes et du riz quand elle bout : le sel se dissout tout de suite et ne marque pas la casserole.', ar: 'نملّح ماء المعكرونة والأرز عند الغليان: يذوب الملح فوراً ولا يترك أثراً في القدر.', en: 'Salt pasta and rice water once it boils: the salt dissolves at once and does not pit the pan.' },
   { fr: 'Un oignon passé dix minutes au congélateur ne fait plus pleurer.', ar: 'بصلة توضع عشر دقائق في المجمّد لا تُدمع العين.', en: 'An onion left ten minutes in the freezer no longer makes you cry.' },
   { fr: 'Pour savoir si un œuf est frais, plongez-le dans un verre d’eau : il coule s’il est frais, il flotte s’il ne l’est plus.', ar: 'لمعرفة هل البيضة طازجة نضعها في كأس ماء: تغوص إن كانت طازجة وتطفو إن لم تكن.', en: 'To check an egg is fresh, drop it in a glass of water: fresh ones sink, old ones float.' },

@@ -1,15 +1,17 @@
 // Réglages de Benna : tout ce qui change sans toucher au code de l'application.
 
+import { PARTENARIAT } from './data/editorial.js';
+
 export const CONFIG = {
   nom: 'Benna',
   version: '2.0',
   proDemo: true,
 
   // Numéro WhatsApp qui reçoit les demandes d'abonnement et de partenariat (format international, sans +).
-  whatsapp: '213558678038',
+  whatsapp: PARTENARIAT.whatsapp || '213558678038',
 
   // Clé publique qui vérifie les liens d'activation. La clé privée correspondante n'est pas dans le dépôt :
-  // elle sert, dans admin.html, à créer les liens. Changer cette clé annule tous les liens déjà émis.
+  // elle sert, dans licences.html, à créer les liens. Changer cette clé annule tous les liens déjà émis.
   cleLicence: { kty: 'EC', crv: 'P-256', x: 'sBnX7mUrq3pTn93yAW99Ky5AdpmoUt2GLqFQLfDySho', y: 'kvoOAQnSvYn_VsDsAm2Z1ChcsVF7e12-OZLv6ZCho2o' },
 
   // Prix affichés dans « Offres ». Ce sont des propositions de départ.

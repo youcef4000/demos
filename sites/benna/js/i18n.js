@@ -1,6 +1,7 @@
 // Textes de l'interface : [français, arabe, anglais]. Les recettes ont leurs propres textes (js/data/).
 // « {n} » est remplacé par une valeur ; « un|plusieurs » donne le singulier et le pluriel d'une unité.
 
+import contenu from './data/contenu.js';
 import { etat } from './etat.js';
 
 const T = {
@@ -30,6 +31,9 @@ const T = {
   'edition.importExemple': ['Collez ici une description, les ingrédients et les étapes.', 'ألصق الوصف والمقادير والخطوات هنا.', 'Paste a description, ingredients and steps here.'],
   'edition.importOrganiser': ['Séparer les ingrédients et les étapes', 'افصل المكوّنات عن الخطوات', 'Separate ingredients and steps'],
   'edition.importer': ['Importer une recette', 'استورد وصفة', 'Import a recipe'],
+  'edition.sponsor': ['Contenu sponsorisé', 'محتوى برعاية', 'Sponsored content'],
+  'edition.sponsorLien': ['Voir le partenaire', 'تعرّف على الشريك', 'View partner'],
+  'edition.videoRecette': ['Vidéo de la recette', 'فيديو الوصفة', 'Recipe video'],
   'edition.partenaire': ['Devenez partenaire', 'كن شريكًا لبنّة', 'Become a partner'],
   'edition.partenaireTexte': ['Associez votre marque à des recettes, des collections ou des tutoriels. Les collaborations sont signalées et les recettes restent gratuites.', 'اربط علامتك التجارية بالوصفات أو المجموعات أو الدروس. نوضّح المحتوى المدعوم وتظلّ الوصفات مجّانية.', 'Partner with us on recipes, collections or tutorials. Partnerships are clearly labeled and recipes stay free.'],
   'edition.bas': ['Le carnet de cuisine algérien et ouvert sur le monde.', 'دفتر طبخ جزائري منفتح على مطابخ العالم.', 'An Algerian cookbook open to the world.'],
@@ -513,6 +517,8 @@ export const lang = () => (ORDRE[etat.lang] != null ? etat.lang : 'fr');
 export const dir = () => (lang() === 'ar' ? 'rtl' : 'ltr');
 
 export function t(cle, valeurs) {
+  const codeCategorie = cle.startsWith('cat.') ? cle.slice(4) : null;
+  if (codeCategorie && Object.hasOwn(contenu.categories || {}, codeCategorie)) return tl(contenu.categories[codeCategorie]);
   const ligne = T[cle];
   let texte = ligne ? ligne[ORDRE[lang()]] : cle;
   if (valeurs) for (const [k, v] of Object.entries(valeurs)) texte = texte.replaceAll(`{${k}}`, v);
@@ -523,3 +529,7 @@ export function t(cle, valeurs) {
 export const tl = (o) => (o ? o[lang()] ?? o.fr ?? '' : '');
 
 export const CLES = Object.keys(T);
+
+export function triplet(cle) {
+  return Object.fromEntries(Object.entries(ORDRE).map(([langue, ordre]) => [langue, T[cle]?.[ordre] || '']));
+}

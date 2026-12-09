@@ -2,9 +2,10 @@
 
 import { t, tl, lang } from '../i18n.js';
 import { etat, sauver, dejaCuisine, appliquerRegion } from '../etat.js';
-import { RECETTES, PAR_ID, ASTUCES, PARCOURS } from '../data/index.js';
+import { RECETTES, PAR_ID, ASTUCES, PARCOURS, PAYS } from '../data/index.js';
 import { carte, ico, esc, entete, vide, duree } from '../ui.js';
 import { tempsTotal, coutParPart, niveauBudget, chercher } from '../core.js';
+import { ACCUEIL, PARTENARIAT, photoRecette } from '../data/editorial.js';
 import { CONFIG } from '../config.js';
 
 const budget = (r) => niveauBudget(coutParPart(r, etat.devise, etat.prix), etat.devise);
@@ -51,8 +52,10 @@ function parcoursEnCours() {
   </a>`;
 }
 
-const VEDETTE = 'couscous-sept-legumes';
-const SELECTION = ['chorba-frik', 'makrout', 'butter-chicken', 'tiramisu'];
+const VEDETTE = RECETTES.find((r) => r.id === (ACCUEIL.vedette || 'couscous-sept-legumes')) || RECETTES[0];
+const SELECTION = (ACCUEIL.selection || ['chorba-frik', 'makrout', 'butter-chicken', 'tiramisu'])
+  .map((id) => PAR_ID[id]).filter((r) => r && !r.archive);
+const texteAccueil = (cle) => esc(tl(ACCUEIL[cle]) || t(`edition.${cle}`));
 const accueilFiltres = { q: '', theme: '' };
 const THEMES = [
   ['', 'tout', ''],
@@ -62,8 +65,8 @@ const THEMES = [
   ['rapide', 'edition.express', 'eclair'],
 ];
 const LIBRE = [
-  ['mesure', 'doses', '#/r/' + VEDETTE],
-  ['lecture', 'guide', '#/cuisine/' + VEDETTE],
+  ['mesure', 'doses', '#/r/' + VEDETTE.id],
+  ['lecture', 'guide', '#/cuisine/' + VEDETTE.id],
   ['frigo', 'frigo', '#/frigo'],
 ];
 
@@ -73,7 +76,7 @@ const filtresAccueil = () => THEMES.map(([id, cle, icone]) =>
 
 function selectionAccueil() {
   const { q, theme } = accueilFiltres;
-  let liste = q || theme ? chercher(RECETTES, q, lang()) : SELECTION.map((id) => PAR_ID[id]);
+  let liste = q || theme ? chercher(RECETTES, q, lang()) : (SELECTION.length ? SELECTION : RECETTES.slice(0, 4));
   if (theme) liste = liste.filter(theme === 'sucre' ? (r) => r.kind === 'sucre' : CRITERES[theme]);
   if (!liste.length) return vide('chercher', t('aucunResultat'), t('aucunResultatTexte'));
   return `${q || theme ? `<p class="compte">${esc(t('nRecettes', { n: liste.length }))}</p>` : ''}
@@ -81,23 +84,23 @@ function selectionAccueil() {
 }
 
 export function accueil() {
-  const r = PAR_ID[VEDETTE] || PAR_ID['couscous-poulet'];
+  const r = VEDETTE;
   const astuce = ASTUCES[Math.floor(Date.now() / 86400000) % ASTUCES.length];
   return `<div class="page accueil edition">
     <section class="ouverture">
       <div class="ouverture-texte">
-        <p class="rubrique">${ico('idee')}${esc(t('edition.surtitre'))}</p>
-        <h1>${esc(t('edition.titre1'))}<br><em>${esc(t('edition.titre2'))}</em></h1>
-        <p class="ouverture-intro">${esc(t('edition.intro'))}</p>
+        <p class="rubrique">${ico('idee')}${texteAccueil('surtitre')}</p>
+        <h1>${texteAccueil('titre1')}<br><em>${texteAccueil('titre2')}</em></h1>
+        <p class="ouverture-intro">${texteAccueil('intro')}</p>
         <div class="ouverture-actions">
           <a class="bouton" href="#/explorer">${esc(t('edition.explorer'))}${ico('fleche', 'dir')}</a>
           <a class="bouton-secondaire" href="#/cuisine/${r.id}"><span>${ico('lecture')}</span>${esc(t('edition.voirMode'))}</a>
         </div>
       </div>
       <a class="ouverture-photo" href="#/r/${r.id}">
-        <img src="img/r/${r.id}.webp" width="1440" height="960" fetchpriority="high" alt="">
+        <img src="${esc(photoRecette(r))}" width="1440" height="960" fetchpriority="high" alt="">
         <span class="ouverture-legende">
-          <span><small><i></i>${esc(t('edition.vedette'))} · ${esc(t('edition.region.dz'))}</small>
+          <span><small><i></i>${esc(t('edition.vedette'))} · ${esc(PAYS[r.c]?.[lang()])}</small>
           <strong>${esc(tl(r.t))}</strong><span class="ouverture-temps">${ico('horloge')} ${duree(tempsTotal(r))}</span></span>
           <span class="ouverture-fleche">${ico('fleche', 'dir')}</span>
         </span>
@@ -123,6 +126,10 @@ export function accueil() {
       <div>${bandeauRamadan()}${parcoursEnCours()}</div>
       <aside class="astuce"><h2>${ico('idee')}${esc(t('astuceJour'))}</h2><p>${esc(tl(astuce))}</p></aside>
     </div>
+    ${PARTENARIAT.campagne && PARTENARIAT.campagne.active !== false ? `<aside class="edition-partenaires">
+      <div><p class="rubrique">${esc(t('edition.sponsor'))}</p><h2>${esc(tl(PARTENARIAT.campagne.titre))}</h2><p>${esc(tl(PARTENARIAT.campagne.texte))}</p></div>
+      <a class="bouton contour" href="${esc(PARTENARIAT.campagne.url)}" rel="sponsored noopener noreferrer" target="_blank">${esc(t('edition.sponsorLien'))}</a>
+    </aside>` : ''}
     <aside class="edition-partenaires">
       <div><h2>${esc(t('edition.partenaire'))}</h2><p>${esc(t('edition.partenaireTexte'))}</p></div>
       <a class="bouton contour" href="#/partenaires">${esc(t('partenaireBouton'))}</a>

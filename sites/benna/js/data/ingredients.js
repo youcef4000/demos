@@ -5,6 +5,8 @@
 // Les prix sont des ordres de grandeur : chacun peut les corriger dans « Carnet de prix ».
 // Pluriel : « singulier|pluriel » quand il est irrégulier ; sinon un « s » est ajouté.
 
+import contenu from './contenu.js';
+
 const LIGNES = [
   // Fruits et légumes
   ['oignon', 'Oignon', 'بصل', 'Onion', 'legumes', 0, 110, 80, 1.8, 'kg'],
@@ -130,7 +132,7 @@ const LIGNES = [
   ['laurier', 'Feuille de laurier', 'ورق الغار (الرند)', 'Bay leaf|Bay leaves', 'epices', 0, 0.3, 2000, 40, 'kg'],
 ];
 
-export const INGREDIENTS = Object.fromEntries(
+export const INGREDIENTS = contenu.ingredients || Object.fromEntries(
   LIGNES.map(([id, fr, ar, en, rayon, d, w, dzd, eur, per]) => [id, { id, n: { fr, ar, en }, rayon, d, w, p: { DZD: dzd, EUR: eur }, per }]),
 );
 
@@ -141,7 +143,7 @@ export const PLACARD = ['sel', 'eau', 'poivre-noir', 'huile'];
 export const RAYONS = ['legumes', 'boucherie', 'cremerie', 'epicerie', 'pain', 'patisserie', 'epices'];
 
 // Par quoi remplacer un ingrédient qu'on n'a pas (ou qu'on ne trouve pas ici).
-export const REMPLACEMENTS = {
+export const REMPLACEMENTS = contenu.remplacements || {
   'creme-liquide': {
     fr: 'Pour une sauce : 200 ml de lait, 1 c. à s. de maïzena et 20 g de beurre. Pour une chantilly, rien ne la remplace.',
     ar: 'للصلصات: 200 مل حليب مع ملعقة كبيرة مايزينا و20 غ زبدة. أما الكريمة المخفوقة فلا بديل لها.',

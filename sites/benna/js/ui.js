@@ -1,5 +1,6 @@
 // Briques d'interface communes : icônes, cartes, feuille du bas, messages, formats.
 
+import { photoRecette } from './data/editorial.js';
 import { t, tl, lang } from './i18n.js';
 import { etat } from './etat.js';
 import { INGREDIENTS, PAYS } from './data/index.js';
@@ -93,7 +94,7 @@ export const quantite = (id, q, u) => ecrire(id, q, u, etat.mesure === 'cups' &&
 
 export const prix = (n) => ecrirePrix(n, etat.devise, lang());
 
-export const image = (r) => (r.perso ? '' : `img/r/${r.id}.webp`);
+export const image = (r) => (r.perso ? '' : photoRecette(r));
 
 export const pays = (c) => (PAYS[c] ? `${PAYS[c].f} ${PAYS[c][lang()]}` : '');
 
@@ -107,7 +108,7 @@ export const points = (n) => `<span class="pts" aria-label="${esc(t('difficulte'
 
 export function vignette(r, classe = '') {
   if (r.perso) return `<div class="vignette perso ${classe}" aria-hidden="true"><span>${esc((r.t.fr || '?').trim().charAt(0).toUpperCase())}</span></div>`;
-  return `<img class="vignette ${classe}" src="${image(r)}" alt="" loading="lazy" width="960" height="723">`;
+  return `<img class="vignette ${classe}" src="${esc(image(r))}" alt="" loading="lazy" width="960" height="723">`;
 }
 
 export function carte(r, extra = '', { edition = false } = {}) {

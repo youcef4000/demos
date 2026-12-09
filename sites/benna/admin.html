@@ -1,63 +1,82 @@
 <!doctype html>
-<html lang="fr" dir="ltr" data-theme="auto">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Benna · liens d’activation</title>
-<meta name="description" content="Outil du propriétaire : créer les liens d’activation des abonnements Benna.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Benna · Administration</title>
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script type="module" src="js/admin.js"></script>
+<link rel="stylesheet" href="admin.css">
+<script type="module" src="js/admin-edition.js"></script>
 </head>
-<body>
-<main class="page" style="padding-bottom:60px">
-  <header class="barre"><span></span><h1>Liens d’activation</h1><span></span></header>
-  <p class="intro">Cette page crée les liens qui activent Benna+ et Benna Pro. Elle fonctionne avec votre clé privée, qui reste sur cet appareil : rien n’est envoyé.</p>
-
-  <section class="bloc" id="bloc-cle">
-    <h2>1. Votre clé</h2>
-    <p id="etat-cle" class="note">Aucune clé chargée.</p>
-    <label class="bouton contour large" style="cursor:pointer">Charger ma clé privée (fichier .json)<input type="file" id="fichier-cle" accept="application/json,.json" hidden></label>
-    <label class="bascule" style="margin-top:12px"><input type="checkbox" id="retenir"><span>Garder la clé sur cet appareil</span></label>
-    <p class="note">Ne cochez cette case que sur votre téléphone ou votre ordinateur personnel.</p>
-  </section>
-
-  <section class="bloc">
-    <h2>2. L’abonnement</h2>
-    <p class="label">Formule</p>
-    <div class="segment" id="plan"><button data-v="plus" class="actif">Benna+</button><button data-v="pro">Benna Pro</button></div>
-    <p class="label">Durée</p>
-    <div class="segment" id="duree"><button data-v="1">1 mois</button><button data-v="12" class="actif">12 mois</button><button data-v="0">Essai 15 jours</button></div>
-    <label class="champ large" style="margin-top:16px"><span>Nom du client</span><small>Il s’affiche dans l’application : cela décourage le partage du lien.</small><input type="text" id="nom" maxlength="40" autocomplete="off"></label>
-    <button class="bouton large" id="creer">Créer le lien</button>
-  </section>
-
-  <section class="bloc" id="resultat" hidden>
-    <h2>3. Le lien</h2>
-    <textarea id="lien" rows="5" readonly></textarea>
-    <button class="bouton large" id="copier">Copier le lien</button>
-    <a class="bouton contour large" id="envoyer" target="_blank" rel="noopener noreferrer">Envoyer sur WhatsApp</a>
-  </section>
-
-  <section class="bloc">
-    <h2>Liens créés sur cet appareil</h2>
-    <ul class="fiches" id="journal"></ul>
-    <p class="note" id="journal-vide">Aucun lien pour l’instant.</p>
-  </section>
-
-  <section class="bloc">
-    <h2>Changer de clé</h2>
-    <p class="note">À faire seulement si la clé privée a été perdue ou divulguée. Tous les liens déjà envoyés cesseront de fonctionner.</p>
-    <button class="bouton contour large" id="nouvelle-cle">Créer une nouvelle paire de clés</button>
-    <div id="cle-publique" hidden>
-      <p class="note">Le fichier de la clé privée vient d’être téléchargé : rangez-le en lieu sûr. Remplacez ensuite la ligne <code>cleLicence</code> de <code>js/config.js</code> par celle-ci :</p>
-      <textarea id="ligne-config" rows="4" readonly></textarea>
+<body class="administration">
+  <header class="admin-tete">
+    <div class="admin-tete-interieur">
+      <a href="./" class="marque"><img src="img/icone.svg" alt="" width="38" height="38"><span>Benna</span></a>
+      <span class="admin-identite">Administration</span>
+      <div class="admin-tete-actions">
+        <a href="./" class="admin-lien">Voir le site</a>
+        <button class="admin-secondaire" id="deconnexion" hidden>Se déconnecter</button>
+      </div>
     </div>
-  </section>
-</main>
-<div id="toast" role="status" aria-live="polite"></div>
+  </header>
+  <main class="admin-page">
+    <section class="admin-connexion" id="connexion">
+      <div class="admin-connexion-intro">
+        <p class="admin-surtitre">Benna · Équipe éditoriale</p>
+        <h1>Gérer le contenu de Benna.</h1>
+        <p>Écrivez les recettes, rassemblez les photos et les vidéos, puis publiez vos changements pour tous les lecteurs.</p>
+      </div>
+      <form id="form-connexion">
+        <h2>Accès administrateur</h2>
+        <p>Connectez votre compte GitHub autorisé sur le dépôt <strong>demos</strong>.</p>
+        <label class="admin-champ"><span>Jeton personnel GitHub</span><input name="jeton" type="password" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Saisir votre jeton"></label>
+        <button class="admin-primaire" id="valider-connexion" type="submit">Ouvrir l’administration</button>
+        <details>
+          <summary>Obtenir un accès</summary>
+          <p>Faites-vous ajouter au dépôt avec le droit d’écriture. Le propriétaire peut créer un jeton limité à <strong>demos</strong>, avec <strong>Contents: Read and write</strong>. Un collaborateur externe sur ce dépôt personnel utilise un jeton classique avec le périmètre <strong>public_repo</strong>.</p>
+          <p>Le jeton est transmis directement à l’API GitHub et reste en mémoire jusqu’à la fermeture de cette page.</p>
+          <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Créer un jeton limité</a> · <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Benna%20%C3%89dition" target="_blank" rel="noopener noreferrer">Créer un jeton classique</a></p>
+        </details>
+      </form>
+    </section>
+    <div id="espace" hidden>
+      <div class="admin-barre">
+        <div><p class="admin-surtitre" id="compte-admin"></p><h1 id="titre-espace" tabindex="-1">Recettes</h1></div>
+        <div class="admin-actions">
+          <button class="admin-secondaire" data-action="exporter">Exporter le brouillon</button>
+          <button class="admin-primaire" data-action="publier" id="bouton-publier" disabled>Publier les modifications</button>
+        </div>
+      </div>
+      <div class="admin-layout">
+        <nav class="admin-nav" aria-label="Sections d’administration">
+          <button data-action="onglet" data-id="recettes" aria-current="page">Recettes</button>
+          <button data-action="onglet" data-id="medias">Photos et vidéos</button>
+          <button data-action="onglet" data-id="gestes">Gestes filmés</button>
+          <button data-action="onglet" data-id="ingredients">Ingrédients</button>
+          <button data-action="onglet" data-id="ressources">Astuces et parcours</button>
+          <button data-action="onglet" data-id="accueil">Accueil et catégories</button>
+          <button data-action="onglet" data-id="partenariat">Partenariats</button>
+          <a href="licences.html">Liens d’activation</a>
+        </nav>
+        <section id="edition" class="admin-edition" aria-label="Contenus"></section>
+      </div>
+    </div>
+    <div class="admin-etat" id="etat-admin" role="status" aria-live="polite" hidden></div>
+  </main>
+  <dialog id="confirmer-publication" class="admin-dialog">
+    <form method="dialog">
+      <h2>Publier sur Benna</h2>
+      <p>Le catalogue et les médias seront mis à jour sur le site public après le déploiement GitHub Pages.</p>
+      <label class="admin-champ"><span>Note pour l’historique</span><input id="note-publication" maxlength="95" placeholder="Ex. Ajouter une recette et ses photos"></label>
+      <div class="admin-actions">
+        <button class="admin-secondaire" value="annuler">Annuler</button>
+        <button class="admin-primaire" value="publier">Publier</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

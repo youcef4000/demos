@@ -2,6 +2,7 @@
 
 import { t, tl, lang } from '../i18n.js';
 import { etat, sauver, dejaCuisine, appliquerRegion, REGIONS } from '../etat.js';
+import { photoGeste, videoGeste } from '../data/editorial.js';
 import { RECETTES, PAR_ID, GESTES, REMPLACEMENTS, SOS } from '../data/index.js';
 import { ico, esc, duree, quantite, nomIngredient, prix, pays, vignette, feuille, fermerFeuille, toast, partager, points, carte, reduirePhoto, date, vide } from '../ui.js';
 import { lignes, coutRecette, UNITES_COMPTEES, facteurMoule } from '../core.js';
@@ -58,9 +59,11 @@ function aideCuisine(r) {
     : `<a class="bouton contour" href="#/apprendre/sos">${ico('sos')}${esc(t('edition.sosAction'))}</a>`;
 }
 
-const illustration = (etape, charge = '') => etape.img
-  ? `<img class="guide-illustre" src="img/etapes/${etape.img}.webp" width="762" height="506" ${charge} alt="">`
-  : '';
+const illustration = (etape, charge = '') => {
+  if (etape.video) return `<video class="guide-illustre" src="${esc(etape.video)}" ${etape.photo ? `poster="${esc(etape.photo)}"` : ''} controls playsinline preload="metadata"></video>`;
+  const photo = etape.photo || (etape.img && `img/etapes/${etape.img}.webp`);
+  return photo ? `<img class="guide-illustre" src="${esc(photo)}" width="762" height="506" ${charge} alt="">` : '';
+};
 
 // Met à l’échelle une quantité en tête d’une ligne importée.
 const FRACTIONS = { '¼': 1 / 4, '½': 1 / 2, '¾': 3 / 4, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 1 / 8 };
@@ -154,6 +157,7 @@ export function recette(id) {
       ${tl(r.d) ? `<p class="desc">${esc(tl(r.d))}</p>` : ''}
       ${r.lien ? `<p><a class="bouton contour" href="${esc(r.lien)}" target="_blank" rel="noopener noreferrer">${ico('lien')}${esc(t('videoOrigine'))}</a></p>` : ''}
       ${reperes}
+      ${r.video ? `<section class="bloc"><h2>${esc(t('edition.videoRecette'))}</h2><video class="guide-illustre" src="${esc(r.video)}" controls playsinline preload="none"></video></section>` : ''}
       <div class="fiche-actions">
         <a class="bouton" href="#/cuisine/${r.id}">${ico('lecture')}${esc(t(avancer))}</a>
         ${r.perso ? '' : `<button class="bouton contour" data-a="partagerRecette" data-id="${r.id}">${ico('partager')}${esc(t('edition.partage'))}</button>`}
@@ -220,16 +224,16 @@ function ficheGeste(g) {
   return `<div class="geste-fiche">
     ${media(g)}
     <h2>${esc(tl(g.t))}</h2>
-    ${g.v ? `<p class="note">${esc(t('gesteDemo'))}</p>` : ''}
+    ${videoGeste(g) ? `<p class="note">${esc(t('gesteDemo'))}</p>` : ''}
     <ol class="reperes-geste">${g.pts.map((p) => `<li>${esc(tl(p))}</li>`).join('')}</ol>
     ${avec.length ? `<h3>${esc(t('recettesAvecGeste'))}</h3><p class="puces fixes">${avec.map((r) => `<a class="puce" href="#/r/${r.id}" data-a="fermerFeuille">${esc(tl(r.t))}</a>`).join('')}</p>` : ''}
   </div>`;
 }
 
 export const media = (g, classe = '') =>
-  g.v
-    ? `<video class="boucle ${classe}" src="video/${g.id}.mp4" poster="img/g/${g.id}.webp" autoplay loop muted playsinline preload="metadata"></video>`
-    : `<img class="boucle ${classe}" src="img/g/${g.id}.webp" alt="" loading="lazy">`;
+  videoGeste(g)
+    ? `<video class="boucle ${classe}" src="${esc(videoGeste(g))}" poster="${esc(photoGeste(g))}" autoplay loop muted playsinline preload="metadata"></video>`
+    : `<img class="boucle ${classe}" src="${esc(photoGeste(g))}" alt="" loading="lazy">`;
 
 export function ouvrirGeste(id) {
   const g = GESTES.find((x) => x.id === id);

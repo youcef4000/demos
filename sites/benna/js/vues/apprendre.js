@@ -5,6 +5,7 @@ import { etat, acces, dejaCuisine } from '../etat.js';
 import { GESTES, SOS, PARCOURS, ASTUCES, PAR_ID } from '../data/index.js';
 import { ico, esc, entete, vignette, duree } from '../ui.js';
 import { tempsActif } from '../core.js';
+import { videoGeste } from '../data/editorial.js';
 import { media } from './recette.js';
 
 const ONGLETS = ['parcours', 'gestes', 'sos', 'astuces'];
@@ -29,7 +30,7 @@ function listeGestes() {
   return `<p class="intro">${esc(t('gestesIntro'))}</p><div class="gestes">${GESTES.map(
     (g) => `<button class="geste-carte" data-a="geste" data-id="${g.id}">
       ${media(g)}
-      <span>${g.v ? ico('lecture') : ''}${esc(tl(g.t))}</span>
+      <span>${videoGeste(g) ? ico('lecture') : ''}${esc(tl(g.t))}</span>
       ${etat.gestesVus.includes(g.id) ? `<i class="vu" aria-label="${esc(t('vu'))}">${ico('ok')}</i>` : ''}
     </button>`,
   ).join('')}</div>`;
