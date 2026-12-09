@@ -1,6 +1,6 @@
 // Hooked Academy — espace étudiant, en français, anglais et arabe (de droite à gauche).
 // Routes : #/ (accueil) · #/parcours/creative · #/parcours/ia · #/lecon/<id> · #/prompts(/<modèle>) · #/ressources · #/outils · #/aide · #/profil
-// Données : assets/js/store.js (localStorage) ; programme déjà traduit : data/programme.js.
+// Données : assets/js/store.js (localStorage) ; programme du compte connecté, déjà traduit : data/cours.js (/api/cours).
 // Fichiers de l'équipe : ressources/manifest.json (facultatif) ; vidéos publiées : video/manifest.json.
 // Textes de l'interface : assets/js/i18n/app.js (+ i18n/common.js pour niveaux, badges, formations).
 
@@ -13,7 +13,7 @@ import { logoInner, markSVG } from './brand.js';
 import { icon } from './icons.js';
 import * as S from './store.js';
 import { api, siteUrl } from './api.js';
-import { TRACKS, PARTS, MODULES, allLessons, findLesson, modCode, modulesOf, coreModulesOf, lessonsOf } from '../../data/programme.js';
+import { COURS, TRACKS, PARTS, MODULES, allLessons, findLesson, modCode, modulesOf, coreModulesOf, lessonsOf, oublierCours } from '../../data/cours.js';
 import { compose, lessonDuration } from '../../motion/engine.js';
 import { renderWidget, flashcards } from './widgets.js';
 import * as FAQ from './faq.js';
@@ -21,8 +21,11 @@ import { mountAssistant } from './assistant.js';
 import { getTheme, setTheme } from './theme.js';
 import { initPWA, installable } from './pwa.js';
 import { OUTILS, CATS as TOOL_CATS, BUDGETS, CHECKED as TOOLS_CHECKED } from '../../data/outils.js';
-import { LESSON_TEMPLATE, byId as PS_TPL } from '../../data/prompts.js';
-import { viewStudio } from './prompt-studio.js';
+// Studio de prompts : ses modèles (data/prompts.js) sont réservés aux comptes connectés, chargés après la connexion
+const PS = COURS.role ? await Promise.all([import('../../data/prompts.js'), import('./prompt-studio.js')]).catch(() => null) : null;
+const LESSON_TEMPLATE = PS?.[0].LESSON_TEMPLATE || {};
+const PS_TPL = PS?.[0].byId || {};
+const viewStudio = PS?.[1].viewStudio;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -399,6 +402,11 @@ function viewLogin() {
       return;
     }
     me = r.student;
+    // Programme reçu avant la connexion (aucun, ou celui d'une démo) : la page se recharge avec celui du compte
+    if (COURS.role !== 'student' && COURS.role !== 'admin') {
+      if (location.hash !== '#/' && location.hash !== '') history.replaceState(null, '', `${location.pathname}${location.search}#/`);
+      return location.reload();
+    }
     FAQ.setPro(S.member().faq);
     bot();
     if (location.hash !== '#/' && location.hash !== '') location.hash = '#/';
@@ -481,6 +489,7 @@ async function openTrial(key) {
     } catch {}
   }
   clean();
+  if (me && S.isDemo(me) && !COURS.role && S.trialLeft(me) > 0) return location.reload();
   route();
 }
 
@@ -502,6 +511,7 @@ function viewTrialEnd() {
   </div>`;
   $('#tout').addEventListener('click', () => {
     S.logout();
+    oublierCours();
     me = null;
     route();
   });
@@ -1893,6 +1903,7 @@ function viewProfile() {
   bindPw();
   $('#out').addEventListener('click', () => {
     S.logout();
+    oublierCours();
     me = null;
     bot();
     const u = new URL(location.href);
@@ -2098,6 +2109,13 @@ async function route() {
   }
   // Ancien compte démo en libre-service (?demo=1, #/essai) : fermé, retour à la landing. Une démo en cours continue.
   if ((sp.has('demo') || h === '#/essai') && (!me || (S.isDemo(me) && !me.trial))) return toLanding();
+  if (me && !TRACKS.length && !(me.trial && S.trialLeft(me) <= 0)) {
+    if (COURS.status === 'auth') {
+      S.logout();
+      me = null;
+    }
+    return viewLogin();
+  }
   if (!me) return viewLogin();
   if (ticket !== routing) return;
   // Essai terminé : seulement l'écran de fin (confirmer sur WhatsApp)
@@ -2114,7 +2132,7 @@ async function route() {
   if (h === '#/aide') return viewHelp();
   if (h === '#/outils') return viewTools();
   const pm = h.match(/^#\/prompts(?:\/([a-z]+))?\/?$/);
-  if (pm) return viewStudio({ shell, setTitle, me, demo: S.isDemo(me), reserve: RESERVE, toast, enter, tplId: pm[1] });
+  if (pm && viewStudio) return viewStudio({ shell, setTitle, me, demo: S.isDemo(me), reserve: RESERVE, toast, enter, tplId: pm[1] });
   if (h === '#/profil') return viewProfile();
   return viewHome();
 }
@@ -2149,7 +2167,8 @@ async function loadVideos() {
 async function loadTeam() {
   try {
     const r = await fetch('../ressources/manifest.json', { cache: 'no-cache' });
-    if (!r.ok) return;
+    // Réservé aux comptes connectés : sans session, la réponse (non lue) est fermée
+    if (!r.ok) return void r.body?.cancel().catch(() => {});
     const m = await r.json();
     if (m && typeof m.lessons === 'object' && m.lessons) TEAM = m;
   } catch {}
@@ -2204,7 +2223,7 @@ async function syncMe() {
   bot();
   refreshMe();
   // Accès changé par l'équipe (formation ajoutée, prolongation…) : la page se met à jour
-  if (JSON.stringify([me.access, me.expiresAt, me.active]) !== before && !location.hash.startsWith('#/lecon/')) route();
+  if (JSON.stringify([me.access, me.expiresAt, me.active]) !== before && !location.hash.startsWith('#/lecon/')) location.reload();
 }
 FAQ.setPro(S.member().faq);
 initPWA('../sw.js');

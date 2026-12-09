@@ -3,9 +3,10 @@
 //   copie en cache pour rouvrir l'application hors ligne.
 // - Images et polices : cache d'abord, rafraîchi en arrière-plan.
 // - API, fichiers du serveur (media/), voix off et vidéos : jamais en cache (données privées, lectures partielles).
+//   Le programme du compte connecté (api/cours) est gardé par la page elle-même (data/cours.js, cache « ha-cours »).
 // Changer VERSION à chaque modification de ce fichier : les anciens caches sont supprimés.
 
-const VERSION = 'ha-2026-11-29a';
+const VERSION = 'ha-2026-12-09a';
 const PAGES = `${VERSION}-pages`;
 const FILES = `${VERSION}-fichiers`;
 const PRECACHE = ['offline.html', 'assets/img/icon-192.png', 'assets/img/favicon.svg'];
@@ -19,7 +20,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(VERSION) && k !== 'ha-cours').map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

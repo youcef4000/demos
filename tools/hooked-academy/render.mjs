@@ -14,6 +14,7 @@
 
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
+import { coursLocal } from './cours-local.mjs';
 import { readFile, writeFile, mkdir, stat, readdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
@@ -33,6 +34,12 @@ const ids = args.filter((a, i) => !a.startsWith('--') && !['--fps', '--out', '--
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.m4a': 'audio/mp4', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 const server = createServer(async (req, res) => {
   try {
+    // Programme des leçons (en ligne : /api/cours, réservé aux comptes connectés)
+    const cours = await coursLocal(req.url);
+    if (cours) {
+      res.writeHead(200, { 'content-type': 'application/json' });
+      return res.end(cours);
+    }
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (p.endsWith('/')) p += 'index.html';
     const f = path.join(ROOT, p);
@@ -65,7 +72,7 @@ if (process.env.HA_CDN_LOCAL) {
 const page0 = await ctx.newPage();
 await page0.goto(`${BASE}/motion/player.html?id=m1-l1&render=1`);
 const lessons = await page0.evaluate(async () => {
-  const m = await import('../data/programme.js');
+  const m = await import('../data/cours.js');
   return m.allLessons().map((l) => ({ id: l.id, audio: l.audio || null, posterAt: l.posterAt ?? null, title: l.title }));
 });
 await page0.close();

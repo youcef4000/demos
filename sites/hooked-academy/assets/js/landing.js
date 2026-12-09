@@ -1,26 +1,59 @@
 // Hooked Academy — landing « Coupe franche ».
 // La page se lit comme un rush : clap d'ouverture, plans numérotés, timecode (la page « dure » 2:00,
-// comme une leçon au maximum), coupes franches. Les chiffres viennent de data/programme.js.
+// comme une leçon au maximum), coupes franches. Les chiffres viennent du catalogue public (data/catalogue.js).
 // Mouvement : sauts en steps() (pellicule), jamais de fondu ; tout est désactivé en mouvement réduit.
+// Chargement : le haut de la page est complet en HTML et CSS (l'écran vidéo d'entrée vient de gate.js). Ce fichier
+// n'importe rien au départ : après le premier affichage, il demande d'un coup les modules du haut de la page (langue,
+// vidéo de présentation, suivi), puis le catalogue, les tarifs, le questionnaire, le formulaire et la FAQ ; GSAP, Lenis,
+// l'assistant et les polices du bas de la page (polices-suite.css) arrivent ensuite.
 
-import { lang, isRTL, t, has, setLang, locale } from './i18n.js';
-import './i18n/landing.js';
-import { logoInner, markSVG, morphMark } from './brand.js';
-import { TRACKS, MODULES as ALL_MODULES, allLessons, modCode, coreModulesOf, findLesson } from '../../data/programme.js';
-import { addApplication, settings } from './store.js';
-import * as FAQ from './faq.js';
-import { OFFRES } from '../../data/offres.js';
-import { mountAssistant } from './assistant.js';
-import { mountSiteBuild } from './site-build.js';
-import { mountCompose } from './compose.js';
-import { initPWA } from './pwa.js';
-import { planFromUrl, utm, metaIds, trackLead, trackLeadNonQualifie, watchDemo, countVisit, abVariant } from './suivi.js';
-import { mountQuiz, nonQualifiedHTML, qualifies } from './quiz.js';
-import { waLink, armWhatsApp } from './confirmer.js';
-import { mountPresentation } from './presentation.js';
-import { OUTILS, BUDGETS, CHECKED } from '../../data/outils.js';
-import { wilayaOptions, wilayaName } from '../../data/wilayas.js';
-import { DEV_OPEN, OPEN_TRACKS } from '../../data/sites-apps.js';
+// Le premier affichage d'abord (first-contentful-paint : l'écran vidéo, sinon le haut de la page) ; sans mesure possible
+// (onglet en arrière-plan, vieux navigateur), au plus tard après une seconde
+await new Promise((ok) => {
+  const go = () => setTimeout(ok, 0);
+  setTimeout(ok, 1000);
+  try {
+    if (performance.getEntriesByName('first-contentful-paint').length) return go();
+    const po = new PerformanceObserver((list) => {
+      if (!list.getEntries().some((e) => e.name === 'first-contentful-paint')) return;
+      po.disconnect();
+      go();
+    });
+    po.observe({ type: 'paint', buffered: true });
+  } catch {
+    go();
+  }
+});
+// Polices qui ne servent pas au premier écran (Courier Prime ; Alexandria et Marhey pour l'arabe)
+document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('../css/polices-suite.css?v=1', import.meta.url).href }));
+// Le bas de la page : demandé tout de suite, en même temps que le haut, utilisé plus loin
+const later = Promise.all([
+  import('../../data/catalogue.js'),
+  import('./store.js'),
+  import('./faq.js'),
+  import('./compose.js'),
+  import('./quiz.js'),
+  import('./confirmer.js'),
+  import('../../data/outils.js'),
+  import('../../data/wilayas.js'),
+]);
+const [
+  { lang, isRTL, t, has, setLang, locale },
+  ,
+  { markSVG, morphMark },
+  { OFFRES },
+  { planFromUrl, utm, metaIds, trackLead, trackLeadNonQualifie, watchDemo, countVisit, abVariant },
+  { mountPresentation },
+  { DEV_OPEN, OPEN_TRACKS },
+] = await Promise.all([
+  import('./i18n.js'),
+  import('./i18n/landing.js'),
+  import('./brand.js'),
+  import('../../data/offres.js'),
+  import('./suivi.js'),
+  import('./presentation.js'),
+  import('../../data/sites-apps.js'),
+]);
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -70,8 +103,59 @@ $$('#lsw [data-lang]').forEach((b) => {
 });
 // Vidéo de présentation du héro (avant tout le reste)
 mountPresentation($('#pres'));
-$('#nav-logo').innerHTML = logoInner();
-$('#foot-logo').innerHTML = logoInner();
+
+// Ardoise : identifiant de clip et date du jour, comme sur un vrai rush
+const now = new Date();
+const yymmdd = `${pad(now.getFullYear() % 100)}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+$('#clip-id').textContent = `A001_C001_${yymmdd}`;
+$('#slate-date').textContent = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${pad(now.getFullYear() % 100)}`;
+$('#faq-file').textContent = `questions_${lang}.srt`;
+
+// Couvertures des formations : chargées quand elles approchent de l'écran (sur téléphone, le chargement différé du
+// navigateur les prend dès l'arrivée, en même temps que la vidéo d'entrée). La taille vient de srcset (640, 960, 1280 px).
+{
+  const io = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const img = e.target;
+        io.unobserve(img);
+        img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+      }),
+    { rootMargin: '200px 0px' },
+  );
+  $$('img[data-src]').forEach((img) => io.observe(img));
+}
+
+// GSAP, ScrollTrigger (et Lenis, sur ordinateur seulement) : demandés après le premier affichage ; rien en mouvement réduit
+const CDN = 'https://cdn.jsdelivr.net/npm/';
+const loadScript = (src) =>
+  new Promise((ok) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = false; // dans l'ordre : ScrollTrigger après GSAP
+    s.onload = s.onerror = ok;
+    document.head.append(s);
+  });
+
+/* ------------------------------------------------------------------ */
+/* Le reste de la page : après le premier affichage                    */
+/* ------------------------------------------------------------------ */
+
+const motionLibs = reduce
+  ? Promise.resolve()
+  : Promise.all([loadScript(`${CDN}gsap@3.15.0/dist/gsap.min.js`), loadScript(`${CDN}gsap@3.15.0/dist/ScrollTrigger.min.js`), fine && loadScript(`${CDN}lenis@1.3.26/dist/lenis.min.js`)]);
+const [
+  { OK: CAT_OK, TRACKS, MODULES: ALL_MODULES, allLessons, modCode, coreModulesOf, findLesson },
+  { addApplication, settings },
+  FAQ,
+  { mountCompose },
+  { mountQuiz, nonQualifiedHTML, qualifies },
+  { waLink, armWhatsApp },
+  { OUTILS, BUDGETS, CHECKED },
+  { wilayaOptions, wilayaName },
+] = await later;
 
 /* ------------------------------------------------------------------ */
 /* Données réelles du programme                                        */
@@ -84,11 +168,12 @@ const byTrack = Object.fromEntries(TRACKS.map((x) => [x.id, { mods: coreModulesO
 const nL = (n) => t('count.lessons', { n });
 const nM = (n) => t('count.modules', { n });
 
-$$('.js-count').forEach((el) => (el.textContent = nL(byTrack[el.dataset.track].lessons.length)));
+// Catalogue indisponible : les chiffres écrits dans la page restent
+if (CAT_OK) $$('.js-count').forEach((el) => (el.textContent = nL(byTrack[el.dataset.track].lessons.length)));
 // Formations ouvertes seulement (Sites & Apps : bientôt, data/sites-apps.js)
 const OPEN_L = LESSONS.filter((l) => OPEN_TRACKS.includes(l.module.track));
 const OPEN_M = MODULES.filter((m) => OPEN_TRACKS.includes(m.track));
-$('#coach-lessons').textContent = String(OPEN_L.length);
+if (CAT_OK) $('#coach-lessons').textContent = String(OPEN_L.length);
 
 // Combien coûte l'IA pour commencer : les trois budgets de data/outils.js (prix relevés, en dollars par mois)
 {
@@ -120,7 +205,7 @@ for (const tr of TRACKS) {
     .join('');
   $(`#duo-n-${tr.id}`).textContent = [nL(lessons.length), nM(mods.length), t('duo.final')].join(' · ');
 }
-$('#count-t').textContent = `${nL(OPEN_L.length)}, ${nM(OPEN_M.length)}, ${t('count.final')}`;
+if (CAT_OK) $('#count-t').textContent = `${nL(OPEN_L.length)}, ${nM(OPEN_M.length)}, ${t('count.final')}`;
 // Sites & Apps pas encore ouverte : « bientôt disponible », sans prix ni lien vers les tarifs
 if (!DEV_OPEN && $('#duo-n-dev')) {
   $('#duo-n-dev').textContent = t('duo.soon');
@@ -158,8 +243,8 @@ watchDemo({ lesson: 'a[href="#lecon"], #lv-play' });
 mountCompose($('#compose'), {
   theme: 'cut',
   prices: OFFRES,
-  lessons: Object.fromEntries(SOLO.map((c) => [c, byTrack[c].lessons.length])),
-  mods: Object.fromEntries(SOLO.map((c) => [c, byTrack[c].mods.length])),
+  lessons: Object.fromEntries(SOLO.map((c) => [c, byTrack[c]?.lessons.length ?? 0])),
+  mods: Object.fromEntries(SOLO.map((c) => [c, byTrack[c]?.mods.length ?? 0])),
   // les formations cochées au départ : les formations ouvertes (data/sites-apps.js)
   initial: OPEN_TRACKS,
   one: 'creative',
@@ -171,17 +256,11 @@ frTypo(document.body);
 // Parcours : les modules de chaque partie, le dernier module (projet final) à part
 const LAST = MODULES[MODULES.length - 1];
 $$('[data-chips]').forEach((ul) => {
+  if (!CAT_OK) return;
   const k = ul.dataset.chips;
   const list = k === 'final' ? [LAST] : MODULES.filter((m) => m.part === k && m !== LAST);
   ul.innerHTML = list.map((m) => `<li data-track="${m.track}" title="${esc(m.title)}">${modCode(m)}</li>`).join('');
 });
-
-// Ardoise : identifiant de clip et date du jour, comme sur un vrai rush
-const now = new Date();
-const yymmdd = `${pad(now.getFullYear() % 100)}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
-$('#clip-id').textContent = `A001_C001_${yymmdd}`;
-$('#slate-date').textContent = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${pad(now.getFullYear() % 100)}`;
-$('#faq-file').textContent = `questions_${lang}.srt`;
 
 // Questions : liste gérée par l'équipe (data/faq.json, page « Questions fréquentes » de l'espace équipe).
 // Les questions cochées « page d'accueil » remplacent la liste écrite dans le HTML.
@@ -582,6 +661,15 @@ soundBtn.addEventListener('click', () => {
   drawWave();
 });
 addEventListener('resize', syncHead);
+// Image d'aperçu de la leçon : quand la vidéo approche de l'écran (la version 960 px, sauf sur un écran très fin)
+new IntersectionObserver(
+  ([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    video.poster = viewer.clientWidth * (devicePixelRatio || 1) > 1100 ? video.dataset.poster : video.dataset.posterS;
+  },
+  { rootMargin: '1200px 0px' },
+).observe(viewer);
 // Lecture automatique sans le son, seulement sur ordinateur et quand la vidéo est visible
 const saveData = navigator.connection?.saveData;
 new IntersectionObserver(
@@ -850,7 +938,8 @@ function animate() {
 }
 
 // Assistant (bot) : les questions des visiteurs, avec les réponses de la FAQ de l'équipe et les tarifs
-function bot() {
+async function bot() {
+  const { mountAssistant } = await import('./assistant.js');
   let wa = '';
   try {
     wa = String(settings().whatsapp || '').replace(/\D/g, '');
@@ -871,25 +960,27 @@ function bot() {
 }
 
 // Formation Sites & Apps : le site se construit pendant qu'on lit le panneau (sauts, comme le reste de la page)
-function siteBuild() {
+async function siteBuild() {
   const el = $('#dvb');
   if (!el) return;
+  const { mountSiteBuild } = await import('./site-build.js');
   const ok = window.gsap && window.ScrollTrigger && !reduce;
   mountSiteBuild(el, { gsap: ok && window.gsap, ScrollTrigger: ok && window.ScrollTrigger, reduce, cut: true, start: 'top 70%', end: 'bottom bottom' });
 }
 
-const start = () => {
+const start = async () => {
   fitBig();
   const ro = new ResizeObserver(fitBig);
   ro.observe($('#formations'));
   if ($('#formation-dev')) ro.observe($('#formation-dev'));
+  await motionLibs;
   animate();
-  siteBuild();
+  await siteBuild();
   onScroll();
   bot();
 };
 if (document.fonts?.ready) document.fonts.ready.then(start);
 else start();
-initPWA('sw.js');
+import('./pwa.js').then(({ initPWA }) => initPWA('sw.js'));
 // Test A/B des landings : un visiteur par page (page « a », ou « B » dans la répartition 50/50 ; /ia/ compte « ia »)
 countVisit('a');

@@ -291,7 +291,7 @@ export const trialLeft = (st) => (st?.trial?.until ? Date.parse(st.trial.until) 
 export function logout() {
   const c = read();
   write(null);
-  if (c && !c.demo) api('POST', 'logout').catch(() => {});
+  if (c) api('POST', 'logout').catch(() => {});
 }
 
 export function currentStudent() {

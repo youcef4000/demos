@@ -2,17 +2,22 @@
 // Les leçons « voix enregistrée » ont des scènes calées au dixième de seconde sur la voix off montée.
 // Les autres ont leur texte « à dire » (say) : le studio de l'équipe l'affiche en prompteur pendant
 // que l'animation tourne, pour enregistrer la voix off en darija parfaitement synchronisée.
+//
+// Contenu réservé : ce fichier et ceux qu'il importe (programme-*.js, narration.js, voix-off.js, videos-ecran.js,
+// hooked-lab-lecons.js, i18n/<langue>/) ne sont jamais servis au navigateur (server/index.mjs). Le serveur assemble le programme par
+// langue (construire, plus bas) : /api/cours pour les comptes connectés (élève, démo active, équipe), filtré selon
+// leurs accès, et /api/catalogue pour les pages publiques (codes, titres, nombres de leçons, extrait M01 · L01).
+// Dans le navigateur : data/cours.js (espace élève, équipe, lecteur) et data/catalogue.js (landing, /ia/).
+// Les outils Node (tools/hooked-academy/) importent ce fichier directement : programme de base en français.
 
 import { MODULES_IA } from './programme-ia.js';
 import { MODULES_DEV } from './programme-dev.js';
 import { RES_CREATIVE } from './programme-creative-res.js';
 import { leconEcran } from './videos-ecran.js';
-import { OVERLAY } from './i18n/index.js';
 import { VOIX } from './voix-off.js';
 import { NARRATION } from './narration.js';
-import { PUB, pubEdits } from './serveur.js';
-import { lang } from '../assets/js/i18n.js';
-import { LAB, masquer } from './hooked-lab.js';
+import { LAB, MASQUE, masquer } from './hooked-lab.js';
+import { MASQUE_LECONS } from './hooked-lab-lecons.js';
 
 /**
  * Deux formations distinctes :
@@ -20,13 +25,13 @@ import { LAB, masquer } from './hooked-lab.js';
  *  - « ia »       : bienvenue IA00 (ia0), puis modules IA01 à IA10, l'IA créative puis la vente.
  * Chaque formation a son identité (couleur, icône), sa progression et sa fin.
  */
-export const TRACKS = [
+const TRACKS_0 = [
   { id: 'creative', code: 'M', title: 'Formation Créative', ar: 'تكوين الكرياتيف', color: '#e0be55', icon: 'film', pitch: 'Comprendre ce qui fait vendre une publicité, et la produire avec ton téléphone, CapCut et Canva.' },
   { id: 'ia', code: 'IA', title: 'Formation IA', ar: 'تكوين الذكاء الاصطناعي', color: '#c8b6ff', icon: 'sparkles', pitch: 'Prompting, images et vidéos IA, voix, UGC, cinématique — puis analyser, vendre et signer tes clients.' },
   { id: 'dev', code: 'D', title: 'Formation Sites & Apps', ar: 'تكوين المواقع والتطبيقات', color: '#5fd3b3', icon: 'layout', pitch: 'Créer, sécuriser, publier et vendre des sites et des applications en dirigeant l’IA (vibe coding), sans écrire de code, de zéro au premier client.' },
 ];
 
-export const PARTS = [
+const PARTS_0 = [
   { id: 'p1', n: 1, track: 'creative', title: 'Les fondamentaux', ar: 'الأساسيات', pitch: 'Comprendre ce qui fait vendre une créative, et la produire sans IA.' },
   { id: 'p2', n: 2, track: 'ia', title: 'L’IA créative', ar: 'الكرياتيف بالذكاء الاصطناعي', pitch: 'Prompting, images, vidéos, voix, UGC et cinématique.' },
   { id: 'p3', n: 3, track: 'ia', title: 'Vendre son savoir-faire', ar: 'بيع خدماتك', pitch: 'Analyser, itérer et signer ses premiers clients.' },
@@ -4426,58 +4431,39 @@ const ATELIERS = [
 // Leçons retirées du parcours (off: true) : gardées dans ce fichier pour pouvoir les remettre
 export const RETIREES = [...MODULES_1, ...MODULES_IA, ...MODULES_DEV].flatMap((m) => m.lessons.filter((l) => l.off).map((l) => l.id));
 [...MODULES_1, ...MODULES_IA, ...MODULES_DEV].forEach((m) => (m.lessons = m.lessons.filter((l) => !l.off)));
-export const MODULES = [...MODULES_1, ...MODULES_IA, ...MODULES_DEV];
+const MODULES_0 = [...MODULES_1, ...MODULES_IA, ...MODULES_DEV];
 
 /* ------------------------------------------------------------------ */
 /* Parcours et numérotation                                            */
 /* ------------------------------------------------------------------ */
 
-const PART_TRACK = Object.fromEntries(PARTS.map((p) => [p.id, p.track]));
-MODULES.forEach((m) => {
+const PART_TRACK = Object.fromEntries(PARTS_0.map((p) => [p.id, p.track]));
+MODULES_0.forEach((m) => {
   m.track = PART_TRACK[m.part] || 'creative';
 });
 
 /** Code affiché d'un module : M01…M05 pour la formation Créative, IA01…IA10 pour la formation IA, D01… pour Sites & Apps. */
 export const modCode = (m) => `${m.track === 'ia' ? 'IA' : m.track === 'dev' ? 'D' : 'M'}${String(m.n).padStart(2, '0')}`;
-export const trackOf = (idOrModule) => TRACKS.find((t) => t.id === (typeof idOrModule === 'string' ? idOrModule : idOrModule?.track)) || TRACKS[0];
-export const modulesOf = (track) => MODULES.filter((m) => m.track === track);
-/** Modules du programme sans la bienvenue (module 00) : pour les comptes, les plages M01–M06, la landing. */
-export const coreModulesOf = (track) => modulesOf(track).filter((m) => !m.intro);
 
 /* ------------------------------------------------------------------ */
 /* Voix off clonée (data/voix-off.js) : piste de la leçon et durée de chaque scène */
 /* ------------------------------------------------------------------ */
 
 // Texte « à dire » des leçons enregistrées (prompteur du studio), quand la scène n'en a pas
-MODULES.forEach((m) =>
+MODULES_0.forEach((m) =>
   m.lessons.forEach((l) => {
     const n = NARRATION[l.id];
     if (Array.isArray(n) && n.length === l.scenes.length) l.scenes.forEach((sc, i) => !sc.say && n[i] && (sc.say = n[i]));
   }),
 );
 
-MODULES.forEach((m) =>
+MODULES_0.forEach((m) =>
   m.lessons.forEach((l) => {
     const v = VOIX[l.id];
     if (!v || v.d.length !== l.scenes.length) return;
     // Même voix partout : elle remplace aussi les anciens enregistrements, et l'animation suit la piste
     l.audio = v.audio;
     l.clone = true;
-    delete l.video;
-    delete l.poster;
-    l.scenes.forEach((sc, i) => (sc.d = v.d[i]));
-  }),
-);
-
-// Voix off déposée depuis le studio de l'espace équipe (serveur) : elle passe devant la voix clonée
-const VOIX_EQUIPE = PUB?.voix && typeof PUB.voix === 'object' ? PUB.voix : {};
-MODULES.forEach((m) =>
-  m.lessons.forEach((l) => {
-    const v = VOIX_EQUIPE[l.id];
-    if (!v || typeof v.audio !== 'string' || !/^(https:\/\/[a-z0-9.-]+\/hooked-academy\/)?media\/f[a-z2-7]{20}\.[a-z0-9]{1,5}$/.test(v.audio) || !Array.isArray(v.d) || v.d.length !== l.scenes.length) return;
-    l.audio = v.audio;
-    l.clone = true;
-    l.own = true;
     delete l.video;
     delete l.poster;
     l.scenes.forEach((sc, i) => (sc.d = v.d[i]));
@@ -4544,41 +4530,91 @@ function editLesson(l, p) {
 function editModule(m, p) {
   if (isObj(p)) for (const k of ['title', 'pitch', 'ar']) if (TXT(p[k])) m[k] = p[k];
 }
-const EDITS = pubEdits();
-const editOf = (kind, id, lg) => EDITS[kind]?.[id]?.[lg];
-/** Leçons et modules modifiés depuis l'espace équipe (pour l'éditeur). */
-export const edited = (kind, id) => (isObj(EDITS[kind]?.[id]) ? Object.keys(EDITS[kind][id]) : []);
-
-// 1. Modifications en français : elles changent l'original
-MODULES.forEach((m) => {
-  editModule(m, editOf('modules', m.id, 'fr'));
-  m.lessons = m.lessons.map((l) => editLesson(l, editOf('lessons', l.id, 'fr')));
-});
-
-// 2. Traduction : une liste réécrite en français par l'équipe garde sa version (l'ancienne traduction ne correspond plus)
 const omit = (o, keys) => (isObj(o) && keys?.length ? Object.fromEntries(Object.entries(o).filter(([k]) => !keys.includes(k))) : o);
-if (OVERLAY) {
-  const O = OVERLAY;
-  TRACKS.forEach((t, i) => (TRACKS[i] = merge(t, O.tracks?.[t.id])));
-  PARTS.forEach((p, i) => (PARTS[i] = merge(p, O.parts?.[p.id])));
-  MODULES.forEach((m) => {
-    const mo = O.modules?.[m.id];
-    if (mo) for (const k of ['title', 'pitch']) if (typeof mo[k] === 'string' && mo[k].trim()) m[k] = mo[k];
-    m.lessons = m.lessons.map((l) => merge(l, omit(O.lessons?.[l.id], l.own_)));
-  });
-}
-
-// 3. Modifications dans la langue affichée (anglais, arabe)
-if (lang !== 'fr')
-  MODULES.forEach((m) => {
-    editModule(m, editOf('modules', m.id, lang));
-    m.lessons = m.lessons.map((l) => editLesson(l, editOf('lessons', l.id, lang)));
-  });
-
-// 4. Hooked Lab pas encore ouvert : les passages qui le citent sont remplacés à l'affichage (data/hooked-lab.js)
-if (!LAB) [TRACKS, PARTS, MODULES].forEach((x) => masquer(x));
+const VOIX_RE = /^(https:\/\/[a-z0-9.-]+\/hooked-academy\/)?media\/f[a-z2-7]{20}\.[a-z0-9]{1,5}$/;
 
 /* ------------------------------------------------------------------ */
+/* Assemblage : une langue, avec ce que l'équipe a publié              */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Le programme complet dans une langue. Appelé par le serveur (server/index.mjs → plateforme.js : /api/cours pour les
+ * comptes connectés, /api/catalogue pour les pages publiques) ; jamais envoyé tel quel au navigateur.
+ *  - overlay : la traduction (data/i18n/<langue>/index.js), null en français ;
+ *  - edits : textes modifiés depuis l'espace équipe { lessons: { id: { fr, en, ar } }, modules: { … } } ;
+ *  - voix : voix off déposées depuis le studio de l'équipe { id: { audio, d } }.
+ * Chaque appel part d'une copie : les appels ne se mélangent pas.
+ */
+export function construire({ lang = 'fr', overlay = null, edits = {}, voix = {} } = {}) {
+  const TRACKS = structuredClone(TRACKS_0);
+  const PARTS = structuredClone(PARTS_0);
+  const MODULES = structuredClone(MODULES_0);
+
+  // Voix off déposée depuis le studio de l'espace équipe (serveur) : elle passe devant la voix clonée
+  const VOIX_EQUIPE = isObj(voix) ? voix : {};
+  MODULES.forEach((m) =>
+    m.lessons.forEach((l) => {
+      const v = VOIX_EQUIPE[l.id];
+      if (!v || typeof v.audio !== 'string' || !VOIX_RE.test(v.audio) || !Array.isArray(v.d) || v.d.length !== l.scenes.length) return;
+      l.audio = v.audio;
+      l.clone = true;
+      l.own = true;
+      delete l.video;
+      delete l.poster;
+      l.scenes.forEach((sc, i) => (sc.d = v.d[i]));
+    }),
+  );
+
+  const EDITS = isObj(edits) ? edits : {};
+  const editOf = (kind, id, lg) => EDITS[kind]?.[id]?.[lg];
+
+  // 1. Modifications en français : elles changent l'original
+  MODULES.forEach((m) => {
+    editModule(m, editOf('modules', m.id, 'fr'));
+    m.lessons = m.lessons.map((l) => editLesson(l, editOf('lessons', l.id, 'fr')));
+  });
+
+  // 2. Traduction : une liste réécrite en français par l'équipe garde sa version (l'ancienne traduction ne correspond plus)
+  if (lang !== 'fr' && overlay) {
+    const O = overlay;
+    TRACKS.forEach((t, i) => (TRACKS[i] = merge(t, O.tracks?.[t.id])));
+    PARTS.forEach((p, i) => (PARTS[i] = merge(p, O.parts?.[p.id])));
+    MODULES.forEach((m) => {
+      const mo = O.modules?.[m.id];
+      if (mo) for (const k of ['title', 'pitch']) if (typeof mo[k] === 'string' && mo[k].trim()) m[k] = mo[k];
+      m.lessons = m.lessons.map((l) => merge(l, omit(O.lessons?.[l.id], l.own_)));
+    });
+  }
+
+  // 3. Modifications dans la langue affichée (anglais, arabe)
+  if (lang !== 'fr')
+    MODULES.forEach((m) => {
+      editModule(m, editOf('modules', m.id, lang));
+      m.lessons = m.lessons.map((l) => editLesson(l, editOf('lessons', l.id, lang)));
+    });
+
+  // 4. Hooked Lab pas encore ouvert : les passages qui le citent sont remplacés à l'affichage (data/hooked-lab.js)
+  if (!LAB) [TRACKS, PARTS, MODULES].forEach((x) => masquer(x, [...MASQUE_LECONS, ...MASQUE]));
+
+  /** Leçons et modules modifiés depuis l'espace équipe (pour l'éditeur). */
+  const edited = (kind, id) => (isObj(EDITS[kind]?.[id]) ? Object.keys(EDITS[kind][id]) : []);
+  return { TRACKS, PARTS, MODULES, RETIREES, edited };
+}
+
+/* ------------------------------------------------------------------ */
+/* Programme de base (français, sans les modifications de l'équipe) :  */
+/* pour les outils de tools/hooked-academy/ (Node)                     */
+/* ------------------------------------------------------------------ */
+
+const BASE = construire();
+export const TRACKS = BASE.TRACKS;
+export const PARTS = BASE.PARTS;
+export const MODULES = BASE.MODULES;
+export const edited = BASE.edited;
+export const trackOf = (idOrModule) => TRACKS.find((t) => t.id === (typeof idOrModule === 'string' ? idOrModule : idOrModule?.track)) || TRACKS[0];
+export const modulesOf = (track) => MODULES.filter((m) => m.track === track);
+/** Modules du programme sans la bienvenue (module 00) : pour les comptes, les plages M01–M06, la landing. */
+export const coreModulesOf = (track) => modulesOf(track).filter((m) => !m.intro);
 
 let _all;
 export function allLessons() {

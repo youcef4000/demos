@@ -1,7 +1,7 @@
 // Textes de la landing « Formation IA » (/ia/) en français, anglais et arabe.
 // Le français est aussi écrit dans index.html (affiché sans JavaScript) : tools/hooked-academy/ia-check.mjs
 // vérifie que les deux restent identiques et que chaque clé existe dans les trois langues.
-// {n}, {nm}, {prix}… sont remplacés par les vrais chiffres (data/programme.js, data/offres.js).
+// {n}, {nm}, {prix}… sont remplacés par les vrais chiffres (data/catalogue.js, data/offres.js).
 import { add } from '../assets/js/i18n.js';
 
 add({

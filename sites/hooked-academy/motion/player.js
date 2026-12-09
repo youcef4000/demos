@@ -10,7 +10,7 @@
 import { lang, dir, t as tr, applyDom, fmtNum } from '../assets/js/i18n.js';
 import '../assets/js/i18n/motion.js';
 import { compose } from './engine.js';
-import { findLesson } from '../data/programme.js';
+import { findLesson } from '../data/cours.js';
 import { fmt } from './kit.js';
 
 // Langue et sens de la page (i18n.js les pose déjà ; on le dit ici pour qui lit ce fichier), libellés du lecteur

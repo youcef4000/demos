@@ -1,12 +1,12 @@
 // Hooked Academy — landing « Formation IA » (/ia/), page B du test A/B des landings (la page A est /).
 // GSAP 3.15 (ScrollTrigger, SplitText, ScrambleText) et Lenis 1.3 pour le défilement doux à la souris.
-// Chiffres, tarifs et FAQ viennent des mêmes sources que la landing (data/programme.js, data/offres.js,
+// Chiffres, tarifs et FAQ viennent des mêmes sources que la landing (data/catalogue.js, data/offres.js,
 // FAQ de l'équipe) ; les inscriptions partent au même serveur avec la source « Landing IA ».
 // En « mouvement réduit », rien ne bouge tout seul : la page reste complète et lisible.
 // ?capture : mode d'enregistrement vidéo (temps piloté de l'extérieur, pas de Lenis).
 import { lang, t, has, setLang, isRTL } from '../assets/js/i18n.js';
 import './ia-i18n.js';
-import { allLessons, coreModulesOf, modCode } from '../data/programme.js';
+import { OK as CAT_OK, allLessons, coreModulesOf, modCode } from '../data/catalogue.js';
 import { OFFRES } from '../data/offres.js';
 import { addApplication, settings } from '../assets/js/store.js';
 import { planFromUrl, utm, metaIds, trackLead, trackLeadNonQualifie, watchDemo, countVisit, abVariant } from '../assets/js/suivi.js';
@@ -128,6 +128,7 @@ mountPresentation(document.getElementById('pres'));
     }
     $$('[data-h]').forEach((el) => (el.innerHTML = t(el.dataset.h, VARS[el.dataset.h])));
     $$('[data-count]').forEach((el) => {
+      if (!CAT_OK) return;
       el.dataset.count = N[el.dataset.count];
       el.textContent = el.dataset.count;
     });
@@ -145,6 +146,7 @@ mountPresentation(document.getElementById('pres'));
   /* Programme : modules et leçons réels                               */
   /* ---------------------------------------------------------------- */
   (function renderProgramme() {
+    if (!CAT_OK) return;
     const byId = Object.fromEntries(DATA.ia.map((m) => [m.id, m]));
     $$('.mods').forEach((ul) => {
       ul.innerHTML = ul.dataset.mods

@@ -24,7 +24,9 @@ body.lp {
   --f-cond: 'Sofia Sans Extra Condensed', 'Alexandria', 'Arial Narrow', sans-serif;
   --f-text: 'Sofia Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-dot: 'Doto', 'Sofia Sans', ui-monospace, monospace;
-  --f-type: 'Courier Prime', 'IBM Plex Sans Arabic', 'Courier New', monospace;
+  /* IBM Plex Sans Arabic après les polices système : elle ne sert ici qu'aux lettres arabes ; placée avant, ses fichiers latins se
+     chargeraient au premier écran, pendant que Courier Prime arrive (assets/css/polices-suite.css) */
+  --f-type: 'Courier Prime', 'Courier New', monospace, 'IBM Plex Sans Arabic';
 
   --gut: clamp(16px, 4.2vw, 64px);
   --img: 40ms; /* une image à 25 i/s */
@@ -342,8 +344,16 @@ html[lang='ar'] .bt {
   opacity: 0.55;
   cursor: pointer;
 }
+/* Logo : « Logo HA » = IBM Plex Sans Arabic (la police du logo sur cette page, où Archivo n'est pas chargée) réduite aux lettres
+   HOOKED ACADEMY, 1 Ko par graisse (index.html, assets/fonts/LISEZMOI.md). La police complète n'est pas en repli : le navigateur la
+   chargerait aussi pendant que la petite arrive. Si le texte du logo change, refaire le fichier avec les nouvelles lettres. */
+.ha-logo__nom b,
+.ha-logo__nom span {
+  font-family: 'Archivo', 'Logo HA', 'Arial Black', system-ui, sans-serif;
+}
 .lsw button[lang='ar'] {
-  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  /* « Lettre ع » : la même police réduite à la lettre ع (1 Ko, page d'accueil), pour ne pas charger tout l'arabe au premier écran */
+  font-family: 'Lettre ع', 'IBM Plex Sans Arabic', sans-serif;
   font-weight: 700;
   font-size: 17px;
 }
@@ -795,7 +805,10 @@ html[lang='ar'] .slate-row dt {
 /* Valeurs écrites à la main, au marqueur */
 .slate-row dd {
   margin: 4px 0 0;
-  font-family: 'Permanent Marker', var(--f-cond);
+  /* « Clap HA » : Permanent Marker réduite aux lettres des textes du clap en français et en anglais (index.html,
+     assets/fonts/LISEZMOI.md), 8 Ko au lieu de 29 ; pas de repli sur la police complète (elle se chargerait aussi). Si un texte du
+     clap change (slate.you, slate.darija, join.scene), refaire le fichier avec les nouvelles lettres. */
+  font-family: 'Clap HA', var(--f-cond);
   font-weight: 400;
   font-size: clamp(18px, 1.75vw, 27px);
   line-height: 1.12;
@@ -1681,7 +1694,9 @@ html[lang='ar'] .note h3 {
   font-size: clamp(22px, 1.8vw, 28px);
 }
 .note-ar {
-  font-family: 'Alexandria', var(--f-text);
+  /* Alexandria couvre tout le texte (arabe) ; pas de repli sur IBM Plex Sans Arabic : elle se chargerait pour rien au
+     premier écran pendant qu'Alexandria arrive (assets/css/polices-suite.css) */
+  font-family: 'Alexandria', system-ui, sans-serif;
   font-weight: 700;
   text-transform: none;
   color: var(--orange);

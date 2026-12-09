@@ -44,6 +44,13 @@ const STATUS = ['nouvelle', 'contactee', 'demo', 'paiement', 'validee', 'refusee
 // Compte démo : 24 h, ouvert par l'équipe depuis la fiche d'une inscription (POST /api/admin/apps/:id/demo).
 // Les anciennes démos (ouvertes en libre-service jusqu'au 8 déc. 2026) gardent leur origine (gate, hero…).
 const DEMO_MS = 24 * 3600e3;
+// Compte démo générique de l'espace étudiant (identifiants affichés dans les réglages de l'espace équipe, même valeur
+// dans assets/js/store.js, DEMO_STUDENT) : la bienvenue et les leçons de démo, 24 h par connexion.
+const DEMO_LOGIN = { email: 'demo@hooked.academy', code: 'DEMO-2026' };
+// Programme des comptes connectés (/api/cours) : une leçon fermée garde son numéro, son titre, ses repères, la durée de
+// ses scènes et sa phrase d'accroche (listes, cadenas, durées), jamais son contenu (textes des scènes, essentiel, quiz,
+// exercices, ateliers, prompts, ressources). Ses fichiers (voix off, vidéo) restent refusés par le serveur.
+const LOCKED_KEEP = ['id', 'n', 'title', 'ar', 'audio', 'video', 'poster', 'clone', 'voice', 'screen', 'long', 'soon', 'prat', 'widget'];
 // Questionnaire avant le formulaire (assets/js/quiz.js) : une valeur par question
 const QUIZ = {
   q_activite: ['ecommercant', 'freelance', 'createur', 'agence', 'debutant'],
@@ -235,6 +242,12 @@ function json(data, status = 200, headers = {}) {
   for (const [k, v] of Object.entries(headers)) for (const x of [].concat(v)) h.append(k, x);
   return new Response(JSON.stringify(data), { status, headers: h });
 }
+/** Réponse JSON revalidée par son ETag (304 si rien n'a changé) ; cc : politique de cache du navigateur. */
+function jsonTagged(req, data, etag, cc) {
+  const h = { 'content-type': 'application/json; charset=utf-8', 'cache-control': cc, etag, 'content-security-policy': "default-src 'none'; frame-ancestors 'none'", ...SEC };
+  if (req.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers: h });
+  return new Response(JSON.stringify(data), { status: 200, headers: h });
+}
 const cookieOf = (req) =>
   Object.fromEntries(
     (req.headers.get('cookie') || '')
@@ -242,7 +255,7 @@ const cookieOf = (req) =>
       .filter((c) => c.includes('='))
       .map((c) => [c.slice(0, c.indexOf('=')), c.slice(c.indexOf('=') + 1)]),
   );
-const COOKIE = { admin: 'ha_admin', student: 'ha_student', device: 'ha_dev' };
+const COOKIE = { admin: 'ha_admin', student: 'ha_student', device: 'ha_dev', demo: 'ha_demo' };
 const DEVICE_TTL = 400 * 864e5;
 
 /** Corps de la requête, lu en flux : coupé dès qu'il dépasse `max` (même sans Content-Length). */
@@ -411,8 +424,13 @@ export class Plateforme {
    * options : base (« /hooked-academy » ou « » à la racine d'un domaine), origins (autres pages autorisées),
    *           setupHash (empreinte du code d'installation), ip(req) (adresse du visiteur, donnée par l'hébergeur)
    */
-  constructor(store, { base = '', origins = [], setupHash = SETUP, ip = () => '', suivi = null, meta = null, formules = null } = {}) {
+  constructor(store, { base = '', origins = [], setupHash = SETUP, ip = () => '', suivi = null, meta = null, formules = null, cours = null } = {}) {
     this.store = store;
+    // Programme des formations (sites/hooked-academy/data/programme.js, jamais servi au navigateur) : { construire,
+    // overlays: { en, ar }, trackOpen, sceneDuration }. Sans lui, /api/cours et /api/catalogue répondent 503.
+    this.cours = cours && typeof cours.construire === 'function' ? cours : null;
+    this.built = {}; // programme assemblé par langue, refait quand l'équipe publie (rev)
+    this.boot = Date.now().toString(36); // nouvelle version du site : les ETag changent
     // API Conversions de Meta : { pixel, token, version, test } (server/index.mjs) ; sans jeton ni pixel, rien n'est envoyé
     this.meta = meta?.token && /^\d{6,20}$/.test(String(meta.pixel || '')) ? { pixel: String(meta.pixel), token: String(meta.token), version: meta.version || 'v24.0', test: meta.test || '' } : null;
     // Prix de base et noms des formules (sites/hooked-academy/data/formules.js), les mêmes que ceux du pixel du navigateur
@@ -558,9 +576,8 @@ export class Plateforme {
     if (!r || r.role !== role || r.exp < Date.now()) return null;
     return { h, sub: r.sub, exp: r.exp };
   }
-  async openSession(role, sub) {
+  async openSession(role, sub, ttl = role === 'admin' ? ADMIN_TTL : STUDENT_TTL) {
     const tok = b64u(rand(32));
-    const ttl = role === 'admin' ? ADMIN_TTL : STUDENT_TTL;
     const now = Date.now();
     this.sql.exec('DELETE FROM sessions WHERE exp < ?', now);
     this.sql.exec('INSERT INTO sessions (h, role, sub, exp, at) VALUES (?, ?, ?, ?, ?)', await sha(tok), role, sub, now + ttl, now);
@@ -675,7 +692,8 @@ export class Plateforme {
 
   /* --------------------------- contenu public ---------------------- */
 
-  publicData() {
+  /** Ce que l'équipe a publié pour le programme : textes modifiés (leçons, modules, par langue) et voix off déposées. */
+  teamContent() {
     const edits = { lessons: {}, modules: {} };
     for (const r of this.docs('lesson')) (edits.lessons[r.id] ||= {})[r.lang] = JSON.parse(r.v);
     for (const r of this.docs('module')) (edits.modules[r.id] ||= {})[r.lang] = JSON.parse(r.v);
@@ -685,15 +703,122 @@ export class Plateforme {
       const f = this.fileRow(v.file);
       if (f) voix[r.id] = { audio: this.fileUrl(f), d: v.d, at: v.at };
     }
+    return { edits, voix };
+  }
+  /**
+   * Contenu public (pages publiques et espace étudiant avant connexion) : réglages et FAQ publique. Les textes des
+   * leçons modifiés par l'équipe et les voix off n'y sont plus : ils arrivent avec le programme (/api/cours).
+   */
+  publicData() {
     const faq = this.kv('faq');
     const s = { ...DEFAULTS, ...this.kv('settings', {}) };
     return {
       rev: this.kv('rev', 0),
       settings: { whatsapp: s.whatsapp, cohort: s.cohort, ...(s.offres ? { offres: s.offres } : {}) },
-      edits,
-      voix,
       faq: Array.isArray(faq) ? faq.filter((x) => x.aud !== 'pro') : null,
     };
+  }
+
+  /* --------------------------- programme --------------------------- */
+
+  /** Le programme assemblé dans une langue, avec ce que l'équipe a publié ; gardé tant que rien ne change. */
+  coursBuilt(lang) {
+    if (!this.cours) fail(503, 'cours');
+    const rev = this.kv('rev', 0);
+    const hit = this.built[lang];
+    if (hit && hit.rev === rev) return hit;
+    const team = this.teamContent();
+    const overlay = lang === 'fr' ? null : this.cours.overlays?.[lang] || null;
+    const b = this.cours.construire({ lang, overlay, edits: team.edits, voix: team.voix });
+    return (this.built[lang] = { rev, b, edits: team.edits, cat: null });
+  }
+  /** Session démo valable : une démo de 24 h en cours (lien de l'équipe), ou le compte démo générique. */
+  async demoSession(req) {
+    const s = await this.session(req, 'demo');
+    if (!s) return null;
+    if (s.sub === 'st-demo') return s;
+    const a = this.app(s.sub);
+    return a?.demo && Date.parse(a.demo.until) > Date.now() ? s : null;
+  }
+  /**
+   * Qui demande le programme, et quelles leçons lui sont ouvertes (mêmes règles que canAccess, assets/js/store.js) :
+   * l'équipe et le formateur : tout ; un élève : la bienvenue, ses formations en cours et l'aperçu offert des formations
+   * jamais achetées ; une démo active : la bienvenue et les leçons de démo. Formation pas encore ouverte (Sites & Apps) :
+   * fermée, sauf pour l'équipe et le formateur. Personne de connecté : null.
+   */
+  async coursAccess(req) {
+    const isOpen = (tr) => (this.cours?.trackOpen ? !!this.cours.trackOpen(tr) : true);
+    if (await this.session(req, 'admin')) return { role: 'admin', open: () => true };
+    const s = await this.session(req, 'student');
+    const st = s && this.student(s.sub);
+    if (st && st.active) {
+      if (st.protected) return { role: 'student', open: () => true };
+      const tracks = this.tracksOf(st);
+      const bought = untilOf(st);
+      return {
+        role: 'student',
+        open: (id) => {
+          const tr = trackOfLesson(id);
+          if (!isOpen(tr)) return false;
+          return FREE_OPEN.includes(id) || tracks.includes(tr) || (PREVIEW.includes(id) && !(tr in bought));
+        },
+      };
+    }
+    if (await this.demoSession(req)) return { role: 'demo', open: (id) => isOpen(trackOfLesson(id)) && (FREE_OPEN.includes(id) || DEMO_OPEN.includes(id)) };
+    return null;
+  }
+  /** GET /api/cours?lang= : le programme de la personne connectée, leçons fermées sans leur contenu. */
+  async coursRoute(req, url) {
+    const acc = await this.coursAccess(req);
+    if (!acc) fail(401, 'auth');
+    const lang = LANGS.includes(url.searchParams.get('lang')) ? url.searchParams.get('lang') : 'fr';
+    const { rev, b, edits } = this.coursBuilt(lang);
+    const dur = this.cours.sceneDuration || ((sc) => sc.d ?? 5);
+    const lock = (l) => {
+      const o = {};
+      for (const k of LOCKED_KEEP) if (k in l) o[k] = l[k];
+      o.scenes = (l.scenes || []).map((sc) => ({ type: sc.type, d: dur(sc) }));
+      const intro = l.scenes?.[0]?.sub || l.key?.[0];
+      if (intro && o.scenes[0]) o.scenes[0].sub = intro;
+      o.locked = true;
+      return o;
+    };
+    const opened = [];
+    const modules = b.MODULES.map((m) => ({
+      ...m,
+      lessons: m.lessons.map((l) => {
+        if (!acc.open(l.id)) return lock(l);
+        opened.push(l.id);
+        return l;
+      }),
+    }));
+    const admin = acc.role === 'admin';
+    const data = { lang, role: acc.role, rev, tracks: b.TRACKS, parts: b.PARTS, modules, ...(admin ? { retirees: b.RETIREES, edits } : {}) };
+    const etag = `W/"c${this.boot}-${lang}-${rev}-${acc.role}-${fnv(opened.join(','))}"`;
+    return jsonTagged(req, data, etag, 'private, no-cache');
+  }
+  /**
+   * GET /api/catalogue?lang= : ce que les pages publiques affichent du programme (landing, /ia/) : formations, parties,
+   * modules (code, titre, accroche, niveau), titres et nombre des leçons, et l'extrait public de M01 · L01 (titre,
+   * voix off, type et durée des scènes). Aucun contenu de leçon.
+   */
+  catalogueRoute(req, url) {
+    const lang = LANGS.includes(url.searchParams.get('lang')) ? url.searchParams.get('lang') : 'fr';
+    const built = this.coursBuilt(lang);
+    if (!built.cat) {
+      const { b } = built;
+      const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+      const l1 = b.MODULES.flatMap((m) => m.lessons).find((l) => l.id === 'm1-l1');
+      built.cat = {
+        lang,
+        rev: built.rev,
+        tracks: b.TRACKS.map((t) => pick(t, ['id', 'code', 'title', 'color', 'icon', 'pitch'])),
+        parts: b.PARTS.map((p) => pick(p, ['id', 'n', 'track', 'title'])),
+        modules: b.MODULES.map((m) => ({ ...pick(m, ['id', 'n', 'part', 'track', 'intro', 'level', 'title', 'pitch', 'color']), lessons: m.lessons.map((l) => pick(l, ['id', 'n', 'title'])) })),
+        lessons: l1 ? { 'm1-l1': { ...pick(l1, ['id', 'n', 'title', 'audio']), scenes: l1.scenes.map((sc) => pick(sc, ['type', 'd'])) } } : {},
+      };
+    }
+    return jsonTagged(req, built.cat, `W/"k${this.boot}-${lang}-${built.rev}"`, 'public, max-age=120');
   }
 
   /* --------------------------- routeur ----------------------------- */
@@ -775,10 +900,13 @@ export class Plateforme {
     if (is('POST', 'visit')) return this.visit(req);
     if (is('POST', 'demo')) return this.demoClosed();
     if (is('POST', 'demo', 'open')) return this.demoOpen(req);
+    if (is('POST', 'demo', 'login')) return this.demoLogin(req);
+    if (is('GET', 'cours')) return this.coursRoute(req, url);
+    if (is('GET', 'catalogue')) return this.catalogueRoute(req, url);
     if (M === 'POST' && a === 'apply' && b && c === 'wa' && seg.length === 4) return this.waClick(req, b);
     if (is('POST', 'salt')) return this.salt(req);
     if (is('POST', 'login')) return this.loginStudent(req);
-    if (is('POST', 'logout')) return this.logout(req, 'student');
+    if (is('POST', 'logout')) return this.logoutMember(req);
     if (is('GET', 'me')) {
       const s = await this.session(req, 'student');
       const st = s && this.student(s.sub);
@@ -972,15 +1100,37 @@ export class Plateforme {
     this.saveApp(a);
     return json({ app: a });
   }
-  /** Lien envoyé par l'équipe (app/?essai=<clé>) : la démo de cette inscription, sans rien créer. */
+  /**
+   * Lien envoyé par l'équipe (app/?essai=<clé>) : la démo de cette inscription, sans rien créer. Démo en cours : une
+   * session démo (cookie) jusqu'à sa fin, pour recevoir les leçons de démo (/api/cours). Un essai déjà ouvert sur cet
+   * appareil (avant les sessions démo) se rouvre avec l'identifiant de son inscription, tant qu'il n'est pas terminé.
+   */
   async demoOpen(req) {
     if (!this.take(`demoopen:${this.ipKey(req)}`, 30, 3600e3)) fail(429, 'rate');
     const v = await readJSON(req, 1024);
     const key = typeof v.key === 'string' && /^[a-z2-7]{20}$/.test(v.key) ? v.key : '';
-    const r = key && this.sql.exec("SELECT v FROM apps WHERE json_extract(v, '$.demo.key') = ? LIMIT 1", key).toArray()[0];
-    if (!r) fail(404, 'not_found');
-    const a = JSON.parse(r.v);
-    return json({ ok: true, id: a.id, until: a.demo.until, name: a.name, formation: a.formation });
+    const id = !key && typeof v.id === 'string' && /^ins-[a-z2-7]{12}$/.test(v.id) ? v.id : '';
+    const r = key ? this.sql.exec("SELECT v FROM apps WHERE json_extract(v, '$.demo.key') = ? LIMIT 1", key).toArray()[0] : id ? this.sql.exec('SELECT v FROM apps WHERE id = ?', id).toArray()[0] : null;
+    const a = r && JSON.parse(r.v);
+    if (!a?.demo || (id && !(Date.parse(a.demo.until) > Date.now()))) fail(404, 'not_found');
+    const left = Date.parse(a.demo.until) - Date.now();
+    const cookie = left > 0 ? await this.openSession('demo', a.id, Math.min(left, DEMO_MS)) : this.cookie('demo', '', 0);
+    return json({ ok: true, id: a.id, until: a.demo.until, name: a.name, formation: a.formation }, 200, { 'set-cookie': cookie });
+  }
+  /** Compte démo générique (DEMO_LOGIN) : une session démo de 24 h. */
+  async demoLogin(req) {
+    if (!this.take(`demologin:${this.ipKey(req)}`, 20, 3600e3)) fail(429, 'rate');
+    const v = await readJSON(req, 1024);
+    if (normEmail(v.email) !== DEMO_LOGIN.email || S(v.code, 40).toUpperCase() !== DEMO_LOGIN.code) fail(401, 'bad');
+    return json({ ok: true }, 200, { 'set-cookie': await this.openSession('demo', 'st-demo', DEMO_MS) });
+  }
+  /** Déconnexion de l'espace étudiant : la session élève et la session démo de cet appareil. */
+  async logoutMember(req) {
+    for (const role of ['student', 'demo']) {
+      const s = await this.session(req, role);
+      if (s) this.sql.exec('DELETE FROM sessions WHERE h = ?', s.h);
+    }
+    return json({ ok: true }, 200, { 'set-cookie': [this.cookie('student', '', 0), this.cookie('demo', '', 0)] });
   }
   /** Clic sur « Confirmer sur WhatsApp » après l'inscription : la première date est gardée (7 jours au plus après l'envoi). */
   async waClick(req, id) {
@@ -1464,7 +1614,7 @@ export class Plateforme {
     for (const r of this.docs('res')) res[r.id] = JSON.parse(r.v);
     const files = this.sql.exec('SELECT id, name, type, size, scope, at, lesson FROM files ORDER BY at DESC').toArray();
     const audit = this.sql.exec(`SELECT at, who, act, info FROM audit ORDER BY at DESC LIMIT ${full ? 2000 : 60}`).toArray();
-    return { ...this.publicData(), settings: { ...DEFAULTS, ...this.kv('settings', {}) }, faqAll: this.kv('faq'), applications: apps, students, res, files, audit, ab: this.kv('ab', { days: {} }), meta: { configured: !!this.meta, test: !!this.meta?.test } };
+    return { ...this.publicData(), ...this.teamContent(), settings: { ...DEFAULTS, ...this.kv('settings', {}) }, faqAll: this.kv('faq'), applications: apps, students, res, files, audit, ab: this.kv('ab', { days: {} }), meta: { configured: !!this.meta, test: !!this.meta?.test } };
   }
   async putSettings(req) {
     const v = await readJSON(req);

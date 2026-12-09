@@ -17,8 +17,7 @@ import './i18n/admin-serveur.js';
 import { logoInner, markSVG } from './brand.js';
 import { icon } from './icons.js';
 import * as S from './store.js';
-import { MODULES, allLessons, findLesson, modCode, modulesOf, coreModulesOf, lessonsOf, trackOf, edited } from '../../data/programme.js';
-import { PUB } from '../../data/serveur.js';
+import { COURS, EDITS, MODULES, allLessons, findLesson, modCode, modulesOf, coreModulesOf, lessonsOf, trackOf, edited } from '../../data/cours.js';
 import { plan, lessonDuration, BASE as SCENE_BASE } from '../../motion/engine.js';
 import { api, upload, derive, randomSalt, proofLogin, siteUrl } from './api.js';
 import * as V from './voix.js';
@@ -402,6 +401,8 @@ function viewLogin(err = '') {
     $('.login-err').textContent = t('ad.auth.checking');
     try {
       await proofLogin('admin/login', ident, pw);
+      // Le programme complet (/api/cours) n'arrive qu'avec la session de l'équipe : la page se recharge une fois
+      if (COURS.role !== 'admin') return location.reload();
       D = null;
       route();
     } catch (x) {
@@ -447,6 +448,8 @@ function viewSetup(err = '') {
       try {
         sessionStorage.setItem('ha-admin-toast', t('ad.setup.done'));
       } catch {}
+      // Le programme complet n'arrive qu'avec la session de l'équipe : la page se recharge une fois
+      if (COURS.role !== 'admin') return location.reload();
       route();
     } catch (x) {
       busyBtn(btn, false);
@@ -2130,7 +2133,7 @@ function viewEdit(id) {
     return;
   }
   const l = f.lesson;
-  const old = clone(PUB?.edits?.lessons?.[id]?.[lang] || {});
+  const old = clone(EDITS.lessons?.[id]?.[lang] || {});
   const isEd = edited('lessons', id).includes(lang);
   const quiz0 = (l.quiz || []).map((q) => ({ q: q.q, a: [...q.a], ok: q.ok, why: q.why || '' }));
   const res0 = (l.res || []).map((r) => ({ title: r.title || '', text: r.text || '' }));
@@ -2230,7 +2233,7 @@ function viewEdit(id) {
       if (v && v !== (orig ?? '')) setPath((patch.scenes ||= []), [i, ...path], v);
     });
     if (Array.isArray(patch.scenes)) for (let i = 0; i < l.scenes.length && i < patch.scenes.length; i++) if (patch.scenes[i] === undefined) patch.scenes[i] = null;
-    if (same(patch, PUB?.edits?.lessons?.[id]?.[lang] || {})) return (st.textContent = t('ad.ed.nothing'));
+    if (same(patch, EDITS.lessons?.[id]?.[lang] || {})) return (st.textContent = t('ad.ed.nothing'));
     st.textContent = t('ad.ed.saving');
     if (await act(() => api('PUT', `admin/edit/lesson/${enc(id)}/${lang}`, { patch }))) reloadPage(t('ad.ed.saved', { t: title || l.title }));
     else st.textContent = '';
@@ -2244,7 +2247,7 @@ function viewEdit(id) {
 /** Titre et présentation d'un module (langue de l'interface). */
 function moduleDrawer(m) {
   if (!m) return;
-  const old = clone(PUB?.edits?.modules?.[m.id]?.[lang] || {});
+  const old = clone(EDITS.modules?.[m.id]?.[lang] || {});
   const isEd = edited('modules', m.id).includes(lang);
   const dw = drawer(
     t('ad.ed.module'),

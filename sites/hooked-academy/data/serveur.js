@@ -1,6 +1,6 @@
 // Contenus publiés depuis l'espace équipe et gardés par le serveur (server/plateforme.js) :
-// textes modifiés (leçons, modules), voix off déposées, FAQ, réglages (WhatsApp, session, tarifs).
-// Chargé avant le programme ; sans réponse (miroir GitHub Pages, hors ligne), la dernière version reçue
+// FAQ publique et réglages (WhatsApp, session, tarifs). Les textes des leçons modifiés et les voix off arrivent
+// avec le programme, réservé aux comptes connectés (data/cours.js). Sans réponse (miroir GitHub Pages, hors ligne), la dernière version reçue
 // sur cet appareil sert, sinon le contenu de base des fichiers du site.
 
 const KEY = 'hooked-academy:public:v1';
@@ -27,4 +27,3 @@ if (!pub) {
 
 /** null quand aucun serveur n'a jamais répondu. */
 export const PUB = isObj(pub) ? pub : null;
-export const pubEdits = () => (isObj(PUB?.edits) ? PUB.edits : {});

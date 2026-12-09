@@ -34,31 +34,52 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hooked Academy">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,600..900;1,800&family=Sofia+Sans:wght@400..800&family=Doto:wght@700..900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Alexandria:wght@500..900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Permanent+Marker&family=Marhey:wght@600&display=swap">
+<!-- Polices servies par le site (mêmes fichiers que Google Fonts : latin, latin-ext, arabe) : ici celles du premier écran, seule la
+     police du titre est préchargée ; Courier Prime, Alexandria et Marhey arrivent après l’affichage (assets/css/polices-suite.css).
+     « Lettre ع », « Logo HA » et « Clap HA » : IBM Plex Sans Arabic et Permanent Marker réduites aux lettres du bouton ع, du logo
+     et du clap (1 à 8 Ko au lieu de 15 à 30), voir landing.css et assets/fonts/LISEZMOI.md -->
+<link rel="preload" href="assets/fonts/sofia-sans-xc-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Doto';font-style:normal;font-weight:700 900;font-display:swap;src:url(assets/fonts/doto-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Doto';font-style:normal;font-weight:700 900;font-display:swap;src:url(assets/fonts/doto-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/plex-arabic-400-arabic.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/plex-arabic-400-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/plex-arabic-400-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-arabic-500-arabic.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-arabic-500-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-arabic-500-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/plex-arabic-600-arabic.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/plex-arabic-600-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/plex-arabic-600-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-arabic-700-arabic.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-arabic-700-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-arabic-700-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/permanent-marker-400-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/sofia-sans-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/sofia-sans-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:600 900;font-display:swap;src:url(assets/fonts/sofia-sans-xc-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:600 900;font-display:swap;src:url(assets/fonts/sofia-sans-xc-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Lettre ع';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-arabic-700-ain.woff2?v=1) format('woff2');unicode-range:U+0020,U+0639}
+@font-face{font-family:'Logo HA';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/plex-arabic-600-logo.woff2?v=1) format('woff2');unicode-range:U+0020,U+0041,U+0043-0045,U+0048,U+004B,U+004D,U+004F,U+0059}
+@font-face{font-family:'Logo HA';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-arabic-700-logo.woff2?v=1) format('woff2');unicode-range:U+0020,U+0041,U+0043-0045,U+0048,U+004B,U+004D,U+004F,U+0059}
+@font-face{font-family:'Clap HA';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/permanent-marker-400-clap.woff2?v=1) format('woff2');unicode-range:U+0020,U+002D,U+002E,U+0030,U+0031,U+0032,U+0033,U+0034,U+0035,U+0036,U+0037,U+0038,U+0039,U+0041,U+0044,U+0048,U+0049,U+0053,U+0054,U+0059,U+0061,U+0063,U+0064,U+0065,U+0067,U+0069,U+006A,U+006B,U+006D,U+006E,U+006F,U+0070,U+0072,U+0073,U+0074,U+0075,U+0079,U+2026}
+</style>
 <link rel="stylesheet" href="assets/css/brand.css">
 <link rel="stylesheet" href="assets/css/landing.css">
-<link rel="stylesheet" href="assets/css/site-build.css">
-<link rel="stylesheet" href="assets/css/compose.css">
 <link rel="stylesheet" href="assets/css/presentation.css">
-<link rel="stylesheet" href="assets/css/quiz.css">
 <!-- Pixel Meta : servi par le serveur à partir de META_PIXEL_ID (vide sans ID) ; PageView à chaque page -->
 <script src="meta-pixel.js"></script>
-<!-- Écran vidéo d’arrivée (première visite, ?gate=0 pour le couper) : avant tout le reste -->
+<!-- Écran vidéo d’arrivée (première visite, ?gate=0 pour le couper) : son style ici, son script au début du body -->
 <link rel="stylesheet" href="assets/css/gate.css">
-<script src="assets/js/gate.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
 <script type="module" src="assets/js/landing.js"></script>
 </head>
 <body class="lp">
+<script src="assets/js/gate.js"></script>
 <a class="skip" href="#inscription" data-i18n="skip">Aller à l’inscription</a>
 
 <!-- Bandeau : la couleur suit le plan affiché dessous (coupe franche) -->
 <header class="nav" id="nav" data-ton="encre">
-  <a class="ha-logo nav-logo" href="#top" id="nav-logo" aria-label="Hooked Academy" data-i18n-attr="aria-label:nav.top"></a>
+  <a class="ha-logo nav-logo" href="#top" id="nav-logo" aria-label="Hooked Academy" data-i18n-attr="aria-label:nav.top"><span class="ha-logo__pastille"><svg class="ha-mark " viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ha-or-nav" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="39"><stop offset="0" stop-color="#f2dfa0"/><stop offset="1" stop-color="#b08a24"/></linearGradient></defs><g fill="url(#ha-or-nav)"><rect class="ha-pilier" x="8.5" y="9" width="5.5" height="30" rx="2.75"/><rect class="ha-pilier" x="34" y="9" width="5.5" height="30" rx="2.75"/></g><g fill="none" stroke="url(#ha-or-nav)" stroke-width="5.5" stroke-linecap="round"><path class="ha-leg ha-leg--g" d="M19.4 29.2 24 18.8"/><path class="ha-leg ha-leg--d" d="M28.6 29.2 24 18.8"/></g></svg></span><span class="ha-logo__nom"><b>HOOKED</b><span>ACADEMY</span></span></a>
   <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
     <a href="#formations" data-i18n="nav.courses">Formations</a>
     <a href="#lecon" data-i18n="nav.lesson">La leçon</a>
@@ -127,7 +148,7 @@
         <!-- Vidéo de présentation (assets/js/presentation.js) : la première chose qu'on voit -->
         <figure class="pres pres--cut" id="pres" data-pres data-dur="2:44">
           <div class="pres-box">
-            <video class="pres-v" playsinline preload="none" poster="assets/img/presentation.webp" aria-label="Vidéo de présentation de Hooked Academy">
+            <video class="pres-v" playsinline preload="none" poster="assets/img/presentation-960.webp" aria-label="Vidéo de présentation de Hooked Academy">
               <source src="video/presentation-960.mp4" type="video/mp4" media="(max-width: 899px)">
               <source src="video/presentation.mp4" type="video/mp4">
             </video>
@@ -153,7 +174,7 @@
         <p class="duo-k"><span data-i18n="duo.k1">Formation 01</span><span class="duo-range" id="duo-range-creative"></span></p>
         <h3 class="duo-t"><span class="duo-big" aria-hidden="true" data-i18n="duo.big1">Créative</span><span class="duo-name" data-i18n="track.creative">Formation Créative</span></h3>
         <p class="duo-pitch" id="duo-pitch-creative"></p>
-        <figure class="duo-cov"><img src="assets/img/couv-creative.webp" alt="Couverture de la Formation Créative" width="1280" height="720" loading="lazy" decoding="async" data-i18n-attr="alt:duo.cov1"></figure>
+        <figure class="duo-cov"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/couv-creative.webp" data-srcset="assets/img/couv-creative-640.webp 640w, assets/img/couv-creative-960.webp 960w, assets/img/couv-creative.webp 1280w" sizes="(min-width: 900px) 40vw, 92vw" alt="Couverture de la Formation Créative" width="1280" height="720" loading="lazy" decoding="async" data-i18n-attr="alt:duo.cov1"></figure>
         <p class="duo-hint" data-i18n="duo.hint">Touche un module pour voir ses leçons.</p>
       </header>
       <ol class="duo-mods" id="duo-mods-creative"></ol>
@@ -164,7 +185,7 @@
         <p class="duo-k"><span data-i18n="duo.k2">Formation 02</span><span class="duo-range" id="duo-range-ia"></span></p>
         <h3 class="duo-t"><span class="duo-big" aria-hidden="true" data-i18n="duo.big2">IA</span><span class="duo-name" data-i18n="track.ia">Formation IA</span></h3>
         <p class="duo-pitch" id="duo-pitch-ia"></p>
-        <figure class="duo-cov"><img src="assets/img/couv-ia.webp" alt="Couverture de la Formation IA" width="1280" height="720" loading="lazy" decoding="async" data-i18n-attr="alt:duo.cov2"></figure>
+        <figure class="duo-cov"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/couv-ia.webp" data-srcset="assets/img/couv-ia-640.webp 640w, assets/img/couv-ia-960.webp 960w, assets/img/couv-ia.webp 1280w" sizes="(min-width: 900px) 40vw, 92vw" alt="Couverture de la Formation IA" width="1280" height="720" loading="lazy" decoding="async" data-i18n-attr="alt:duo.cov2"></figure>
         <p class="duo-hint" data-i18n="duo.hint">Touche un module pour voir ses leçons.</p>
       </header>
       <ol class="duo-mods" id="duo-mods-ia"></ol>
@@ -174,13 +195,14 @@
 
   <!-- PLAN 02 bis · Formation Sites & Apps (novembre 2026) : même panneau que les deux autres, fond menthe, à gauche
        (ordre de lecture 01 · 02 / 03) ; à droite, le site se construit au défilement (assets/js/site-build.js) ===== -->
+  <link rel="stylesheet" href="assets/css/site-build.css">
   <section class="sh duo duo--dev" id="formation-dev" data-ton="duo" data-plan="02" data-name="plan.dev" aria-labelledby="duo-t-dev">
     <article class="duo-p" data-track="dev" id="duo-dev">
       <header class="duo-h">
         <p class="duo-k"><span data-i18n="duo.k3">Formation 03 · Bientôt disponible</span><span class="duo-range" id="duo-range-dev"></span></p>
         <h3 class="duo-t" id="duo-t-dev"><span class="duo-big" aria-hidden="true" data-i18n="duo.big3">Sites & Apps</span><span class="duo-name" data-i18n="track.dev">Formation Sites & Apps</span></h3>
         <p class="duo-pitch" id="duo-pitch-dev"></p>
-        <figure class="duo-cov"><img src="assets/img/couv-dev.webp" alt="Couverture de la Formation Sites & Apps" width="1280" height="720" loading="lazy" decoding="async" data-i18n-attr="alt:duo.cov3"></figure>
+        <figure class="duo-cov"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/couv-dev.webp" data-srcset="assets/img/couv-dev-640.webp 640w, assets/img/couv-dev-960.webp 960w, assets/img/couv-dev.webp 1280w" sizes="(min-width: 900px) 40vw, 92vw" alt="Couverture de la Formation Sites & Apps" width="1280" height="720" loading="lazy" decoding="async" data-i18n-attr="alt:duo.cov3"></figure>
         <p class="duo-hint" data-i18n="duo.hint">Touche un module pour voir ses leçons.</p>
       </header>
       <ol class="duo-mods" id="duo-mods-dev"></ol>
@@ -222,7 +244,7 @@
       <div class="edit-main">
         <figure class="viewer" id="viewer">
           <div class="viewer-screen">
-            <video id="lv" src="video/m1-l1.mp4" poster="video/m1-l1.jpg" muted loop playsinline preload="none" aria-label="Extrait de la leçon 1" data-i18n-attr="aria-label:lecon.video"></video>
+            <video id="lv" src="video/m1-l1.mp4" data-poster="video/m1-l1.webp" data-poster-s="video/m1-l1-960.webp" muted loop playsinline preload="none" aria-label="Extrait de la leçon 1" data-i18n-attr="aria-label:lecon.video"></video>
             <button class="viewer-play" id="lv-play" type="button" aria-label="Lire l’extrait" data-i18n-attr="aria-label:lecon.play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
             <button class="viewer-sound" id="lv-sound" type="button" aria-pressed="false"><span class="vs-ic" aria-hidden="true"></span><span id="lv-sound-t" data-i18n="lecon.sound">Son : voix en darija</span></button>
           </div>
@@ -416,6 +438,7 @@
   </section>
 
   <!-- PLAN 09 · Tarifs : « compose ta formule », le ticket calcule la meilleure offre ===== -->
+  <link rel="stylesheet" href="assets/css/compose.css">
   <section class="sh tix" id="tarifs" data-ton="papier" data-plan="09" data-name="plan.tarifs" aria-labelledby="tix-h">
     <header class="sec-h tix-head">
       <p class="lbl" data-i18n="tix.k">Tarifs</p>
@@ -454,6 +477,7 @@
   </section>
 
   <!-- PLAN 10 · Inscription : l'ardoise devient le formulaire ========== -->
+  <link rel="stylesheet" href="assets/css/quiz.css">
   <section class="sh join" id="inscription" data-ton="encre" data-plan="10" data-name="plan.inscription" aria-labelledby="join-h">
     <div class="join-copy">
       <p class="lbl" data-i18n="join.k">Inscription</p>
@@ -560,7 +584,7 @@
     </nav>
   </div>
   <div class="foot-end">
-    <a class="ha-logo" href="#top" id="foot-logo" aria-label="Hooked Academy" data-i18n-attr="aria-label:nav.top"></a>
+    <a class="ha-logo" href="#top" id="foot-logo" aria-label="Hooked Academy" data-i18n-attr="aria-label:nav.top"><span class="ha-logo__pastille"><svg class="ha-mark " viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ha-or-foot" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="39"><stop offset="0" stop-color="#f2dfa0"/><stop offset="1" stop-color="#b08a24"/></linearGradient></defs><g fill="url(#ha-or-foot)"><rect class="ha-pilier" x="8.5" y="9" width="5.5" height="30" rx="2.75"/><rect class="ha-pilier" x="34" y="9" width="5.5" height="30" rx="2.75"/></g><g fill="none" stroke="url(#ha-or-foot)" stroke-width="5.5" stroke-linecap="round"><path class="ha-leg ha-leg--g" d="M19.4 29.2 24 18.8"/><path class="ha-leg ha-leg--d" d="M28.6 29.2 24 18.8"/></g></svg></span><span class="ha-logo__nom"><b>HOOKED</b><span>ACADEMY</span></span></a>
     <p class="foot-fin" data-i18n="foot.fin">Fin de la prise. À toi de monter la tienne.</p>
     <p class="foot-note" data-i18n="foot.note">Site de démonstration. Les exemples de publicités, de produits et de comptes sont fictifs et présentés comme tels.</p>
   </div>

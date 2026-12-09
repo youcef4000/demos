@@ -1,6 +1,7 @@
 // Vidéo de présentation des pages publiques (landing et /ia/) : la première chose qu'on voit.
 // - Ordinateur : la vidéo démarre sans le son, en boucle, comme un aperçu ; le bouton la relance au début avec le son.
 // - Téléphone, « économie de données » ou mouvement réduit : seulement l'image et le bouton (rien ne se télécharge avant le clic).
+// - Image d'aperçu : presentation-960.webp dans la page, presentation.webp sur grand écran (≥ 900 px).
 // - Pixel Meta : ViewContent « Vidéo de présentation » au premier lancement avec le son.
 //
 //   <figure class="pres" data-pres data-dur="2:44">
@@ -32,6 +33,8 @@ export function mountPresentation(root) {
   const wide = matchMedia('(min-width: 900px)').matches;
   let preview = false;
   let full = false;
+  // Image d'aperçu : la page donne la version 960 px (téléphone) ; un grand écran prend la grande
+  if (wide && /-960\.webp$/.test(video.getAttribute('poster') || '')) video.poster = video.getAttribute('poster').replace(/-960\.webp$/, '.webp');
 
   // Aperçu sans le son (ordinateur seulement), en pause quand la vidéo sort de l'écran
   if (wide && !reduce && !saveData) {

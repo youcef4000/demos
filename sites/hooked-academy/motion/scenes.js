@@ -9,7 +9,7 @@ import { markSVG } from '../assets/js/brand.js';
 import { product, person, BG, rng } from './art.js';
 import { lang, t as tr } from '../assets/js/i18n.js';
 import { PRICE_K } from '../assets/js/i18n/motion.js';
-import { modCode } from '../data/programme.js';
+import { modCode } from '../data/cours.js';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 const C = { hook: 'var(--hook)', body: 'var(--body)', cta: 'var(--cta)', gold: 'var(--gold-400)', ia: 'var(--ia)', danger: 'var(--danger)', mist: 'var(--mist-300)' };

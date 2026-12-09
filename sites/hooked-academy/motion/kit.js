@@ -171,11 +171,8 @@ export const fmt = (t) => {
 /** Petit libellé de section (mono, trait doré). */
 export const kicker = (text, cls = '') => (text ? `<p class="kick ${cls}"><i></i>${rich(text)}</p>` : '');
 
-/** Durée d'une scène sans voix enregistrée : d'après la longueur du texte à dire. */
-export function autoDuration(sc, base = 4) {
-  const n = String(sc.say || '').split(/\s+/).filter(Boolean).length;
-  return Math.min(24, Math.max(base, n / 2.1 + 2));
-}
+/** Durée d'une scène sans voix enregistrée : d'après la longueur du texte à dire (motion/durees.js). */
+export { autoDuration } from './durees.js';
 
 /** Appelle fn(t) à chaque image de la scène (t = temps local). Pour les états qui dépendent du temps. */
 export function track(tl, d, fn) {

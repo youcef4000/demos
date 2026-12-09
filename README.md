@@ -134,3 +134,10 @@ Test A/B des landings : la landing principale (`/`, page « a ») et la landing 
 et par page) ; les inscriptions de `/ia/` arrivent avec la source « Landing IA ». La vue d'ensemble de l'espace
 équipe affiche visiteurs, inscriptions et taux de chaque page depuis le premier jour mesuré. Textes de `/ia/` en
 trois langues : `ia/ia-i18n.js`, vérifiés par `node tools/hooked-academy/ia-check.mjs`.
+
+Contenu des cours : le programme complet (`data/programme*.js`, `data/hooked-lab-lecons.js`, voix off, textes des
+leçons) n'est jamais servi tel quel (404). L'espace élève le reçoit par `GET api/cours` (`data/cours.js`), réservé
+aux comptes connectés : un élève reçoit ses formations, une démo active seulement ses leçons, un visiteur un refus.
+Les landings n'utilisent que le catalogue léger `data/catalogue.js` (codes, titres, nombre de leçons, extrait public
+M01 · L01). Le serveur compresse (brotli/gzip) et garde un an en cache les fichiers appelés avec `?v=` : changer le
+numéro quand le fichier change. Polices des landings : `sites/hooked-academy/assets/fonts/LISEZMOI.md`.

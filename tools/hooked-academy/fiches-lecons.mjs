@@ -22,7 +22,12 @@ globalThis.localStorage = { getItem: () => null, setItem: () => {} };
 const { MODULES, modCode } = await import(pathToFileURL(path.join(SITE, 'data/programme.js')).href);
 const { OUTILS } = await import(pathToFileURL(path.join(SITE, 'data/outils.js')).href);
 // Hooked Lab pas encore ouvert : les traductions passent par le même masque que le site (data/hooked-lab.js)
-const { LAB, masquer, sansLab } = await import(pathToFileURL(path.join(SITE, 'data/hooked-lab.js')).href);
+const { LAB, MASQUE, masquer: masquerListe, sansLab: sansLabListe } = await import(pathToFileURL(path.join(SITE, 'data/hooked-lab.js')).href);
+const { MASQUE_LECONS } = await import(pathToFileURL(path.join(SITE, 'data/hooked-lab-lecons.js')).href);
+// Leçons : leurs passages (data/hooked-lab-lecons.js) puis ceux du site
+const LISTE = [...MASQUE_LECONS, ...MASQUE];
+const masquer = (o) => masquerListe(o, LISTE);
+const sansLab = (s) => sansLabListe(s, LISTE);
 
 const LANGS = (process.env.LANGS || 'fr,en,ar').split(',');
 const ONLY = process.argv.slice(2);

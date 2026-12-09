@@ -1,8 +1,9 @@
 // Écran vidéo d'arrivée des pages publiques (/ et /ia/) : à la première visite, la vidéo de présentation
 // s'affiche par-dessus le site flouté. Le bouton « voir la formation » se débloque après GATE_SECONDS de
 // lecture réelle (pause, chargement et coupure ne comptent pas ; le plein écran compte).
-// Script classique (pas de module), chargé dans le <head> juste après le pixel : il marche aussi dans les
-// navigateurs intégrés de Facebook et d'Instagram, et l'écran est en place avant que la page s'affiche.
+// Script classique (pas de module), placé au tout début du <body> (le pixel est dans le <head>) : il marche aussi dans
+// les navigateurs intégrés de Facebook et d'Instagram, et l'écran est en place dès le premier affichage, avant le reste
+// de la page (qui se range derrière, inerte une fois chargée).
 //
 // - ?gate=0 : jamais d'écran ; un visiteur qui a débloqué l'écran ne le revoit pas (localStorage).
 // - À l'arrivée, une ancre dans l'adresse (#inscription, #formation-dev…) venue d'une publicité ne fait plus
@@ -17,6 +18,7 @@
   // Vidéo de l'écran : changer seulement cette ligne (une vidéo verticale 9:16 s'affiche aussi bien)
   var GATE_VIDEO_SRC = '/video/presentation-960.mp4';
   var GATE_VIDEO_POSTER = '/assets/img/presentation.webp';
+  var GATE_VIDEO_POSTER_S = '/assets/img/presentation-960.webp'; // image d'aperçu légère (téléphone)
   var GATE_SECONDS = 45; // lecture réelle avant de débloquer le bouton
   var START_GUARD_MS = 10000; // la vidéo ne démarre pas, ou se bloque : bouton débloqué après 10 s
   var KEY = 'hooked-academy:gate';
@@ -120,28 +122,35 @@
     var play = gate.querySelector('.gate-play');
     var fs = gate.querySelector('.gate-fs');
     var go = gate.querySelector('.gate-go');
-    video.poster = GATE_VIDEO_POSTER;
+    // Image d'aperçu affichée tout de suite : la légère, sauf sur un grand écran très fin
+    video.poster = Math.min(window.innerWidth || 0, 960) * (window.devicePixelRatio || 1) > 1100 ? GATE_VIDEO_POSTER : GATE_VIDEO_POSTER_S;
     video.src = GATE_VIDEO_SRC;
     video.setAttribute('aria-label', T.label);
     play.textContent = T.play;
     fs.setAttribute('aria-label', T.fs);
     fs.title = T.fs;
     gate.querySelector('.gate-line').textContent = T.line;
-    // Le reste de la page : flouté (CSS), inerte et sans défilement tant que l'écran est là
+    // Le reste de la page : flouté (CSS), inerte et sans défilement tant que l'écran est là ; ce qui arrive après
+    // l'écran (la page continue de se charger derrière) devient inerte à la fin du chargement de la page
     var others = [];
-    for (var i = 0; i < document.body.children.length; i++) {
-      var el = document.body.children[i];
-      if (el !== gate && !el.hasAttribute('inert') && el.tagName !== 'SCRIPT') {
-        el.setAttribute('inert', '');
-        others.push(el);
+    var freeze = function () {
+      if (!gate.parentNode) return; // écran déjà fermé
+      for (var i = 0; i < document.body.children.length; i++) {
+        var el = document.body.children[i];
+        if (el !== gate && !el.hasAttribute('inert') && el.tagName !== 'SCRIPT' && el.tagName !== 'LINK') {
+          el.setAttribute('inert', '');
+          others.push(el);
+        }
       }
-    }
+    };
     var stop = function (e) {
       e.stopPropagation();
     };
     gate.addEventListener('wheel', stop, { passive: true });
     gate.addEventListener('touchmove', stop, { passive: true });
     document.body.appendChild(gate);
+    freeze();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', freeze);
 
     /* Compte à rebours sur la lecture réelle --------------------------------------------------- */
     var played = 0; // secondes de lecture réelle (cumulées)
@@ -303,6 +312,7 @@
       html.className = html.className.replace(/\s*\bgate-on\b/g, '');
     }
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
-  else ready();
+  // Au début du <body> : tout de suite ; ailleurs (dans le <head>) : dès que la page est lue
+  if (document.body) ready();
+  else document.addEventListener('DOMContentLoaded', ready);
 })();

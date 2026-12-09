@@ -13,6 +13,7 @@
 
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
+import { coursLocal } from './cours-local.mjs';
 import { readFile, mkdir, access, writeFile, unlink } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
@@ -30,6 +31,12 @@ if (!LANGS.every((l) => ['fr', 'en', 'ar'].includes(l))) throw new Error(`langue
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 const server = createServer(async (req, res) => {
   try {
+    // Programme des leçons (en ligne : /api/cours, réservé aux comptes connectés)
+    const cours = await coursLocal(req.url);
+    if (cours) {
+      res.writeHead(200, { 'content-type': 'application/json' });
+      return res.end(cours);
+    }
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (p.endsWith('/')) p += 'index.html';
     const f = path.join(ROOT, p);
@@ -61,7 +68,7 @@ if (process.env.HA_FONTS_ROUTE) await (await import(pathToFileURL(process.env.HA
 
 const page = await ctx.newPage();
 await page.goto(`${BASE}/motion/player.html?id=m1-l1&render=1`);
-const lessons = await page.evaluate(async () => (await import('../data/programme.js')).allLessons().map((l) => l.id));
+const lessons = await page.evaluate(async () => (await import('../data/cours.js')).allLessons().map((l) => l.id));
 const exists = (f) => access(f).then(() => true, () => false);
 const ffmpeg = (a) => new Promise((ok, ko) => spawn('ffmpeg', ['-nostdin', '-v', 'error', '-y', ...a], { stdio: 'inherit' }).on('close', (c) => (c ? ko(new Error(`ffmpeg ${c}`)) : ok())));
 
@@ -74,7 +81,7 @@ for (const lang of LANGS) for (const id of lessons) {
   await page.goto(`${BASE}/motion/player.html?id=${id}&render=1&lang=${lang}`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 20000 });
   const at = await page.evaluate(async (id) => {
-    const { findLesson } = await import('../data/programme.js');
+    const { findLesson } = await import('../data/cours.js');
     const { plan } = await import('./engine.js');
     const p = plan(findLesson(id).lesson);
     const s = p[Math.min(1, p.length - 1)];

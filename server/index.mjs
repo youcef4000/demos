@@ -114,7 +114,26 @@ const formules = await import(pathToFileURL(path.join(SITE, 'data/formules.js'))
   console.warn('data/formules.js illisible :', e?.message || e);
   return null;
 });
-const app = new Plateforme({ sql, transactionSync }, { base: BASE, setupHash: SETUP_HASH, ip: (r) => r.headers.get('x-ha-ip') || '', suivi, meta: META, formules });
+// Programme des formations (contenu réservé : data/programme.js et ses fichiers, traductions data/i18n/en|ar/) : assemblé
+// ici, servi aux comptes connectés par /api/cours et résumé pour les pages publiques par /api/catalogue. Fichier
+// absent ou cassé : le serveur démarre quand même (ces deux appels répondent alors 503), le reste du site fonctionne.
+const site = (f) => import(pathToFileURL(path.join(SITE, f)).href);
+const cours = await (async () => {
+  try {
+    const [prog, sa, du] = await Promise.all([site('data/programme.js'), site('data/sites-apps.js'), site('motion/durees.js')]);
+    const overlays = {};
+    for (const l of ['en', 'ar'])
+      overlays[l] = await site(`data/i18n/${l}/index.js`).then(
+        (m) => m.default,
+        (e) => (console.warn(`traduction du programme (${l}) illisible :`, e?.message || e), null),
+      );
+    return { construire: prog.construire, overlays, trackOpen: sa.trackOpen, sceneDuration: du.sceneDuration };
+  } catch (e) {
+    console.warn('data/programme.js illisible :', e?.message || e);
+    return null;
+  }
+})();
+const app = new Plateforme({ sql, transactionSync }, { base: BASE, setupHash: SETUP_HASH, ip: (r) => r.headers.get('x-ha-ip') || '', suivi, meta: META, formules, cours });
 
 // Premier démarrage : la FAQ du site (publique) et les questions pro (server/faq-pro.json, réservées aux membres)
 if (!app.kv('faq')) {
@@ -207,6 +226,14 @@ const TYPES = {
 };
 const TEXT = /^(text\/|application\/(json|manifest\+json)|image\/svg)/;
 const packed = new Map(); // fichier texte compressé, gardé en mémoire tant qu'il ne change pas
+// Contenu complet des cours (programme, scripts, voix, traductions) : lu par le serveur seulement (/api/cours)
+const RESERVED = /^\/data\/(programme(-[\w-]+)?\.js|hooked-lab-lecons\.js|narration\.js|voix-off\.js|videos-ecran\.js|i18n\/)/;
+// Réservés aux comptes connectés (élève, démo en cours, équipe) : modèles du studio de prompts, liste des ressources
+const MEMBERS = new Set(['/data/prompts.js', '/ressources/manifest.json']);
+// Ressources d'une leçon (fiches PDF, fichiers déposés) : seulement pour qui a la leçon
+const RES_RE = /^\/ressources\/((?:m|ia|dv)\d{1,2}-l\d{1,2})\//;
+// Fichiers versionnés (« ?v= » dans l'adresse) : gardés un an par le navigateur
+const VERSIONED = /^\?v=[\w.-]{1,40}$/;
 
 const notFound = (res, h) => {
   res.writeHead(404, { ...h, 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' });
@@ -222,6 +249,7 @@ async function serveFile(req, res, url, base) {
   }
   if (rel.includes('\0') || rel.split('/').some((p) => p === '..' || p.startsWith('.'))) return notFound(res, base);
   if (rel.endsWith('/')) rel += 'index.html';
+  if (RESERVED.test(rel)) return notFound(res, base);
   let file = path.join(SITE, rel);
   if (!file.startsWith(SITE + path.sep)) return notFound(res, base);
   let st;
@@ -236,12 +264,20 @@ async function serveFile(req, res, url, base) {
   }
   // Voix off d'une leçon payante : seulement pour l'équipe et les étudiants de la formation
   const voix = rel.match(/^\/video\/voix\/((?:m|ia|dv)\d{1,2}-l\d{1,2})\.m4a$/);
+  const forbid = () => {
+    res.writeHead(403, { ...base, 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' });
+    res.end('Leçon réservée aux membres.');
+  };
   if (voix) {
     const request = new Request(url, { headers: { cookie: req.headers.cookie || '' } });
-    if (!(await app.lessonAllowed(request, voix[1]))) {
-      res.writeHead(403, { ...base, 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' });
-      return res.end('Leçon réservée aux membres.');
-    }
+    if (!(await app.lessonAllowed(request, voix[1]))) return forbid();
+  }
+  // Fichiers des membres et ressources des leçons : selon la session (mêmes règles que /api/cours)
+  const resLesson = rel.match(RES_RE)?.[1];
+  const members = MEMBERS.has(rel) || !!resLesson;
+  if (members) {
+    const acc = await app.coursAccess(new Request(url, { headers: { cookie: req.headers.cookie || '' } }));
+    if (!acc || (resLesson && !acc.open(resLesson))) return forbid();
   }
   const ext = path.extname(file).slice(1).toLowerCase();
   const type = TYPES[ext] || 'application/octet-stream';
@@ -252,8 +288,13 @@ async function serveFile(req, res, url, base) {
     'content-type': type,
     etag,
     'last-modified': st.mtime.toUTCString(),
-    // Pages et code : toujours vérifiés (mises à jour immédiates) ; images et médias : une heure
-    'cache-control': /^(text\/|application\/(json|manifest))/.test(type) || ext === 'js' ? 'no-cache' : voix ? 'private, max-age=3600' : 'public, max-age=3600',
+    // Pages et code : toujours vérifiés (mises à jour immédiates) ; images et médias : une heure ; fichiers
+    // versionnés (?v=) : un an ; fichiers des membres : jamais dans un cache partagé
+    'cache-control': VERSIONED.test(url.search) && !members && !voix
+      ? 'public, max-age=31536000, immutable'
+      : /^(text\/|application\/(json|manifest))/.test(type) || ext === 'js'
+        ? members ? 'private, no-cache' : 'no-cache'
+        : voix || members ? 'private, max-age=3600' : 'public, max-age=3600',
     vary: 'Accept-Encoding',
   };
   if (req.headers['if-none-match'] === etag) {
@@ -301,6 +342,26 @@ async function serveFile(req, res, url, base) {
   createReadStream(file, { start, end }).pipe(res);
 }
 
+/** Réponse JSON de l'API compressée (brotli, sinon gzip) ; celles qui ont un ETag restent en mémoire (50 au plus). */
+const apiPacked = new Map();
+async function packJSON(req, r, out) {
+  const ae = String(req.headers['accept-encoding'] || '');
+  if (req.method === 'HEAD' || r.status !== 200 || !r.body || !(out['content-type'] || '').includes('json') || out['content-encoding'] || !(ae.includes('br') || ae.includes('gzip'))) return null;
+  const enc = ae.includes('br') ? 'br' : 'gzip';
+  const key = out.etag ? `${out.etag}|${enc}` : '';
+  let buf = key && apiPacked.get(key);
+  if (!buf) {
+    const raw = Buffer.from(await r.arrayBuffer());
+    if (raw.length < 1024) return { buf: raw, enc: null };
+    buf = enc === 'br' ? brotliCompressSync(raw, { params: { [Z.BROTLI_PARAM_QUALITY]: 5 } }) : gzipSync(raw, { level: 6 });
+    if (key) {
+      apiPacked.set(key, buf);
+      if (apiPacked.size > 50) apiPacked.delete(apiPacked.keys().next().value);
+    }
+  } else await r.body.cancel();
+  return { buf, enc };
+}
+
 /* ------------------------------------------------------------------ */
 /* Serveur HTTP                                                        */
 /* ------------------------------------------------------------------ */
@@ -341,6 +402,13 @@ const server = createServer(async (req, res) => {
       const cookies = r.headers.getSetCookie();
       if (cookies.length) out['set-cookie'] = cookies;
       if (base['strict-transport-security']) out['strict-transport-security'] = base['strict-transport-security'];
+      const z = await packJSON(req, r, out);
+      if (z) {
+        if (z.enc) Object.assign(out, { 'content-encoding': z.enc, vary: 'Accept-Encoding' });
+        out['content-length'] = z.buf.length;
+        res.writeHead(r.status, out);
+        return res.end(z.buf);
+      }
       res.writeHead(r.status, out);
       if (!r.body || req.method === 'HEAD') return res.end();
       return Readable.fromWeb(r.body).on('error', () => res.destroy()).pipe(res);
