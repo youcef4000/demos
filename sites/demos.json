@@ -6,11 +6,11 @@
   },
   "demos": [
     {
-      "slug": "kayen",
-      "title": "Kayen — les pros du e-commerce, payés quand c'est livré",
-      "sector": "Place de marché de freelances · e-commerce",
+      "slug": "kelma",
+      "title": "Kelma, les prestataires du e-commerce algérien payés à la validation",
+      "sector": "Place de marché de prestataires · e-commerce",
       "city": "Algérie",
-      "color": "#FFC531",
+      "color": "#0D0D0C",
       "public": false
     },
     {

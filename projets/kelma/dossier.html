@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelma, dossier de lancement</title>
+<meta name="claude:search" content="Dossier de lancement de Kelma, place de marché algérienne entre e-commerçants et prestataires, inspirée de Fiverr et Upwork. Explique en détail le paiement par séquestre, l'aperçu protégé, le cahier des charges, les règles de litige et de remboursement, puis le marché, le nom et le logo, les comptes, les catégories, le modèle économique en dinars avec simulateur, le cadre légal et le lancement. Document sobre noir et blanc avec un accent rouge.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* VOICE work document: a founder's file, decision first, calm and exact
+   IDEA the money's journey: one payment followed from the client's pocket to the provider's CCP
+   PICTURE a split bar of a 10 000 DA order and, under it, the money's timeline in phases
+   COLOUR white, stone greys, ink #0D0D0C, seal red #C2362B for money held
+   TYPE Funnel Display titles, Funnel Sans text
+   LAYOUT title and decision across the top with the picture beneath; one 880px column, wide tables in scrollers */
+@font-face{font-family:"Funnel Display";src:url(../../sites/kelma/fonts/funnel-display-latin-wght-normal.woff2) format("woff2"),url(fonts/funnel-display-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Funnel Sans";src:url(../../sites/kelma/fonts/funnel-sans-latin-wght-normal.woff2) format("woff2"),url(fonts/funnel-sans-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0E0E0D);--stone:light-dark(#F4F3F0,#191917);--stone2:light-dark(#E9E7E2,#262522);--ink:light-dark(#0D0D0C,#F2F1EC);--mute:light-dark(#66645E,#A3A19A);--line:light-dark(#E6E4DF,#2B2A27);--red:light-dark(#C2362B,#E5533F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Funnel Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:64px}
+a{color:inherit;text-underline-offset:3px}
+.w{max-width:1100px;margin:0 auto;padding-inline:max(5vw,20px)}
+.col{max-width:880px;margin:0 auto;padding-inline:max(5vw,20px)}
+.t{font-family:"Funnel Display",sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:0;text-wrap:balance}
+h1.t{font-size:clamp(34px,5vw,56px);max-width:18ch}
+h2.t{font-size:clamp(26px,3vw,36px);margin:88px 0 18px}
+h3{font:500 20px/1.3 "Funnel Display",sans-serif;letter-spacing:-.015em;margin:40px 0 10px}
+p,li{max-width:70ch}
+.head{padding-block:48px 56px;border-bottom:1px solid var(--line)}
+.lg{display:block;width:104px;height:auto;color:var(--ink);margin-bottom:56px}
+.lg .q{fill:var(--red)}
+.dec{font-size:clamp(18px,1.7vw,20px);max-width:64ch;margin:22px 0 0}
+.tag{display:inline-block;margin-top:22px;font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--mute)}
+.fig{margin-top:48px}
+.fig .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14.5px;color:var(--mute)}
+.fig .cap b{color:var(--ink);font-weight:600}
+.bar{display:flex;height:64px;margin-top:12px;border-radius:14px;overflow:hidden}
+.bar div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;white-space:nowrap;overflow:hidden;font-size:13px}
+.bar b{font:500 clamp(15px,1.8vw,20px) "Funnel Display",sans-serif;letter-spacing:-.01em}
+.b1{background:var(--stone);color:var(--ink)}.b2{background:var(--ink);color:var(--bg)}.b3{background:var(--red);color:#fff}
+.lgd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:14px;font-size:14.5px;color:var(--mute)}
+.lgd b{display:block;color:var(--ink);font-weight:600}
+.phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:40px}
+.ph{border-top:3px solid var(--line);padding-top:12px;font-size:14px}
+.ph.r{border-color:var(--red)}.ph.k{border-color:var(--ink)}
+.ph b{display:block;font-weight:600;font-size:15px}
+.ph span{color:var(--mute)}
+.toc{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.toc .scroll{display:flex;gap:22px;overflow-x:auto;padding:14px max(5vw,20px);font-size:14.5px;scrollbar-width:thin;max-width:1100px;margin:0 auto}
+.toc a{flex:none;text-decoration:none;color:var(--mute)}
+.toc a:hover{color:var(--ink)}
+.scroll{overflow-x:auto}
+.tbl{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-weight:600;font-size:14px;color:var(--mute);border-bottom:1px solid var(--ink)}
+td:first-child{font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.yes{color:var(--ink);font-weight:600}.no{color:var(--red);font-weight:600}
+.ans{border-left:3px solid var(--red);padding:4px 0 4px 22px;margin:24px 0}
+.ans p{margin:8px 0}
+.box{background:var(--stone);border-radius:16px;padding:20px 24px;margin:22px 0}
+.box p{margin:6px 0}
+.box b{font-weight:600}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:18px;border-top:1px solid var(--line)}
+.cat{padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--mute)}
+.cat b{display:block;color:var(--ink);font:500 17px "Funnel Display",sans-serif;letter-spacing:-.01em;margin-bottom:2px}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:22px;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px)}
+.pre{grid-column:1/-1;display:inline-flex;gap:2px;padding:3px;background:var(--stone);border-radius:999px;justify-self:start;flex-wrap:wrap}
+.pre button{border:0;background:none;color:var(--mute);font:600 14px "Funnel Sans",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:42px}
+.pre button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(13,13,12,.1)}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.fld input{font:16px "Funnel Sans",sans-serif;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:right}
+.fld input:focus-visible,.pre button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.big{font:500 clamp(34px,4vw,48px)/1 "Funnel Display",sans-serif;letter-spacing:-.035em;white-space:nowrap;margin-top:6px}
+.rows{display:grid;gap:10px;margin-top:22px}
+.rw{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14.5px}
+.rw .tr{height:8px;background:var(--stone);border-radius:4px;overflow:hidden}
+.rw .tr i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.rw b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.net{margin-top:20px;border-top:1px solid var(--line)}
+.net div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.net b{white-space:nowrap;font-weight:600}
+.pos{color:var(--ink)}.neg{color:var(--red)}
+.road{list-style:none;padding:0;margin:20px 0;border-top:1px solid var(--line)}
+.road li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line);max-width:none}
+.road b{font-weight:600}
+.src{font-size:15px}
+.src li{margin-bottom:8px}
+.foot{margin:72px 0 56px;font-size:14px;color:var(--mute)}
+@media(max-width:720px){.sim{grid-template-columns:1fr}.lgd{grid-template-columns:1fr}.phases{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.bar div span{display:none}.road li{grid-template-columns:1fr;gap:4px}.cats{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0;font-weight:400}.stack td:first-child{font-weight:600;grid-template-columns:1fr}.stack td:first-child::before{display:none}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);font-size:13px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="head">
+  <div class="w">
+    <svg class="lg" viewBox="0 4 204 56" aria-label="Kelma"><g fill="currentColor"><rect x="4" y="8" width="8.5" height="48" rx=".8"/><path d="M12.5 31 37.5 56h-12L12.5 43z"/><path transform="translate(38 0)" d="M20.15873325892857 56.68571428571428Q14.657156808035714 56.68571428571428 10.596847098214285 54.48571428571428Q6.536537388392857 52.285714285714285 4.3349539620535715 48.24603097098215Q2.1333705357142856 44.20634765625 2.1333705357142856 38.74285714285715Q2.1333705357142856 33.279366629464285 4.300034877232143 29.307938058035717Q6.46669921875 25.336509486607145 10.452406529017857 23.18254045758929Q14.438113839285714 21.028571428571432 19.825404575892858 21.028571428571432Q25.06665736607143 21.028571428571432 28.853948102678572 23.069838169642857Q32.64123883928571 25.111104910714285 34.682505580357144 28.88570033482143Q36.72377232142857 32.66029575892857 36.72377232142857 37.88885323660715V40.88247767857143H10.314188058035715Q10.787193080357142 45.19683314732143 13.334842354910712 47.51592494419643Q15.882491629464285 49.83501674107143 20.101590401785714 49.83501674107143Q23.25717075892857 49.83501674107143 25.228627232142856 48.67150530133929Q27.20008370535714 47.50799386160715 27.99691685267857 45.14288504464286H36.555510602678574Q35.38090122767857 50.58731863839286 31.055517578125 53.63651646205357Q26.730133928571426 56.68571428571428 20.15873325892857 56.68571428571428ZM10.530064174107142 35.09207589285714H28.555650111607143Q28.085811941964284 31.545996093750002 25.839753069196426 29.690408761160718Q23.593694196428572 27.83482142857143 19.838099888392858 27.83482142857143Q16.11742466517857 27.83482142857143 13.706284877232143 29.70786830357143Q11.295145089285715 31.58091517857143 10.530064174107142 35.09207589285714Z M43.12385602678571 56.0V8.0H51.63800223214285V56.0Z M62.08253348214286 56.0V30.222098214285715H57.82862723214286V21.714285714285715H66.56501116071429V27.206333705357142H69.14280133928571Q70.86342075892857 24.26665736607143 73.75071847098215 22.67618582589286Q76.63801618303572 21.08571428571429 80.83800223214286 21.08571428571429Q84.94275948660714 21.08571428571429 87.84116908482143 22.585721261160714Q90.73957868303572 24.085728236607142 92.50147879464285 27.082575334821428H92.70782645089287Q96.54273158482142 21.08571428571429 104.45386439732142 21.08571428571429Q111.0094029017857 21.08571428571429 114.78081752232143 24.884116908482145Q118.55223214285715 28.68251953125 118.55223214285715 35.19997209821429V56.0H110.0380859375V36.723744419642856Q110.0380859375 28.634793526785714 102.29515904017856 28.634793526785714Q94.57445591517856 28.634793526785714 94.57445591517856 36.723744419642856V56.0H86.06030970982142V36.723744419642856Q86.06030970982142 28.634793526785714 78.24754464285715 28.634793526785714Q74.46655970982142 28.634793526785714 72.5316196986607 30.661795479910715Q70.5966796875 32.68879743303572 70.5966796875 36.723744419642856V56.0Z M137.19047154017858 56.628571428571426Q131.19683314732143 56.628571428571426 127.79524972098214 53.70793805803571Q124.39366629464286 50.7873046875 124.39366629464286 46.00636160714286Q124.39366629464286 40.98731863839286 127.86667131696429 38.24922572544643Q131.33967633928572 35.5111328125 137.83807198660713 35.5111328125H148.2603794642857V34.12064732142857Q148.2603794642857 27.83482142857143 140.96187220982142 27.83482142857143Q134.77133091517857 27.83482142857143 133.47290736607144 32.266629464285714H124.98415178571429Q126.02858537946429 26.793638392857144 130.15714983258928 23.911104910714286Q134.28571428571428 21.028571428571432 140.99362444196427 21.028571428571432Q148.48883928571428 21.028571428571432 152.44755859375 24.44126674107143Q156.4062779017857 27.85396205357143 156.4062779017857 34.349190848214285V47.4921875H160.4316127232143V56.0H151.69522879464284V50.50795200892857H149.29522879464287Q147.5238002232143 53.41587611607143 144.52061941964286 55.022223772321425Q141.51743861607142 56.628571428571426 137.19047154017858 56.628571428571426ZM138.43489118303572 50.076283482142856Q141.2380859375 50.076283482142856 143.4635044642857 49.01912667410714Q145.68892299107142 47.96196986607143 146.97465122767858 46.15401088169643Q148.2603794642857 44.34605189732143 148.2603794642857 42.139676339285714V41.30153459821429H138.27299107142858Q132.4951171875 41.30153459821429 132.4951171875 45.60319475446428Q132.4951171875 47.70481305803571 134.07926897321428 48.89054827008928Q135.66342075892857 50.076283482142856 138.43489118303572 50.076283482142856Z"/></g><path class="q" d="M28.5 8.2A6.4 6.4 0 0 1 34.9 14.6c0 6.8-4.25 11.9-11 14.9l-1.3-2.6c3.4-1.7 5.1-3.8 6-6A6.4 6.4 0 0 1 28.5 8.2z"/></svg>
+    <h1 class="t">Kelma, la place de marché des prestataires du e&#8209;commerce algérien</h1>
+    <p class="dec">Ce dossier recommande de lancer Kelma gratuitement à l'inscription et de se rémunérer par une commission sur chaque commande payée. Kelma encaisse l'argent du client, le bloque pendant la commande et le verse au prestataire après validation, comme Fiverr et Upwork. Trois ajouts répondent aux litiges que ces plateformes gèrent mal : un cahier des charges fixé avant le paiement, un aperçu protégé avant la livraison finale et des règles qui s'appliquent automatiquement. Les paiements passent par BaridiMob, Edahabia et CIB.</p>
+    <span class="tag">Document de travail, confidentiel, décembre 2026</span>
+    <div class="fig" aria-label="Le trajet d'un paiement">
+      <div class="cap"><span><b>Une commande de 10 000 DA</b>, prestataire sur l'offre Essentiel</span><span>Le client paie <b>10 500 DA</b></span></div>
+      <div class="bar" role="img" aria-label="8 500 DA au prestataire, 1 500 DA de commission, 500 DA de frais de service">
+        <div class="b1" style="flex:8500"><b>8 500 DA</b><span>au prestataire</span></div>
+        <div class="b2" style="flex:1500"><b>1 500</b><span>commission</span></div>
+        <div class="b3" style="flex:500"><b>500</b></div>
+      </div>
+      <div class="lgd"><div><b>85 % au prestataire</b>90 % sur l'offre Pro. Fiverr en garde 20 %.</div><div><b>15 % de commission</b>10 % en Pro, 8 % en Studio.</div><div><b>5 % de frais de service</b>payés par le client, 2 % avec le compte Entreprise. Les frais bancaires sortent de la part de Kelma.</div></div>
+      <div class="phases">
+        <div class="ph r"><b>Paiement</b><span>BaridiMob, Edahabia, CIB</span></div>
+        <div class="ph r"><b>Bloqué</b><span>pendant le travail</span></div>
+        <div class="ph r"><b>Validation</b><span>72 h au plus après l'aperçu</span></div>
+        <div class="ph k"><b>Vérification</b><span>3 jours, 7 pour un compte récent</span></div>
+        <div class="ph k"><b>Virement</b><span>sur le CCP du prestataire</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="scroll"><a href="#paiement">Paiement</a><a href="#litiges">Litiges</a><a href="#remboursements">Remboursements</a><a href="#technique">Moyens de paiement</a><a href="#marque">Nom et logo</a><a href="#marche">Marché</a><a href="#comptes">Comptes</a><a href="#categories">Catégories</a><a href="#modele">Modèle économique</a><a href="#simulateur">Simulateur</a><a href="#legal">Cadre légal</a><a href="#lancement">Lancement</a><a href="#risques">Risques</a><a href="#sources">Sources</a></div></nav>
+
+<main class="col">
+
+<h2 class="t" id="paiement">Le paiement : Kelma encaisse, bloque, puis verse</h2>
+<div class="ans">
+<p><b>Faut-il recevoir l'argent puis le redonner, comme Fiverr ?</b> Oui. C'est la seule façon de protéger les deux côtés. Le client paie Kelma au moment de commander, Kelma garde la somme pendant le travail et la verse au prestataire quand le client valide. Si le travail n'est pas fait, Kelma rembourse. Ce mécanisme s'appelle un séquestre.</p>
+<p>Le paiement direct entre client et prestataire, comme dans les groupes Facebook, ne protège personne : le client qui paie d'avance peut perdre son argent, le prestataire qui livre d'abord peut ne jamais être payé.</p>
+</div>
+
+<h3>Ce que font Fiverr et Upwork</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Étape</th><th>Fiverr</th><th>Upwork (prix fixe)</th></tr></thead>
+<tbody>
+<tr><td>Paiement</td><td>Le client paie la totalité en commandant</td><td>Le client dépose le montant de chaque étape (jalon) avant le travail</td></tr>
+<tr><td>Livraison</td><td>Fichiers complets livrés dans la commande</td><td>Le freelance soumet son travail pour l'étape</td></tr>
+<tr><td>Délai pour réagir</td><td>Environ 3 jours pour accepter ou demander une révision, puis validation automatique (d'après des guides, non confirmé par Fiverr)</td><td>14 jours pour approuver ou demander des changements, puis versement automatique</td></tr>
+<tr><td>Argent du vendeur</td><td>Disponible 14 jours après la fin de la commande, 7 jours pour les niveaux élevés ; versement anticipé payant</td><td>Versé après approbation, puis délai de sécurité avant retrait</td></tr>
+<tr><td>Litige</td><td>Centre de résolution, puis service client</td><td>Équipe de litiges ; le client doit répondre sous 5 jours, sinon les fonds vont au freelance ; avis non contraignant</td></tr>
+</tbody></table></div>
+
+<h3>Où leur système crée des problèmes</h3>
+<ul>
+<li><b>Les fichiers complets sont livrés avant le paiement.</b> Un client peut utiliser le travail, puis contester. C'est la plainte la plus fréquente des vendeurs.</li>
+<li><b>La commande est floue.</b> « Je n'aime pas » devient un litige, parce que rien ne dit ce qui était promis.</li>
+<li><b>Le vendeur attend longtemps.</b> 14 jours chez Fiverr après la fin de la commande, ce qui décourage les débutants.</li>
+<li><b>Le remboursement va souvent sur un solde interne</b>, pas sur le compte du client, ce qui laisse un sentiment d'argent piégé.</li>
+</ul>
+
+<h3>Le système Kelma, étape par étape</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Étape</th><th>Qui agit</th><th>Délai</th><th>L'argent</th></tr></thead>
+<tbody>
+<tr><td>1. Le client choisit une formule</td><td>Client</td><td></td><td>Prix, délai, retouches, droits d'usage et cahier des charges sont fixés</td></tr>
+<tr><td>2. Le client paie</td><td>Client</td><td>Immédiat (carte) ou moins de 2 h (BaridiMob vérifié)</td><td>Bloqué sur le compte séquestre de Kelma</td></tr>
+<tr><td>3. Le prestataire accepte</td><td>Prestataire</td><td>24 h, sinon annulation et remboursement</td><td>Bloqué</td></tr>
+<tr><td>4. Le prestataire livre un aperçu protégé</td><td>Prestataire</td><td>Délai de la formule</td><td>Bloqué</td></tr>
+<tr><td>5. Le client valide ou demande une retouche</td><td>Client</td><td>72 h, deux rappels par SMS, puis validation automatique</td><td>Bloqué</td></tr>
+<tr><td>6. Les fichiers finaux sont débloqués</td><td>Kelma</td><td>Immédiat</td><td>Passe sur le solde du prestataire, « en vérification »</td></tr>
+<tr><td>7. Le prestataire retire</td><td>Prestataire</td><td>Après 3 jours (7 jours pour les 5 premières commandes)</td><td>Virement sur son CCP, deux fois par semaine</td></tr>
+</tbody></table></div>
+
+<h3>Trois protections que Fiverr et Upwork n'ont pas</h3>
+<p><b>1. Le cahier des charges fait partie de la commande.</b> Chaque formule liste ce qui sera vérifié : durée, format, langue, nombre de versions, ce qui doit apparaître à l'image. Le client le voit avant de payer, le prestataire s'y engage en acceptant. Une retouche ou un litige doit citer un de ces points. La règle est simple : le goût n'est pas un motif de remboursement, le cahier des charges l'est. Si le client veut un ton précis, il l'écrit dans le brief et cela devient un point vérifiable.</p>
+<p><b>2. L'aperçu protégé.</b> Le prestataire livre d'abord une version que le client peut juger sans pouvoir l'utiliser : vidéo avec filigrane, voix off avec un signal sonore régulier, visuel en basse définition, site sur un lien de prévisualisation. Les fichiers finaux sont débloqués par Kelma au moment de la validation. Le client ne peut donc pas prendre le travail et demander un remboursement, et le prestataire ne peut pas livrer en finale autre chose que ce qui a été validé : Kelma compare les deux.</p>
+<p><b>3. Des règles qui s'appliquent seules.</b> La plupart des problèmes ont une réponse automatique, connue avant le paiement (voir le tableau suivant). L'équipe n'intervient que pour les vrais désaccords.</p>
+
+<h2 class="t" id="litiges">Les litiges : chaque cas a une règle</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Situation</th><th>Ce qui se passe</th><th>L'argent</th></tr></thead>
+<tbody>
+<tr><td>Le prestataire n'accepte pas sous 24 h</td><td>Annulation automatique</td><td>Remboursement intégral au client, frais compris</td></tr>
+<tr><td>Le prestataire dépasse le délai</td><td>Le client peut annuler en un geste, ou accorder un délai</td><td>Remboursement intégral, frais compris. Le score de fiabilité du prestataire baisse</td></tr>
+<tr><td>Le prestataire disparaît</td><td>Annulation après le délai, compte suspendu après deux cas</td><td>Remboursement intégral</td></tr>
+<tr><td>L'aperçu ne respecte pas un point du cahier des charges</td><td>Retouche demandée en citant ce point, dans la limite de la formule</td><td>Reste bloqué</td></tr>
+<tr><td>Désaccord après les retouches</td><td>Proposition entre les deux parties sous 48 h, puis médiation Kelma sous 72 h</td><td>Reste bloqué jusqu'à la décision</td></tr>
+<tr><td>Le client ne répond pas après la livraison</td><td>Validation automatique au bout de 72 h</td><td>Versé au prestataire</td></tr>
+<tr><td>Le client annule après le début du travail</td><td>Possible tant que rien n'est livré, ou selon la formule</td><td>Avant tout livrable : remboursement, frais de service gardés. Après un premier jet : 30 % au prestataire</td></tr>
+<tr><td>Le client demande un remboursement après validation</td><td>Refusé</td><td>Sauf fraude prouvée dans les 14 jours : travail copié, fichiers finaux différents de l'aperçu</td></tr>
+<tr><td>Le client a payé en dehors de Kelma</td><td>Non couvert</td><td>Kelma n'a pas l'argent et ne peut rien rembourser ; c'est écrit dans la messagerie avant la commande</td></tr>
+</tbody></table></div>
+
+<h3>Comment se passe la médiation</h3>
+<ol>
+<li><b>Proposition entre les parties (48 h).</b> Le client propose une retouche supplémentaire, un remboursement partiel (curseur de 10 à 90 %) ou total. Le prestataire accepte ou fait une contre-proposition. La majorité des cas s'arrête là.</li>
+<li><b>Décision d'un médiateur (72 h).</b> Un membre de l'équipe Kelma examine le cahier des charges, l'aperçu, les messages et les fichiers échangés dans la commande. Seul ce qui est passé par Kelma compte comme preuve. Il décide : paiement du prestataire, remboursement partiel ou total.</li>
+<li><b>Appel, une fois.</b> Un second médiateur, qui n'a pas vu le dossier, peut confirmer ou modifier la décision. Elle est alors définitive sur la plateforme.</li>
+</ol>
+<div class="box"><p><b>Contre les abus.</b> Un client qui ouvre des litiges sur plus de 20 % de ses commandes doit payer d'avance les frais de médiation (par exemple 500 DA, rendus s'il obtient gain de cause). Un prestataire perd l'accès aux nouvelles commandes après trois décisions défavorables en 90 jours. Les deux scores sont visibles par l'équipe, pas par le public.</p></div>
+
+<h2 class="t" id="remboursements">Les remboursements et le paiement des prestataires</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Cas</th><th>Où va l'argent</th><th>Délai</th></tr></thead>
+<tbody>
+<tr><td>Remboursement au client</td><td>Au choix : solde Kelma, ou virement sur son CCP</td><td>Solde : immédiat. Virement : 5 jours ouvrés</td></tr>
+<tr><td>Paiement du prestataire</td><td>Solde « en vérification », puis « disponible »</td><td>3 jours après validation, 7 jours pour les 5 premières commandes</td></tr>
+<tr><td>Retrait du prestataire</td><td>Virement sur un CCP au nom du titulaire du compte vérifié</td><td>Deux vagues par semaine ; minimum 2 000 DA ; illimité en Pro, deux par mois en Essentiel</td></tr>
+</tbody></table></div>
+<p>Pourquoi 3 jours au lieu des 14 de Fiverr : un virement BaridiMob ne peut pas être annulé par la banque du client, et les rejets de paiement sur Edahabia et CIB sont rares. Le risque est plus faible que sur les cartes internationales, donc le prestataire peut être payé plus vite. Les 3 jours servent à repérer une fraude (reçu de virement falsifié, compte volé) avant que l'argent ne sorte.</p>
+
+<h2 class="t" id="technique">Les moyens de paiement</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Moyen</th><th>Fonctionnement</th><th>Point d'attention</th></tr></thead>
+<tbody>
+<tr><td>BaridiMob</td><td>Le client vire le montant vers le RIP de Kelma avec la référence de la commande et joint la capture. Kelma rapproche le virement de son relevé avant de démarrer la commande.</td><td>Les fausses captures existent : on ne démarre jamais sur la seule capture. Vérification manuelle au début, automatisée dès que la banque fournit un relevé exploitable.</td></tr>
+<tr><td>Edahabia et CIB</td><td>Paiement sur la page d'une passerelle agréée : Chargily Pay (intégration simple) ou e-paiement SATIM par une banque.</td><td>Société et registre e-commerce nécessaires. Chargily garde les fonds 48 h. Tarifs selon l'offre, à demander.</td></tr>
+<tr><td>Versements aux prestataires</td><td>Virements CCP groupés depuis le compte de Kelma.</td><td>Coût et délai à négocier. Le CCP doit être au nom du prestataire vérifié.</td></tr>
+</tbody></table></div>
+
+<h2 class="t" id="marque">Le nom et le logo</h2>
+<p><b>Kelma</b> (كلمة) veut dire « parole » en darija, au sens de la parole donnée. « 3andou kelma » se dit de quelqu'un qui tient ses engagements, et « kelma wahda » d'un prix qui ne se négocie plus. Le nom décrit la promesse de la plateforme : le prestataire tient sa parole sur le délai et le cahier des charges, le client tient la sienne puisque l'argent est déjà déposé. Cinq lettres, prononçables en français, en arabe et en anglais.</p>
+<p><b>Le logo</b> est un mot dessiné. Le bras supérieur du k est remplacé par une apostrophe rouge, le signe typographique de la parole citée. Le k devient une icône d'application lisible à 16 pixels. Le rouge est réservé à ce signe et, dans l'interface, à l'argent bloqué et aux alertes.</p>
+<div class="tbl"><table>
+<thead><tr><th>Élément</th><th>Choix</th></tr></thead>
+<tbody>
+<tr><td>Couleurs</td><td>Blanc, gris pierre #F4F3F0, encre #0D0D0C, rouge sceau #C2362B</td></tr>
+<tr><td>Typographie</td><td>Funnel Display pour les titres, Funnel Sans pour le texte, IBM Plex Sans Arabic pour la version arabe</td></tr>
+<tr><td>Animations</td><td>Apparition douce des sections, séquence du paiement qui suit le défilement ; rien d'autre. Tout est coupé si l'appareil demande moins de mouvement</td></tr>
+<tr><td>Ton</td><td>Vouvoiement, phrases courtes et factuelles, pas de slogans</td></tr>
+</tbody></table></div>
+<div class="box"><p><b>À vérifier avant de déposer :</b> marque à l'INAPI (classes 9, 35, 36 et 42), domaines kelma.dz et kelma.com.dz chez NIC.dz, comptes @kelma ou @kelma.dz sur Instagram, TikTok et Facebook. Une recherche rapide n'a trouvé aucune application « Kelma » en Algérie, mais ce n'est pas une recherche de marque. Noms de réserve dans le même esprit : <b>Khatem</b> (le sceau qui valide un acte) et <b>Amana</b> (le dépôt confié).</p></div>
+
+<h2 class="t" id="marche">Le marché</h2>
+<div class="tbl"><table>
+<thead><tr><th>Repère</th><th class="n">Chiffre</th><th>Conséquence</th></tr></thead>
+<tbody>
+<tr><td>Internautes en Algérie, janvier 2025</td><td class="n">36,2 M</td><td>L'audience est là, surtout sur mobile</td></tr>
+<tr><td>Identités actives sur les réseaux sociaux, octobre 2025</td><td class="n">27,5 M</td><td>La vente passe par Facebook, Instagram et TikTok, qui consomment du contenu chaque semaine</td></tr>
+<tr><td>Cartes d'auto-entrepreneur délivrées, mai 2025</td><td class="n">30 000+</td><td>Des prestataires peuvent facturer légalement</td></tr>
+<tr><td>Impôt de l'auto-entrepreneur</td><td class="n">0,5 % du CA</td><td>Plafond de 5 M DA par an : argument pour que les prestataires se déclarent</td></tr>
+<tr><td>Commandes payées à la livraison, estimation presse 2025</td><td class="n">≈ 95 %</td><td>Le paiement en ligne reste à installer : BaridiMob est indispensable</td></tr>
+<tr><td>Freelances algériens travaillant pour l'étranger</td><td class="n">≈ 90 %</td><td>Le marché local n'a pas d'outil sérieux</td></tr>
+</tbody></table></div>
+<p>Aujourd'hui, les services se trouvent dans des groupes Facebook, des annuaires gratuits et sur WhatsApp : prix donnés en message privé, acompte envoyé à un inconnu, délais non tenus, aucune facture. Fiverr et Upwork protègent le paiement mais en dollars, sans paiement local, sans darija et sans les métiers du e-commerce algérien (confirmatrices, intégration des sociétés de livraison, sourcing à El Eulma). Les plateformes arabes comme Khamsat ont le même problème de devise. Les plateformes locales « sans commission » restent des annuaires.</p>
+
+<h2 class="t" id="comptes">Les comptes</h2>
+<p>Un seul compte peut acheter et vendre. Un e-commerçant qui fait aussi du montage bascule d'un mode à l'autre dans l'application.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Offre</th><th>Pour qui</th><th class="n">Prix</th><th>Conditions</th></tr></thead>
+<tbody>
+<tr><td>Particulier</td><td>Commandes ponctuelles</td><td class="n">Gratuit</td><td>5 % de frais de service, 100 DA au minimum</td></tr>
+<tr><td>Entreprise</td><td>Boutiques qui commandent chaque mois</td><td class="n">2 900 DA / mois</td><td>2 % de frais, 3 membres, bibliothèque de marque, factures NIF et RC, abonnements de contenu</td></tr>
+<tr><td>Essentiel</td><td>Prestataires qui commencent</td><td class="n">Gratuit</td><td>15 % de commission, 3 services, 10 propositions par mois, 2 retraits par mois</td></tr>
+<tr><td>Pro</td><td>Prestataires qui vendent chaque semaine</td><td class="n">1 900 DA / mois</td><td>10 % de commission, 15 services, 60 propositions, statistiques, retraits sans limite</td></tr>
+<tr><td>Studio</td><td>Agences et équipes</td><td class="n">5 900 DA / mois</td><td>8 % de commission, 5 membres, propositions sans limite, factures au nom du studio</td></tr>
+</tbody></table></div>
+<p>Annuel : 10 mois payés pour 12. Vérification : téléphone pour tous ; pièce d'identité et selfie pour vendre ; carte d'auto-entrepreneur ou registre de commerce pour le badge déclaré ; portfolio relu par l'équipe et test pratique pour la voix, le montage et la publicité.</p>
+
+<h2 class="t" id="categories">Les catégories</h2>
+<div class="cats">
+<div class="cat"><b>Voix off et audio</b>Darija par région, kabyle, chaoui, arabe, français ; spots, jingles, doublage</div>
+<div class="cat"><b>Vidéos UGC</b>Face caméra, unboxing, avis, démonstration ; casting par vidéo de 10 secondes</div>
+<div class="cat"><b>Montage et motion design</b>Formats verticaux, accroches multiples, sous-titres, animations</div>
+<div class="cat"><b>Photo et tournage</b>Packshot, photos portées, tournage sur place, réservation par wilaya</div>
+<div class="cat"><b>Design et packaging</b>Logo, identité, étiquettes, emballages, visuels publicitaires</div>
+<div class="cat"><b>Boutiques et landing pages</b>Shopify, YouCan, WooCommerce, livraison et paiement branchés</div>
+<div class="cat"><b>Publicité et réseaux sociaux</b>Media buying Meta et TikTok, pixel, rédaction, gestion de pages, influence</div>
+<div class="cat"><b>Confirmation et service client</b>Confirmatrices, réponses aux messages, colis non retirés, retours</div>
+<div class="cat"><b>Sourcing et produits</b>Recherche de produits, agents en Chine, grossistes locaux, transitaires</div>
+<div class="cat"><b>Compta, juridique et démarches</b>Auto-entrepreneur, registre e-commerce, déclarations, marque</div>
+<div class="cat"><b>Applications et SaaS</b>Sites, applications, outils sur mesure ; paiement par étapes</div>
+<div class="cat"><b>Studios et matériel</b>Studios à l'heure, location de caméras, micros, éclairage</div>
+</div>
+<p>Autres fonctions propres à Kelma : voix classées par dialecte avec extrait dans les résultats, brief par note vocale, droits d'usage écrits dans chaque commande, abonnements de contenu mensuels, demandes avec propositions, avis des deux parties publiés en même temps, factures avec NIF et RC.</p>
+
+<h2 class="t" id="modele">Le modèle économique</h2>
+<p><b>Pourquoi gratuit à l'inscription.</b> Une place de marché vaut ce que vaut son choix, et les groupes Facebook sont gratuits. Un client ne paiera pas pour chercher, un prestataire ne paiera pas avant d'avoir vendu.</p>
+<p><b>Pourquoi une commission plutôt qu'un abonnement seul.</b> Le séquestre, les frais bancaires, la vérification et la médiation coûtent à chaque commande. La commission suit ce coût et ne pèse que sur ceux qui vendent. L'abonnement s'ajoute pour ceux qui vendent assez pour que la baisse de commission le rembourse : 1 900 DA ÷ 5 points = 38 000 DA de ventes par mois pour l'offre Pro ; 2 900 DA ÷ 3 points ≈ 97 000 DA de commandes pour l'offre Entreprise.</p>
+<div class="tbl"><table>
+<thead><tr><th>Revenu</th><th>Tarif proposé</th></tr></thead>
+<tbody>
+<tr><td>Commission prestataire</td><td>15 %, 10 % en Pro, 8 % en Studio ; 5 points de moins au-delà de 100 000 DA avec un même client, jamais sous 5 %</td></tr>
+<tr><td>Frais de service client</td><td>5 %, 2 % en Entreprise</td></tr>
+<tr><td>Abonnements</td><td>Pro 1 900 DA, Studio 5 900 DA, Entreprise 2 900 DA par mois</td></tr>
+<tr><td>Mises en avant</td><td>300 DA par jour et par service, signalées « Sponsorisé »</td></tr>
+<tr><td>Propositions supplémentaires</td><td>200 DA les 10</td></tr>
+<tr><td>Packs coordonnés par Kelma</td><td>Marge de 20 à 25 % incluse</td></tr>
+</tbody></table></div>
+<p>Offre de lancement : les 300 premiers prestataires vérifiés ne paient aucune commission pendant 3 mois et ont l'offre Pro pendant 6 mois.</p>
+
+<h2 class="t" id="simulateur">Simulateur de revenus</h2>
+<p>Modifiez les hypothèses, tout se recalcule. Ce sont des ordres de grandeur.</p>
+<div class="sim">
+  <div class="pre" role="group" aria-label="Scénarios"><button data-s="0" aria-pressed="false">Mois 3</button><button data-s="1" aria-pressed="true">Mois 12</button><button data-s="2" aria-pressed="false">Mois 24</button></div>
+  <div id="inputs"></div>
+  <div aria-live="polite">
+    <div style="font-size:14.5px;color:var(--mute)">Revenu mensuel de Kelma</div>
+    <div class="big" id="tot"></div>
+    <div class="rows" id="rows"></div>
+    <div class="net" id="net"></div>
+  </div>
+</div>
+<p style="font-size:14.5px;color:var(--mute)">Hypothèses fixes : 60 % du volume vendu en Essentiel, 35 % en Pro, 5 % en Studio ; 15 % des commandes passées par des comptes Entreprise. Les charges couvrent environ 8 personnes (dont 2 médiateurs), l'hébergement, le juridique et le marketing.</p>
+
+<h2 class="t" id="legal">Le cadre légal à valider</h2>
+<ul>
+<li><b>Le séquestre.</b> Garder l'argent d'un client pour le reverser à un tiers ressemble à une activité de paiement, encadrée par la Banque d'Algérie. Fiverr se présente comme l'agent du vendeur pour encaisser en son nom. Deux montages à soumettre à un avocat d'affaires et à un expert-comptable : le <b>mandat d'encaissement</b> (Kelma encaisse au nom du prestataire sur un compte dédié et ne facture que sa commission) ou la <b>revente</b> (le prestataire facture Kelma, Kelma facture le client ; plus simple, mais la TVA peut porter sur le total).</li>
+<li><b>La société.</b> SARL ou EURL inscrite au registre du commerce avec l'activité de commerce électronique. La loi 18-05 demande un site en .dz hébergé en Algérie : à confirmer pour une place de marché de services.</li>
+<li><b>Les conditions générales</b> doivent reprendre mot pour mot les règles de litige de ce dossier : elles font foi en cas de contestation.</li>
+<li><b>Les données personnelles.</b> La loi 18-07 s'applique aux pièces d'identité et aux selfies : déclaration à l'autorité nationale, stockage chiffré, durée limitée.</li>
+<li><b>Les droits à l'image.</b> Modèle de contrat UGC (durée, supports, retrait) relu par un juriste.</li>
+</ul>
+
+<h2 class="t" id="lancement">Le lancement</h2>
+<ol class="road">
+<li><b>Mi-janvier 2027</b><span>Version accompagnée avant Ramadan (vers le 8 février) : formulaire de besoin, sélection faite à la main parmi les prestataires fondateurs, paiement BaridiMob, Edahabia ou CIB, séquestre géré dans un tableau. Objectif : 100 commandes payées.</span></li>
+<li><b>Mois 2 à 4</b><span>Application web installable : profils, formules avec cahier des charges, recherche, séquestre branché à la passerelle, aperçu protégé, messagerie, avis, abonnements, retraits.</span></li>
+<li><b>Mois 4 à 8</b><span>Applications iOS et Android, demandes et propositions, casting UGC, comptes Entreprise et Studio, version arabe, médiation outillée.</span></li>
+<li><b>Mois 8 à 14</b><span>Abonnements de contenu, réservation par wilaya, intégrations avec les sociétés de livraison et les éditeurs de boutiques.</span></li>
+</ol>
+<p>À suivre chaque semaine : commandes payées et volume en dinars, part des commandes livrées à temps (objectif 95 %), taux de litige (moins de 3 %), part des litiges réglés sans médiateur (plus de 70 %), clients qui recommandent dans les 60 jours (objectif 40 %).</p>
+
+<h2 class="t" id="risques">Les risques</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Risque</th><th>Réponse</th></tr></thead>
+<tbody>
+<tr><td>Client et prestataire passent sur WhatsApp</td><td>Seul Kelma protège, facture et note ; numéros masqués avant la première commande ; commission dégressive avec un même client</td></tr>
+<tr><td>Fausses captures de virement</td><td>Aucune commande ne démarre avant rapprochement avec le relevé bancaire</td></tr>
+<tr><td>Trop de litiges pour l'équipe</td><td>Cahier des charges obligatoire, propositions entre parties d'abord, frais d'avance pour les clients abusifs</td></tr>
+<tr><td>Cadre légal du séquestre</td><td>Montage validé avant l'ouverture ; revente en solution de repli</td></tr>
+<tr><td>Pas assez de choix au départ</td><td>Six catégories et trois villes d'abord, prestataires recrutés avant d'ouvrir aux clients</td></tr>
+<tr><td>Faux profils</td><td>Pièce d'identité, selfie, CCP au nom du titulaire</td></tr>
+</tbody></table></div>
+
+<h2 class="t" id="sources">Sources</h2>
+<ul class="src">
+<li><a href="https://help.fiverr.com/hc/en-us/articles/9234443621137">Fiverr, Your Earnings page</a> et <a href="https://help.fiverr.com/hc/en-us/articles/4402267122449-Early-Payout">Early Payout</a> : délai de 14 jours, 7 jours pour les niveaux élevés, versement anticipé.</li>
+<li><a href="https://fiverrtutorials.com/fiverr-payment-process">Fiverr Tutorials, processus de paiement</a> : validation automatique après 3 jours (source non officielle).</li>
+<li><a href="https://support.upwork.com/hc/en-us/articles/211063718-Get-Paid-for-Fixed-Price-Contracts">Upwork, Get Paid for Fixed-Price Contracts</a> et <a href="https://support.upwork.com/hc/en-us/articles/211062068-Respond-to-an-Escrow-Dispute">Respond to an Escrow Dispute</a> : 14 jours de revue, 5 jours pour répondre à un litige.</li>
+<li><a href="https://www.upwork.com/resources/upwork-dispute-process">Upwork, Dispute Process</a> : décisions de l'équipe non contraignantes.</li>
+<li><a href="https://chargily.com/business/pay/term">Chargily Pay, conditions marchands</a> : frais selon l'offre, fonds retenus 48 h.</li>
+<li><a href="https://datareportal.com/reports/digital-2025-algeria">DataReportal, Digital 2025: Algeria</a> et <a href="https://datareportal.com/reports/digital-2026-algeria">Digital 2026: Algeria</a>.</li>
+<li><a href="https://news.radioalgerie.dz/fr/node/64464">Radio Algérie, cartes d'auto-entrepreneur</a> ; <a href="https://zoomalgerie.com/impots-auto-entrepreneur-algerie/">ZoomAlgérie, impôts de l'auto-entrepreneur</a>.</li>
+<li><a href="https://algeriatech.news/?p=19659">Algeria Tech News, The Platform Gap in Algeria's Freelance Economy</a> ; <a href="https://www.tunisienumerique.com/pourquoi-le-commerce-en-ligne-decolle-en-algerie/">Tunisie Numérique, commerce en ligne en Algérie</a>.</li>
+</ul>
+<p class="foot">Tarifs, délais et seuils sont des propositions à tester avec les premiers prestataires. Les points juridiques demandent l'avis d'un avocat d'affaires et d'un expert-comptable algériens.</p>
+</main>
+<script>
+{
+const SC=[{cmd:300,panier:4000,pro:40,studio:3,biz:10,boost:20000,frais:2,charges:1500000},{cmd:4000,panier:4500,pro:600,studio:40,biz:150,boost:300000,frais:2,charges:2300000},{cmd:15000,panier:5000,pro:2000,studio:150,biz:600,boost:1500000,frais:2,charges:5000000}];
+const L=[['cmd','Commandes payées par mois',''],['panier','Panier moyen','DA'],['pro','Abonnés Pro',''],['studio','Abonnés Studio',''],['biz','Comptes Entreprise',''],['boost','Mises en avant','DA'],['frais','Frais bancaires','%'],['charges','Charges fixes par mois','DA']];
+let V={...SC[1]};
+const f=n=>Math.round(n).toLocaleString('fr-FR').replace(/ | /g,' ');
+const inp=document.getElementById('inputs');
+inp.innerHTML=L.map(([k,t,u])=>`<label class="fld" for="i-${k}"><span>${t}${u?' ('+u+')':''}</span><input id="i-${k}" type="number" min="0" step="any" inputmode="decimal" value="${V[k]}"></label>`).join('');
+const calc=()=>{const gmv=V.cmd*V.panier,com=gmv*(.6*.15+.35*.10+.05*.08),cli=gmv*(.85*.05+.15*.02),abo=V.pro*1900+V.studio*5900+V.biz*2900,tot=com+cli+abo+V.boost,pay=(gmv+cli)*V.frais/100,res=tot-pay-V.charges;
+const parts=[['Commissions',com],['Frais clients',cli],['Abonnements',abo],['Mises en avant',V.boost]],mx=Math.max(...parts.map(p=>p[1]),1);
+document.getElementById('tot').textContent=f(tot)+' DA';
+document.getElementById('rows').innerHTML=parts.map(([n,v])=>`<div class="rw"><span>${n}</span><span class="tr"><i style="width:${v/mx*100}%"></i></span><b>${f(v)} DA</b></div>`).join('');
+document.getElementById('net').innerHTML=`<div><span>Volume des commandes</span><b>${f(gmv)} DA</b></div><div><span>Moins frais bancaires</span><b>−${f(pay)} DA</b></div><div><span>Moins charges fixes</span><b>−${f(V.charges)} DA</b></div><div style="font-size:16.5px"><span><b>Résultat mensuel</b></span><b class="${res>=0?'pos':'neg'}">${res<0?'−':''}${f(Math.abs(res))} DA</b></div>`};
+inp.addEventListener('input',e=>{const k=e.target.id.slice(2),n=parseFloat(e.target.value);V[k]=isFinite(n)&&n>=0?n:0;document.querySelectorAll('.pre button').forEach(b=>b.setAttribute('aria-pressed','false'));calc()});
+document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{V={...SC[+b.dataset.s]};L.forEach(([k])=>document.getElementById('i-'+k).value=V[k]);document.querySelectorAll('.pre button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
+calc();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelma, application</title>
+<meta name="claude:search" content="Prototype cliquable de l'application Kelma, place de marché de prestataires pour e-commerçants en Algérie. On cherche une voix off, on écoute un extrait, on choisit une formule avec son cahier des charges, on paie par BaridiMob, Edahabia ou CIB, on reçoit un aperçu protégé, on valide ou on ouvre un litige ; l'espace prestataire montre les soldes et l'abonnement. Interface mobile sobre noir et blanc avec un accent rouge.">
+<meta name="description" content="Prototype de l'application Kelma : trouver un prestataire, payer en dinars, valider un aperçu protégé, gérer un litige.">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<style>
+/* VOICE a shipped banking-grade app: calm, exact, nothing decorative
+   IDEA the order is a contract: amount held, specification, preview, validation
+   PICTURE the app itself, status bar to tab bar
+   COLOUR white, stone greys, ink #0D0D0C, seal red #C2362B only for money held and alerts
+   TYPE Funnel Display for titles and amounts, Funnel Sans for text
+   LAYOUT one phone column (max 430px), scrolling screen, fixed tab bar */
+@font-face{font-family:"Funnel Display";src:url(fonts/funnel-display-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Funnel Sans";src:url(fonts/funnel-sans-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0E0E0D);--stone:light-dark(#F4F3F0,#191917);--stone2:light-dark(#EAE8E3,#242320);--ink:light-dark(#0D0D0C,#F2F1EC);--mute:light-dark(#6B6963,#A3A19A);--line:light-dark(#E8E6E1,#2B2A27);--red:light-dark(#C2362B,#E5533F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:light-dark(#ECEAE5,#060605);color:var(--ink);font:15.5px/1.5 "Funnel Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}
+.app{position:relative;max-width:430px;height:100%;margin:0 auto;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 6px;font:600 14.5px "Funnel Sans",sans-serif}
+.sb i{display:inline-block;width:24px;height:11px;border:1.4px solid currentColor;border-radius:3.5px;position:relative;opacity:.9}
+.sb i::after{content:"";position:absolute;inset:1.5px 6px 1.5px 1.5px;background:currentColor;border-radius:1px}
+.demo{font-size:11px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.scr{overflow-y:auto;overscroll-behavior:contain;padding:0 20px 28px;scroll-behavior:smooth}
+.t{font-family:"Funnel Display",sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0}
+.h1{font-size:28px;margin-top:10px}
+.h2{font-size:18px;margin:30px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.h2 a,.h2 button{font:500 14px "Funnel Sans";color:var(--mute);text-decoration:none;border:0;background:none;padding:0}
+.mute{color:var(--mute)}
+.sm{font-size:13.5px}
+.find{display:flex;align-items:center;gap:10px;margin-top:18px;background:var(--stone);border-radius:14px;padding:0 14px;height:50px}
+.find svg{flex:none;width:18px;height:18px;color:var(--mute)}
+.find input{flex:1;border:0;background:none;font-size:16px;height:100%}
+.find input:focus{outline:0}
+.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.live{display:block;margin-top:18px;border-radius:18px;background:var(--ink);color:var(--bg);padding:18px;text-decoration:none}
+.live .r{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;opacity:.75}
+.live b{display:block;font:500 19px/1.25 "Funnel Display";letter-spacing:-.015em;margin-top:10px}
+.live .go{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px;font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:14px}
+.seg i{height:3px;border-radius:2px;background:color-mix(in srgb,currentColor 25%,transparent)}
+.seg i.on{background:currentColor}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cat{border:0;background:var(--stone);border-radius:16px;padding:14px 12px;display:grid;gap:10px;text-align:left;min-height:94px;align-content:space-between;font-size:13px;font-weight:600;line-height:1.25}
+.cat svg{width:22px;height:22px}
+.rows{border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.row b{font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 2px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:0 14px;height:36px;font-size:13.5px;font-weight:500}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.res{padding:18px 0;border-bottom:1px solid var(--line)}
+.who{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 14px "Funnel Display";background:var(--stone2);color:var(--ink)}
+.who b{display:block;font-weight:600;font-size:15.5px}
+.price{font:500 16px "Funnel Display";letter-spacing:-.01em;white-space:nowrap;text-align:right}
+.price small{display:block;font:500 12px "Funnel Sans";color:var(--mute);letter-spacing:0}
+.player{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--stone);border-radius:14px;padding:8px 12px 8px 8px}
+.play{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.wave{flex:1;display:flex;align-items:center;gap:2px;height:26px}
+.wave i{flex:1;border-radius:1px;background:var(--mute);opacity:.45}
+.player.on .wave i{background:var(--ink);opacity:1;animation:w 1s ease-in-out infinite alternate}
+@keyframes w{to{transform:scaleY(.45)}}
+.tags{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--mute)}
+.tags span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mute);margin-right:6px;vertical-align:2px}
+.tags .ok::before{background:var(--ink)}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:6px 0;font-weight:500;color:var(--mute);min-height:36px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;border-block:1px solid var(--line)}
+.stats div{padding:14px 0}
+.stats div+div{padding-left:14px;border-left:1px solid var(--line)}
+.stats b{display:block;font:500 18px "Funnel Display";letter-spacing:-.02em;white-space:nowrap}
+.stats span{font-size:12.5px;color:var(--mute)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;background:var(--stone);border-radius:12px;margin-top:22px}
+.tabs button{border:0;background:none;border-radius:9px;height:38px;font-weight:600;font-size:14px;color:var(--mute)}
+.tabs button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(13,13,12,.1)}
+.amt{font:500 34px/1.05 "Funnel Display";letter-spacing:-.03em;margin-top:22px;white-space:nowrap}
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;font-size:14.5px}
+.list li{padding-left:20px;position:relative}
+.list li::before{content:"";position:absolute;left:1px;top:.68em;width:10px;height:1.4px;background:var(--ink)}
+.box{margin-top:16px;background:var(--stone);border-radius:16px;padding:16px;font-size:14px}
+.box b{display:block;font-weight:600;margin-bottom:4px}
+.box.red{background:color-mix(in srgb,var(--red) 9%,var(--bg))}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;margin-top:18px}
+.cta.ghost{background:none;border:1px solid var(--line);color:var(--ink);margin-top:10px}
+.cta.txt{background:none;color:var(--red);height:44px;margin-top:4px;font-weight:600}
+.cta:disabled{opacity:.4}
+.pm{display:grid;gap:8px;margin-top:12px}
+.pm label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:62px}
+.pm label b{display:block;font-weight:600;font-size:15px}
+.pm label span{font-size:13px;color:var(--mute)}
+.pm input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+.pm label:has(input:checked){border-color:var(--ink)}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:20px}
+.track i{height:4px;border-radius:2px;background:var(--line)}
+.track i.on{background:var(--ink)}
+.track i.al{background:var(--red)}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px;font-size:11.5px;color:var(--mute)}
+.pv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.pv div{aspect-ratio:9/14;border-radius:12px;background:repeating-linear-gradient(135deg,var(--stone) 0 10px,var(--stone2) 10px 20px);display:grid;place-items:center;position:relative;overflow:hidden}
+.pv div::after{content:"Aperçu Kelma";position:absolute;bottom:12px;left:0;right:0;text-align:center;font:600 11px "Funnel Sans";color:var(--mute);white-space:nowrap}
+.pv div.full{background:var(--ink)}
+.pv div.full::after{content:"Fichier final";color:var(--bg)}
+.pv button{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center}
+.chk{display:grid;gap:0;margin-top:10px;border-top:1px solid var(--line)}
+.chk label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.chk input{width:20px;height:20px;accent-color:var(--ink);margin:1px 0 0}
+.opt{display:grid;gap:8px;margin-top:10px}
+.opt label{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:14.5px;min-height:52px}
+.opt input{width:20px;height:20px;accent-color:var(--ink);margin:0;flex:none}
+.opt label:has(input:checked){border-color:var(--ink)}
+.range{width:100%;accent-color:var(--ink);height:32px;margin-top:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.split div{background:var(--stone);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.split b{display:block;font:500 17px "Funnel Display";color:var(--ink);white-space:nowrap}
+.bal{display:grid;gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.bal div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bal span{font-size:14.5px}
+.bal small{display:block;font-size:12.5px;color:var(--mute)}
+.bal b{font:500 18px "Funnel Display";letter-spacing:-.015em;white-space:nowrap}
+.bal .dot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cmp div{border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--mute)}
+.cmp div.win{border-color:var(--ink);color:var(--ink)}
+.cmp b{display:block;font:500 17px "Funnel Display";color:var(--ink);margin:2px 0;white-space:nowrap}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--bg);padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav a{display:grid;justify-items:center;gap:3px;font-size:11.5px;font-weight:500;color:var(--mute);text-decoration:none;padding:6px 0;min-height:50px;position:relative}
+.nav a svg{width:23px;height:23px}
+.nav a.on{color:var(--ink);font-weight:600}
+.nav .n{position:absolute;top:3px;left:calc(50% + 6px);background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center;padding:0 4px}
+.toast{position:absolute;left:16px;right:16px;bottom:88px;background:var(--ink);color:var(--bg);border-radius:14px;padding:13px 16px;font-size:14px;font-weight:500;transform:translateY(12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{transform:none;opacity:1}
+.note{margin-top:26px;font-size:12px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.player.on .wave i{animation:none}.toast{transition:none}.scr{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="sb"><span>9:41</span><span class="demo">Prototype</span><i aria-hidden="true"></i></div>
+  <main class="scr" id="scr"></main>
+  <nav class="nav" id="nav" aria-label="Navigation">
+    <a href="#accueil" data-v="accueil"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5.5h4V20"/></svg>Accueil</a>
+    <a href="#recherche" data-v="recherche"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Rechercher</a>
+    <a href="#commandes" data-v="commandes"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Commandes<span class="n" id="badge">1</span></a>
+    <a href="#prestataire" data-v="prestataire"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.8-5.5 7-5.5s6 1.7 7 5.5"/></svg>Prestataire</a>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+{
+const IC={voix:'<path d="M12 3.5a3 3 0 0 1 3 3V12a3 3 0 0 1-6 0V6.5a3 3 0 0 1 3-3z"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/>',ugc:'<rect x="6" y="3" width="12" height="18" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M9 15.5c.8-1.3 1.8-2 3-2s2.2.7 3 2"/>',video:'<rect x="3.5" y="6" width="12" height="12" rx="2"/><path d="m15.5 10.5 5-3v9l-5-3"/>',photo:'<path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3"/>',design:'<path d="M4 20 15 9l-4-4L4 12z"/><path d="m15 9 2-2a2 2 0 0 0-4-4l-2 2"/>',shop:'<path d="M4 9h16l-1.2 11H5.2z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/>',pub:'<path d="M4 14V10l12-5v14L4 14z"/><path d="M7 15l1.5 5"/>',ops:'<path d="M6 3.5h3l1.8 4.5-2.2 1.6a10 10 0 0 0 5.8 5.8l1.6-2.2 4.5 1.8v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5.5a2 2 0 0 1 2-2z"/>',source:'<path d="M3.5 7.5 12 3.5l8.5 4v9l-8.5 4-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/>',legal:'<path d="M6.5 3.5h8l4 4v13h-12z"/><path d="M9.5 12h6M9.5 16h6"/>',tech:'<path d="m8.5 7.5-4.5 4.5 4.5 4.5M15.5 7.5l4.5 4.5-4.5 4.5"/>',studio:'<path d="M3.5 9.5 12 4l8.5 5.5V20h-17z"/><path d="M9.5 20v-5h5v5"/>'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const CATS=[['voix','Voix off'],['ugc','Vidéos UGC'],['video','Montage'],['photo','Photo'],['design','Design'],['shop','Boutiques'],['pub','Publicité'],['ops','Confirmation'],['source','Sourcing'],['legal','Démarches'],['tech','Apps et SaaS'],['studio','Studios']];
+const PROS=[
+ {id:'amine',nom:'Amine Bensalem',ini:'AB',dia:'Algérois',ville:'Alger',voix:'Voix grave, 30 ans',prix:2500,score:98,cmd:142,rep:'1 h',live:1},
+ {id:'sarah',nom:'Sarah Khelifi',ini:'SK',dia:'Oranais',ville:'Oran',voix:'Voix chaleureuse, 25 ans',prix:3000,score:96,cmd:87,rep:'2 h',live:0},
+ {id:'yacine',nom:'Yacine Merabet',ini:'YM',dia:'Constantinois',ville:'Constantine',voix:'Voix posée, 40 ans',prix:2800,score:99,cmd:210,rep:'30 min',live:1},
+ {id:'thiziri',nom:'Thiziri Amrouche',ini:'TA',dia:'Kabyle',ville:'Tizi Ouzou',voix:'Kabyle et français',prix:3500,score:97,cmd:54,rep:'3 h',live:0}];
+const FORM=[
+ {n:'Essentiel',p:2500,d:'24 h',rt:1,dr:'Usage organique',x:['Spot de 30 secondes en darija','Une prise, son nettoyé','Fichier WAV et MP3'],cdc:['Durée entre 28 et 32 secondes','Texte du brief lu sans modification','Aucun bruit de fond audible']},
+ {n:'Standard',p:4500,d:'48 h',rt:2,dr:'Publicité payante, 6 mois',x:['Spot de 60 secondes, darija et français','Musique libre de droits','Fichiers WAV et MP3'],cdc:['Durée entre 58 et 62 secondes','Deux versions : darija et français','Musique sous la voix, sans la couvrir','Aucun bruit de fond audible']},
+ {n:'Campagne',p:9000,d:'72 h',rt:3,dr:'Publicité payante, 12 mois',x:['Trois spots de 30 secondes','Une accroche différente par spot','Calage sur vos vidéos'],cdc:['Trois fichiers de 28 à 32 secondes','Trois accroches distinctes','Son synchronisé avec les vidéos fournies']}];
+const S={pro:'sarah',fo:1,fil:'Tous',q:'',play:null,pay:'baridimob',sel:0,ventes:60000,lt:{m:0,s:1,part:50},
+ orders:[{id:'K-20418',titre:'3 vidéos UGC, sérum visage',pro:'Nesrine Ouali',ini:'NO',montant:13500,etape:2,h:71,rt:2,litige:0,cdc:['Trois vidéos verticales 9:16 de 25 à 35 secondes','Produit visible dans les 3 premières secondes','Deux accroches différentes par vidéo','Sous-titres en darija','Aucune marque concurrente à l\'image'],ok:[0,1]}]};
+const $=s=>document.querySelector(s);
+const scr=$('#scr');
+const fm=n=>Math.round(n).toLocaleString('fr-FR').replace(/ | /g,' ')+' DA';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2800)};
+const wave=seed=>{let s=seed,o='';for(let i=0;i<34;i++){s=s*16807%2147483647;o+=`<i style="height:${20+s%80}%;animation-delay:${(i%6)*.09}s"></i>`}return o};
+const seed=id=>[...id].reduce((a,c)=>a*31+c.charCodeAt(0),7)%2147483646+1;
+const playBtn=on=>on?'<svg width="12" height="12" viewBox="0 0 12 12"><path fill="currentColor" d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>':'<svg width="12" height="12" viewBox="0 0 12 12"><path fill="currentColor" d="M2.5 1v10L11 6z"/></svg>';
+const STEPS=['Payée','Aperçu','Validée','Fichiers','Versée'];
+const track=o=>{const at=o.etape===0?0:o.etape===1?0:o.etape===2?1:o.etape===3?3:4;return `<div class="track">${STEPS.map((_,i)=>`<i class="${o.litige&&i===at+1?'al':i<=at?'on':''}"></i>`).join('')}</div><div class="tl">${STEPS.map(s=>`<span>${s}</span>`).join('')}</div>`};
+const status=o=>o.annul?'Annulée, remboursée':o.litige?'Litige en cours':['En attente d\'acceptation','Le prestataire travaille','Aperçu reçu, à valider','Fichiers débloqués','Terminée'][o.etape];
+
+const V={
+accueil(){const o=S.orders.find(x=>x.etape===2&&!x.litige)||S.orders[0];
+return `<h1 class="t h1">Bonjour,<br>Boutique Lina</h1>
+<form class="find" id="f" role="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" aria-label="Rechercher un service" placeholder="Voix off, vidéo UGC, landing page"></form>
+<a class="live" href="#commande" data-o="${S.orders.indexOf(o)}"><div class="r"><span>Commande ${o.id}</span><span>${fm(o.montant)} bloqués</span></div><b>${esc(o.titre)}</b><div class="seg">${[0,1,2,3,4].map(i=>`<i class="${i<=(o.etape>=3?3:o.etape-1)?'on':''}"></i>`).join('')}</div><div class="go"><span>${status(o)}${o.etape===2&&!o.litige?`, ${o.h} h restantes`:''}</span><span aria-hidden="true">→</span></div></a>
+<h2 class="t h2">Services</h2><div class="cats">${CATS.map(([k,t])=>`<button class="cat" data-q="${t}">${ic(k)}${t}</button>`).join('')}</div>
+<h2 class="t h2">Demandé cette semaine</h2><div class="rows">${[['Voix off darija oranaise','dès 2 500 DA'],['Vidéo UGC unboxing','dès 4 000 DA'],['Confirmatrice à mi-temps','dès 18 000 DA / mois'],['Landing page produit','dès 15 000 DA']].map(([a,b])=>`<div class="row"><span>${a}</span><span class="mute sm">${b}</span></div>`).join('')}</div>
+<p class="note">Prototype : noms, prix et commandes sont des exemples.</p>`},
+
+recherche(){const F=['Tous','Algérois','Oranais','Constantinois','Kabyle','Disponible'];const L=PROS.filter(p=>S.fil==='Tous'||p.dia===S.fil||(S.fil==='Disponible'&&p.live));
+return `<h1 class="t h1">Voix off</h1>
+<form class="find" id="f" role="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="q" aria-label="Rechercher" value="${esc(S.q||'voix off darija')}"></form>
+<div class="chips" role="group" aria-label="Dialecte">${F.map(f=>`<button class="chip ${f===S.fil?'on':''}" data-fil="${f}">${f}</button>`).join('')}</div>
+<p class="sm mute" style="margin:16px 0 0">${L.length} prestataires, extrait de 30 secondes pour chacun</p>
+${L.map(p=>`<div class="res"><div class="who"><div class="av">${p.ini}</div><div><b>${p.nom}</b><span class="sm mute">${p.dia}, ${p.ville}</span></div><div class="price">${fm(p.prix)}<small>à partir de</small></div></div>
+<div class="player ${S.play===p.id?'on':''}"><button class="play" data-play="${p.id}" aria-label="Écouter l'extrait de ${p.nom}">${playBtn(S.play===p.id)}</button><div class="wave" aria-hidden="true">${wave(seed(p.id))}</div><span class="sm mute">0:30</span></div>
+<div class="tags"><span class="ok">Identité vérifiée</span><span>${p.score} % de délais tenus</span>${p.live?'<span class="ok">Disponible maintenant</span>':''}</div>
+<button class="cta ghost" style="height:46px;margin-top:14px" data-pro="${p.id}">Voir les formules</button></div>`).join('')||'<p class="mute">Aucun prestataire pour ce filtre.</p>'}
+<p class="note">Les extraits sont muets dans ce prototype.</p>`},
+
+service(){const p=PROS.find(x=>x.id===S.pro);const f=FORM[S.fo];
+return `<button class="back" data-go="recherche">← Résultats</button>
+<div class="who" style="margin-top:8px"><div class="av" style="width:56px;height:56px;font-size:17px">${p.ini}</div><div><h1 class="t" style="font-size:22px">${p.nom}</h1><span class="sm mute">Voix off ${p.dia==='Kabyle'?'en kabyle':'en darija '+({'Algérois':'algéroise','Oranais':'oranaise','Constantinois':'constantinoise'})[p.dia]}, ${p.ville}</span></div><span></span></div>
+<div class="tags"><span class="ok">Identité vérifiée</span><span class="ok">Auto-entrepreneur</span><span>Pro</span></div>
+<div class="stats"><div><b>${p.score} %</b><span>délais tenus</span></div><div><b>${p.cmd}</b><span>commandes</span></div><div><b>${p.rep}</b><span>de réponse</span></div></div>
+<div class="player ${S.play===p.id?'on':''}"><button class="play" data-play="${p.id}" aria-label="Écouter l'extrait">${playBtn(S.play===p.id)}</button><div class="wave" aria-hidden="true">${wave(seed(p.id))}</div><span class="sm mute">0:30</span></div>
+<div class="tabs" role="tablist">${FORM.map((x,i)=>`<button role="tab" aria-selected="${i===S.fo}" class="${i===S.fo?'on':''}" data-fo="${i}">${x.n}</button>`).join('')}</div>
+<div class="amt">${fm(f.p)}</div><p class="sm mute" style="margin:6px 0 0">Livré en ${f.d}, ${f.rt} retouche${f.rt>1?'s':''}, ${f.dr.toLowerCase()}</p>
+<ul class="list">${f.x.map(i=>`<li>${i}</li>`).join('')}</ul>
+<h2 class="t h2">Cahier des charges</h2><p class="sm mute" style="margin:-4px 0 0">Ce qui sera vérifié à la livraison. Une retouche ou un litige s'appuie sur ces points.</p>
+<ul class="list">${f.cdc.map(i=>`<li>${i}</li>`).join('')}</ul>
+<div class="box"><b>Si vous annulez</b>Avant le début du travail : remboursement intégral. Après la livraison d'un premier jet : 30 % reviennent au prestataire.</div>
+<button class="cta" data-go="paiement">Commander, ${fm(f.p)}</button>`},
+
+paiement(){const p=PROS.find(x=>x.id===S.pro);const f=FORM[S.fo];const fr=Math.max(100,f.p*.05);
+const M=[['baridimob','BaridiMob','Virement depuis l\'application, vérifié en moins de 2 h'],['edahabia','Edahabia','Carte Algérie Poste, confirmation immédiate'],['cib','Carte CIB','Carte bancaire, confirmation immédiate']];
+return `<button class="back" data-go="service">← Formule</button><h1 class="t h1">Paiement</h1>
+<div class="rows" style="margin-top:18px"><div class="row"><span>${f.n}, ${p.nom}</span><b>${fm(f.p)}</b></div><div class="row"><span>Frais de service, 5 %</span><b>${fm(fr)}</b></div><div class="row" style="font-size:16px"><span>Total</span><b class="price" style="font-size:20px">${fm(f.p+fr)}</b></div></div>
+<h2 class="t h2">Moyen de paiement</h2><div class="pm">${M.map(([k,n,d])=>`<label><span><b>${n}</b><span>${d}</span></span><input type="radio" name="pm" value="${k}" ${S.pay===k?'checked':''}></label>`).join('')}</div>
+<div class="box" id="pmx">${pmText()}</div>
+<div class="box"><b>Les ${fm(f.p)} restent chez Kelma</b>Ils sont versés au prestataire quand vous validez l'aperçu, ou automatiquement 72 h après la livraison si vous ne répondez pas.</div>
+<button class="cta" id="payer">Payer ${fm(f.p+fr)}</button>`},
+
+commandes(){return `<h1 class="t h1">Commandes</h1><div class="rows" style="margin-top:20px">${S.orders.map((o,i)=>`<a class="row" href="#commande" data-o="${i}" style="text-decoration:none;color:inherit;display:grid;grid-template-columns:minmax(0,1fr) auto"><span><b style="display:block">${esc(o.titre)}</b><span class="sm ${o.litige||o.etape===2?'':'mute'}" style="${o.litige?'color:var(--red)':''}">${o.id}, ${status(o)}</span></span><span class="price">${fm(o.montant)}</span></a>`).join('')}</div>`},
+
+commande(){const o=S.orders[S.sel]||S.orders[0];const all=o.ok.length===o.cdc.length;
+let body='';
+if(o.annul)body=`<div class="box"><b>Commande annulée</b>${fm(o.montant)} ont été remboursés sur votre solde Kelma. Vous pouvez demander un virement sur votre CCP.</div>`;
+else if(o.etape<=1)body=`<div class="box"><b>${o.etape===0?'Le prestataire a 24 h pour accepter':'Travail en cours'}</b>${o.etape===0?'Sans réponse, la commande est annulée et vous êtes remboursé en entier.':'Livraison prévue dans les délais de la formule.'}</div><button class="cta ghost" data-cancel="1">Annuler et être remboursé</button>`;
+else if(o.etape===2){body=`<h2 class="t h2">Aperçu protégé</h2><div class="pv">${[1,2,3].map(()=>`<div><button aria-label="Lire l'aperçu">${playBtn(0)}</button></div>`).join('')}</div>
+<p class="sm mute" style="margin:10px 0 0">Les fichiers finaux, sans filigrane, sont débloqués quand vous validez.</p>
+<h2 class="t h2">Cahier des charges <span class="sm mute" style="font:500 13px 'Funnel Sans'">${o.ok.length} sur ${o.cdc.length}</span></h2>
+<div class="chk">${o.cdc.map((c,i)=>`<label><input type="checkbox" data-ck="${i}" ${o.ok.includes(i)?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div>
+${o.litige?`<div class="box red"><b>Litige en cours</b>Votre proposition a été envoyée. ${esc(o.pro)} a 48 h pour l'accepter ; sans accord, un médiateur décide sous 72 h. Les fonds restent bloqués.</div>`:
+`<div class="box"><b>Validation automatique dans ${o.h} h</b>Vous recevrez deux rappels par SMS avant.</div>
+<button class="cta" id="valider">${all?'Valider et débloquer les fichiers':'Valider quand même'}</button>
+<button class="cta ghost" id="retouche" ${all?'disabled':''}>Demander une retouche (${o.rt} restantes)</button>
+<button class="cta txt" data-go="litige">Ouvrir un litige</button>`}`}
+else body=`<h2 class="t h2">Fichiers finaux</h2><div class="pv">${[1,2,3].map(()=>`<div class="full"></div>`).join('')}</div>
+<div class="rows" style="margin-top:14px"><div class="row"><span>Facture F-2026-0418</span><span class="mute sm">PDF</span></div><div class="row"><span>Contrat de droits d'usage</span><span class="mute sm">Publicité, 6 mois</span></div></div>
+<div class="box"><b>Notez ${esc(o.pro)}</b>Votre avis sera publié en même temps que le sien, pas avant.</div>`;
+return `<button class="back" data-go="commandes">← Commandes</button>
+<p class="sm mute" style="margin:6px 0 0">${o.id}, ${esc(o.pro)}</p><h1 class="t" style="font-size:24px;margin-top:4px">${esc(o.titre)}</h1>
+<div class="amt" style="font-size:30px">${fm(o.montant)}</div><p class="sm" style="margin:4px 0 0;color:${o.etape>=3||o.annul?'var(--mute)':'var(--red)'}">${o.annul?'Remboursés':o.etape>=3?'Versés au prestataire':'Bloqués chez Kelma'}</p>
+${track(o)}${body}`},
+
+litige(){const o=S.orders[S.sel]||S.orders[0];const M=['Un point du cahier des charges n\'est pas respecté','La livraison est incomplète','Le prestataire ne répond plus','Autre raison'];const So=['Une retouche supplémentaire','Un remboursement partiel','Un remboursement total'];const back=Math.round(o.montant*S.lt.part/100);
+return `<button class="back" data-go="commande">← Commande</button><h1 class="t h1">Ouvrir un litige</h1><p class="sm mute" style="margin:8px 0 0">${o.id}, ${fm(o.montant)} restent bloqués pendant toute la procédure.</p>
+<h2 class="t h2">Ce qui ne va pas</h2><div class="opt">${M.map((m,i)=>`<label><input type="radio" name="lm" value="${i}" ${S.lt.m===i?'checked':''}>${m}</label>`).join('')}</div>
+<h2 class="t h2">Ce que vous proposez</h2><div class="opt">${So.map((m,i)=>`<label><input type="radio" name="ls" value="${i}" ${S.lt.s===i?'checked':''}>${m}</label>`).join('')}</div>
+<div id="partw">${S.lt.s===1?partHTML(o):''}</div>
+<div class="box"><b>La suite</b>${esc(o.pro)} a 48 h pour accepter votre proposition. Sans accord, un médiateur de Kelma décide sous 72 h, à partir du cahier des charges, des messages et des fichiers de la commande. Chaque partie peut faire appel une fois.</div>
+<button class="cta" id="envoyer">Envoyer la proposition</button>`},
+
+prestataire(){return `<p class="sm mute" style="margin:10px 0 0">Espace prestataire</p><h1 class="t" style="font-size:28px;margin-top:2px">Sarah Khelifi</h1>
+<div class="bal"><div><span class="dot">Bloqué dans 2 commandes<small>Versé à la validation des clients</small></span><b>12 000 DA</b></div><div><span>En vérification<small>Retirable le 12 décembre</small></span><b>8 500 DA</b></div><div><span>Disponible<small>Retrait vers le CCP enregistré</small></span><b>34 500 DA</b></div></div>
+<button class="cta" id="retrait">Virer 34 500 DA sur mon CCP</button>
+<h2 class="t h2">À livrer</h2><div class="rows">${[['Spot 60 s, darija et français','Demain, 18 h'],['3 spots de 30 s','Vendredi, 12 h']].map(([a,b])=>`<div class="row"><span>${a}</span><span class="mute sm">${b}</span></div>`).join('')}</div>
+<h2 class="t h2">Essentiel ou Pro ?</h2><label class="sm" for="v">Vos ventes par mois : <b id="vv">${fm(S.ventes)}</b></label><input class="range" id="v" type="range" min="10000" max="200000" step="5000" value="${S.ventes}"><div id="cmpw">${cmpHTML()}</div>
+<p class="note">Prototype : montants d'exemple.</p>`}
+};
+function pmText(){return S.pay==='baridimob'?'<b>Comment ça se passe</b>Après confirmation, le RIP de Kelma et la référence de la commande s\'affichent. Vous faites le virement dans BaridiMob et vous joignez la capture. La commande démarre dès la vérification.':'<b>Comment ça se passe</b>Vous êtes redirigé vers la page sécurisée de la passerelle de paiement. La commande démarre dès la confirmation.'}
+function partHTML(o){const back=Math.round(o.montant*S.lt.part/100);return `<label class="sm" for="part" style="display:block;margin-top:16px">Part remboursée : <b id="pp">${S.lt.part} %</b></label><input class="range" id="part" type="range" min="10" max="90" step="5" value="${S.lt.part}"><div class="split"><div>Vous récupérez<b id="pa">${fm(back)}</b></div><div>Le prestataire garde<b id="pb">${fm(o.montant-back)}</b></div></div>`}
+function cmpHTML(){const v=S.ventes,a=v*.15,b=v*.10+1900,w=b<a;return `<div class="cmp"><div class="${w?'':'win'}">Essentiel, 15 %<b>${fm(a)}</b>de commission</div><div class="${w?'win':''}">Pro, 10 % + 1 900 DA<b>${fm(b)}</b>de commission</div></div><p class="sm mute" style="margin:10px 0 0">${w?`Avec Pro, vous gardez ${fm(a-b)} de plus par mois.`:'En dessous de 38 000 DA de ventes par mois, restez sur Essentiel.'}</p>`}
+
+const tabOf={service:'recherche',paiement:'recherche',commande:'commandes',litige:'commandes'};
+function render(keep){let v=(location.hash||'#accueil').slice(1);if(!V[v])v='accueil';const y=scr.scrollTop;scr.innerHTML=V[v]();scr.scrollTop=keep?y:0;
+const tab=tabOf[v]||v;document.querySelectorAll('#nav a').forEach(a=>{const on=a.dataset.v===tab;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+const n=S.orders.filter(o=>o.etape===2||o.litige).length;$('#badge').textContent=n;$('#badge').style.display=n?'':'none'}
+const go=v=>{if(location.hash==='#'+v)render();else location.hash=v};
+
+scr.addEventListener('click',e=>{const a=e.target.closest('[data-o]');if(a){S.sel=+a.dataset.o}
+const b=e.target.closest('button');if(!b)return;const d=b.dataset;const o=S.orders[S.sel];
+if(d.q){S.q=d.q;S.fil='Tous';go('recherche')}
+else if(d.fil){S.fil=d.fil;S.play=null;render(1)}
+else if(d.play){S.play=S.play===d.play?null:d.play;render(1)}
+else if(d.pro){S.pro=d.pro;S.fo=1;S.play=null;go('service')}
+else if(d.fo){S.fo=+d.fo;render(1)}
+else if(d.go){go(d.go)}
+else if(d.cancel){o.annul=1;toast('Commande annulée. '+fm(o.montant)+' remboursés sur votre solde.');render(1)}
+else if(b.id==='payer'){const p=PROS.find(x=>x.id===S.pro),f=FORM[S.fo];S.orders.unshift({id:'K-'+(20419+S.orders.length),titre:'Voix off, formule '+f.n,pro:p.nom,ini:p.ini,montant:f.p,etape:0,h:72,rt:f.rt,litige:0,cdc:f.cdc,ok:[]});S.sel=0;toast(S.pay==='baridimob'?'Virement reçu. Vérification en cours.':'Paiement confirmé. '+fm(f.p)+' bloqués chez Kelma.');go('commande')}
+else if(b.id==='valider'){o.etape=3;toast('Fichiers débloqués. '+o.pro+' sera payé.');render()}
+else if(b.id==='retouche'){const miss=o.cdc.filter((_,i)=>!o.ok.includes(i));if(o.rt>0){o.rt--;toast('Retouche demandée sur : '+miss[0].toLowerCase()+'.')}else toast('Plus de retouche incluse. Vous pouvez ouvrir un litige.');render(1)}
+else if(b.id==='envoyer'){o.litige=1;toast('Proposition envoyée. Les fonds restent bloqués.');go('commande')}
+else if(b.id==='retrait'){toast('Virement de 34 500 DA demandé vers votre CCP.')}
+});
+scr.addEventListener('change',e=>{const t=e.target;const o=S.orders[S.sel];
+if(t.name==='pm'){S.pay=t.value;$('#pmx').innerHTML=pmText()}
+else if(t.dataset.ck){const i=+t.dataset.ck;o.ok=t.checked?[...new Set([...o.ok,i])]:o.ok.filter(x=>x!==i);render(1)}
+else if(t.name==='lm'){S.lt.m=+t.value}
+else if(t.name==='ls'){S.lt.s=+t.value;$('#partw').innerHTML=S.lt.s===1?partHTML(o):''}});
+scr.addEventListener('input',e=>{const t=e.target;const o=S.orders[S.sel];
+if(t.id==='v'){S.ventes=+t.value;$('#vv').textContent=fm(S.ventes);$('#cmpw').innerHTML=cmpHTML()}
+else if(t.id==='part'){S.lt.part=+t.value;const back=Math.round(o.montant*S.lt.part/100);$('#pp').textContent=S.lt.part+' %';$('#pa').textContent=fm(back);$('#pb').textContent=fm(o.montant-back)}});
+scr.addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();S.q=q;S.fil='Tous';go('recherche')});
+addEventListener('hashchange',()=>render());
+render();
+}
+</script>
+</body>
+</html>

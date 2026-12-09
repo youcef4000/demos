@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelma, prestataires du e-commerce</title>
+<meta name="claude:search" content="Site de Kelma, place de marché algérienne qui met en relation les e-commerçants et les prestataires : voix off, vidéos UGC, montage, boutiques, publicité, confirmation de commandes, sourcing. Explique le paiement garanti par séquestre, les règles en cas de litige et les tarifs en dinars, avec l'application cliquable dans un téléphone. Design sobre noir et blanc avec un accent rouge, dans l'esprit de Fiverr ou Upwork.">
+<meta name="description" content="Voix off, vidéos UGC, montage, boutiques, publicité, confirmation de commandes, sourcing. Prix affichés en dinars, paiement bloqué jusqu'à la validation du travail.">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'self'">
+<link rel="canonical" href="https://demos.bornzstudio.com/kelma/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_DZ">
+<meta property="og:title" content="Kelma, les prestataires du e-commerce algérien">
+<meta property="og:description" content="Prix affichés en dinars, prestataires vérifiés, paiement bloqué jusqu'à la validation du travail.">
+<meta property="og:url" content="https://demos.bornzstudio.com/kelma/">
+<meta property="og:image" content="https://demos.bornzstudio.com/kelma/img/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE premium and quiet: a contract you trust, not a poster
+   IDEA the order ticket held in trust: the same card follows the money through five states
+   PICTURE the working app in a phone on a stone panel, the order card beside it; later the card alone, sticky, changing as you scroll
+   COLOUR white and warm stone greys, ink #0D0D0C, one seal red #C2362B used only where money or the word is at stake
+   TYPE Funnel Display 500 for titles, Funnel Sans for text
+   LAYOUT hero text left and phone panel right on laptop, stacked on phone; quiet full-width sections separated by space and fine rules */
+@font-face{font-family:"Funnel Display";src:url(fonts/funnel-display-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Funnel Sans";src:url(fonts/funnel-sans-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0E0E0D);--stone:light-dark(#F4F3F0,#171715);--stone2:light-dark(#ECEAE5,#201F1C);--ink:light-dark(#0D0D0C,#F2F1EC);--mute:light-dark(#66645E,#A3A19A);--line:light-dark(#E6E4DF,#2B2A27);--red:light-dark(#C2362B,#E5533F);--night:#0D0D0C;--paper:#F2F1EC}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Funnel Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(5vw,20px)}
+.sec{padding-block:clamp(72px,10vw,140px)}
+.t{font-family:"Funnel Display",sans-serif;font-weight:500;letter-spacing:-.032em;line-height:1.04;margin:0;text-wrap:balance}
+h2.t{font-size:clamp(32px,4.4vw,54px);max-width:20ch}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:58ch;margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);white-space:nowrap;transition:opacity .2s}
+.btn:hover{opacity:.86}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.lg{display:block;height:26px;width:auto;color:var(--ink)}
+.lg .q{fill:var(--red)}
+
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.sc{border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;gap:28px;height:70px}
+.nav{display:flex;gap:26px;font-size:15px;color:var(--mute);margin-right:auto}
+.nav a{text-decoration:none;transition:color .2s}
+.nav a:hover{color:var(--ink)}
+.bar .btn{min-height:40px;padding:0 18px;font-size:14.5px}
+
+.hero{padding-block:clamp(40px,6vw,80px) clamp(64px,8vw,110px)}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,76px);max-width:13ch}
+.find{display:flex;align-items:center;gap:8px;margin-top:36px;padding:7px 7px 7px 22px;border:1px solid var(--line);border-radius:999px;background:var(--bg);box-shadow:0 1px 2px rgba(13,13,12,.04),0 12px 32px -18px rgba(13,13,12,.25);max-width:560px}
+.find input{flex:1;border:0;background:none;font:16px "Funnel Sans",sans-serif;color:var(--ink);padding:10px 0}
+.find input:focus{outline:0}
+.find:focus-within{border-color:var(--ink)}
+.often{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:14.5px;color:var(--mute)}
+.often a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.often a:hover{color:var(--ink);border-color:var(--ink)}
+.pays{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;color:var(--mute)}
+.pays b{color:var(--ink);font-weight:600}
+.panel{position:relative;background:var(--stone);border-radius:28px;padding:44px 0 0;display:grid;justify-items:center;overflow:hidden;min-height:560px}
+.phone{position:relative;width:min(330px,78%);aspect-ratio:390/760;border-radius:44px 44px 0 0;background:#0D0D0C;padding:10px 10px 0;box-shadow:0 40px 80px -40px rgba(13,13,12,.45)}
+.screen{position:relative;width:100%;height:100%;border-radius:35px 35px 0 0;overflow:hidden;background:#fff}
+.screen iframe{position:absolute;top:0;left:0;width:390px;height:760px;border:0;transform-origin:0 0}
+.isl{position:absolute;top:18px;left:50%;width:86px;height:24px;margin-left:-43px;background:#0D0D0C;border-radius:14px;z-index:2;pointer-events:none}
+.tick{position:absolute;left:clamp(14px,3vw,28px);bottom:clamp(18px,3vw,30px);width:250px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px -22px rgba(13,13,12,.35);font-size:14px;z-index:3}
+.tick .r{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tick b{font:600 22px "Funnel Display",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--stone);white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}
+.dots i{height:3px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--ink)}
+
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
+.cat{padding:26px 28px 28px 0;border-bottom:1px solid var(--line)}
+.cat:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+.cat h3{font:500 20px/1.25 "Funnel Display",sans-serif;letter-spacing:-.015em;margin:0}
+.cat p{margin:10px 0 0;font-size:15px;color:var(--mute);line-height:1.55}
+
+.dark{background:var(--night);color:var(--paper)}
+.dark .lede{color:#A3A19A}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:64px}
+.stick{position:sticky;top:110px;align-self:start}
+.card{background:#171715;border:1px solid #2B2A27;border-radius:24px;padding:28px}
+.card .k{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#A3A19A}
+.card .amt{font:500 clamp(40px,4.4vw,56px)/1 "Funnel Display",sans-serif;letter-spacing:-.035em;margin:26px 0 6px;white-space:nowrap}
+.card .who{font-size:15px;color:#A3A19A}
+.state{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-weight:600;font-size:15px;padding:8px 14px;border-radius:99px;background:#232220;transition:background .4s,color .4s}
+.state::before{content:"";width:8px;height:8px;border-radius:50%;background:#E5533F;transition:background .4s}
+.state.ok{background:#F2F1EC;color:#0D0D0C}
+.state.ok::before{background:#0D0D0C}
+.rail{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:28px}
+.rail i{height:4px;border-radius:2px;background:#2B2A27;overflow:hidden;position:relative}
+.rail i::after{content:"";position:absolute;inset:0;background:#F2F1EC;transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.rail i.on::after{transform:none}
+.rl{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px;font-size:12px;color:#A3A19A}
+.prev{margin-top:24px;height:150px;border-radius:16px;background:repeating-linear-gradient(135deg,#1F1E1C 0 14px,#232220 14px 28px);display:grid;place-items:center;font-size:13px;color:#A3A19A;letter-spacing:.02em;transition:opacity .4s}
+.prev b{font:600 15px "Funnel Display";color:#F2F1EC;letter-spacing:0;display:block;text-align:center}
+.steps{list-style:none;margin:0;padding:0}
+.step{min-height:min(52vh,440px);padding:8px 0 40px;border-top:1px solid #2B2A27;opacity:.38;transition:opacity .45s}
+.step.on{opacity:1}
+.step:first-child{border-top:0}
+.step span{display:block;font-size:13px;color:#A3A19A;margin:18px 0 10px}
+.step h3{font:500 clamp(24px,2.4vw,30px)/1.15 "Funnel Display",sans-serif;letter-spacing:-.02em;margin:0}
+.step p{color:#C9C7C0;max-width:46ch;margin:14px 0 0}
+
+.rules{margin-top:56px;border-top:1px solid var(--ink)}
+.rule{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) 150px;gap:28px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rule h3{font:500 18px/1.35 "Funnel Display",sans-serif;letter-spacing:-.01em;margin:0}
+.rule p{margin:0;color:var(--mute);font-size:15.5px}
+.rule .who{font-size:13.5px;font-weight:600;text-align:right;white-space:nowrap}
+.rule .who::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--ink);vertical-align:1px}
+.rule .who.c::before{background:var(--red)}
+.refund{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.refund div{background:var(--stone);border-radius:20px;padding:24px}
+.refund b{display:block;font:500 19px "Funnel Display",sans-serif;letter-spacing:-.01em;margin-bottom:6px}
+.refund p{margin:0;font-size:15.5px;color:var(--mute)}
+
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px;margin-top:64px}
+.feat{border-top:1px solid var(--ink);padding-top:22px}
+.feat h3{font:500 20px/1.25 "Funnel Display",sans-serif;letter-spacing:-.015em;margin:0}
+.feat p{margin:12px 0 0;font-size:15.5px;color:var(--mute)}
+
+.tabs{display:inline-flex;padding:4px;border-radius:999px;background:var(--stone);gap:2px;flex-wrap:wrap}
+.tabs button{border:0;background:none;color:var(--mute);font:600 14.5px "Funnel Sans",sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px;transition:background .2s,color .2s}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(13,13,12,.08)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+.plan{border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;background:var(--bg)}
+.plan.hi{background:var(--stone);border-color:var(--stone)}
+.plan h3{font:500 22px "Funnel Display",sans-serif;letter-spacing:-.015em;margin:0}
+.plan .for{margin:4px 0 0;font-size:14.5px;color:var(--mute)}
+.plan .p{font:500 40px/1 "Funnel Display",sans-serif;letter-spacing:-.035em;margin:28px 0 0;white-space:nowrap}
+.plan .p small{font:500 15px "Funnel Sans",sans-serif;letter-spacing:0;color:var(--mute)}
+.plan .com{margin-top:12px;font-size:14.5px;font-weight:600}
+.plan .com em{font-style:normal;color:var(--red)}
+.plan ul{list-style:none;padding:22px 0 0;margin:22px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:15px}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:1.5px;background:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin-top:22px;max-width:78ch}
+
+.pro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.pro ol{margin:0;padding:0;list-style:none;counter-reset:p;border-top:1px solid var(--line)}
+.pro li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:20px 0;border-bottom:1px solid var(--line);counter-increment:p}
+.pro li::before{content:counter(p);font:500 15px "Funnel Display",sans-serif;color:var(--mute)}
+.pro li b{display:block;font-weight:600}
+.pro li span{display:block;color:var(--mute);font-size:15.5px;margin-top:2px}
+.offer{margin-top:32px;padding:24px;border-radius:20px;border:1px solid var(--line)}
+.offer b{font:500 20px "Funnel Display",sans-serif;letter-spacing:-.01em}
+.offer p{margin:6px 0 18px;color:var(--mute);font-size:15.5px}
+
+.faq{margin-top:48px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font:500 18px/1.35 "Funnel Display",sans-serif;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;margin-top:6px;background:linear-gradient(var(--ink),var(--ink)) center/12px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 12px no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;color:var(--mute);font-size:15.5px;max-width:56ch}
+
+.end{background:var(--stone)}
+.end .w{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:end}
+footer{padding-block:56px 40px;font-size:14px;color:var(--mute)}
+.fg{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.fg h4{font:600 14px "Funnel Sans",sans-serif;color:var(--ink);margin:0 0 12px}
+.fg a{display:block;text-decoration:none;padding:3px 0}
+.fg a:hover{color:var(--ink)}
+.legal{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .panel.rv{transform:scale(.985)}
+.js .panel.rv.in{transform:none}
+
+@media (max-width:980px){.hg,.flow,.pro{grid-template-columns:1fr}.stick{position:relative;top:0}.step{min-height:0;opacity:1;padding-bottom:28px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat:not(:nth-child(3n+1)){padding-left:0;border-left:0}.cat:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.rule{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.rule .who{grid-column:2;text-align:left}.fg{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.nav,.bar .ghost{display:none}.bar{gap:12px}.bar .btn{margin-left:auto}.panel{min-height:0;padding-top:30px}.tick{position:relative;left:auto;bottom:auto;width:auto;margin:-60px 16px 16px}.cats,.feats,.refund,.faq{grid-template-columns:1fr}.cat,.cat:nth-child(even){padding-left:0;border-left:0}.rule{grid-template-columns:1fr;gap:8px}.rule .who{grid-column:1}.find{padding-left:16px}.find .btn{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lg" viewBox="0 4 204 56"><g fill="currentColor"><rect x="4" y="8" width="8.5" height="48" rx=".8"/><path d="M12.5 31 37.5 56h-12L12.5 43z"/><path transform="translate(38 0)" d="M20.15873325892857 56.68571428571428Q14.657156808035714 56.68571428571428 10.596847098214285 54.48571428571428Q6.536537388392857 52.285714285714285 4.3349539620535715 48.24603097098215Q2.1333705357142856 44.20634765625 2.1333705357142856 38.74285714285715Q2.1333705357142856 33.279366629464285 4.300034877232143 29.307938058035717Q6.46669921875 25.336509486607145 10.452406529017857 23.18254045758929Q14.438113839285714 21.028571428571432 19.825404575892858 21.028571428571432Q25.06665736607143 21.028571428571432 28.853948102678572 23.069838169642857Q32.64123883928571 25.111104910714285 34.682505580357144 28.88570033482143Q36.72377232142857 32.66029575892857 36.72377232142857 37.88885323660715V40.88247767857143H10.314188058035715Q10.787193080357142 45.19683314732143 13.334842354910712 47.51592494419643Q15.882491629464285 49.83501674107143 20.101590401785714 49.83501674107143Q23.25717075892857 49.83501674107143 25.228627232142856 48.67150530133929Q27.20008370535714 47.50799386160715 27.99691685267857 45.14288504464286H36.555510602678574Q35.38090122767857 50.58731863839286 31.055517578125 53.63651646205357Q26.730133928571426 56.68571428571428 20.15873325892857 56.68571428571428ZM10.530064174107142 35.09207589285714H28.555650111607143Q28.085811941964284 31.545996093750002 25.839753069196426 29.690408761160718Q23.593694196428572 27.83482142857143 19.838099888392858 27.83482142857143Q16.11742466517857 27.83482142857143 13.706284877232143 29.70786830357143Q11.295145089285715 31.58091517857143 10.530064174107142 35.09207589285714Z M43.12385602678571 56.0V8.0H51.63800223214285V56.0Z M62.08253348214286 56.0V30.222098214285715H57.82862723214286V21.714285714285715H66.56501116071429V27.206333705357142H69.14280133928571Q70.86342075892857 24.26665736607143 73.75071847098215 22.67618582589286Q76.63801618303572 21.08571428571429 80.83800223214286 21.08571428571429Q84.94275948660714 21.08571428571429 87.84116908482143 22.585721261160714Q90.73957868303572 24.085728236607142 92.50147879464285 27.082575334821428H92.70782645089287Q96.54273158482142 21.08571428571429 104.45386439732142 21.08571428571429Q111.0094029017857 21.08571428571429 114.78081752232143 24.884116908482145Q118.55223214285715 28.68251953125 118.55223214285715 35.19997209821429V56.0H110.0380859375V36.723744419642856Q110.0380859375 28.634793526785714 102.29515904017856 28.634793526785714Q94.57445591517856 28.634793526785714 94.57445591517856 36.723744419642856V56.0H86.06030970982142V36.723744419642856Q86.06030970982142 28.634793526785714 78.24754464285715 28.634793526785714Q74.46655970982142 28.634793526785714 72.5316196986607 30.661795479910715Q70.5966796875 32.68879743303572 70.5966796875 36.723744419642856V56.0Z M137.19047154017858 56.628571428571426Q131.19683314732143 56.628571428571426 127.79524972098214 53.70793805803571Q124.39366629464286 50.7873046875 124.39366629464286 46.00636160714286Q124.39366629464286 40.98731863839286 127.86667131696429 38.24922572544643Q131.33967633928572 35.5111328125 137.83807198660713 35.5111328125H148.2603794642857V34.12064732142857Q148.2603794642857 27.83482142857143 140.96187220982142 27.83482142857143Q134.77133091517857 27.83482142857143 133.47290736607144 32.266629464285714H124.98415178571429Q126.02858537946429 26.793638392857144 130.15714983258928 23.911104910714286Q134.28571428571428 21.028571428571432 140.99362444196427 21.028571428571432Q148.48883928571428 21.028571428571432 152.44755859375 24.44126674107143Q156.4062779017857 27.85396205357143 156.4062779017857 34.349190848214285V47.4921875H160.4316127232143V56.0H151.69522879464284V50.50795200892857H149.29522879464287Q147.5238002232143 53.41587611607143 144.52061941964286 55.022223772321425Q141.51743861607142 56.628571428571426 137.19047154017858 56.628571428571426ZM138.43489118303572 50.076283482142856Q141.2380859375 50.076283482142856 143.4635044642857 49.01912667410714Q145.68892299107142 47.96196986607143 146.97465122767858 46.15401088169643Q148.2603794642857 44.34605189732143 148.2603794642857 42.139676339285714V41.30153459821429H138.27299107142858Q132.4951171875 41.30153459821429 132.4951171875 45.60319475446428Q132.4951171875 47.70481305803571 134.07926897321428 48.89054827008928Q135.66342075892857 50.076283482142856 138.43489118303572 50.076283482142856Z"/></g><path class="q" d="M28.5 8.2A6.4 6.4 0 0 1 34.9 14.6c0 6.8-4.25 11.9-11 14.9l-1.3-2.6c3.4-1.7 5.1-3.8 6-6A6.4 6.4 0 0 1 28.5 8.2z"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="w bar">
+    <a href="#" aria-label="Kelma, accueil"><svg class="lg" viewBox="0 4 204 56" style="width:96px"><use href="#lg"/></svg></a>
+    <nav class="nav" aria-label="Sections"><a href="#services">Services</a><a href="#paiement">Paiement</a><a href="#litiges">Litiges</a><a href="#tarifs">Tarifs</a><a href="#prestataires">Prestataires</a></nav>
+    <a class="btn ghost" href="app.html#prestataire">Devenir prestataire</a>
+    <a class="btn" href="app.html">Ouvrir l'application</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="w hg">
+    <div class="rv">
+      <h1 class="t">Les prestataires du e&#8209;commerce algérien, payés à la validation.</h1>
+      <p class="lede">Voix off, vidéos UGC, montage, boutiques en ligne, publicité, confirmation de commandes et sourcing. Chaque service a un prix affiché en dinars, et votre argent reste chez Kelma jusqu'à ce que vous validiez le travail.</p>
+      <form class="find" id="find" role="search"><input id="q" aria-label="Rechercher un service" placeholder="Voix off en darija, vidéo UGC, landing page"><button class="btn" type="submit">Rechercher</button></form>
+      <div class="often"><span>Souvent demandé :</span><a href="app.html#recherche">Voix off oranaise</a><a href="app.html#recherche">Vidéo UGC cosmétique</a><a href="app.html#recherche">Montage Reels</a><a href="app.html#recherche">Confirmatrice</a></div>
+      <div class="pays"><span>Paiement par <b>BaridiMob</b>, <b>Edahabia</b> ou carte <b>CIB</b></span><span>Virement des gains sur <b>CCP</b></span></div>
+    </div>
+    <div class="panel rv" id="panel">
+      <div class="phone"><div class="isl"></div><div class="screen" id="screen"><iframe src="app.html#accueil" title="Application Kelma, prototype cliquable"></iframe></div></div>
+      <div class="tick" aria-label="Exemple de commande">
+        <div class="r"><span>Commande K&#8209;20418</span><span class="pill">Fonds bloqués</span></div>
+        <div class="r" style="margin-top:10px"><span style="color:var(--mute)">3 vidéos UGC</span><b>13 500 DA</b></div>
+        <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="w">
+    <h2 class="t rv">Ce qu'une boutique en ligne achète, de la première vidéo au sourcing du produit.</h2>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="sec dark" id="paiement">
+  <div class="w">
+    <h2 class="t rv">Votre argent attend chez Kelma jusqu'à la validation.</h2>
+    <p class="lede rv">C'est le principe du séquestre utilisé par Fiverr et Upwork, adapté aux paiements algériens et complété par l'aperçu protégé.</p>
+    <div class="flow">
+      <div class="stick">
+        <div class="card" aria-live="polite">
+          <div class="k"><span>Commande K&#8209;20418</span><span>Exemple</span></div>
+          <div class="amt" id="amt">13 500 DA</div>
+          <div class="who">3 vidéos UGC pour un sérum, livrées en 4 jours</div>
+          <div class="prev" id="prev"><div><b id="pvt">Aucun fichier pour l'instant</b><span id="pvs">Le prestataire a 24 h pour accepter</span></div></div>
+          <div class="state" id="st">Fonds bloqués</div>
+          <div class="rail" id="rail"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          <div class="rl"><span>Payé</span><span>Aperçu</span><span>Validé</span><span>Fichiers</span><span>Versé</span></div>
+        </div>
+      </div>
+      <ol class="steps" id="steps">
+        <li class="step on" data-i="0"><span>Étape 1</span><h3>Vous commandez et vous payez</h3><p>Le prix de la formule est réglé par BaridiMob, Edahabia ou CIB. Il reste sur un compte de Kelma réservé aux commandes. Le prestataire voit que l'argent est là, puis il commence.</p></li>
+        <li class="step" data-i="1"><span>Étape 2</span><h3>Le prestataire livre un aperçu protégé</h3><p>Vidéo avec filigrane, voix off avec un signal sonore, visuel en basse définition. Vous jugez le travail réel sans pouvoir l'utiliser avant de payer.</p></li>
+        <li class="step" data-i="2"><span>Étape 3</span><h3>Vous validez, ou vous demandez une retouche</h3><p>Vous avez 72 heures. Une retouche cite un point du cahier des charges de la commande. Sans réponse de votre part, la commande est validée automatiquement.</p></li>
+        <li class="step" data-i="3"><span>Étape 4</span><h3>Les fichiers finaux sont débloqués</h3><p>Vous recevez les fichiers en pleine qualité, la facture à votre nom et le contrat de droits d'usage de la commande.</p></li>
+        <li class="step" data-i="4"><span>Étape 5</span><h3>Le prestataire est payé</h3><p>Le montant passe sur son solde. Il devient retirable 3 jours plus tard, 7 jours pour un compte récent, puis part par virement sur son CCP.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="litiges">
+  <div class="w">
+    <h2 class="t rv">Ce qui se passe quand une commande tourne mal.</h2>
+    <p class="lede rv">Les règles sont connues des deux côtés avant le paiement. La plupart s'appliquent toutes seules, sans attendre un arbitrage.</p>
+    <div class="rules" id="rules"></div>
+    <div class="refund">
+      <div class="rv"><b>Remboursement sur le solde Kelma</b><p>Immédiat. Le montant peut servir à commander chez un autre prestataire.</p></div>
+      <div class="rv"><b>Remboursement par virement</b><p>Sur votre CCP sous 5 jours ouvrés, avec la référence de la commande.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--stone)">
+  <div class="w">
+    <h2 class="t rv">Fait pour la vente en ligne en Algérie.</h2>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+<section class="sec" id="tarifs">
+  <div class="w">
+    <h2 class="t rv">Inscription gratuite. Une commission sur les commandes payées.</h2>
+    <p class="lede rv">Kelma gagne de l'argent quand une commande est payée et livrée. L'abonnement baisse la commission de ceux qui vendent régulièrement.</p>
+    <div class="ctl">
+      <div class="tabs" role="group" aria-label="Type de compte"><button aria-pressed="true" data-t="pros">Prestataires</button><button aria-pressed="false" data-t="clients">Clients</button></div>
+      <div class="tabs" role="group" aria-label="Facturation"><button aria-pressed="true" data-b="m">Mensuel</button><button aria-pressed="false" data-b="a">Annuel</button></div>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="note" id="pnote"></p>
+  </div>
+</section>
+
+<section class="sec" id="prestataires" style="padding-top:0">
+  <div class="w pro">
+    <div>
+      <h2 class="t rv">Pour les prestataires, l'argent est là avant le premier fichier.</h2>
+      <p class="lede rv">Vous publiez vos formules, le client paie avant de commander, et vous êtes payé à la validation ou automatiquement 72 heures après la livraison.</p>
+      <div class="offer rv"><b>Prestataires fondateurs</b><p>Les 300 premiers profils vérifiés ne paient aucune commission pendant 3 mois et ont l'abonnement Pro offert pendant 6 mois.</p><a class="btn" href="app.html#prestataire">Voir l'espace prestataire</a></div>
+    </div>
+    <ol class="rv">
+      <li><div><b>Créez votre profil</b><span>Pièce d'identité, puis carte d'auto-entrepreneur ou registre de commerce pour le badge déclaré.</span></div></li>
+      <li><div><b>Publiez trois formules</b><span>Prix, délai, nombre de retouches, droits d'usage et cahier des charges.</span></div></li>
+      <li><div><b>Livrez un aperçu protégé</b><span>Le client juge votre travail sans pouvoir l'utiliser avant de valider.</span></div></li>
+      <li><div><b>Retirez vos gains</b><span>Virement sur votre CCP, en dinars, à partir de votre espace.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="w">
+    <h2 class="t rv">Questions fréquentes</h2>
+    <div class="faq">
+      <div>
+        <details><summary>Pourquoi payer avant que le travail commence ?</summary><p>Pour que le prestataire sache que l'argent existe. Vous ne prenez pas de risque pour autant : la somme reste bloquée chez Kelma et ne part qu'après votre validation.</p></details>
+        <details><summary>Et si le prestataire ne livre pas ?</summary><p>Après le délai prévu, vous annulez en un geste et vous êtes remboursé en entier. Le prestataire perd des points de fiabilité, puis son compte après deux cas.</p></details>
+        <details><summary>Le travail ne correspond pas à ce que j'ai demandé.</summary><p>Vous demandez les retouches prévues par la formule en citant le point du cahier des charges. Si le désaccord continue, un médiateur décide sous 72 heures à partir des échanges et des fichiers de la commande.</p></details>
+      </div>
+      <div>
+        <details><summary>Puis-je payer le prestataire en dehors de Kelma ?</summary><p>Vous le pouvez, mais la commande n'est alors ni protégée, ni facturée, ni notée. Les numéros de téléphone sont masqués dans la messagerie avant la première commande.</p></details>
+        <details><summary>Ai-je le droit d'utiliser les vidéos UGC en publicité ?</summary><p>Oui, si la formule le prévoit. Le type d'usage et sa durée en mois sont écrits dans le contrat de la commande, signé par le créateur.</p></details>
+        <details><summary>Qui sont les prestataires ?</summary><p>Des indépendants et des studios dont l'identité est vérifiée. Le badge déclaré indique une carte d'auto-entrepreneur ou un registre de commerce, utile si vous avez besoin d'une facture.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec end">
+  <div class="w">
+    <h2 class="t rv" style="max-width:16ch">Décrivez votre besoin, les prestataires répondent avec un prix.</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="app.html">Ouvrir l'application</a><a class="btn ghost" href="app.html#prestataire">Devenir prestataire</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="fg">
+      <div><svg class="lg" viewBox="0 4 204 56" style="width:92px" aria-label="Kelma"><use href="#lg"/></svg><p style="margin:16px 0 0;max-width:30ch">Kelma veut dire « parole » en darija. Celle du prestataire comme celle du client.</p></div>
+      <div><h4>Plateforme</h4><a href="#services">Services</a><a href="#paiement">Paiement</a><a href="#litiges">Litiges</a><a href="#tarifs">Tarifs</a></div>
+      <div><h4>Prestataires</h4><a href="#prestataires">Devenir prestataire</a><a href="app.html#prestataire">Espace prestataire</a></div>
+      <div><h4>Aide</h4><a href="#litiges">Remboursements</a><a href="#top">Contact</a></div>
+    </div>
+    <div class="legal"><span>Démo de concept. Profils, prix et chiffres de l'application sont des exemples.</span><span>Maquette <a href="https://bornzstudio.com">Bornz Studio</a></span></div>
+  </div>
+</footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const C=[
+['Voix off et audio','Darija algéroise, oranaise, constantinoise, kabyle, chaoui, arabe, français. Spots, jingles, doublage, standard téléphonique.'],
+['Vidéos UGC','Face caméra, unboxing, avis, démonstration, mains seules. Casting sur brief et envoi du produit par livreur.'],
+['Montage et motion design','Reels et TikTok verticaux, plusieurs accroches par vidéo, sous-titres, animations de produit.'],
+['Photo et tournage','Packshot sur fond blanc, photos portées, tournage sur place. Photographes réservables par wilaya.'],
+['Design et packaging','Logo, identité, étiquettes, emballages, visuels pour la publicité, fichiers d\'impression.'],
+['Boutiques et landing pages','Shopify, YouCan, WooCommerce, pages produit, branchement des sociétés de livraison et du paiement en ligne.'],
+['Publicité et réseaux sociaux','Media buying Meta et TikTok, pixel et API de conversion, rédaction, gestion des pages, micro-influenceurs.'],
+['Confirmation et service client','Confirmatrices d\'appels, réponses aux messages, relance des colis non retirés, suivi des retours.'],
+['Sourcing et produits','Recherche de produits, agents en Chine, grossistes d\'El Eulma et d\'Alger, contrôle qualité, transitaires.'],
+['Compta, juridique et démarches','Statut d\'auto-entrepreneur, registre e-commerce, déclarations, conditions de vente, dépôt de marque.'],
+['Applications et SaaS','Sites, applications mobiles, outils sur mesure, automatisations. Paiement par étapes pour les gros projets.'],
+['Studios et matériel','Studios photo, vidéo et podcast à l\'heure, location de caméras, micros et éclairage.']];
+document.getElementById('cats').innerHTML=C.map(([t,d])=>`<div class="cat rv"><h3>${t}</h3><p>${d}</p></div>`).join('');
+const R=[
+['Le prestataire n\'accepte pas la commande sous 24 h','Annulation automatique et remboursement intégral.','Client','c'],
+['Le prestataire dépasse le délai','Vous annulez en un geste, remboursement intégral. Son score de fiabilité baisse.','Client','c'],
+['La livraison ne suit pas le cahier des charges','Retouches prévues par la formule, en citant le point non respecté.','Les deux',''],
+['Le désaccord continue après les retouches','Un médiateur décide sous 72 h : remboursement total, partiel ou paiement du prestataire. Un appel est possible une fois.','Les deux',''],
+['Le client ne répond pas après la livraison','Validation automatique au bout de 72 h, avec deux rappels par SMS.','Prestataire',''],
+['Le client annule après le début du travail','Le prestataire garde la part prévue par la formule, par exemple 30 % si un premier jet a été livré.','Prestataire',''],
+['Le client demande un remboursement après validation','Refusé, sauf fraude prouvée : travail copié ou fichiers finaux différents de l\'aperçu.','Prestataire','']];
+document.getElementById('rules').innerHTML=R.map(([a,b,w,c])=>`<div class="rule rv"><h3>${a}</h3><p>${b}</p><span class="who ${c}">Protège : ${w}</span></div>`).join('');
+const F=[
+['Voix classées par dialecte','Filtre par région, âge et ton. Un extrait de 30 secondes s\'écoute directement dans les résultats.'],
+['Casting pour les vidéos UGC','Les créateurs répondent à votre brief avec une vidéo de 10 secondes. Vous choisissez un visage, pas une photo de profil.'],
+['Droits d\'usage écrits','Usage organique ou publicitaire, durée en mois : c\'est dans la formule et dans le contrat de chaque commande.'],
+['Brief en note vocale','Vous expliquez en darija comme sur WhatsApp. Le formulaire du métier garde le format, la durée et les exemples.'],
+['Factures conformes','Facture à votre nom avec NIF et RC pour les sociétés. Le statut déclaré du prestataire est affiché sur son profil.'],
+['Avis publiés ensemble','Seuls les clients qui ont payé peuvent noter. Les deux avis sont révélés en même temps, ce qui évite les représailles.']];
+document.getElementById('feats').innerHTML=F.map(([t,d])=>`<div class="feat rv"><h3>${t}</h3><p>${d}</p></div>`).join('');
+const P={pros:{n:'Le client paie aussi 5 % de frais de service (100 DA au minimum), 2 % avec le compte Entreprise. Tarifs du concept, à valider avec les premiers prestataires.',l:[
+ {n:'Essentiel',f:'Pour commencer',m:0,c:'15 %',x:['3 services publiés','10 propositions par mois','Paiement protégé et facture','2 retraits par mois']},
+ {n:'Pro',f:'Pour ceux qui vendent chaque semaine',m:1900,c:'10 %',hi:1,x:['15 services, vidéos HD dans le portfolio','60 propositions par mois','Statistiques et badge Pro','Retraits sans limite','Rentable à partir de 38 000 DA de ventes par mois']},
+ {n:'Studio',f:'Agences et équipes',m:5900,c:'8 %',x:['5 membres et une page de studio','Propositions sans limite','Abonnements de contenu','Factures au nom du studio']}]},
+ clients:{n:'Le prix des formules est fixé par chaque prestataire. Tarifs du concept, à valider.',l:[
+ {n:'Particulier',f:'Commandes ponctuelles',m:0,c:'5 % de frais de service',x:['Paiement protégé et médiation','Demandes de devis','Factures à votre nom']},
+ {n:'Entreprise',f:'Boutiques qui commandent chaque mois',m:2900,c:'2 % de frais de service',hi:1,x:['3 membres de l\'équipe','Bibliothèque de marque : logos, produits, briefs','Factures avec NIF et RC','Abonnements de contenu','Rentable à partir de 97 000 DA de commandes par mois']}]}};
+let T='pros',B='m';
+const fm=n=>n.toLocaleString('fr-FR').replace(/ | /g,' ');
+const draw=()=>{const g=P[T];document.getElementById('plans').innerHTML=g.l.map(p=>{const v=B==='m'?p.m:p.m*10;const c=T==='pros'?`<em>${p.c}</em> de commission`:p.c;return `<article class="plan ${p.hi?'hi':''}"><h3>${p.n}</h3><p class="for">${p.f}</p><div class="p">${v?fm(v)+' DA':'Gratuit'} <small>${v?(B==='m'?'par mois':'par an'):''}</small></div><div class="com">${c}</div><ul>${p.x.map(i=>`<li>${i}</li>`).join('')}</ul></article>`}).join('');document.getElementById('pnote').textContent=(B==='a'?'Annuel : 10 mois payés pour 12. ':'')+g.n};
+document.querySelectorAll('[data-t],[data-b]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t)T=b.dataset.t;if(b.dataset.b)B=b.dataset.b;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+draw();
+
+const S=[
+ {st:'Fonds bloqués',ok:0,pvt:'Aucun fichier pour l\'instant',pvs:'Le prestataire a 24 h pour accepter',op:.55},
+ {st:'Aperçu reçu',ok:0,pvt:'Aperçu protégé',pvs:'Filigrane sur les 3 vidéos',op:1},
+ {st:'Validée par le client',ok:1,pvt:'Aperçu protégé',pvs:'Validé à 21 h 14',op:1},
+ {st:'Fichiers débloqués',ok:1,pvt:'3 fichiers en pleine qualité',pvs:'Facture et contrat joints',op:1},
+ {st:'Versé au prestataire',ok:1,pvt:'Commande terminée',pvs:'Retirable dans 3 jours',op:1}];
+const st=document.getElementById('st'),rail=[...document.querySelectorAll('#rail i')],steps=[...document.querySelectorAll('.step')];
+const set=i=>{const s=S[i];st.textContent=s.st;st.classList.toggle('ok',!!s.ok);rail.forEach((r,k)=>r.classList.toggle('on',k<=i));steps.forEach((x,k)=>x.classList.toggle('on',k===i));document.getElementById('pvt').textContent=s.pvt;document.getElementById('pvs').textContent=s.pvs;document.getElementById('prev').style.opacity=s.op};
+const wide=matchMedia('(min-width:981px)');
+const so=new IntersectionObserver(es=>{if(!wide.matches)return;es.forEach(e=>{if(e.isIntersecting)set(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>so.observe(s));
+const fixAll=()=>{if(!wide.matches)steps.forEach(x=>x.classList.add('on'))};fixAll();wide.addEventListener('change',()=>{steps.forEach(x=>x.classList.remove('on'));fixAll();if(wide.matches)set(0)});
+
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*70+'ms';ro.observe(el)});
+
+const top=document.getElementById('top');addEventListener('scroll',()=>top.classList.toggle('sc',scrollY>8),{passive:true});
+document.getElementById('find').addEventListener('submit',e=>{e.preventDefault();location.href='app.html#recherche'});
+const sc=document.getElementById('screen'),fr=sc.querySelector('iframe');
+const fit=new ResizeObserver(()=>{const k=sc.clientWidth/390;fr.style.transform=`scale(${k})`;fr.style.height=(sc.clientHeight/k)+'px'});
+fit.observe(sc);
+}
+</script>
+</body>
+</html>
