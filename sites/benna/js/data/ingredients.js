@@ -19,6 +19,7 @@ const LIGNES = [
   ['champignon', 'Champignons', 'فطر', 'Mushrooms', 'legumes', 0, 15, 700, 6, 'kg'],
   ['concombre', 'Concombre', 'خيار', 'Cucumber', 'legumes', 0, 250, 120, 2.5, 'kg'],
   ['avocat', 'Avocat', 'أفوكادو', 'Avocado', 'legumes', 0, 200, 250, 1.3, 'pc'],
+  ['potiron', 'Potiron', 'يقطين', 'Pumpkin', 'legumes', 0, 0, 150, 2.8, 'kg'],
   ['chou', 'Chou blanc', 'ملفوف أبيض', 'White cabbage', 'legumes', 0, 900, 100, 1.8, 'kg'],
   ['laitue', 'Laitue', 'خس', 'Lettuce', 'legumes', 0, 300, 80, 1.2, 'pc'],
   ['fraise', 'Fraises', 'فراولة', 'Strawberries', 'legumes', 0, 15, 500, 7, 'kg'],

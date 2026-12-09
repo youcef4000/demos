@@ -3,13 +3,17 @@
 import { t, tl, lang } from './i18n.js';
 import { etat } from './etat.js';
 import { INGREDIENTS, PAYS } from './data/index.js';
-import { coutParPart, ecrirePrix, tempsActif, ecrire } from './core.js';
+import { coutParPart, ecrirePrix, tempsActif, tempsTotal, ecrire } from './core.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 /* ---------- Icônes (tracés 24 × 24) ---------- */
 
 const TRACES = {
+  fleche: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  repere: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  toque: '<path d="M6 14a4 4 0 1 1 2-7 4 4 0 0 1 8 0 4 4 0 1 1 2 7v6H6zM6 17h12"/>',
+  eclair: '<path d="m13 2-8 12h6l-1 8 9-12h-6z"/>',
   accueil: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   chercher: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
   idee: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="m19 15 .7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>',
@@ -85,7 +89,7 @@ export function nomIngredient(id, n = 1, compte = false) {
   return /[sxz]$/i.test(premier) ? un : un.replace(premier, `${premier}s`);
 }
 
-export const quantite = (id, q, u) => ecrire(id, q, u, etat.mesure, lang(), unite);
+export const quantite = (id, q, u) => ecrire(id, q, u, etat.mesure === 'cups' && etat.region === 'ca' ? 'cups-ca' : etat.mesure, lang(), unite);
 
 export const prix = (n) => ecrirePrix(n, etat.devise, lang());
 
@@ -106,15 +110,18 @@ export function vignette(r, classe = '') {
   return `<img class="vignette ${classe}" src="${image(r)}" alt="" loading="lazy" width="960" height="723">`;
 }
 
-export function carte(r, extra = '') {
+export function carte(r, extra = '', { edition = false } = {}) {
   const fav = etat.favoris.includes(r.id);
-  const meta = r.perso
+  const meta = edition
+    ? `<span>${ico('horloge')}${duree(tempsTotal(r))}</span><span>${ico('niveau')}${esc(t(`diff.${r.diff}`))}</span>`
+    : r.perso
     ? `<span>${esc(t('maRecette'))}</span>`
     : `<span>${ico('horloge')}${duree(tempsActif(r))}</span><span>${points(r.diff)}</span><span>${prix(coutParPart(r, etat.devise, etat.prix))}</span>`;
-  return `<article class="carte">
+  return `<article class="carte ${edition ? 'carte-edition' : ''}">
     <a class="carte-lien" href="#/r/${r.id}">
       ${vignette(r)}
       <div class="carte-corps">
+        ${edition ? `<p class="carte-pays">${esc(pays(r.c))}</p>` : ''}
         <h3>${esc(tl(r.t))}</h3>
         <p class="meta">${meta}</p>
         ${extra}

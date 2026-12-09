@@ -1,30 +1,85 @@
 // Fiche recette, mode cuisine pas à pas, fiche d'un geste, carnet d'essais.
 
 import { t, tl, lang } from '../i18n.js';
-import { etat, sauver, dejaCuisine } from '../etat.js';
-import { RECETTES, PAR_ID, GESTES, REMPLACEMENTS } from '../data/index.js';
+import { etat, sauver, dejaCuisine, appliquerRegion, REGIONS } from '../etat.js';
+import { RECETTES, PAR_ID, GESTES, REMPLACEMENTS, SOS } from '../data/index.js';
 import { ico, esc, duree, quantite, nomIngredient, prix, pays, vignette, feuille, fermerFeuille, toast, partager, points, carte, reduirePhoto, date, vide } from '../ui.js';
-import { lignes, coutRecette, UNITES_COMPTEES } from '../core.js';
+import { lignes, coutRecette, UNITES_COMPTEES, facteurMoule } from '../core.js';
 
 // Recettes du catalogue et recettes personnelles, sous une même forme.
 export function trouver(id) {
-  if (PAR_ID[id]) return PAR_ID[id];
+  if (Object.hasOwn(PAR_ID, id)) return PAR_ID[id];
   const p = etat.perso.find((x) => x.id === id);
   if (!p) return null;
   const trois = (s) => ({ fr: s, ar: s, en: s });
   return { ...p, perso: true, t: trois(p.titre), d: trois(''), ing: [], steps: p.etapes.map(trois), tags: [], eq: [], diff: 1, prep: 0, cook: 0 };
 }
 
-const choix = {}; // nombre de parts choisi pour chaque recette
-const partsDe = (r) => choix[r.id] || r.serves;
+const partsDe = (r) => etat.portions[r.id] || r.serves;
 
-// Met à l'échelle le nombre en tête d'une ligne libre (« 200 g de farine »).
-function echelle(ligne, f) {
-  if (f === 1) return ligne;
-  return ligne.replace(/^\s*(\d+(?:[.,]\d+)?)/, (m, n) => {
-    const v = parseFloat(n.replace(',', '.')) * f;
-    return String(Math.round(v * 10) / 10).replace('.', lang() === 'en' ? '.' : ',');
+export function ouvrirVersion(id, options) {
+  if (!Object.hasOwn(PAR_ID, id)) return;
+  const region = options.get('region');
+  if (Object.hasOwn(REGIONS, region)) appliquerRegion(region);
+  const langue = options.get('lang');
+  if (['fr', 'ar', 'en'].includes(langue)) etat.lang = langue;
+  const mesure = options.get('mesure');
+  if (['metric', 'maison', 'cups'].includes(mesure)) etat.mesure = mesure;
+  const parts = Number(options.get('parts'));
+  if (Number.isInteger(parts) && parts >= 1 && parts <= 60) etat.portions[id] = parts;
+  sauver();
+}
+
+function versionUrl(r, guide = false) {
+  const url = new URL(`recettes/${r.id}/`, document.baseURI);
+  url.search = new URLSearchParams({
+    parts: partsDe(r), lang: lang(), region: etat.region, mesure: etat.mesure,
+    ...(guide ? { mode: 'guide' } : {}),
   });
+  return url.href;
+}
+
+function texteEtape(etape) {
+  return tl(etape).replace(/(\d{2,3})\s*°\s*C/gi, (mesure, c) => {
+    const f = Math.round((Number(c) * 9 / 5 + 32) / 5) * 5;
+    return etat.region === 'ca' ? `${f} °F (${c} °C)` : `${c} °C (${f} °F)`;
+  });
+}
+
+const conseilsParRecette = {
+  'couscous-sept-legumes': 'couscous-colle', 'couscous-poulet': 'couscous-colle',
+  'makrout': 'makrout-effrite', 'tajine-zitoune': 'sauce-liquide', 'kabsa': 'riz-colle',
+};
+
+function aideCuisine(r) {
+  const conseil = SOS.find((item) => item.id === conseilsParRecette[r.id]);
+  return conseil
+    ? `<button class="bouton contour" data-a="sosCuisine" data-id="${conseil.id}">${ico('sos')}${esc(t('edition.sosTitre'))}</button>`
+    : `<a class="bouton contour" href="#/apprendre/sos">${ico('sos')}${esc(t('edition.sosAction'))}</a>`;
+}
+
+const illustration = (etape, charge = '') => etape.img
+  ? `<img class="guide-illustre" src="img/etapes/${etape.img}.webp" width="762" height="506" ${charge} alt="">`
+  : '';
+
+// Met à l’échelle une quantité en tête d’une ligne importée.
+const FRACTIONS = { '¼': 1 / 4, '½': 1 / 2, '¾': 3 / 4, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 1 / 8 };
+const QUANTITE_LIBRE = /^\s*(?:(\d+)\s+(\d+)\s*\/\s*(\d+)|(\d+)\s*\/\s*(\d+)|(\d+)?\s*([¼½¾⅓⅔⅛])|(\d+(?:[.,]\d+)?))/;
+
+function echelle(ligne, facteur) {
+  if (facteur === 1) return ligne;
+  const normalisee = ligne.replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660));
+  const trouve = normalisee.match(QUANTITE_LIBRE);
+  if (!trouve) return ligne;
+  const [quantite, entier, numerateur, diviseur, haut, bas, unite, glyphe, decimal] = trouve;
+  let nombre;
+  if (diviseur) nombre = Number(entier) + Number(numerateur) / Number(diviseur);
+  else if (bas) nombre = Number(haut) / Number(bas);
+  else if (glyphe) nombre = Number(unite || 0) + FRACTIONS[glyphe];
+  else nombre = Number(decimal.replace(',', '.'));
+  if (!Number.isFinite(nombre)) return ligne;
+  const affiche = new Intl.NumberFormat(lang(), { maximumFractionDigits: 2, useGrouping: false }).format(nombre * facteur);
+  return affiche + ligne.slice(quantite.length);
 }
 
 function listeIngredients(r, parts) {
@@ -46,7 +101,8 @@ function listeIngredients(r, parts) {
 
 const segmentMesures = () => `<div class="segment" role="group" aria-label="${esc(t('mesures'))}">
   ${['metric', 'maison', 'cups'].map((m) => `<button data-a="mesure" data-m="${m}" class="${etat.mesure === m ? 'actif' : ''}" aria-pressed="${etat.mesure === m}">${esc(t(`mesure.${m}`))}</button>`).join('')}
-</div>${etat.mesure === 'maison' ? `<p class="note">${esc(t('noteVerre'))}</p>` : ''}`;
+</div>${etat.mesure === 'maison' ? `<p class="note">${esc(t('noteVerre'))}</p>` : ''}
+  ${etat.mesure === 'cups' ? `<p class="note">${esc(t(etat.region === 'ca' ? 'edition.cupsNoteCA' : 'edition.cupsNote'))}</p>` : ''}`;
 
 export function recette(id) {
   const r = trouver(id);
@@ -55,6 +111,7 @@ export function recette(id) {
   const fav = etat.favoris.includes(r.id);
   const dernier = [...etat.journal].reverse().find((j) => j.id === r.id);
   const total = r.perso ? 0 : coutRecette(r, parts, etat.devise, etat.prix);
+  const avancer = (etat.progression[r.id] || 0) > 0 ? 'edition.reprendre' : 'cuisinerPasAPas';
   const reperes = r.perso
     ? ''
     : `<ul class="reperes">
@@ -69,7 +126,8 @@ export function recette(id) {
       (s, i) => `<li>
       <span class="num">${i + 1}</span>
       <div>
-        <p>${esc(tl(s))}</p>
+        <p>${esc(texteEtape(s))}</p>
+        ${illustration(s, 'loading="lazy"')}
         <p class="etape-plus">
           ${s.m ? `<span class="pastille">${ico('minuteur')}${duree(s.m)}</span>` : ''}
           ${s.g ? `<button class="pastille bouton-pastille" data-a="geste" data-id="${s.g}">${ico('video')}${esc(tl(GESTES.find((g) => g.id === s.g).t))}</button>` : ''}
@@ -96,6 +154,10 @@ export function recette(id) {
       ${tl(r.d) ? `<p class="desc">${esc(tl(r.d))}</p>` : ''}
       ${r.lien ? `<p><a class="bouton contour" href="${esc(r.lien)}" target="_blank" rel="noopener noreferrer">${ico('lien')}${esc(t('videoOrigine'))}</a></p>` : ''}
       ${reperes}
+      <div class="fiche-actions">
+        <a class="bouton" href="#/cuisine/${r.id}">${ico('lecture')}${esc(t(avancer))}</a>
+        ${r.perso ? '' : `<button class="bouton contour" data-a="partagerRecette" data-id="${r.id}">${ico('partager')}${esc(t('edition.partage'))}</button>`}
+      </div>
       ${dernier ? `<aside class="souvenir"><strong>${esc(t('derniereFois'))} · ${'★'.repeat(dernier.etoiles || 0)}</strong>${dernier.note ? `<p>${esc(dernier.note)}</p>` : ''}</aside>` : ''}
       <section class="bloc">
         <div class="bloc-tete">
@@ -107,7 +169,9 @@ export function recette(id) {
           </div>
         </div>
         ${r.perso ? '' : segmentMesures()}
+        ${r.moule ? `<button class="bouton contour bouton-moule" data-a="ouvrirMoule" data-id="${r.id}">${ico('mesure')}${esc(t('edition.moule'))}</button>` : ''}
         ${listeIngredients(r, parts)}
+        ${!r.perso && lignes(r, parts).some(({ id, q }) => id === 'oeuf' && !Number.isInteger(q)) ? `<p class="note">${esc(t('edition.portionsNote'))}</p>` : ''}
         ${r.perso ? '' : `<p class="cout">${esc(t(r.per === 'pcs' ? 'coutEstimePiece' : 'coutEstime', { total: prix(total), part: prix(total / parts) }))} <a href="#/prix">${esc(t('modifierPrix'))}</a></p>
         <button class="bouton contour large" data-a="ajouterCourses" data-id="${r.id}">${ico('panier')}${esc(t('ajouterCourses'))}</button>`}
       </section>
@@ -118,9 +182,36 @@ export function recette(id) {
       </section>
       <button class="bouton contour large" data-a="fait" data-id="${r.id}">${ico('ok')}${esc(t('jeLaiFait'))}</button>
     </div>
-    <div class="barre-action"><a class="bouton large" href="#/cuisine/${r.id}">${ico('lecture')}${esc(t('cuisinerPasAPas'))}</a></div>
+    <div class="barre-action"><a class="bouton large" href="#/cuisine/${r.id}">${ico('lecture')}${esc(t(avancer))}</a></div>
   </div>`;
 }
+
+function ficheMoule(r) {
+  return `<h2>${esc(t('edition.moule'))}</h2><p>${esc(t('edition.mouleDetail', { n: r.moule }))}</p>
+    <div id="moule-form" data-id="${r.id}" class="moule-form">
+      <select id="moule-forme" data-s="moule" aria-label="${esc(t('edition.moule'))}"><option value="rond">${esc(t('edition.mouleRond'))}</option><option value="rectangle">${esc(t('edition.mouleRectangle'))}</option></select>
+      <label class="champ"><span id="moule-label">${esc(t('edition.mouleDiametre'))}</span><input data-s="moule" id="moule-dimension" type="number" min="8" max="60" step=".5" value="${r.moule}"></label>
+      <label class="champ" id="moule-autre" hidden><span>${esc(t('edition.mouleLargeur'))}</span><input data-s="moule" id="moule-largeur" type="number" min="8" max="60" step=".5" value="${r.moule}"></label>
+    </div><div id="moule-resultats"></div><p class="note">${esc(t('edition.mouleCuisson'))}</p>`;
+}
+
+function mettreAJourMoule() {
+  const r = trouver(document.getElementById('moule-form').dataset.id);
+  const forme = document.getElementById('moule-forme').value;
+  const rectangle = forme === 'rectangle';
+  document.getElementById('moule-autre').hidden = !rectangle;
+  document.getElementById('moule-label').textContent = t(rectangle ? 'edition.mouleLongueur' : 'edition.mouleDiametre');
+  const f = facteurMoule(r.moule, forme, document.getElementById('moule-dimension').value, document.getElementById('moule-largeur').value);
+  const resultat = document.getElementById('moule-resultats');
+  const n = new Intl.NumberFormat(lang(), { maximumFractionDigits: 2 }).format(f);
+  resultat.innerHTML = f
+    ? `<p class="pastille" aria-live="polite">${esc(t('edition.mouleCoefficient', { n }))}</p>
+      ${listeIngredients(r, r.serves * f)}
+      ${r.ing.some(([id, q]) => id === 'oeuf' && !Number.isInteger(q * f)) ? `<p class="note">${esc(t('edition.portionsNote'))}</p>` : ''}`
+    : '';
+}
+
+export const saisies = { moule: mettreAJourMoule };
 
 /* ---------- Geste ---------- */
 
@@ -170,9 +261,10 @@ function formulaireCarnet(id) {
 /* ---------- Mode cuisine ---------- */
 
 const cuisineEtat = { id: null, pas: 0, fini: false };
-const minuteurs = []; // { cle, titre, fin, total, sonne }
+const minuteurs = etat.minuteurs; // { cle, titre, fin, total, sonne }
 let horloge = null;
 let verrou = null;
+let demandeVerrou = false;
 let ecoute = null;
 
 const texteMinuteur = (s) => {
@@ -212,6 +304,7 @@ function tic() {
     });
     if (!reste && !m.sonne) {
       m.sonne = true;
+      sauver();
       sonner();
       toast(t('minuteurFini', { titre: m.titre }));
       if (etat.voix) dire(t('minuteurFini', { titre: m.titre }));
@@ -248,10 +341,16 @@ function dire(texte) {
 }
 
 async function garderEcranAllume() {
+  if (demandeVerrou || (verrou && !verrou.released) || !navigator.wakeLock) return;
+  demandeVerrou = true;
   try {
-    verrou = await navigator.wakeLock?.request('screen');
+    const obtenu = await navigator.wakeLock.request('screen');
+    if (document.body.dataset.vue === 'cuisine') verrou = obtenu;
+    else await obtenu.release();
   } catch {
     verrou = null;
+  } finally {
+    demandeVerrou = false;
   }
 }
 
@@ -315,7 +414,7 @@ export function quitterCuisine() {
 export function cuisine(id) {
   const r = trouver(id);
   if (!r) return recette(id);
-  if (cuisineEtat.id !== id) Object.assign(cuisineEtat, { id, pas: 0, fini: false });
+  if (cuisineEtat.id !== id) Object.assign(cuisineEtat, { id, pas: Math.max(0, Math.min(r.steps.length - 1, etat.progression[id] || 0)), fini: false });
   garderEcranAllume();
   const n = r.steps.length;
   const i = cuisineEtat.pas;
@@ -345,10 +444,12 @@ export function cuisine(id) {
     </header>
     <main>
       <p class="etape-n">${esc(t('etapeN', { n: i + 1, total: n }))}</p>
+      <h1 class="cuisine-recette">${esc(tl(r.t))}</h1>
+      ${illustration(s)}
       ${g ? `<button class="geste-apercu" data-a="geste" data-id="${g.id}">${media(g)}<span>${ico('video')}${esc(tl(g.t))}</span></button>` : ''}
-      <p class="etape-texte" id="etape-texte">${esc(tl(s))}</p>
+      <p class="etape-texte" id="etape-texte">${esc(texteEtape(s))}</p>
       ${s.tip ? `<p class="conseil">${ico('idee')}${esc(tl(s.tip))}</p>` : ''}
-      ${blocMinuteur(r, i)}
+      <div class="cuisine-outils">${blocMinuteur(r, i)}${aideCuisine(r)}</div>
       ${minuteurs.filter((m) => m.cle.startsWith(`${r.id}:`) && m.cle !== `${r.id}:${i}`).map((m) => `<div class="minuteur petit">${ico('minuteur')}<small>${esc(m.titre)}</small><output data-minuteur="${m.cle}"></output></div>`).join('')}
     </main>
     <footer>
@@ -361,12 +462,19 @@ export function cuisine(id) {
 // À appeler après l'affichage du mode cuisine : lecture de l'étape et remise à l'heure des minuteurs.
 export function apresCuisine() {
   tic();
+  if (!horloge && minuteurs.some((m) => !m.sonne)) horloge = setInterval(tic, 1000);
   if (etat.voix && !cuisineEtat.fini) actions.lireEtape();
 }
 
 /* ---------- Actions ---------- */
 
 export const actions = {
+  ouvrirMoule(el) {
+    const r = trouver(el.dataset.id);
+    if (!r?.moule) return;
+    feuille(ficheMoule(r), { large: true });
+    mettreAJourMoule();
+  },
   favori(el, e, app) {
     const id = el.dataset.id;
     const i = etat.favoris.indexOf(id);
@@ -382,8 +490,10 @@ export const actions = {
   portion(el, e, app) {
     const r = trouver(el.dataset.id);
     const pas = r.per === 'pcs' && r.serves >= 12 ? Math.max(1, Math.round(r.serves / 4)) : 1;
-    choix[r.id] = Math.min(60, Math.max(1, partsDe(r) + Number(el.dataset.d) * pas));
+    etat.portions[r.id] = Math.min(60, Math.max(1, partsDe(r) + Number(el.dataset.d) * pas));
+    sauver();
     app.rafraichir();
+    document.querySelector(`[data-a="portion"][data-d="${el.dataset.d}"]`)?.focus({ preventScroll: true });
   },
   mesure(el, e, app) {
     etat.mesure = el.dataset.m;
@@ -407,7 +517,31 @@ export const actions = {
   },
   partagerRecette(el) {
     const r = trouver(el.dataset.id);
-    partager(tl(r.t), t('partagerTexte', { titre: tl(r.t) }), r.perso ? undefined : location.href.split('#')[0] + `#/r/${r.id}`);
+    if (!r) return;
+    if (r.perso) {
+      partager(tl(r.t), t('partagerTexte', { titre: tl(r.t) }));
+      return;
+    }
+    feuille(`<h2>${esc(t('edition.partage'))}</h2><p>${esc(t('edition.partageTexte'))}</p>
+      <div class="partage-options">
+        ${['edition.lienFiche', 'edition.lienGuide'].map((cle, i) => `<button class="bouton contour" data-a="copierVersion" data-id="${r.id}" data-guide="${i}">${ico('lien')}${esc(t(cle))}</button>`).join('')}
+        <input id="lien-version" class="partage-url" type="url" readonly dir="ltr" aria-label="${esc(t('edition.partage'))}" value="${esc(versionUrl(r))}">
+      </div>`);
+  },
+  copierVersion(el) {
+    const r = trouver(el.dataset.id);
+    if (!r || r.perso) return;
+    const url = versionUrl(r, el.dataset.guide === '1');
+    const champ = document.getElementById('lien-version');
+    champ.value = url;
+    champ.focus();
+    champ.select();
+    if (!navigator.clipboard?.writeText) return;
+    navigator.clipboard.writeText(url).then(() => toast(t('copie')), () => {});
+  },
+  sosCuisine(el) {
+    const conseil = SOS.find((item) => item.id === el.dataset.id);
+    if (conseil) feuille(`<h2>${esc(tl(conseil.t))}</h2><p class="conseil">${ico('sos')}${esc(tl(conseil.now))}</p><p>${esc(tl(conseil.next))}</p>`);
   },
   fait(el) {
     brouillon = { etoiles: 0, photo: null };
@@ -440,12 +574,22 @@ export const actions = {
   pasSuivant(el, e, app) {
     const r = trouver(cuisineEtat.id);
     if (!r) return;
-    if (cuisineEtat.pas >= r.steps.length - 1) cuisineEtat.fini = true;
-    else cuisineEtat.pas += 1;
+    if (cuisineEtat.pas >= r.steps.length - 1) {
+      cuisineEtat.fini = true;
+      delete etat.progression[r.id];
+    } else {
+      cuisineEtat.pas += 1;
+      etat.progression[r.id] = cuisineEtat.pas;
+    }
+    sauver();
     app.rafraichir();
   },
   pasPrecedent(el, e, app) {
-    if (cuisineEtat.pas > 0) cuisineEtat.pas -= 1;
+    if (cuisineEtat.pas > 0) {
+      cuisineEtat.pas -= 1;
+      etat.progression[cuisineEtat.id] = cuisineEtat.pas;
+      sauver();
+    }
     app.rafraichir();
   },
   minuteur(el, e, app) {
@@ -453,12 +597,14 @@ export const actions = {
     const min = Number(el.dataset.min);
     const r = trouver(cle.split(':')[0]);
     minuteurs.push({ cle, titre: tl(r.t), fin: Date.now() + min * 60000, total: min * 60, sonne: false });
+    sauver();
     if (!horloge) horloge = setInterval(tic, 1000);
     app.rafraichir();
   },
   minuteurStop(el, e, app) {
     const i = minuteurs.findIndex((m) => m.cle === el.dataset.cle);
     if (i >= 0) minuteurs.splice(i, 1);
+    sauver();
     app.rafraichir();
   },
   voix(el, e, app) {

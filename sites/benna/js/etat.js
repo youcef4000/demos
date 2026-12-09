@@ -10,20 +10,29 @@ function langueParDefaut() {
   return l.startsWith('ar') ? 'ar' : l.startsWith('en') ? 'en' : 'fr';
 }
 
-function deviseParDefaut() {
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    return tz.startsWith('Europe/') ? 'EUR' : 'DZD';
-  } catch {
-    return 'DZD';
-  }
+export const REGIONS = {
+  dz: { mesure: 'maison', devise: 'DZD' },
+  fr: { mesure: 'metric', devise: 'EUR' },
+  ca: { mesure: 'cups', devise: 'CAD' },
+};
+
+function regionParDefaut() {
+  const locale = navigator.language || '';
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  if (/-CA$/i.test(locale) || /^(America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns))$/.test(zone)) return 'ca';
+  if (/-FR$/i.test(locale) || zone.startsWith('Europe/')) return 'fr';
+  return 'dz';
+}
+
+export function appliquerRegion(region) {
+  if (Object.hasOwn(REGIONS, region)) Object.assign(etat, { region, ...REGIONS[region] });
 }
 
 const DEFAUT = () => ({
   lang: langueParDefaut(),
   theme: 'auto',
-  mesure: 'metric',
-  devise: deviseParDefaut(),
+  region: regionParDefaut(),
+  ...REGIONS[regionParDefaut()],
   favoris: [],
   journal: [], // { id, date, etoiles, note, photo }
   gestesVus: [],
@@ -32,7 +41,10 @@ const DEFAUT = () => ({
   coursesLibres: [], // { texte, fait }
   frigo: [],
   plans: {}, // semaine, ramadan : [{ creneau: idRecette }]
-  prix: { DZD: {}, EUR: {} },
+  prix: { DZD: {}, EUR: {}, CAD: {} },
+  portions: {},
+  progression: {},
+  minuteurs: [],
   perso: [],
   pro: { fiches: [], commandes: [] },
   essai: null, // date de début de l'essai
@@ -42,7 +54,10 @@ const DEFAUT = () => ({
 
 function charger() {
   try {
-    return { ...DEFAUT(), ...JSON.parse(localStorage.getItem(CLE) || '{}') };
+    const charge = { ...DEFAUT(), ...JSON.parse(localStorage.getItem(CLE) || '{}') };
+    charge.prix = { DZD: {}, EUR: {}, CAD: {}, ...charge.prix };
+    for (const ligne of [...charge.pro.fiches, ...charge.pro.commandes]) ligne.devise ||= charge.devise;
+    return charge;
   } catch {
     return DEFAUT();
   }
@@ -61,7 +76,8 @@ export function sauver() {
 
 export function toutEffacer() {
   localStorage.removeItem(CLE);
-  Object.assign(etat, DEFAUT());
+  etat.minuteurs.length = 0;
+  Object.assign(etat, { ...DEFAUT(), minuteurs: etat.minuteurs });
 }
 
 export const basculer = (liste, v) => {
@@ -129,4 +145,4 @@ export async function calculerDroits() {
   return droits;
 }
 
-export const acces = (niveau) => droits.plan === 'pro' || (niveau === 'plus' && droits.plan === 'plus');
+export const acces = (niveau) => niveau === 'plus' || (niveau === 'pro' && (CONFIG.proDemo || droits.plan === 'pro'));

@@ -32,7 +32,7 @@ export function moi() {
       <li><b>${s.serie}</b><small>${esc(t('stat.serie'))}</small></li>
       <li><b>${etat.gestesVus.length}/${GESTES.length}</b><small>${esc(t('stat.gestes'))}</small></li>
     </ul>
-    <a class="bandeau offre" href="#/offres"><span class="pastille or">${droits.plan === 'gratuit' ? 'Benna+' : droits.plan === 'pro' ? 'Pro' : 'Benna+'}</span><span><strong>${esc(t('offres'))}</strong><small>${esc(etatOffre())}</small></span>${ico('suivant', 'dir')}</a>
+    <a class="bandeau offre" href="#/offres"><span class="pastille or">Pro</span><span><strong>${esc(t('edition.gratuit'))}</strong><small>${esc(t('edition.gratuitDetail'))}</small></span>${ico('suivant', 'dir')}</a>
     <nav class="menu">
       ${lien('#/favoris', 'coeur', 'mesFavoris', etat.favoris.length ? `<b>${etat.favoris.length}</b>` : '')}
       ${lien('#/carnet', 'livre', 'monCarnet', etat.journal.length ? `<b>${etat.journal.length}</b>` : '')}
@@ -44,7 +44,7 @@ export function moi() {
       <h2>${esc(t('reglages'))}</h2>
       <p class="label">${esc(t('langue'))}</p>${segment('langue', ['fr', 'ar', 'en'], lang(), (v) => ({ fr: 'Français', ar: 'العربية', en: 'English' })[v])}
       <p class="label">${esc(t('mesures'))}</p>${segment('mesure', ['metric', 'maison', 'cups'], etat.mesure, (v) => t(`mesure.${v}`))}
-      <p class="label">${esc(t('devise'))}</p>${segment('devise', ['DZD', 'EUR'], etat.devise, (v) => t(`devise.${v}`))}
+      <p class="label">${esc(t('devise'))}</p>${segment('devise', ['DZD', 'EUR', 'CAD'], etat.devise, (v) => t(`devise.${v}`))}
       <p class="label">${esc(t('theme'))}</p>${segment('theme', ['auto', 'clair', 'sombre'], etat.theme, (v) => t(`theme.${v}`))}
     </section>
     <section class="bloc installer">
@@ -81,12 +81,10 @@ const carteOffre = (plan, n) => {
 export function offres() {
   return `<div class="page">
     ${entete(t('offres'))}
-    <p class="intro">${esc(etatOffre())}${droits.nom ? ` ${esc(t('licenceDe', { nom: droits.nom }))}` : ''}</p>
-    <p class="note">${esc(t('gratuitReste'))}</p>
-    ${!etat.essai ? `<button class="bouton large" data-a="essai">${esc(t('essayer', { n: CONFIG.essaiJours }))}</button>` : ''}
-    ${carteOffre('plus', 4)}
-    ${carteOffre('pro', 4)}
-    <section class="bloc"><h2>${esc(t('commentPayer'))}</h2><ol class="pas-a-pas">${[1, 2, 3].map((i) => `<li>${esc(t(`payer.${i}`))}</li>`).join('')}</ol></section>
+    <h2>${esc(t('edition.gratuit'))}</h2>
+    <p class="intro">${esc(t('edition.gratuitDetail'))}</p>
+    ${droits.source === 'licence' ? `<p class="note">${esc(etatOffre())}</p>` : ''}
+    ${CONFIG.proDemo ? `<section class="bloc"><h2>${esc(t('atelierPro'))}</h2><p>${esc(t('edition.proDemo'))}</p><a class="bouton large" href="#/pro">${esc(t('atelierPro'))}</a></section>` : carteOffre('pro', 4)}
     <section class="bloc"><h2>${esc(t('jaiUnCode'))}</h2>
       <div class="ajout"><input type="text" id="code" placeholder="${esc(t('collerCode'))}" aria-label="${esc(t('collerCode'))}" autocomplete="off" autocapitalize="off" spellcheck="false" data-entree="activerCode"><button class="bouton" data-a="activerCode">${esc(t('activer'))}</button></div>
     </section>
@@ -135,8 +133,8 @@ export function carnetPrix() {
   const perso = etat.prix[etat.devise] || {};
   return `<div class="page">
     ${entete(t('carnetPrix'))}
-    <p class="intro">${esc(t('prixIntro'))}</p>
-    ${segment('devise', ['DZD', 'EUR'], etat.devise, (v) => t(`devise.${v}`))}
+    <p class="intro">${esc(t(etat.devise === 'CAD' ? 'edition.prixCanada' : 'edition.paysDemo'))}</p>
+    ${segment('devise', ['DZD', 'EUR', 'CAD'], etat.devise, (v) => t(`devise.${v}`))}
     ${RAYONS.map(
       (rayon) => `<section class="rayon"><h3>${esc(t(`rayon.${rayon}`))}</h3><ul class="prix-liste">${Object.values(INGREDIENTS)
         .filter((i) => i.rayon === rayon && i.id !== 'eau')
@@ -201,7 +199,7 @@ export const changements = {
     const id = el.dataset.id;
     const v = parseFloat(el.value);
     etat.prix[etat.devise] ||= {};
-    if (!Number.isFinite(v) || v < 0 || v === INGREDIENTS[id].p[etat.devise]) delete etat.prix[etat.devise][id];
+    if (!Number.isFinite(v) || v < 0 || v === prixDe(id, etat.devise)) delete etat.prix[etat.devise][id];
     else etat.prix[etat.devise][id] = v;
     sauver();
     el.closest('li').classList.toggle('modifie', etat.prix[etat.devise][id] != null);

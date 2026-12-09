@@ -2,7 +2,8 @@
 
 export const CONFIG = {
   nom: 'Benna',
-  version: '1.0',
+  version: '2.0',
+  proDemo: true,
 
   // Numéro WhatsApp qui reçoit les demandes d'abonnement et de partenariat (format international, sans +).
   whatsapp: '213558678038',
@@ -13,8 +14,8 @@ export const CONFIG = {
 
   // Prix affichés dans « Offres ». Ce sont des propositions de départ.
   prix: {
-    plus: { DZD: { mois: 390, an: 2900 }, EUR: { mois: 2.99, an: 19.99 } },
-    pro: { DZD: { mois: 990, an: 7900 }, EUR: { mois: 7.99, an: 59 } },
+    plus: { DZD: { mois: 390, an: 2900 }, EUR: { mois: 2.99, an: 19.99 }, CAD: { mois: 4.99, an: 29 } },
+    pro: { DZD: { mois: 990, an: 7900 }, EUR: { mois: 7.99, an: 59 }, CAD: { mois: 11.99, an: 89 } },
   },
 
   // Durée de l'essai gratuit de toutes les fonctions, en jours.

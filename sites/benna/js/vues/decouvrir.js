@@ -1,9 +1,9 @@
 // Accueil et exploration du catalogue.
 
 import { t, tl, lang } from '../i18n.js';
-import { etat, sauver, dejaCuisine } from '../etat.js';
-import { RECETTES, ASTUCES, PARCOURS } from '../data/index.js';
-import { carte, ico, esc, entete, vide } from '../ui.js';
+import { etat, sauver, dejaCuisine, appliquerRegion } from '../etat.js';
+import { RECETTES, PAR_ID, ASTUCES, PARCOURS } from '../data/index.js';
+import { carte, ico, esc, entete, vide, duree } from '../ui.js';
 import { tempsTotal, coutParPart, niveauBudget, chercher } from '../core.js';
 import { CONFIG } from '../config.js';
 
@@ -22,7 +22,6 @@ const CRITERES = {
   sansgluten: (r) => r.tags.includes('sans-gluten'),
   facile: (r) => r.diff === 1,
 };
-const COLLECTIONS = ['ramadan', 'rapide', 'budget', 'fetes', 'monde', 'sansfour'];
 const FILTRES = ['rapide', 'budget', 'facile', 'sansfour', 'vegetarien', 'ramadan', 'fetes', 'dz', 'monde', 'sansgluten'];
 
 function joursAvantRamadan() {
@@ -52,59 +51,93 @@ function parcoursEnCours() {
   </a>`;
 }
 
+const VEDETTE = 'couscous-sept-legumes';
+const SELECTION = ['chorba-frik', 'makrout', 'butter-chicken', 'tiramisu'];
+const accueilFiltres = { q: '', theme: '' };
+const THEMES = [
+  ['', 'tout', ''],
+  ['dz', 'edition.dz', 'marmite'],
+  ['monde', 'edition.monde', 'langue'],
+  ['sucre', 'edition.patisserie', 'toque'],
+  ['rapide', 'edition.express', 'eclair'],
+];
+const LIBRE = [
+  ['mesure', 'doses', '#/r/' + VEDETTE],
+  ['lecture', 'guide', '#/cuisine/' + VEDETTE],
+  ['frigo', 'frigo', '#/frigo'],
+];
+
+const filtresAccueil = () => THEMES.map(([id, cle, icone]) =>
+  `<button class="puce ${accueilFiltres.theme === id ? 'actif' : ''}" data-a="accueilTheme" data-theme="${id}" aria-pressed="${accueilFiltres.theme === id}">${icone ? ico(icone) : ''}${esc(t(cle))}</button>`,
+).join('');
+
+function selectionAccueil() {
+  const { q, theme } = accueilFiltres;
+  let liste = q || theme ? chercher(RECETTES, q, lang()) : SELECTION.map((id) => PAR_ID[id]);
+  if (theme) liste = liste.filter(theme === 'sucre' ? (r) => r.kind === 'sucre' : CRITERES[theme]);
+  if (!liste.length) return vide('chercher', t('aucunResultat'), t('aucunResultatTexte'));
+  return `${q || theme ? `<p class="compte">${esc(t('nRecettes', { n: liste.length }))}</p>` : ''}
+    <div class="grille grille-edition">${liste.map((r) => carte(r, '', { edition: true })).join('')}</div>`;
+}
+
 export function accueil() {
-  const h = new Date().getHours();
-  const salut = h < 12 ? t('bonjour') : h < 18 ? t('bonApresMidi') : t('bonsoir');
+  const r = PAR_ID[VEDETTE] || PAR_ID['couscous-poulet'];
   const astuce = ASTUCES[Math.floor(Date.now() / 86400000) % ASTUCES.length];
-  const nCourses = etat.courses.length;
-  const rangee = (id) => {
-    const liste = RECETTES.filter(CRITERES[id]).slice(0, 8);
-    if (!liste.length) return '';
-    return `<section class="rangee">
-      <div class="rangee-tete"><h2>${esc(t(`col.${id}`))}</h2><a href="#/explorer/${id}">${esc(t('toutVoir'))}</a></div>
-      <div class="defile">${liste.map((r) => carte(r)).join('')}</div>
-    </section>`;
-  };
-  return `<div class="page accueil">
-    <header class="tete">
-      <a class="marque" href="#/" aria-label="${esc(CONFIG.nom)}"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#logo"/></svg><span>${lang() === 'ar' ? 'بنّة' : 'Benna'}</span></a>
-      <div class="langues" role="group" aria-label="${esc(t('langue'))}">
-        ${['fr', 'ar', 'en'].map((l) => `<button data-a="langue" data-l="${l}" class="${lang() === l ? 'actif' : ''}" aria-pressed="${lang() === l}">${{ fr: 'FR', ar: 'ع', en: 'EN' }[l]}</button>`).join('')}
+  return `<div class="page accueil edition">
+    <section class="ouverture">
+      <div class="ouverture-texte">
+        <p class="rubrique">${ico('idee')}${esc(t('edition.surtitre'))}</p>
+        <h1>${esc(t('edition.titre1'))}<br><em>${esc(t('edition.titre2'))}</em></h1>
+        <p class="ouverture-intro">${esc(t('edition.intro'))}</p>
+        <div class="ouverture-actions">
+          <a class="bouton" href="#/explorer">${esc(t('edition.explorer'))}${ico('fleche', 'dir')}</a>
+          <a class="bouton-secondaire" href="#/cuisine/${r.id}"><span>${ico('lecture')}</span>${esc(t('edition.voirMode'))}</a>
+        </div>
       </div>
-    </header>
-    <section class="hero">
-      <p class="salut">${esc(salut)}</p>
-      <h1>${esc(t('ceSoirTitre'))}</h1>
-      <p>${esc(t('ceSoirTexte'))}</p>
-      <a class="bouton clair" href="#/cesoir">${ico('idee')}${esc(t('ceSoirBouton'))}</a>
+      <a class="ouverture-photo" href="#/r/${r.id}">
+        <img src="img/r/${r.id}.webp" width="1440" height="960" fetchpriority="high" alt="">
+        <span class="ouverture-legende">
+          <span><small><i></i>${esc(t('edition.vedette'))} · ${esc(t('edition.region.dz'))}</small>
+          <strong>${esc(tl(r.t))}</strong><span class="ouverture-temps">${ico('horloge')} ${duree(tempsTotal(r))}</span></span>
+          <span class="ouverture-fleche">${ico('fleche', 'dir')}</span>
+        </span>
+      </a>
     </section>
-    <nav class="outils" aria-label="${esc(t('outils'))}">
-      <a href="#/frigo">${ico('frigo')}<span>${esc(t('outilFrigo'))}</span></a>
-      <a href="#/courses">${ico('panier')}<span>${esc(t('outilCourses'))}</span>${nCourses ? `<b>${nCourses}</b>` : ''}</a>
-      <a href="#/plan/semaine">${ico('calendrier')}<span>${esc(t('outilPlan'))}</span></a>
-      <a href="#/apprendre/sos">${ico('sos')}<span>${esc(t('outilSos'))}</span></a>
+    <nav class="edition-outils" aria-label="${esc(t('outils'))}">
+      ${LIBRE.map(([icone, cle, href]) => `<a href="${href}" class="outil-${cle}"><span class="outil-icone">${ico(icone)}</span><span><strong>${esc(t('edition.' + cle))}</strong><small>${esc(t('edition.' + cle + 'Detail'))}</small></span>${ico('suivant', 'dir outil-fleche')}</a>`).join('')}
     </nav>
-    ${bandeauRamadan()}
-    <aside class="astuce"><h2>${ico('idee')}${esc(t('astuceJour'))}</h2><p>${esc(tl(astuce))}</p></aside>
-    ${rangee('ramadan')}
-    ${rangee('rapide')}
-    ${parcoursEnCours()}
-    ${rangee('budget')}
-    ${rangee('fetes')}
-    <aside class="partenaire">
-      <span class="etiquette">${esc(t('exemple'))}</span>
-      <h2>${esc(t('partenaireTitre'))}</h2>
-      <p>${esc(t('partenaireTexte'))}</p>
+    <section class="edition-recettes">
+      <div class="edition-titre"><h2>${esc(t('edition.recettes'))}</h2><a href="#/explorer">${esc(t('edition.afficherTout', { n: RECETTES.length }))}${ico('fleche', 'dir')}</a></div>
+      <div class="edition-filtres">
+        <div class="puces" id="accueil-filtres">${filtresAccueil()}</div>
+        <label class="recherche">${ico('chercher')}<input type="search" data-s="accueilRecherche" value="${esc(accueilFiltres.q)}" placeholder="${esc(t('edition.chercher'))}" aria-label="${esc(t('edition.chercher'))}" autocomplete="off"></label>
+      </div>
+      <div id="accueil-resultats" aria-live="polite">${selectionAccueil()}</div>
+    </section>
+    <section class="edition-conversion">
+      <span class="outil-icone">${ico('lien')}</span>
+      <div><h2>${esc(t('edition.source'))}</h2><p>${esc(t('edition.sourceTexte'))}</p></div>
+      <a class="bouton contour" href="#/mes-recettes/nouvelle">${esc(t('edition.importer'))}${ico('fleche', 'dir')}</a>
+    </section>
+    <div class="edition-decouvertes">
+      <div>${bandeauRamadan()}${parcoursEnCours()}</div>
+      <aside class="astuce"><h2>${ico('idee')}${esc(t('astuceJour'))}</h2><p>${esc(tl(astuce))}</p></aside>
+    </div>
+    <aside class="edition-partenaires">
+      <div><h2>${esc(t('edition.partenaire'))}</h2><p>${esc(t('edition.partenaireTexte'))}</p></div>
       <a class="bouton contour" href="#/partenaires">${esc(t('partenaireBouton'))}</a>
     </aside>
-    ${rangee('monde')}
-    ${rangee('sansfour')}
+    <footer class="edition-pied">
+      <div><strong>${esc(t('edition.logo'))}</strong><p>${esc(t('edition.bas'))}</p></div>
+      <nav aria-label="${esc(t('outils'))}"><a href="#/apprendre/sos">${esc(t('outilSos'))}</a><a href="#/plan/semaine">${esc(t('outilPlan'))}</a><a href="#/apropos">${esc(t('aPropos'))}</a></nav>
+    </footer>
   </div>`;
 }
 
 /* ---------- Explorer ---------- */
 
 const filtres = { q: '', kind: '', puces: new Set() };
+let collectionCourante = '';
 
 function resultats() {
   let liste = chercher(RECETTES, filtres.q, lang());
@@ -120,11 +153,11 @@ const puces = () =>
    ${FILTRES.map((f) => `<button class="puce ${filtres.puces.has(f) ? 'actif' : ''}" data-a="filtre" data-f="${f}" aria-pressed="${filtres.puces.has(f)}">${esc(t(`f.${f}`))}</button>`).join('')}`;
 
 export function explorer(collection) {
-  if (collection && CRITERES[collection]) {
-    filtres.puces = new Set([collection]);
+  if (collection !== collectionCourante) {
+    collectionCourante = collection;
+    filtres.puces = new Set(Object.hasOwn(CRITERES, collection) ? [collection] : []);
     filtres.kind = '';
     filtres.q = '';
-    history.replaceState(null, '', '#/explorer');
   }
   return `<div class="page">
     ${entete(t('nav.explorer'), { retour: false })}
@@ -142,6 +175,15 @@ const majExplorer = () => {
 };
 
 export const actions = {
+  accueilTheme(el) {
+    accueilFiltres.theme = el.dataset.theme;
+    document.querySelectorAll('#accueil-filtres button').forEach((bouton) => {
+      const actif = bouton === el;
+      bouton.classList.toggle('actif', actif);
+      bouton.setAttribute('aria-pressed', String(actif));
+    });
+    document.getElementById('accueil-resultats').innerHTML = selectionAccueil();
+  },
   filtreGenre(el) {
     filtres.kind = el.dataset.k;
     majExplorer();
@@ -159,7 +201,20 @@ export const actions = {
   },
 };
 
+export const changements = {
+  region(el, e, app) {
+    appliquerRegion(el.value);
+    sauver();
+    app.rafraichir();
+    document.querySelector('#region-menu')?.focus();
+  },
+};
+
 export const saisies = {
+  accueilRecherche(el) {
+    accueilFiltres.q = el.value;
+    document.getElementById('accueil-resultats').innerHTML = selectionAccueil();
+  },
   recherche(el) {
     filtres.q = el.value;
     const r = document.getElementById('resultats');

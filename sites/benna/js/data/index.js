@@ -8,8 +8,9 @@ import dzSale from './recettes-dz-sale.js';
 import dzSucre from './recettes-dz-sucre.js';
 import mondeSale from './recettes-monde-sale.js';
 import mondeSucre from './recettes-monde-sucre.js';
+import { couscousSeptLegumes } from './recette-vedette.js';
 
-export const RECETTES = [...dzSale, ...dzSucre, ...mondeSale, ...mondeSucre];
+export const RECETTES = [couscousSeptLegumes, ...dzSale, ...dzSucre, ...mondeSale, ...mondeSucre];
 export const PAR_ID = Object.fromEntries(RECETTES.map((r) => [r.id, r]));
 
 export { INGREDIENTS, PLACARD, RAYONS, REMPLACEMENTS } from './ingredients.js';

@@ -3,14 +3,16 @@
 // - Images, polices, vidéos : cache d'abord, rafraîchi en arrière-plan.
 // Changer VERSION à chaque modification de ce fichier : les anciens caches sont supprimés.
 
-const VERSION = 'benna-2026-11-11b';
+const VERSION = 'benna-edition-2';
 const COQUILLE = [
-  './', 'style.css', 'manifest.webmanifest', 'img/icone.svg', 'img/icone-192.png',
+  './', 'style.css', 'edition.css', 'manifest.webmanifest', 'img/icone.svg', 'img/icone-192.png',
   'fonts/dm-sans-latin-wght-normal.woff2', 'fonts/fraunces-latin-wght-normal.woff2',
   'fonts/tajawal-arabic-400-normal.woff2', 'fonts/tajawal-arabic-500-normal.woff2', 'fonts/tajawal-arabic-700-normal.woff2', 'fonts/tajawal-arabic-800-normal.woff2',
   'js/app.js', 'js/config.js', 'js/core.js', 'js/etat.js', 'js/i18n.js', 'js/ui.js',
-  'js/data/index.js', 'js/data/ingredients.js', 'js/data/extras.js',
+  'js/data/index.js', 'js/data/recette-vedette.js', 'js/data/ingredients.js', 'js/data/extras.js',
   'js/data/recettes-dz-sale.js', 'js/data/recettes-dz-sucre.js', 'js/data/recettes-monde-sale.js', 'js/data/recettes-monde-sucre.js',
+  'img/r/couscous-sept-legumes.webp', 'img/r/chorba-frik.webp', 'img/r/makrout.webp', 'img/r/butter-chicken.webp', 'img/r/tiramisu.webp',
+  'img/etapes/couscous-preparer.webp', 'img/etapes/couscous-dorer.webp', 'img/etapes/couscous-vapeur.webp', 'img/etapes/couscous-dresser.webp',
   'js/vues/decouvrir.js', 'js/vues/recette.js', 'js/vues/outils.js', 'js/vues/apprendre.js', 'js/vues/moi.js', 'js/vues/pro.js',
 ];
 
@@ -23,7 +25,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((cles) => Promise.all(cles.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then((cles) => Promise.all(cles.filter((k) => k.startsWith('benna-') && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

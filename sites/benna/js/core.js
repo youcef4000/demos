@@ -5,6 +5,7 @@ import { INGREDIENTS, PLACARD, RAYONS } from './data/ingredients.js';
 
 export const VERRE = 200; // le verre d'eau ordinaire, en ml
 export const CUP = 240;
+export const TASSE_CA = 250;
 const CS = 15;
 const CC = 5;
 const PINCEE = 0.4; // grammes
@@ -44,8 +45,17 @@ export function arrondir(q, u, id) {
     return Math.round(q / 50) * 50;
   }
   if (u === 'pincee') return Math.max(1, Math.round(q));
-  if (u === 'pc' && id === 'oeuf') return Math.max(1, Math.round(q));
+  if (u === 'pc' && id === 'oeuf') return Math.round(q * 100) / 100;
   return Math.max(0.25, Math.round(q * 4) / 4 >= 1 ? Math.round(q * 2) / 2 : Math.round(q * 4) / 4);
+}
+
+// Le volume varie comme la surface du fond à hauteur de pâte constante.
+export function facteurMoule(diametreRef, forme, dimension, largeur) {
+  const mesure = Number(dimension);
+  const autre = Number(largeur);
+  if (!(mesure >= 8 && mesure <= 60) || (forme === 'rectangle' && !(autre >= 8 && autre <= 60))) return 0;
+  const surface = forme === 'rectangle' ? mesure * autre : Math.PI * (mesure / 2) ** 2;
+  return surface / (Math.PI * (diametreRef / 2) ** 2);
 }
 
 // Lignes d'ingrédients d'une recette pour un nombre de parts donné.
@@ -55,7 +65,7 @@ export function lignes(recette, parts) {
   return recette.ing.map(([id, q, u]) => {
     if (id === '#') return { groupe: q };
     if (q == null) return { id, q: null, u: null };
-    return { id, q: f === 1 ? q : arrondir(q * f, u, id), u };
+    return { id, q: f === 1 ? q : Math.round(q * f * 100) / 100, u };
   });
 }
 
@@ -78,12 +88,17 @@ export function fraction(n, quartsSeulement = false) {
   return [entier || '', glyphe].filter(Boolean).join(' ');
 }
 
-const nombre = (n, lang) => new Intl.NumberFormat(lang === 'en' ? 'en' : 'fr', { maximumFractionDigits: 1 }).format(n);
+const nombre = (n, lang, dec = 2) => new Intl.NumberFormat(lang === 'en' ? 'en' : 'fr', { maximumFractionDigits: dec }).format(n);
+const dose = (q, lang) => {
+  const reste = q - Math.floor(q);
+  const mesureSimple = GLYPHES.some(([v]) => Math.abs(v - reste) <= .005);
+  return q > 0.005 && mesureSimple ? fraction(q) : nombre(q, lang);
+};
 
 // Écrit un volume en verres (ou cups), cuillères à soupe ou cuillères à café.
 function volumeMaison(ml, mode, u) {
-  const grand = mode === 'cups' ? CUP : VERRE;
-  if (ml >= grand * 0.22) return { n: fraction(ml / grand), nb: ml / grand, u: mode === 'cups' ? 'cup' : 'verre' };
+  const grand = mode === 'cups-ca' ? TASSE_CA : mode === 'cups' ? CUP : VERRE;
+  if (ml >= grand * 0.22) return { n: fraction(ml / grand), nb: ml / grand, u: mode === 'maison' ? 'verre' : 'cup' };
   if (ml >= 11) return { n: fraction(Math.round((ml / CS) * 2) / 2, true), nb: ml / CS, u: 'cs' };
   return { n: fraction(Math.max(0.25, Math.round((ml / CC) * 4) / 4), true), nb: ml / CC, u: 'cc' };
 }
@@ -95,10 +110,10 @@ export function ecrire(id, q, unite, mode, lang, u) {
   if (q == null) return { principal: '', secondaire: '' };
   const ing = INGREDIENTS[id];
   const metrique = () => {
-    if ((unite === 'g' || unite === 'ml') && q >= 1000) return `${nombre(q / 1000, lang)} ${u(unite === 'g' ? 'kg' : 'l', q / 1000)}`;
+    if ((unite === 'g' || unite === 'ml') && q >= 1000) return `${nombre(q / 1000, lang, 4)} ${u(unite === 'g' ? 'kg' : 'l', q / 1000)}`;
     if (unite === 'g' || unite === 'ml') return `${nombre(q, lang)} ${u(unite, q)}`;
-    if (unite === 'pc') return fraction(q, true);
-    return `${fraction(q, true)} ${u(unite, q)}`;
+    if (unite === 'pc') return dose(q, lang);
+    return `${dose(q, lang)} ${u(unite, q)}`;
   };
   if (mode === 'metric' || !ing) return { principal: metrique(), secondaire: '' };
   if (unite === 'g' && ing.d > 0) {
@@ -116,7 +131,10 @@ export function ecrire(id, q, unite, mode, lang, u) {
 
 export function prixDe(id, devise, perso) {
   const p = perso?.[devise]?.[id];
-  return p != null ? p : INGREDIENTS[id]?.p[devise] || 0;
+  if (p != null) return p;
+  const indicatif = INGREDIENTS[id]?.p;
+  if (devise === 'CAD') return Math.round((indicatif?.EUR || 0) * 155) / 100;
+  return indicatif?.[devise] || 0;
 }
 
 export function cout(id, q, u, devise, perso) {
@@ -143,12 +161,13 @@ export function arrondiPrix(n, devise) {
 export function ecrirePrix(n, devise, lang) {
   const v = arrondiPrix(n, devise);
   if (devise === 'DZD') return `${new Intl.NumberFormat('fr').format(v)} ${lang === 'ar' ? 'دج' : 'DA'}`;
+  if (devise === 'CAD') return new Intl.NumberFormat(lang === 'en' ? 'en-CA' : 'fr-CA', { style: 'currency', currency: 'CAD' }).format(n);
   return `${new Intl.NumberFormat(lang === 'en' ? 'en' : 'fr', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v)} €`;
 }
 
 // Trois niveaux de budget par part, pour les filtres.
 export function niveauBudget(coutPart, devise) {
-  const [petit, moyen] = devise === 'DZD' ? [150, 350] : [1.5, 3.5];
+  const [petit, moyen] = devise === 'DZD' ? [150, 350] : devise === 'CAD' ? [2.5, 5.5] : [1.5, 3.5];
   return coutPart <= petit ? 1 : coutPart <= moyen ? 2 : 3;
 }
 

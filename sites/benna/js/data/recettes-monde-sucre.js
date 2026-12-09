@@ -34,7 +34,7 @@ export default [
     ],
   },
   {
-    id: 'genoise', c: 'fr', cat: 'base', kind: 'sucre', prep: 15, cook: 30, diff: 2, serves: 8,
+    id: 'genoise', moule: 20, c: 'fr', cat: 'base', kind: 'sucre', prep: 15, cook: 30, diff: 2, serves: 8,
     tags: ['base', 'fete'], eq: ['four', 'batteur'],
     t: { fr: 'Génoise inratable', ar: 'جينواز ناجح', en: 'Foolproof génoise sponge' },
     d: {
@@ -124,19 +124,18 @@ export default [
     tags: ['sans-four'], eq: ['batteur'],
     t: { fr: 'Tiramisu sans alcool', ar: 'تيراميسو دون كحول', en: 'Alcohol-free tiramisu' },
     d: {
-      fr: 'Biscuits au café, crème au mascarpone, cacao. À préparer la veille.',
-      ar: 'بسكويت بالقهوة وكريمة الماسكاربوني والكاكاو. يُحضّر قبل يوم.',
-      en: 'Coffee-soaked biscuits, mascarpone cream and cocoa. Make it the day before.',
+      fr: 'Biscuits au café, crème fouettée au mascarpone sans œuf cru et cacao. À préparer la veille.',
+      ar: 'بسكويت بالقهوة وكريمة ماسكاربوني مخفوقة دون بيض نيئ وكاكاو. يُحضّر قبل يوم.',
+      en: 'Coffee-soaked biscuits, whipped mascarpone cream without raw eggs, and cocoa. Make it the day before.',
     },
-    ing: [['mascarpone', 250, 'g'], ['oeuf', 3, 'pc'], ['sucre', 80, 'g'], ['biscuit-cuillere', 200, 'g'], ['cafe', 300, 'ml'], ['cacao', 2, 'cs'], ['sel', null]],
+    ing: [['mascarpone', 250, 'g'], ['creme-liquide', 250, 'ml'], ['sucre-glace', 60, 'g'], ['biscuit-cuillere', 200, 'g'], ['cafe', 300, 'ml'], ['cacao', 2, 'cs']],
     steps: [
-      { fr: 'Séparez les blancs des jaunes. Fouettez les jaunes avec le sucre jusqu’à ce qu’ils soient clairs et mousseux. Ajoutez le mascarpone et lissez.',
-        ar: 'نفصل البياض عن الصفار. نخفق الصفار مع السكر حتى يصير فاتحاً ورغوياً. نضيف الماسكاربوني ونخلط حتى يتجانس.',
-        en: 'Separate the eggs. Whisk the yolks with the sugar until pale and fluffy. Add the mascarpone and stir smooth.',
-        tip: { fr: 'La recette utilise des œufs crus : prenez-les très frais.', ar: 'الوصفة تستعمل بيضاً نيئاً، فنختاره طازجاً جداً.', en: 'This recipe uses raw eggs: choose very fresh ones.' } },
-      { g: 'incorporer', fr: 'Montez les blancs en neige ferme avec une pincée de sel. Incorporez-les délicatement à la crème, en trois fois.',
-        ar: 'نخفق البياض مع رشة ملح حتى يتماسك. ندخله برفق في الكريمة على ثلاث مرات.',
-        en: 'Whisk the whites to stiff peaks with a pinch of salt. Fold them gently into the cream in three goes.' },
+      { fr: 'Détendez le mascarpone bien froid avec une spatule. Fouettez la crème entière très froide et ajoutez le sucre glace quand elle commence à épaissir.',
+        ar: 'ليّن الماسكاربوني البارد بالملعقة. اخفق الكريمة الكاملة الباردة جدًا وأضف السكر الناعم عندما تبدأ في التماسك.',
+        en: 'Loosen the chilled mascarpone with a spatula. Whip the very cold cream and add the icing sugar as it starts to thicken.' },
+      { g: 'incorporer', fr: 'Quand la crème forme un bec souple au bout du fouet, incorporez-la en trois fois au mascarpone, à la spatule.',
+        ar: 'عندما تشكّل الكريمة قمة طرية على المضرب، أضفها إلى الماسكاربوني على ثلاث دفعات بالملعقة.',
+        en: 'When the cream holds a soft peak on the whisk, fold it into the mascarpone with a spatula in three additions.' },
       { fr: 'Trempez chaque biscuit une seconde par face dans le café froid et tapissez-en le fond du plat.',
         ar: 'نغمس كل بسكويتة ثانية واحدة لكل وجه في القهوة الباردة ونفرش بها قاع الطبق.',
         en: 'Dip each biscuit for one second per side in the cold coffee and line the bottom of the dish.' },
@@ -149,7 +148,7 @@ export default [
     ],
   },
   {
-    id: 'cheesecake', c: 'us', cat: 'dessert', kind: 'sucre', prep: 25, cook: 8, rest: 375, diff: 1, serves: 8,
+    id: 'cheesecake', moule: 20, c: 'us', cat: 'dessert', kind: 'sucre', prep: 25, cook: 8, rest: 375, diff: 1, serves: 8,
     tags: ['sans-four', 'fete'], eq: ['batteur', 'mixeur'],
     t: { fr: 'Cheesecake sans cuisson', ar: 'تشيز كيك دون فرن', en: 'No-bake cheesecake' },
     d: {

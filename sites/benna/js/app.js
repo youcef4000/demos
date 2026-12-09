@@ -48,6 +48,7 @@ const ONGLETS = [['accueil', '#/', 'accueil'], ['explorer', '#/explorer', 'cherc
 
 const vue = document.getElementById('vue');
 const nav = document.getElementById('nav');
+const enTete = document.getElementById('en-tete');
 let installation = null; // invite d'installation retenue
 
 function route() {
@@ -57,8 +58,9 @@ function route() {
   } catch {
     /* adresse mal formée : on la garde telle quelle */
   }
-  const [nom = '', ...reste] = brut.split('/');
-  return { nom, arg: reste.join('/') };
+  const [chemin, ...options] = brut.split('?');
+  const [nom = '', ...reste] = chemin.split('/');
+  return { nom, arg: reste.join('/'), options: new URLSearchParams(options.join('?')) };
 }
 
 function afficher(garderDefilement = false) {
@@ -70,25 +72,57 @@ function afficher(garderDefilement = false) {
   }
   if (nom !== 'cuisine') recette.quitterCuisine();
   const y = window.scrollY;
-  const rendre = ROUTES[nom] || ROUTES[''];
+  const reconnue = Object.hasOwn(ROUTES, nom);
+  const rendre = reconnue ? ROUTES[nom] : ROUTES[''];
   vue.innerHTML = rendre(arg);
-  document.body.dataset.vue = ROUTES[nom] ? nom || 'accueil' : 'accueil';
-  const actif = ONGLET[nom] ?? (ROUTES[nom] ? 'moi' : 'accueil');
+  document.body.dataset.vue = reconnue ? nom || 'accueil' : 'accueil';
+  const actif = ONGLET[nom] ?? (reconnue ? 'moi' : 'accueil');
   nav.querySelectorAll('a').forEach((a) => {
     const oui = a.dataset.o === actif;
     a.classList.toggle('actif', oui);
     if (oui) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-  window.scrollTo(0, garderDefilement ? y : 0);
+  enTete.querySelector('#region-menu').value = etat.region;
+  enTete.querySelectorAll('[data-route]').forEach((a) => {
+    if (a.dataset.route.split(' ').includes(nom || 'accueil')) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  if (garderDefilement) window.scrollTo({ top: y, behavior: 'instant' });
+  else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    vue.focus({ preventScroll: true });
+  }
   if (nom === 'cuisine') recette.apresCuisine();
   const bouton = document.getElementById('bouton-installer');
   if (bouton) bouton.hidden = !installation;
   const h1 = vue.querySelector('h1');
-  document.title = h1 && nom ? `${h1.textContent} · ${CONFIG.nom}` : `${CONFIG.nom} · ${t('ceSoirTitre')}`;
+  document.title = h1 && nom ? `${h1.textContent} · ${CONFIG.nom}` : `${CONFIG.nom} · ${t('edition.titre1')} ${t('edition.titre2')}`;
 }
 
 function dessinerNav() {
+  const lien = (href, route, label) => `<a href="#/${href}" data-route="${route}">${esc(t(label))}</a>`;
+  enTete.innerHTML = `<div class="en-tete-interieur">
+    <a class="marque" href="#/" aria-label="${esc(t('edition.logo'))}"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#logo"/></svg><span>${esc(t('edition.logo'))}</span></a>
+    <nav class="en-tete-nav" aria-label="${esc(t('outils'))}">
+      ${lien('', 'accueil', 'nav.accueil')}
+      ${lien('explorer', 'explorer r', 'nav.explorer')}
+      ${lien('frigo', 'frigo cesoir plan', 'outilFrigo')}
+      ${lien('apprendre', 'apprendre parcours', 'nav.apprendre')}
+    </nav>
+    <div class="en-tete-actions">
+      <label class="region-menu">${ico('repere')}<select id="region-menu" data-c="region" aria-label="${esc(t('edition.region'))}" title="${esc(t('edition.regionNote'))}">
+        ${['dz', 'fr', 'ca'].map((code) => `<option value="${code}" ${etat.region === code ? 'selected' : ''}>${esc(t('edition.region.' + code))}</option>`).join('')}
+      </select></label>
+      <div class="langues" role="group" aria-label="${esc(t('langue'))}">
+        ${[['fr', 'FR', 'Français'], ['ar', 'ع', 'العربية'], ['en', 'EN', 'English']].map(([l, court, nom]) => `<button data-a="langue" data-l="${l}" lang="${l}" aria-label="${nom}" class="${lang() === l ? 'actif' : ''}" aria-pressed="${lang() === l}">${court}</button>`).join('')}
+      </div>
+      <a class="en-tete-rond" href="#/favoris" data-route="favoris" title="${esc(t('mesFavoris'))}" aria-label="${esc(t('mesFavoris'))}">${ico('coeur')}</a>
+      <a class="en-tete-rond" href="#/courses" data-route="courses" title="${esc(t('outilCourses'))}" aria-label="${esc(t('outilCourses'))}">${ico('panier')}</a>
+      <a class="en-tete-rond" href="#/moi" data-route="moi" title="${esc(t('reglages'))}" aria-label="${esc(t('reglages'))}">${ico('moi')}</a>
+      <a class="en-tete-pro" href="#/pro" data-route="pro">${ico('pro')}<span>Pro</span></a>
+    </div>
+  </div>`;
   nav.innerHTML = ONGLETS.map(([o, lien, icone]) => `<a href="${lien}" data-o="${o}" class="${o === 'cesoir' ? 'central' : ''}">${ico(icone)}<span>${esc(t(`nav.${o}`))}</span></a>`).join('');
 }
 
@@ -193,6 +227,12 @@ window.addEventListener('beforeinstallprompt', (e) => {
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', appliquerTheme);
 
 /* ---------- Démarrage ---------- */
+
+const entree = route();
+if (['r', 'cuisine'].includes(entree.nom) && entree.options.size) {
+  recette.ouvrirVersion(entree.arg, entree.options);
+  history.replaceState(null, '', `#/${entree.nom}/${encodeURIComponent(entree.arg)}`);
+}
 
 if (!['fr', 'ar', 'en'].includes(etat.lang)) etat.lang = 'fr';
 sauver();

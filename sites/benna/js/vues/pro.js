@@ -3,21 +3,23 @@
 import { t, tl, lang } from '../i18n.js';
 import { etat, sauver, acces } from '../etat.js';
 import { RECETTES } from '../data/index.js';
-import { ico, esc, entete, vide, toast, prix, whatsapp, feuille, fermerFeuille, date } from '../ui.js';
+import { ico, esc, entete, vide, toast, whatsapp, feuille, fermerFeuille, date } from '../ui.js';
 import { coutRecette, prixDeRevient } from '../core.js';
 import { trouver } from './recette.js';
 import { CONFIG } from '../config.js';
 
 /* ---------- Atelier Pro ---------- */
 
-const nouvelleFiche = () => ({ id: `f${Date.now()}`, nom: '', recette: 'makrout', pieces: 30, matieres: 0, emballage: 10, frais: 200, heures: 2, taux: 400, marge: 40 });
+const nouvelleFiche = () => ({ id: `f${Date.now()}`, devise: etat.devise, nom: '', recette: 'makrout', pieces: 30, matieres: 0, emballage: 10, frais: 200, heures: 2, taux: 400, marge: 40 });
 let fiche = null; // fiche en cours d'édition
 
 const matieresDe = (f) => {
   const r = f.recette && trouver(f.recette);
   if (!r || r.perso) return Number(f.matieres) || 0;
-  return coutRecette(r, r.per === 'pcs' ? f.pieces : r.serves, etat.devise, etat.prix);
+  return coutRecette(r, f.pieces, f.devise, etat.prix);
 };
+
+const prixPro = (n, devise) => new Intl.NumberFormat(lang(), { style: 'currency', currency: devise }).format(n);
 
 const calcul = (f) => prixDeRevient({ matieres: matieresDe(f), pieces: Number(f.pieces) || 1, emballage: Number(f.emballage) || 0, frais: Number(f.frais) || 0, heures: Number(f.heures) || 0, taux: Number(f.taux) || 0, marge: Number(f.marge) || 0 });
 
@@ -27,12 +29,12 @@ function resultat(f) {
   const somme = c.revient || 1;
   return `<div class="pro-resultat">
     <div class="pro-chiffres">
-      <p><small>${esc(t('proRevient'))}</small><b>${prix(c.revient)}</b></p>
-      <p class="fort"><small>${esc(t('proVente'))}</small><b>${prix(c.vente)}</b></p>
-      <p><small>${esc(t('proBenefice'))}</small><b>${prix(c.benefice)}</b></p>
+      <p><small>${esc(t('proRevient'))}</small><b>${prixPro(c.revient, f.devise)}</b></p>
+      <p class="fort"><small>${esc(t('proVente'))}</small><b>${prixPro(c.vente, f.devise)}</b></p>
+      <p><small>${esc(t('proBenefice'))}</small><b>${prixPro(c.benefice, f.devise)}</b></p>
     </div>
     <div class="barre-parts" role="img" aria-label="${esc(t('proDetail'))}">${parts.map(([k, v]) => `<i class="p-${k}" style="width:${(v / somme) * 100}%"></i>`).join('')}</div>
-    <ul class="legende">${parts.map(([k, v]) => `<li><i class="p-${k}"></i>${esc(t(`pro.c.${k}`))}<b>${prix(v)}</b></li>`).join('')}</ul>
+    <ul class="legende">${parts.map(([k, v]) => `<li><i class="p-${k}"></i>${esc(t(`pro.c.${k}`))}<b>${prixPro(v, f.devise)}</b></li>`).join('')}</ul>
     ${c.travail === 0 ? `<p class="conseil">${ico('idee')}${esc(t('proOubli'))}</p>` : ''}
   </div>`;
 }
@@ -42,7 +44,7 @@ const champ = (cle, f, { pas = 1, suffixe = '' } = {}) =>
 
 function editeur(f) {
   const r = f.recette && trouver(f.recette);
-  const monnaie = etat.devise === 'DZD' ? (lang() === 'ar' ? 'دج' : 'DA') : '€';
+  const monnaie = f.devise === 'DZD' ? (lang() === 'ar' ? 'دج' : 'DA') : f.devise === 'CAD' ? 'CAD' : '€';
   const options = [...RECETTES.filter((x) => x.per === 'pcs' || x.kind === 'sucre'), ...RECETTES.filter((x) => x.per !== 'pcs' && x.kind !== 'sucre')];
   return `<div class="page">
     ${entete(t('proFiche'))}
@@ -51,7 +53,7 @@ function editeur(f) {
       <select data-c="proRecette"><option value="">${esc(t('proSansRecette'))}</option>${options.map((x) => `<option value="${x.id}" ${x.id === f.recette ? 'selected' : ''}>${esc(tl(x.t))}</option>`).join('')}</select></label>
     <div class="champs">
       ${champ('pieces', f)}
-      ${r ? `<p class="champ"><span>${esc(t('pro.f.matieres'))}</span><b id="pro-matieres">${prix(matieresDe(f))}</b></p>` : champ('matieres', f, { pas: 10, suffixe: monnaie })}
+      ${r ? `<p class="champ"><span>${esc(t('pro.f.matieres'))}</span><b id="pro-matieres">${prixPro(matieresDe(f), f.devise)}</b></p>` : champ('matieres', f, { pas: 10, suffixe: monnaie })}
       ${champ('emballage', f, { pas: 5, suffixe: monnaie })}
       ${champ('frais', f, { pas: 10, suffixe: monnaie })}
       ${champ('heures', f, { pas: 0.5, suffixe: t('h') })}
@@ -79,9 +81,12 @@ export function pro(sous) {
     fiche ||= nouvelleFiche();
     return editeur(fiche);
   }
-  const reste = etat.pro.commandes.filter((c) => c.statut !== 'livree').reduce((s, c) => s + Math.max(0, c.total - c.acompte), 0);
+  const commandes = etat.pro.commandes.map((c, i) => ({ ...c, i })).filter((c) => c.devise === etat.devise);
+  const reste = commandes.filter((c) => c.statut !== 'livree').reduce((s, c) => s + Math.max(0, c.total - c.acompte), 0);
   return `<div class="page">
     ${entete(t('atelierPro'))}
+    ${CONFIG.proDemo ? `<p class="intro">${esc(t('edition.proDemo'))}</p>` : ''}
+    <p class="note">${esc(t('devise'))} · ${esc(etat.devise)} · <a href="#/moi">${esc(t('reglages'))}</a></p>
     <section class="bloc">
       <div class="bloc-tete"><h2>${esc(t('proFiches'))}</h2><button class="bouton petit" data-a="proNouvelle">${ico('plus')}${esc(t('nouvelle'))}</button></div>
       ${
@@ -89,7 +94,7 @@ export function pro(sous) {
           ? `<ul class="fiches">${etat.pro.fiches
               .map((f) => {
                 const c = calcul(f);
-                return `<li><button data-a="proOuvrir" data-id="${f.id}"><strong>${esc(f.nom || t('sansNom'))}</strong><small>${esc(t('proLot', { n: f.pieces }))} · ${esc(t('proRevient'))} ${prix(c.revient)}</small></button><b>${prix(c.vente)}</b></li>`;
+                return `<li><button data-a="proOuvrir" data-id="${f.id}"><strong>${esc(f.nom || t('sansNom'))}</strong><small>${esc(t('proLot', { n: f.pieces }))} · ${esc(t('proRevient'))} ${prixPro(c.revient, f.devise)}</small></button><b>${prixPro(c.vente, f.devise)}</b></li>`;
               })
               .join('')}</ul>`
           : `<p class="note">${esc(t('proAucuneFiche'))}</p>`
@@ -98,15 +103,15 @@ export function pro(sous) {
     <section class="bloc">
       <div class="bloc-tete"><h2>${esc(t('proCommandes'))}</h2><button class="bouton petit" data-a="proCommande">${ico('plus')}${esc(t('nouvelle'))}</button></div>
       ${
-        etat.pro.commandes.length
-          ? `<ul class="commandes">${etat.pro.commandes
+        commandes.length
+          ? `<ul class="commandes">${commandes
               .map(
-                (c, i) => `<li class="s-${c.statut}"><div><strong>${esc(c.client)}</strong><small>${esc(c.quoi)}${c.pour ? ` · ${esc(date(c.pour))}` : ''}</small>
-                <small>${prix(c.total)}${c.acompte ? ` · ${esc(t('proAcompte'))} ${prix(c.acompte)}` : ''}</small></div>
-                <button class="pastille bouton-pastille" data-a="proStatut" data-i="${i}">${esc(t(`statut.${c.statut}`))}</button>
-                <button class="rond" data-a="proCommandeRetirer" data-i="${i}" aria-label="${esc(t('retirer'))}">${ico('corbeille')}</button></li>`,
+                (c) => `<li class="s-${c.statut}"><div><strong>${esc(c.client)}</strong><small>${esc(c.quoi)}${c.pour ? ` · ${esc(date(c.pour))}` : ''}</small>
+                <small>${prixPro(c.total, c.devise)}${c.acompte ? ` · ${esc(t('proAcompte'))} ${prixPro(c.acompte, c.devise)}` : ''}</small></div>
+                <button class="pastille bouton-pastille" data-a="proStatut" data-i="${c.i}">${esc(t(`statut.${c.statut}`))}</button>
+                <button class="rond" data-a="proCommandeRetirer" data-i="${c.i}" aria-label="${esc(t('retirer'))}">${ico('corbeille')}</button></li>`,
               )
-              .join('')}</ul><p class="total"><span>${esc(t('proAEncaisser'))}</span><b>${prix(reste)}</b></p>`
+              .join('')}</ul><p class="total"><span>${esc(t('proAEncaisser'))}</span><b>${prixPro(reste, etat.devise)}</b></p>`
           : `<p class="note">${esc(t('proAucuneCommande'))}</p>`
       }
     </section>
@@ -115,21 +120,34 @@ export function pro(sous) {
 
 /* ---------- Recettes personnelles ---------- */
 
-// Sépare un texte collé (description d'une vidéo, message) en ingrédients et en étapes :
-// une ligne courte qui commence par un nombre ou une puce est un ingrédient.
+// Les intertitres explicites priment sur les heuristiques de détection.
+const ENTETE_INGREDIENTS = /^(?:ingr[ée]dients?|المكوّنات|المكونات|المقادير)\s*[:：]?$/i;
+const ENTETE_ETAPES = /^(?:pr[ée]paration|[ée]tapes?|method|steps?|instructions?|directions?|طريقة التحضير|التحضير|الطريقة)\s*[:：]?$/i;
+const NUMERO_ETAPE = /^[٠-٩\d]+[.)\]:-]\s*/;
+
 export function decouper(texte) {
   const ingredients = [];
   const etapes = [];
+  let section = null;
   for (const brute of String(texte || '').split(/\r?\n/)) {
     const ligne = brute.replace(/^[\s•*\-–—·✓✔▪◦]+/, '').trim();
-    if (!ligne || /^https?:\/\//i.test(ligne)) continue;
-    // Les intertitres (« Ingrédients : », « Préparation ») ne sont ni un ingrédient ni une étape.
-    if (/^(ingr[ée]dients?|pr[ée]paration|[ée]tapes?|recette|ingredients?|method|steps?|instructions?|directions?|المكونات|المقادير|طريقة التحضير|التحضير)\s*:?$/i.test(ligne)) continue;
-    const numerotee = /^\d+\s*[.)\]:-]\s+/.test(ligne);
-    const quantite = /^(\d+([.,/]\d+)?|½|¼|¾|un|une|deux|trois|quelques|a|an|one|two)\b/i.test(ligne) || /^[٠-٩\d]+\s/.test(ligne);
-    if (!numerotee && quantite && ligne.length < 70) ingredients.push(ligne);
-    else if (!numerotee && brute !== ligne && ligne.length < 50) ingredients.push(ligne);
-    else etapes.push(ligne.replace(/^\d+\s*[.)\]:-]\s+/, ''));
+    if (!ligne || /^(?:https?:\/\/|#)/i.test(ligne)) continue;
+    if (ENTETE_INGREDIENTS.test(ligne)) {
+      section = ingredients;
+      continue;
+    }
+    if (ENTETE_ETAPES.test(ligne)) {
+      section = etapes;
+      continue;
+    }
+    if (section) {
+      section.push(section === etapes ? ligne.replace(NUMERO_ETAPE, '') : ligne);
+      continue;
+    }
+    const numerotee = NUMERO_ETAPE.test(ligne) && !/^\d+[.,]\d/.test(ligne);
+    const quantite = /^(?:[٠-٩\d]+(?:[.,/][٠-٩\d]+)?|[½¼¾⅓⅔]|un|une|deux|trois|a|an|one|two)(?:\s|$)/i.test(ligne);
+    if (!numerotee && (quantite || (brute.trim() !== ligne && ligne.length <= 50))) ingredients.push(ligne);
+    else etapes.push(numerotee ? ligne.replace(NUMERO_ETAPE, '') : ligne);
   }
   return { ingredients, etapes };
 }
@@ -146,7 +164,8 @@ export function mesRecettes(sous) {
       <label class="champ large"><span>${esc(t('persoTitre'))}</span><input type="text" id="perso-titre" maxlength="80"></label>
       <label class="champ large"><span>${esc(t('persoLien'))}</span><input type="url" id="perso-lien" inputmode="url" placeholder="https://"></label>
       <label class="champ large"><span>${esc(t('persoParts'))}</span><input type="number" id="perso-parts" min="1" max="60" value="4" inputmode="numeric"></label>
-      <button class="bouton contour large" data-a="persoColler">${ico('liste')}${esc(t('persoColler'))}</button>
+      <label class="champ large"><span>${esc(t('edition.importTexte'))}</span><textarea id="perso-source" rows="5" placeholder="${esc(t('edition.importExemple'))}"></textarea></label>
+      <button class="bouton contour large" data-a="persoColler">${ico('liste')}${esc(t('edition.importOrganiser'))}</button>
       <label class="champ large"><span>${esc(t('ingredients'))}</span><small>${esc(t('persoUneParLigne'))}</small><textarea id="perso-ingredients" rows="6"></textarea></label>
       <label class="champ large"><span>${esc(t('preparation'))}</span><small>${esc(t('persoUneParLigne'))}</small><textarea id="perso-etapes" rows="7"></textarea></label>
       <button class="bouton large" data-a="persoEnregistrer">${ico('ok')}${esc(t('enregistrer'))}</button>
@@ -191,7 +210,7 @@ export const actions = {
   proDevis() {
     const c = calcul(fiche);
     const nom = fiche.nom || (fiche.recette && tl(trouver(fiche.recette).t)) || t('sansNom');
-    const texte = t('proDevisTexte', { nom, n: fiche.pieces, piece: prix(c.vente), total: prix(c.vente * fiche.pieces) });
+    const texte = t('proDevisTexte', { nom, n: fiche.pieces, piece: prixPro(c.vente, fiche.devise), total: prixPro(c.vente * fiche.pieces, fiche.devise) });
     window.open(whatsapp(texte), '_blank', 'noopener');
   },
   proCommande() {
@@ -206,7 +225,7 @@ export const actions = {
   proCommandeAjouter(el, e, app) {
     const v = (id) => document.getElementById(id)?.value.trim() || '';
     if (!v('cmd-client')) return;
-    etat.pro.commandes.unshift({ client: v('cmd-client'), quoi: v('cmd-quoi'), pour: v('cmd-pour'), total: Number(v('cmd-total')) || 0, acompte: Number(v('cmd-acompte')) || 0, statut: 'afaire' });
+    etat.pro.commandes.unshift({ devise: etat.devise, client: v('cmd-client'), quoi: v('cmd-quoi'), pour: v('cmd-pour'), total: Number(v('cmd-total')) || 0, acompte: Number(v('cmd-acompte')) || 0, statut: 'afaire' });
     sauver();
     fermerFeuille();
     app.rafraichir();
@@ -224,10 +243,13 @@ export const actions = {
   },
   async persoColler() {
     let texte = '';
-    try {
-      texte = await navigator.clipboard.readText();
-    } catch {
-      texte = '';
+    texte = document.getElementById('perso-source').value;
+    if (!texte.trim()) {
+      try {
+        texte = await navigator.clipboard.readText();
+      } catch {
+        texte = '';
+      }
     }
     if (!texte.trim()) {
       toast(t('persoPressePapier'));
@@ -247,7 +269,8 @@ export const actions = {
     }
     const lien = document.getElementById('perso-lien')?.value.trim();
     const id = `p${Date.now()}`;
-    etat.perso.push({ id, titre, lien: /^https?:\/\//i.test(lien) ? lien : '', serves: Math.max(1, Number(document.getElementById('perso-parts')?.value) || 4), ingredients: lignesDe('perso-ingredients'), etapes });
+    const serves = Math.min(60, Math.max(1, Math.round(Number(document.getElementById('perso-parts').value) || 4)));
+    etat.perso.push({ id, titre, lien: /^https?:\/\//i.test(lien) ? lien : '', serves, ingredients: lignesDe('perso-ingredients'), etapes });
     sauver();
     toast(t('enregistre'));
     app.aller(`#/r/${id}`);
@@ -266,7 +289,7 @@ export const saisies = {
     fiche[k] = k === 'nom' ? el.value : Number(el.value) || 0;
     if (k === 'marge') document.getElementById('pro-marge').textContent = `${fiche.marge} %`;
     const m = document.getElementById('pro-matieres');
-    if (m) m.textContent = prix(matieresDe(fiche));
+    if (m) m.textContent = prixPro(matieresDe(fiche), fiche.devise);
     document.getElementById('pro-resultat').innerHTML = resultat(fiche);
   },
 };
