@@ -6,6 +6,14 @@
   },
   "demos": [
     {
+      "slug": "kayen",
+      "title": "Kayen — les pros du e-commerce, payés quand c'est livré",
+      "sector": "Place de marché de freelances · e-commerce",
+      "city": "Algérie",
+      "color": "#FFC531",
+      "public": false
+    },
+    {
       "slug": "lotika",
       "title": "Lotika — emballages en gros",
       "sector": "Commerce B2B · emballage",
