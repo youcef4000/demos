@@ -249,7 +249,6 @@ mountPresentation(document.getElementById('pres'));
     theme: 'glass',
     prices: P,
     lessons: { creative: N['crea-lessons'], ia: N['ia-lessons'], dev: N['dev-lessons'] },
-    mods: { creative: N['crea-mods'], ia: N['ia-mods'], dev: N['dev-mods'] },
     first: 'ia',
     cohort: settings().cohort,
     onPick: pickOffer,

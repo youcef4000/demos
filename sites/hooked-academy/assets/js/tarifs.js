@@ -4,7 +4,10 @@
 // trop de décisions pour un débutant. Ici, une carte = un choix = un bouton.
 // - Le pack (Créative + IA) au centre, mis en avant : effet de centre, effet de compromis, contraste (von Restorff).
 // - Prix de référence réel : la somme des formations vendues séparément, barrée, puis « Tu économises … ».
-// - Peu de mots : à qui ça sert, le prix, deux ou trois points, un bouton.
+// - Peu de mots : à qui ça sert, le prix, trois points, un bouton.
+// - Les trois cartes ont la même liste : seul le nombre de leçons change. Le générateur de prompts, les ateliers et
+//   les ressources sont dans toutes les formules (le studio de prompts est ouvert à tout élève) ; aucune carte ne doit
+//   laisser croire qu'un avantage est réservé au pack.
 // - Moins de douleur de payer : « 0 DA aujourd'hui · paiement à la livraison » sous le bouton du pack.
 // Aucun faux avis, faux chiffre ni faux compte à rebours. Sources et choix : formations/tarifs/README.md.
 // Mouvement : les cartes entrent une à une au défilement ; sur le pack, le prix séparé se barre et le prix descend
@@ -36,11 +39,8 @@ add({
     'tf.save': 'Tu économises {p}',
     'tf.once': 'Paiement unique · accès 1 an',
     'tf.l.all': pl('fr', { one: '{n} leçon de 2 min, en darija', other: '{n} leçons de 2 min, en darija' }),
-    'tf.l.one': '{n} leçons · {m} modules',
-    'tf.l.res': 'Ateliers, prompts et ressources inclus',
-    'tf.c.1': '1 certificat',
-    'tf.c.2': 'Les 2 certificats',
-    'tf.c.3': 'Les 3 certificats',
+    'tf.l.gen': 'Générateur de prompts inclus',
+    'tf.l.res': 'Ateliers, PDF et ressources',
     'tf.go.pack': 'Je réserve le pack',
     'tf.go.creative': 'Choisir la Créative',
     'tf.go.ia': 'Choisir l’IA',
@@ -72,11 +72,8 @@ add({
     'tf.save': 'You save {p}',
     'tf.once': 'One payment · 1-year access',
     'tf.l.all': pl('en', { one: '{n} 2-min lesson, in Darija', other: '{n} 2-min lessons, in Darija' }),
-    'tf.l.one': '{n} lessons · {m} modules',
-    'tf.l.res': 'Workshops, prompts and resources included',
-    'tf.c.1': '1 certificate',
-    'tf.c.2': 'Both certificates',
-    'tf.c.3': 'All three certificates',
+    'tf.l.gen': 'Prompt generator included',
+    'tf.l.res': 'Workshops, PDFs and resources',
     'tf.go.pack': 'Book the pack',
     'tf.go.creative': 'Choose Creative',
     'tf.go.ia': 'Choose AI',
@@ -108,11 +105,8 @@ add({
     'tf.save': 'توفّر {p}',
     'tf.once': 'دفعة واحدة · وصول لمدة سنة',
     'tf.l.all': pl('ar', { zero: 'لا دروس', one: 'درس واحد من دقيقتين بالدارجة', two: 'درسان من دقيقتين بالدارجة', few: '{n} دروس من دقيقتين بالدارجة', many: '{n} درسًا من دقيقتين بالدارجة', other: '{n} درس من دقيقتين بالدارجة' }),
-    'tf.l.one': '{n} درسًا · {m} وحدة',
-    'tf.l.res': 'الورشات والبرومبتات والموارد مُضمَّنة',
-    'tf.c.1': 'شهادة واحدة',
-    'tf.c.2': 'الشهادتان',
-    'tf.c.3': 'الشهادات الثلاث',
+    'tf.l.gen': 'مولّد البرومبتات مُضمَّن',
+    'tf.l.res': 'الورشات وملفات PDF والموارد',
     'tf.go.pack': 'أحجز الباقة',
     'tf.go.creative': 'اختر الكرياتيف',
     'tf.go.ia': 'اختر الذكاء الاصطناعي',
@@ -141,7 +135,7 @@ const ICON_OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2
 /**
  * Monte les cartes dans `root` (son contenu de secours, sans JavaScript, est remplacé).
  * @param {HTMLElement} root
- * @param {{ theme: 'cut' | 'glass', prices: Record<string, number>, lessons: Record<string, number>, mods: Record<string, number>,
+ * @param {{ theme: 'cut' | 'glass', prices: Record<string, number>, lessons: Record<string, number>,
  *   first?: string, cohort?: string, onPick?: (id: string) => void }} o
  */
 export function mountTarifs(root, o) {
@@ -155,7 +149,11 @@ export function mountTarifs(root, o) {
   // La formation de la page en premier (l'IA sur /ia/)
   const singles = [...OPEN].sort((a, b) => (a === o.first ? -1 : b === o.first ? 1 : 0));
   const cohort = o.cohort && o.cohort.trim() === 'Prochaine session' ? t('tf.next') : (o.cohort || '').trim();
-  const li = (x) => `<li>${ICON_OK}<span>${esc(x)}</span></li>`;
+  // Même liste sur chaque carte : le nombre de leçons (en gras, la seule différence), puis ce que toutes les formules ont
+  const feats = (n) =>
+    `<ul class="tf-list"><li class="tf-l-n">${ICON_OK}<span>${esc(t('tf.l.all', { n }))}</span></li>${['tf.l.gen', 'tf.l.res']
+      .map((k) => `<li>${ICON_OK}<span>${esc(t(k))}</span></li>`)
+      .join('')}</ul>`;
 
   // Chaque carte est dans une case (.tf-cell) : c'est la case qu'on observe, la carte peut être masquée pendant son entrée
   const pack = `<div class="tf-cell" data-area="pack"><article class="tf-card tf-pack" aria-labelledby="tf-n-${TOP}">
@@ -169,7 +167,7 @@ export function mountTarifs(root, o) {
       ${save > 0 ? `<p class="tf-save">${esc(tt('tf.save', { p: money(save) }))}</p>` : ''}
       <p class="tf-once">${esc(t('tf.once'))}</p>
     </div>
-    <ul class="tf-list">${[t('tf.l.all', { n: lessons }), t(`tf.c.${inc.length}`), t('tf.l.res')].map(li).join('')}</ul>
+    ${feats(lessons)}
     <a class="tf-go tf-go--main" href="#inscription" data-pick="${TOP}"><span>${esc(t('tf.go.pack'))}</span><i aria-hidden="true">→</i></a>
     <p class="tf-sub">${esc(tt('tf.sub'))}</p>
   </article></div>`;
@@ -180,7 +178,7 @@ export function mountTarifs(root, o) {
     <p class="tf-pitch">${esc(tt(`tf.p.${c}`))}</p>
     <p class="tf-amt"><span class="tf-num">${esc(fmt(P[c]))}</span><span class="tf-cur">${esc(t('tf.cur'))}</span></p>
     <p class="tf-once">${esc(t('tf.once'))}</p>
-    <ul class="tf-list">${[t('tf.l.one', { n: o.lessons[c] || 0, m: o.mods[c] || 0 }), t('tf.c.1')].map(li).join('')}</ul>
+    ${feats(o.lessons[c] || 0)}
     <a class="tf-go" href="#inscription" data-pick="${c}"><span>${esc(t(`tf.go.${c}`))}</span><i aria-hidden="true">→</i></a>
   </article></div>`;
 

@@ -236,6 +236,9 @@ html[dir='rtl'] .tf-was s::after {
   gap: 10px;
   align-items: start;
 }
+.tf-list .tf-l-n {
+  font-weight: 800;
+}
 .tf-list svg {
   width: 20px;
   height: 20px;
@@ -351,15 +354,7 @@ html[dir='rtl'] .tf-go i {
   }
   .tf-one .tf-list {
     grid-area: list;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
     margin: 14px 0 18px;
-  }
-  .tf-one .tf-list li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
   .tf-one .tf-go {
     grid-area: go;

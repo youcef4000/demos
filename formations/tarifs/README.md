@@ -13,9 +13,13 @@ sur téléphone. Il est remplacé par trois cartes :
 | Carte | Prix | Ce qu'elle montre |
 |---|---|---|
 | **Pack complet (Créative + IA)**, au centre, mis en avant | 35 000 DA | « Séparément 45 000 DA » barré, « Tu économises 10 000 DA », 3 points, « Je réserve le pack », « 0 DA aujourd'hui · paiement à la livraison » |
-| Formation Créative | 20 000 DA | à quoi elle sert en une phrase, leçons et modules, 1 certificat, « Choisir la Créative » |
+| Formation Créative | 20 000 DA | à quoi elle sert en une phrase, les mêmes 3 points que le pack, « Choisir la Créative » |
 | Formation IA | 25 000 DA | idem, « Choisir l'IA » (première des deux sur `/ia/`) |
 
+- Les trois cartes ont la **même liste** : « N leçons de 2 min, en darija » (en gras, la seule différence),
+  « Générateur de prompts inclus », « Ateliers, PDF et ressources ». Le studio de prompts, les ateliers et les
+  ressources sont ouverts à tout élève, quelle que soit sa formule : aucune carte ne doit laisser croire qu'un
+  avantage est réservé au pack. Le certificat (un par formation) est dans « Dans chaque formule ».
 - Une carte = un choix = un bouton. Le bouton coche la formule dans le formulaire et ouvre le questionnaire
   (lien `#inscription`, comme avant) ; les identifiants envoyés au serveur ne changent pas.
 - Téléphone : le pack d'abord, puis les deux formations en cartes compactes (prix à côté du nom).

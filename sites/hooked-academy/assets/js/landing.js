@@ -244,7 +244,6 @@ mountTarifs($('#offres'), {
   theme: 'cut',
   prices: OFFRES,
   lessons: Object.fromEntries(SOLO.map((c) => [c, byTrack[c]?.lessons.length ?? 0])),
-  mods: Object.fromEntries(SOLO.map((c) => [c, byTrack[c]?.mods.length ?? 0])),
   first: 'creative',
   cohort: settings().cohort,
   onPick: pickOffer,
