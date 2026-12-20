@@ -16,7 +16,7 @@ import * as FAQ from '../assets/js/faq.js';
 import { mountAssistant } from '../assets/js/assistant.js';
 import { initPWA } from '../assets/js/pwa.js';
 import { mountSiteBuild } from '../assets/js/site-build.js';
-import { mountCompose } from '../assets/js/compose.js';
+import { mountTarifs } from '../assets/js/tarifs.js';
 import { mountPresentation } from '../assets/js/presentation.js';
 import { wilayaOptions, wilayaName } from '../data/wilayas.js';
 import { DEV_OPEN, OPEN_TRACKS } from '../data/sites-apps.js';
@@ -243,19 +243,18 @@ mountPresentation(document.getElementById('pres'));
   if (plan) pickOffer(plan);
   // Pixel Meta : ViewContent quand on ouvre le compte démo
   watchDemo();
-  // Tarifs : « compose ta formule » (assets/js/compose.js, thème « glass »). Les trois formations sont cochées au départ
-  // (pack complet) ; « Une formation » propose l'IA sur cette page. Le bouton du ticket choisit la formule du formulaire.
-  mountCompose($('#compose'), {
+  // Tarifs : trois cartes, le pack au centre (assets/js/tarifs.js, thème « glass ») ; l'IA est la première formation
+  // seule sur cette page. Le bouton d'une carte choisit la formule du formulaire.
+  mountTarifs($('#offres'), {
     theme: 'glass',
     prices: P,
     lessons: { creative: N['crea-lessons'], ia: N['ia-lessons'], dev: N['dev-lessons'] },
     mods: { creative: N['crea-mods'], ia: N['ia-mods'], dev: N['dev-mods'] },
-    one: 'ia',
-    // les formations cochées au départ : les formations ouvertes (data/sites-apps.js)
-    initial: OPEN_TRACKS,
+    first: 'ia',
     cohort: settings().cohort,
     onPick: pickOffer,
   });
+
 
   // Questionnaire de 4 écrans avant le formulaire (assets/js/quiz.js) : les champs s'affichent une fois les réponses données
   const quiz = mountQuiz({
@@ -1165,10 +1164,7 @@ mountPresentation(document.getElementById('pres'));
 
   /* -------- Tarifs -------- */
   function pricing() {
-    // Les formules puis les formations montent en cascade ; le ticket a sa propre entrée (compose.js)
-    gsap.from('#compose .cp-pre', { y: 50, autoAlpha: 0, rotationX: 18, transformPerspective: 900, duration: 0.9, stagger: 0.09, ease: 'expo.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: '#compose', start: 'top 80%' } });
-    gsap.from('#compose .cp-c', { x: isRTL ? 60 : -60, autoAlpha: 0, duration: 1, stagger: 0.1, ease: 'expo.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: '#compose .cp-courses', start: 'top 85%' } });
-    gsap.from('#compose .cp-k', { autoAlpha: 0, x: isRTL ? 24 : -24, duration: 0.8, stagger: 0.2, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: '#compose', start: 'top 82%' } });
+    // Tarifs : les cartes ont leur propre entrée, carte par carte (tarifs.js)
   }
 
   /* -------- Apparitions génériques : titres, textes, petites étiquettes -------- */

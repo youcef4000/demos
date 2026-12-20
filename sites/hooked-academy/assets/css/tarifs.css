@@ -1,0 +1,844 @@
+/* Section prix (assets/js/tarifs.js) : trois cartes, le pack au centre.
+   Deux thèmes : « cut » (landing : papier, encre, citron, mouvements par images steps()) et « glass » (/ia/ : verre
+   sombre, bordure lumineuse qui tourne, mouvements glissés). Tout s'arrête en « mouvement réduit ». */
+
+@property --tf-ang {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.tf {
+  --c-creative: #ff5a1f;
+  --c-ia: #c8b6ff;
+  --c-dev: #5fd3b3;
+  --tf-lime: #c6f23c;
+  --mx: -999px;
+  --my: -999px;
+  position: relative;
+}
+.tf-static {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+/* ---- Mise en page : téléphone (une colonne, le pack d'abord), tablette, ordinateur (le pack au centre) ---- */
+.tf-grid {
+  display: grid;
+  gap: 18px;
+  align-items: stretch;
+}
+.tf-cell {
+  display: grid;
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .tf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'pack pack' 'a b';
+  }
+  .tf[data-n='3'] .tf-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: 'pack pack pack' 'a b c';
+  }
+  .tf-cell[data-area='pack'] {
+    grid-area: pack;
+  }
+  .tf-cell[data-area='a'] {
+    grid-area: a;
+  }
+  .tf-cell[data-area='b'] {
+    grid-area: b;
+  }
+  .tf-cell[data-area='c'] {
+    grid-area: c;
+  }
+}
+@media (min-width: 980px) {
+  .tf-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 1fr);
+    grid-template-areas: 'a pack b';
+    align-items: center;
+    gap: clamp(16px, 2vw, 28px);
+  }
+  .tf[data-n='3'] .tf-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas: 'pack a' 'pack b' 'pack c';
+  }
+  .tf-one {
+    min-height: 470px;
+  }
+}
+
+/* ---- La carte ---- */
+.tf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px 22px 22px;
+}
+.tf-pack {
+  padding-top: 26px;
+}
+@media (min-width: 980px) {
+  .tf-pack {
+    padding: 30px 30px 26px;
+  }
+  .tf-pack .tf-num {
+    font-size: clamp(64px, 6vw, 86px);
+  }
+}
+.tf-k {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[lang='ar'] .tf-k {
+  letter-spacing: 0;
+  font-size: 13px;
+}
+.tf-badge {
+  padding: 5px 10px 4px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.tf-name {
+  margin: 0;
+  font-size: clamp(30px, 8vw, 40px);
+  line-height: 0.95;
+}
+.tf-name span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.56em;
+  line-height: 1.1;
+}
+.tf-one .tf-name {
+  font-size: clamp(26px, 6.6vw, 32px);
+}
+html[lang='ar'] .tf-name {
+  line-height: 1.25;
+}
+.tf-pitch {
+  margin: 12px 0 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+  max-width: 40ch;
+}
+.tf-price {
+  margin-top: 18px;
+}
+.tf-was {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.tf-was span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+html[lang='ar'] .tf-was span {
+  letter-spacing: 0;
+}
+.tf-was s {
+  position: relative;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tf-was s::after {
+  content: '';
+  position: absolute;
+  inset-inline: -4%;
+  top: 52%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--strike, #ff5a1f);
+  transform-origin: left center;
+}
+[dir='rtl'] .tf-was s::after,
+html[dir='rtl'] .tf-was s::after {
+  transform-origin: right center;
+}
+.tf-amt {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 4px 0 0;
+  line-height: 0.9;
+}
+.tf-num {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(64px, 18vw, 92px);
+  white-space: nowrap;
+}
+.tf-one .tf-num {
+  font-size: clamp(46px, 12vw, 58px);
+}
+.tf-one .tf-amt {
+  margin-top: 18px;
+}
+.tf-cur {
+  font-size: 22px;
+  font-weight: 800;
+}
+.tf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tf-save {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 7px 12px 6px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.tf-once {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.72;
+}
+.tf-list {
+  display: grid;
+  gap: 9px;
+  margin: 18px 0 22px;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.tf-list li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.tf-list svg {
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 50%;
+  margin-top: 0.5px;
+}
+.tf-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  margin-top: auto;
+  padding: 12px 18px;
+  font-weight: 800;
+  font-size: 17px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tf-go i {
+  font-style: normal;
+  transition: transform 0.25s;
+}
+[dir='rtl'] .tf-go i,
+html[dir='rtl'] .tf-go i {
+  transform: scaleX(-1);
+}
+.tf-go--main {
+  min-height: 60px;
+  font-size: 19px;
+}
+.tf-sub {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0.8;
+}
+.tf-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tf-foot p {
+  margin: 0;
+}
+.tf-cohort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tf-cohort i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tf-lime);
+  box-shadow: 0 0 0 0 rgb(198 242 60 / 0.7);
+  animation: tf-ping 2.2s ease-out infinite;
+}
+@keyframes tf-ping {
+  70% {
+    box-shadow: 0 0 0 9px rgb(198 242 60 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(198 242 60 / 0);
+  }
+}
+
+@media (max-width: 639px) {
+  .tf-one {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'k k' 'name amt' 'pitch pitch' 'list list' 'go go';
+    align-items: end;
+    column-gap: 12px;
+  }
+  .tf-one .tf-k {
+    grid-area: k;
+  }
+  .tf-one .tf-name {
+    grid-area: name;
+    align-self: center;
+    font-size: 27px;
+    text-wrap: balance;
+  }
+  html[lang='ar'] .tf-one .tf-name {
+    font-size: 23px;
+  }
+  .tf-one .tf-amt {
+    grid-area: amt;
+    align-self: center;
+    margin: 0;
+    gap: 5px;
+  }
+  .tf-one .tf-num {
+    font-size: 38px;
+  }
+  .tf-one .tf-cur {
+    font-size: 17px;
+  }
+  .tf-one .tf-pitch {
+    grid-area: pitch;
+  }
+  .tf-one .tf-once {
+    display: none;
+  }
+  .tf-one .tf-list {
+    grid-area: list;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 14px 0 18px;
+  }
+  .tf-one .tf-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tf-one .tf-go {
+    grid-area: go;
+  }
+  .tf-foot {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    text-align: center;
+  }
+}
+
+/* Bande défilante du pack (thème « cut ») */
+.tf-ribbon {
+  display: none;
+}
+
+/* ---- Entrée au défilement (tarifs.js ajoute is-armed, puis is-in carte par carte) ---- */
+.tf.is-armed .tf-was s::after {
+  transform: scaleX(0);
+}
+.tf.is-armed .tf-pack.is-struck .tf-was s::after,
+.tf.is-static .tf-was s::after {
+  transform: scaleX(1);
+}
+.tf.is-armed .tf-save {
+  opacity: 0;
+  transform: scale(0.6) rotate(-6deg);
+}
+.tf.is-armed .tf-pack.is-saved .tf-save {
+  opacity: 1;
+  transform: rotate(-2deg);
+}
+
+/* ======================================================================
+   Thème « cut » : la landing (section papier)
+   ====================================================================== */
+.tf[data-theme='cut'] {
+  --strike: var(--orange, #ff5a1f);
+  color: var(--ink, #0f0f0d);
+}
+.tf[data-theme='cut'] :is(.tf-name, .tf-num, .tf-cur, .tf-go, .tf-ribbon) {
+  font-family: var(--f-cond);
+}
+.tf[data-theme='cut'] :is(.tf-k, .tf-was) {
+  font-family: var(--f-type);
+}
+.tf[data-theme='cut'] :is(.tf-name, .tf-go, .tf-ribbon) {
+  text-transform: uppercase;
+}
+html[lang='ar'] .tf[data-theme='cut'] :is(.tf-k, .tf-was) {
+  font-family: var(--f-text);
+}
+.tf[data-theme='cut'] .tf-name {
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.tf[data-theme='cut'] .tf-num {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.tf[data-theme='cut'] .tf-card {
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  background: #fbf9f3;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform calc(var(--img, 40ms) * 3) steps(3), box-shadow calc(var(--img, 40ms) * 3) steps(3);
+}
+/* une bande de couleur par formation, comme les couvertures */
+.tf[data-theme='cut'] .tf-one {
+  --cc: var(--c-creative);
+  padding-top: 30px;
+}
+.tf[data-theme='cut'] .tf-one[data-t='ia'] {
+  --cc: var(--c-ia);
+}
+.tf[data-theme='cut'] .tf-one[data-t='dev'] {
+  --cc: var(--c-dev);
+}
+.tf[data-theme='cut'] .tf-one::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12px;
+  border-radius: 13px 13px 0 0;
+  border-bottom: 2.5px solid var(--ink);
+  background: var(--cc);
+}
+.tf[data-theme='cut'] .tf-one .tf-k {
+  color: var(--paper-mute, #5b584f);
+}
+.tf[data-theme='cut'] .tf-list svg {
+  background: var(--ink);
+  color: var(--lime);
+}
+.tf[data-theme='cut'] .tf-one .tf-go {
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 20px;
+  transition: background-color calc(var(--img, 40ms) * 2) steps(2), color calc(var(--img, 40ms) * 2) steps(2);
+}
+/* Le pack : la carte encre au milieu des cartes papier */
+.tf[data-theme='cut'] .tf-pack {
+  overflow: hidden;
+  padding-top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 8px 8px 0 var(--lime);
+}
+.tf[data-theme='cut'] .tf-ribbon {
+  display: block;
+  margin: 0 -30px 22px;
+  overflow: hidden;
+  border-bottom: 2.5px solid var(--ink);
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tf[data-theme='cut'] .tf-ribbon-in {
+  display: inline-flex;
+  gap: 14px;
+  padding: 9px 0 8px;
+  animation: tf-marquee 16s linear infinite;
+}
+.tf[data-theme='cut'] .tf-ribbon i {
+  font-style: normal;
+  color: var(--orange);
+}
+@keyframes tf-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* de droite à gauche : le texte part du bord droit, la bande glisse dans l'autre sens */
+[dir='rtl'] .tf[data-theme='cut'] .tf-ribbon-in {
+  animation-name: tf-marquee-rtl;
+}
+@keyframes tf-marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+.tf[data-theme='cut'] .tf-pack .tf-badge {
+  display: none;
+}
+.tf[data-theme='cut'] .tf-pack .tf-k {
+  color: var(--ink-mute, #a8a396);
+}
+.tf[data-theme='cut'] .tf-pack .tf-name span {
+  color: var(--lime);
+}
+.tf[data-theme='cut'] .tf-pack .tf-was {
+  color: var(--ink-mute, #a8a396);
+}
+.tf[data-theme='cut'] .tf-pack .tf-num {
+  color: var(--lime);
+}
+.tf[data-theme='cut'] .tf-save {
+  background: var(--orange);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--paper);
+  font-family: var(--f-cond);
+  font-size: 20px;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  transition: opacity calc(var(--img, 40ms) * 3) steps(3), transform calc(var(--img, 40ms) * 3) steps(3);
+}
+.tf[data-theme='cut'] .tf-pack .tf-list svg {
+  background: var(--lime);
+  color: var(--ink);
+}
+.tf[data-theme='cut'] .tf-go--main {
+  border: 2.5px solid var(--lime);
+  border-radius: 12px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 23px;
+  box-shadow: 4px 4px 0 var(--paper);
+  transition: transform calc(var(--img, 40ms) * 2) steps(2), box-shadow calc(var(--img, 40ms) * 2) steps(2);
+}
+.tf[data-theme='cut'] .tf-sub {
+  color: var(--ink-mute, #a8a396);
+  opacity: 1;
+}
+.tf[data-theme='cut'] .tf-foot {
+  color: var(--paper-mute, #5b584f);
+}
+@media (hover: hover) {
+  .tf[data-theme='cut'] .tf-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 9px 9px 0 var(--ink);
+  }
+  .tf[data-theme='cut'] .tf-pack:hover {
+    box-shadow: 11px 11px 0 var(--lime);
+  }
+  .tf[data-theme='cut'] .tf-one .tf-go:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .tf[data-theme='cut'] .tf-go--main:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--paper);
+  }
+  .tf-go:hover i {
+    transform: translateX(4px);
+  }
+}
+.tf[data-theme='cut'] .tf-go:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+/* entrée « coupe franche » : la carte apparaît de haut en bas, par images */
+.tf[data-theme='cut'].is-armed .tf-card {
+  clip-path: inset(0 0 100% 0);
+}
+.tf[data-theme='cut'].is-armed .tf-card.is-in {
+  clip-path: inset(-20px -20px -20px -20px);
+  transition:
+    clip-path calc(var(--img, 40ms) * 7) steps(7) calc(var(--d, 0) * 160ms),
+    transform calc(var(--img, 40ms) * 3) steps(3),
+    box-shadow calc(var(--img, 40ms) * 3) steps(3);
+}
+.tf[data-theme='cut'] .tf-was s::after {
+  transition: transform calc(var(--img, 40ms) * 6) steps(6);
+}
+
+/* ======================================================================
+   Thème « glass » : /ia/ (fond sombre)
+   ====================================================================== */
+.tf[data-theme='glass'] {
+  --c-creative: #e0be55;
+  --c-ia: #9b7bff;
+  --c-dev: #5fd3b3;
+  --strike: #ec7a45;
+  color: var(--txt, #f6f2ea);
+  isolation: isolate;
+}
+.tf[data-theme='glass'] :is(.tf-name, .tf-num, .tf-cur) {
+  font-family: var(--f-disp);
+}
+.tf[data-theme='glass'] :is(.tf-k, .tf-was, .tf-once) {
+  font-family: var(--f-mono);
+}
+html[lang='ar'] .tf[data-theme='glass'] :is(.tf-k, .tf-was, .tf-once) {
+  font-family: var(--f-ar, var(--f-text));
+}
+.tf[data-theme='glass'] .tf-name {
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+.tf[data-theme='glass'] .tf-num {
+  font-weight: 900;
+  letter-spacing: -0.045em;
+}
+.tf[data-theme='glass'] .tf-k {
+  color: var(--lav, #c8b6ff);
+}
+.tf[data-theme='glass'] .tf-pitch {
+  color: var(--muted, #b9b2c6);
+}
+.tf[data-theme='glass'] .tf-card {
+  border-radius: 26px;
+  background:
+    radial-gradient(260px circle at var(--mx) var(--my), rgb(255 255 255 / 0.07), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.11);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform 0.5s var(--ease, cubic-bezier(0.22, 0.9, 0.3, 1)), box-shadow 0.45s;
+}
+.tf[data-theme='glass'] .tf-one {
+  --cc: var(--c-creative);
+}
+.tf[data-theme='glass'] .tf-one[data-t='ia'] {
+  --cc: var(--c-ia);
+}
+.tf[data-theme='glass'] .tf-one[data-t='dev'] {
+  --cc: var(--c-dev);
+}
+/* la couleur de la formation : un halo dans le coin */
+.tf[data-theme='glass'] .tf-one::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(70% 55% at 0% 0%, color-mix(in srgb, var(--cc) 26%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.tf[data-theme='glass'] .tf-one .tf-k::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cc);
+  box-shadow: 0 0 14px var(--cc);
+}
+.tf[data-theme='glass'] .tf-one .tf-k {
+  justify-content: flex-start;
+}
+.tf[data-theme='glass'] .tf-list svg {
+  background: rgb(198 242 60 / 0.14);
+  color: var(--lime, #c6f23c);
+}
+.tf[data-theme='glass'] .tf-one .tf-go {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+  color: var(--txt, #f6f2ea);
+  font-family: var(--f-text);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+/* Le pack : bordure lumineuse qui tourne, halo citron derrière */
+.tf[data-theme='glass'] .tf-pack {
+  background:
+    radial-gradient(260px circle at var(--mx) var(--my), rgb(255 255 255 / 0.08), transparent 70%),
+    linear-gradient(180deg, rgb(28 24 44 / 0.92), rgb(14 12 22 / 0.92));
+  box-shadow:
+    0 40px 90px -40px rgb(198 242 60 / 0.5),
+    0 20px 120px -30px rgb(124 92 255 / 0.45);
+}
+.tf[data-theme='glass'] .tf-pack::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--tf-ang), #c6f23c, #9b7bff 25%, #5ee7ff 50%, #c6f23c 75%, #9b7bff);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: tf-spin 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes tf-spin {
+  to {
+    --tf-ang: 360deg;
+  }
+}
+.tf[data-theme='glass'] .tf-badge {
+  background: var(--lime, #c6f23c);
+  color: #0d0c10;
+  box-shadow: 0 0 22px rgb(198 242 60 / 0.55);
+}
+.tf[data-theme='glass'] .tf-pack .tf-name span {
+  color: var(--lav, #c8b6ff);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.tf[data-theme='glass'] .tf-pack .tf-was {
+  color: var(--dim, #8b8494);
+}
+.tf[data-theme='glass'] .tf-pack .tf-num {
+  background: linear-gradient(100deg, #f6f2ea 10%, #c6f23c 55%, #5ee7ff 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tf[data-theme='glass'] .tf-cur {
+  color: var(--muted, #b9b2c6);
+}
+.tf[data-theme='glass'] .tf-save {
+  background: rgb(198 242 60 / 0.12);
+  box-shadow: inset 0 0 0 1px rgb(198 242 60 / 0.5);
+  color: var(--lime, #c6f23c);
+  transform: none;
+  transition:
+    opacity 0.4s,
+    transform 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.tf[data-theme='glass'].is-armed .tf-pack.is-saved .tf-save {
+  transform: none;
+}
+.tf[data-theme='glass'] .tf-go--main {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c6f23c, #e3ff86);
+  color: #0d0c10;
+  font-family: var(--f-disp);
+  font-weight: 850;
+  letter-spacing: -0.01em;
+  box-shadow: 0 16px 40px -14px rgb(198 242 60 / 0.7);
+  transition: transform 0.35s var(--ease, cubic-bezier(0.22, 0.9, 0.3, 1)), box-shadow 0.35s;
+}
+/* reflet qui traverse le bouton */
+.tf[data-theme='glass'] .tf-go--main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.65) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: tf-shine 3.6s ease-in-out 1.5s infinite;
+}
+@keyframes tf-shine {
+  45%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+.tf[data-theme='glass'] .tf-sub,
+.tf[data-theme='glass'] .tf-foot {
+  color: var(--muted, #b9b2c6);
+}
+.tf[data-theme='glass'] .tf-go:focus-visible {
+  outline: 2px solid var(--lime, #c6f23c);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .tf[data-theme='glass'] .tf-card:hover {
+    transform: translateY(-6px);
+  }
+  .tf[data-theme='glass'] .tf-one:hover {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--cc) 55%, transparent),
+      0 30px 70px -40px var(--cc);
+  }
+  .tf[data-theme='glass'] .tf-one .tf-go:hover {
+    background: rgb(255 255 255 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+  }
+  .tf[data-theme='glass'] .tf-go--main:hover {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow: 0 22px 50px -14px rgb(198 242 60 / 0.85);
+  }
+  .tf-go:hover i {
+    transform: translateX(4px);
+  }
+  [dir='rtl'] .tf-go:hover i,
+  html[dir='rtl'] .tf-go:hover i {
+    transform: scaleX(-1) translateX(4px);
+  }
+}
+/* entrée « verre » : la carte monte et devient nette */
+.tf[data-theme='glass'].is-armed .tf-card {
+  opacity: 0;
+  translate: 0 48px;
+  filter: blur(10px);
+}
+.tf[data-theme='glass'].is-armed .tf-pack {
+  scale: 0.94;
+}
+.tf[data-theme='glass'].is-armed .tf-card.is-in {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  filter: none;
+  transition:
+    opacity 0.8s ease calc(var(--d, 0) * 140ms),
+    translate 1.1s var(--ease, cubic-bezier(0.22, 0.9, 0.3, 1)) calc(var(--d, 0) * 140ms),
+    scale 1.1s var(--ease, cubic-bezier(0.22, 0.9, 0.3, 1)) calc(var(--d, 0) * 140ms),
+    filter 0.8s ease calc(var(--d, 0) * 140ms),
+    transform 0.5s var(--ease, cubic-bezier(0.22, 0.9, 0.3, 1)),
+    box-shadow 0.45s;
+}
+.tf[data-theme='glass'] .tf-was s::after {
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---- Mouvement réduit : tout est en place, rien ne bouge ---- */
+@media (prefers-reduced-motion: reduce) {
+  .tf *,
+  .tf *::before,
+  .tf *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .tf[data-theme='glass'] .tf-go--main::after {
+    display: none;
+  }
+}

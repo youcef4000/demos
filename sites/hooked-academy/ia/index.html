@@ -445,21 +445,21 @@
   </section>
 
   <!-- 7 · TARIFS (prix publiés par le serveur, data/offres.js) =================================== -->
-  <link rel="stylesheet" href="../assets/css/compose.css">
+  <link rel="stylesheet" href="../assets/css/tarifs.css">
   <section class="tarifs" id="tarifs" aria-labelledby="tar-t">
     <header class="sec-h wrap">
       <p class="kicker" data-scramble data-k="ia.tar.k">// Tarifs</p>
       <h2 class="h2" id="tar-t" data-split data-k="ia.tar.t">Choisis ta formule.</h2>
-      <p class="lead" data-fade data-k="ia.tar.lead">Choisis une formule ou coche tes formations : ton ticket calcule tout seul le meilleur prix. Rien à payer en ligne : l’équipe t’appelle d’abord. Accès d’un an.</p>
+      <p class="lead" data-fade data-k="ia.tar.lead">Une formation, ou les deux en pack à prix réduit. Un seul paiement, à la livraison : l’équipe t’appelle d’abord. Accès d’un an.</p>
     </header>
-    <!-- « Compose ta formule » (assets/js/compose.js, assets/css/compose.css, thème « glass ») : l'élève coche ses
-         formations, le ticket calcule la meilleure formule (data/offres.js). Sources et choix : formations/tarifs/README.md.
+    <!-- Cartes (assets/js/tarifs.js, assets/css/tarifs.css, thème « glass ») : une carte = un choix = un bouton, qui choisit
+         la formule du formulaire (data/offres.js). Sources et choix : formations/tarifs/README.md.
          Contenu de secours, sans JavaScript : la liste des prix. -->
-    <div class="cp wrap" id="compose" data-theme="glass">
-      <ul class="cp-static">
+    <div class="tf wrap" id="offres" data-theme="glass">
+      <ul class="tf-static">
+        <li>Pack complet (Créative + IA) : 35&#8239;000&nbsp;DA</li>
         <li>Formation IA : 25&#8239;000&nbsp;DA</li>
         <li>Formation Créative : 20&#8239;000&nbsp;DA</li>
-        <li>Pack complet (Créative + IA) : 35&#8239;000&nbsp;DA</li>
         <li>Formation Sites & Apps : bientôt disponible</li>
       </ul>
     </div>

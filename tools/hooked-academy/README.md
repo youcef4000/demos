@@ -78,14 +78,14 @@ ligne) : `assets/js/site-build.js` et `assets/css/site-build.css`, partagés par
 Prix (`data/offres.js`, ou Admin → Réglages, qui priment alors) : Créative 20 000 DA, IA 25 000 DA, Sites & Apps
 30 000 DA, pack Créative + IA 35 000 DA, pack complet (les trois) 50 000 DA.
 
-La section prix de la landing et de `/ia/` est un configurateur, **« Compose ta formule »** (`assets/js/compose.js`,
-`assets/css/compose.css`) : trois formules toutes faites, ou les formations à cocher (les trois le sont au départ), et un
-ticket qui calcule en direct la meilleure formule, la remise, le prix par leçon et par jour, « À payer aujourd'hui : 0 DA »,
-et propose le pack qui ajoute le plus pour le moins. Thème « cut » sur la landing (sauts, panneau à volets, tampon),
-« glass » sur `/ia/` (verre, bordure animée, confettis au pack complet) ; immobile en mouvement réduit, liste des prix sans
-JavaScript. Le bouton du ticket remplit le formulaire (identifiants serveur inchangés : `creative`, `ia`, `dev`, `both`,
-`all`). Leviers psychologiques, sources et limites (aucun faux avis, faux compte à rebours ni fausse rareté) :
-`formations/tarifs/README.md`.
+La section prix de la landing et de `/ia/` tient en **trois cartes** (`assets/js/tarifs.js`, `assets/css/tarifs.css`,
+décembre 2026) : le pack Créative + IA au centre et mis en avant (prix séparé barré, « Tu économises 10 000 DA »), une carte
+par formation de chaque côté ; une carte = un choix = un bouton, qui ouvre le questionnaire avec la formule déjà cochée
+(identifiants serveur inchangés : `creative`, `ia`, `dev`, `both`, `all`). Quand Sites & Apps ouvrira (`DEV_OPEN`), le pack
+devient le pack complet et une troisième carte s'ajoute. Thème « cut » sur la landing (papier, bandeau qui défile, entrée par
+à-coups), « glass » sur `/ia/` (verre, bordure animée, entrée en fondu) ; les cartes entrent une à une au défilement, le prix
+du pack se compte de 45 000 à 35 000 ; immobile en mouvement réduit, liste des prix sans JavaScript. Leviers psychologiques,
+sources et limites (aucun faux avis, faux compte à rebours ni fausse rareté) : `formations/tarifs/README.md`.
 
 ## Hooked Lab masqué (novembre 2026)
 

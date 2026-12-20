@@ -1,12 +1,42 @@
-# Section prix de Hooked Academy : « Compose ta formule »
+# Section prix de Hooked Academy : trois cartes
 
-Conception de la section prix de la landing (https://hooked-academy.tech, thème « cut ») et de `/ia/` (thème « glass »),
-novembre 2026. Code : `sites/hooked-academy/assets/js/compose.js` et `assets/css/compose.css`. Prix : `data/offres.js`
+Conception de la section prix de la landing (https://hooked-academy.tech, thème « cut ») et de `/ia/` (thème « glass »).
+Code : `sites/hooked-academy/assets/js/tarifs.js` et `assets/css/tarifs.css`. Prix : `data/offres.js`
 (ou Admin → Réglages).
 
-## Le principe
+## Décembre 2026 (5e version) : trois cartes au lieu du configurateur
 
-L'élève choisit une formule toute faite **ou coche ses formations** ; un ticket calcule en direct la meilleure formule :
+Le configurateur « Compose ta formule » (novembre 2026, 4e version, décrit plus bas) demandait de cocher, décocher et
+comparer : le prix changeait à chaque clic. Trop de décisions pour un public débutant qui arrive depuis une publicité,
+sur téléphone. Il est remplacé par trois cartes :
+
+| Carte | Prix | Ce qu'elle montre |
+|---|---|---|
+| **Pack complet (Créative + IA)**, au centre, mis en avant | 35 000 DA | « Séparément 45 000 DA » barré, « Tu économises 10 000 DA », 3 points, « Je réserve le pack », « 0 DA aujourd'hui · paiement à la livraison » |
+| Formation Créative | 20 000 DA | à quoi elle sert en une phrase, leçons et modules, 1 certificat, « Choisir la Créative » |
+| Formation IA | 25 000 DA | idem, « Choisir l'IA » (première des deux sur `/ia/`) |
+
+- Une carte = un choix = un bouton. Le bouton coche la formule dans le formulaire et ouvre le questionnaire
+  (lien `#inscription`, comme avant) ; les identifiants envoyés au serveur ne changent pas.
+- Téléphone : le pack d'abord, puis les deux formations en cartes compactes (prix à côté du nom).
+  Ordinateur : la formation de la page à gauche, le pack au centre, l'autre formation à droite.
+- Sites & Apps : une ligne « bientôt disponible » ; quand `DEV_OPEN` passe à `true` (data/sites-apps.js), elle
+  devient une carte et le pack mis en avant devient le pack à trois formations.
+- Mouvement : chaque carte entre quand elle arrive à l'écran (par images sur la landing, en glissant et en devenant
+  nette sur `/ia/`) ; sur le pack, le prix séparé se barre, le prix descend de 45 000 à 35 000, puis l'économie
+  apparaît. Bande « Meilleure offre » qui défile (landing), bordure lumineuse qui tourne et reflet sur le bouton (`/ia/`).
+  Rien ne bouge en « mouvement réduit ».
+
+Leviers gardés de la 4e version : prix de référence réel barré, effet de centre et de compromis, contraste du pack
+(von Restorff), peu d'options visibles, moins de douleur de payer (paiement à la livraison, 0 DA aujourd'hui).
+Leviers retirés : l'élève qui compose sa formule (Franke, Schreier et Kaiser), l'option par défaut cochée, le conseil
+« ajoute … pour … de plus », la progression en 3 étapes et le prix ramené à la leçon : utiles en théorie, mais ils
+ajoutaient des chiffres et des choix à lire.
+
+## 4e version (novembre 2026) : « Compose ta formule », remplacée
+
+L'élève choisissait une formule toute faite **ou cochait ses formations** ; un ticket calculait en direct la meilleure
+formule :
 
 | Coché | Formule | Prix | Ce que le ticket dit |
 |---|---|---|---|
@@ -15,8 +45,6 @@ L'élève choisit une formule toute faite **ou coche ses formations** ; un ticke
 | Créative + Sites & Apps | pack complet | 50 000 DA | « au même prix, le pack complet ajoute l'IA » (offerte) |
 | IA + Sites & Apps | pack complet | 50 000 DA | « le pack complet coûte 5 000 DA de moins et ajoute la Créative » |
 | les trois (par défaut) | pack complet | 50 000 DA (au lieu de 75 000) | « tu as la meilleure offre » |
-
-Le bouton du ticket remplit le formulaire (identifiants serveur inchangés : `creative`, `ia`, `dev`, `both`, `all`).
 
 ## Les leviers, leurs sources, et la limite qu'on s'impose
 

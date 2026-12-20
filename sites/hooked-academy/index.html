@@ -437,22 +437,22 @@
     </div>
   </section>
 
-  <!-- PLAN 09 · Tarifs : « compose ta formule », le ticket calcule la meilleure offre ===== -->
-  <link rel="stylesheet" href="assets/css/compose.css">
+  <!-- PLAN 09 · Tarifs : trois cartes, le pack au centre ============== -->
+  <link rel="stylesheet" href="assets/css/tarifs.css">
   <section class="sh tix" id="tarifs" data-ton="papier" data-plan="09" data-name="plan.tarifs" aria-labelledby="tix-h">
     <header class="sec-h tix-head">
       <p class="lbl" data-i18n="tix.k">Tarifs</p>
       <h2 class="h2" id="tix-h" data-i18n-html="tix.h">Choisis ta séance. <span class="nb dim">Paie après l’appel.</span></h2>
-      <p class="lead" data-i18n="tix.lead">Choisis une formule ou coche tes formations : ton ticket calcule tout seul le meilleur prix. Rien à payer en ligne : l’équipe t’appelle d’abord.</p>
+      <p class="lead" data-i18n="tix.lead">Une formation, ou les deux en pack à prix réduit. Un seul paiement, à la livraison : l’équipe t’appelle d’abord.</p>
     </header>
-    <!-- « Compose ta formule » (assets/js/compose.js, assets/css/compose.css) : l'élève coche ses formations, le ticket
-         calcule la meilleure formule (data/offres.js). Sources et choix : formations/tarifs/README.md.
+    <!-- Cartes (assets/js/tarifs.js, assets/css/tarifs.css) : une carte = un choix = un bouton, qui choisit la formule
+         du formulaire (data/offres.js). Sources et choix : formations/tarifs/README.md.
          Contenu de secours, sans JavaScript : la liste des prix. -->
-    <div class="cp" id="compose" data-theme="cut">
-      <ul class="cp-static">
+    <div class="tf" id="offres" data-theme="cut">
+      <ul class="tf-static">
+        <li>Pack complet (Créative + IA) : 35&#8239;000&nbsp;DA</li>
         <li>Formation Créative : 20&#8239;000&nbsp;DA</li>
         <li>Formation IA : 25&#8239;000&nbsp;DA</li>
-        <li>Pack complet (Créative + IA) : 35&#8239;000&nbsp;DA</li>
         <li>Formation Sites & Apps : bientôt disponible</li>
       </ul>
     </div>

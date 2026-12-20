@@ -31,7 +31,7 @@ const later = Promise.all([
   import('../../data/catalogue.js'),
   import('./store.js'),
   import('./faq.js'),
-  import('./compose.js'),
+  import('./tarifs.js'),
   import('./quiz.js'),
   import('./confirmer.js'),
   import('../../data/outils.js'),
@@ -150,7 +150,7 @@ const [
   { OK: CAT_OK, TRACKS, MODULES: ALL_MODULES, allLessons, modCode, coreModulesOf, findLesson },
   { addApplication, settings },
   FAQ,
-  { mountCompose },
+  { mountTarifs },
   { mountQuiz, nonQualifiedHTML, qualifies },
   { waLink, armWhatsApp },
   { OUTILS, BUDGETS, CHECKED },
@@ -238,16 +238,14 @@ $$('[data-pick]').forEach((a) => a.addEventListener('click', () => pickOffer(a.d
 }
 // Pixel Meta : ViewContent quand on ouvre la leçon démo de la page ou le compte démo
 watchDemo({ lesson: 'a[href="#lecon"], #lv-play' });
-// Tarifs : « compose ta formule » (assets/js/compose.js). Les trois formations sont cochées au départ (pack complet) ;
-// le bouton du ticket choisit la formule dans le formulaire, puis la page descend jusqu'à l'inscription.
-mountCompose($('#compose'), {
+// Tarifs : trois cartes, le pack au centre (assets/js/tarifs.js). Le bouton d'une carte choisit la formule dans le
+// formulaire, puis la page descend jusqu'à l'inscription.
+mountTarifs($('#offres'), {
   theme: 'cut',
   prices: OFFRES,
   lessons: Object.fromEntries(SOLO.map((c) => [c, byTrack[c]?.lessons.length ?? 0])),
   mods: Object.fromEntries(SOLO.map((c) => [c, byTrack[c]?.mods.length ?? 0])),
-  // les formations cochées au départ : les formations ouvertes (data/sites-apps.js)
-  initial: OPEN_TRACKS,
-  one: 'creative',
+  first: 'creative',
   cohort: settings().cohort,
   onPick: pickOffer,
 });
@@ -928,10 +926,7 @@ function animate() {
   const svg = $('#lab-mark svg');
   ST.create({ trigger: '#hooked-lab', start: 'top 60%', once: true, onEnter: () => morphMark(svg, g, { duration: 0.24, ease: 'steps(6)' }) });
 
-  // Tarifs : les formules et les formations entrent par images (le ticket a sa propre entrée, compose.js)
-  const cps = $$('#compose .cp-pre, #compose .cp-c');
-  g.set(cps, { clipPath: 'inset(0 0 100% 0)' });
-  ST.create({ trigger: '#compose', start: 'top 80%', once: true, onEnter: () => g.to(cps, { clipPath: 'inset(0 0 0% 0)', duration: 0.24, ease: 'steps(6)', stagger: 0.08, clearProps: 'clipPath' }) });
+  // Tarifs : les cartes ont leur propre entrée, carte par carte (tarifs.js)
 
   // Coupe : chaque plan « tombe » en une image (aucun fondu)
   addEventListener('load', () => ST.refresh());

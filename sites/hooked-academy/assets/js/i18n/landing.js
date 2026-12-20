@@ -852,14 +852,14 @@ add({
   },
 });
 
-// Tarifs (novembre 2026, 4e version) : « compose ta formule » ; les textes du configurateur sont dans compose.js
+// Tarifs (décembre 2026, 5e version) : trois cartes, le pack au centre ; les textes des cartes sont dans tarifs.js
 add({
   en: {
-    'tix.lead': 'Pick a plan or tick your courses: your ticket works out the best price by itself. Nothing to pay online: the team calls you first.',
+    'tix.lead': 'One course, or both in a pack at a reduced price. One payment, cash on delivery: the team calls you first.',
     'tix.all': 'In every plan',
   },
   ar: {
-    'tix.lead': 'اختر صيغة أو حدّد تكويناتك: تذكرتك تحسب أفضل سعر وحدها. لا شيء تدفعه على الإنترنت: الفريق يتصل بك أولًا.',
+    'tix.lead': 'تكوين واحد، أو الاثنان في باقة بسعر مخفّض. دفعة واحدة عند الاستلام: الفريق يتصل بك أولًا.',
     'tix.all': 'في كل صيغة',
   },
 });
