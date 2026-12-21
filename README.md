@@ -91,6 +91,31 @@ taux, par qui, à qui, bénéfice net, reste à régler — dans plusieurs pays 
 téléphone (IndexedDB), sans serveur : un mémo écrit remplit la fiche tout seul, un mémo vocal se réécoute pour la
 remplir. Sauvegarde et export Excel depuis **Réglages**. Lien privé : https://demos.bornzstudio.com/sarraf/
 
+## Veille — les abonnements, sous bonne veille (`sites/veille/`)
+
+Application installable (PWA), conçue comme un produit : elle retrouve les abonnements d'une personne, même ceux qu'elle
+a oubliés, et la prévient avant chaque prélèvement, avec « Je garde » ou « Résilier » dans l'alerte.
+Nom, logo (l'anneau du cycle, le point juste avant qu'il se referme, la lune presque pleine) et identité créés pour la démo.
+Lien privé : https://demos.bornzstudio.com/veille/
+
+- **Radar** (onboarding) : on ne demande pas de se souvenir, on fait reconnaître. Cartes à glisser (oui / non /
+  « je ne sais plus »), puis relevé bancaire CSV analysé dans le navigateur (prélèvements qui reviennent, hausses de prix),
+  SMS ou e-mail collé, liens directs vers les abonnements App Store et Google Play, recherche Gmail prête.
+  « Je ne sais plus » devient une liste « à vérifier », avec une recherche Gmail par service.
+- **Ciel** : les 30 prochains jours en orbite ; chaque abonnement est une lune qui se remplit jusqu'au prélèvement.
+  « À décider » (garder, résilier, redemander demain), essais gratuits, conseils calculés (hausse de prix, fin de mois
+  serrée avant la paie, mode rotation des plateformes vidéo, coût par utilisation, annuel qui arrive, frais partagés).
+- **Alertes sans serveur** : notifications avec boutons (à l'ouverture, et en arrière-plan sur Android quand l'appli est
+  installée, via `periodicsync` et un calendrier écrit dans le cache) ; fichier agenda `.ics` avec rappels (J-3 et la
+  veille par défaut, 2 semaines avant pour un annuel) qui sonnent même appli fermée.
+- Ajout par phrase libre (« netflix 13,49 le 5 », « essai canva 30 jours », « youtube famille 25,99 partagé à 4 »),
+  résiliation guidée (page du compte, modèle d'e-mail), tri du mois, calendrier, sauvegarde JSON, mode nuit, hors-ligne.
+- **Réel** : rien (aucun client). **Exemples** : le profil « Léa » et le relevé d'exemple sont fictifs ; les prix du
+  catalogue (`js/catalogue.js`) sont des prix courants indicatifs, à vérifier avant un lancement.
+- **Version complète** (affichée comme telle dans l'appli) : connexion bancaire DSP2 via un agrégateur, lecture des reçus
+  de la boîte mail, alertes e-mail / WhatsApp / SMS, comptes et synchronisation. Tout le reste tourne déjà sans serveur
+  (données dans `localStorage`).
+
 ## Benna — la cuisine pas à pas (`sites/benna/`)
 
 Application installable (PWA), en français, en arabe et en anglais : 38 recettes d'Algérie et du monde, mode cuisine

@@ -6,6 +6,14 @@
   },
   "demos": [
     {
+      "slug": "veille",
+      "title": "Veille — plus jamais prélevé par surprise",
+      "sector": "Application · abonnements et finances perso",
+      "city": "France · Maghreb · monde",
+      "color": "#25215b",
+      "public": false
+    },
+    {
       "slug": "lotika",
       "title": "Lotika — emballages en gros",
       "sector": "Commerce B2B · emballage",
