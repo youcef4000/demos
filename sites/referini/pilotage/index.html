@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilotage, Référini</title>
+<meta name="description" content="Tableau de bord de Référini : est-ce que les gens trouvent quelqu’un par un contact en commun ?">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta property="og:title" content="Référini, pilotage">
+<meta property="og:description" content="Tableau de bord de démonstration, avec des chiffres d’exemple.">
+<meta property="og:image" content="https://demos.bornzstudio.com/referini/img/apercu.jpg">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="pilotage.css">
+<script type="module" src="pilotage.js"></script>
+</head>
+<body>
+<header class="haut"><div class="cadre"><a class="marque" href="../" aria-label="Référini"><img src="../img/logo-blanc.svg" alt="Référini" width="139" height="36"></a><a class="b clair petit" href="../app/">Ouvrir l’application</a></div></header>
+<main class="cadre">
+  <h1>Pilotage</h1>
+  <p class="exemple" id="origine">Chiffres d’exemple, inventés pour montrer le tableau. Les vrais s’affichent quand le serveur est en service.</p>
+  <form id="cle" hidden><label>Clé d’administration <input name="cle" type="password" autocomplete="off" required></label><button class="b petit">Afficher les vrais chiffres</button></form>
+
+  <section class="tete">
+    <p class="hero"><b id="taux"></b> des recherches trouvent quelqu’un par un contact en commun.</p>
+    <p>C’est le chiffre qui compte. Tant qu’il est bas, il manque des contacts ou des travailleurs dans la zone, et la publicité ne sert à rien.</p>
+    <dl id="tuiles"></dl>
+  </section>
+
+  <section><h2>Où les gens s’arrêtent</h2><p class="aide">Chaque barre compte des personnes. Le pourcentage compare à l’étape d’avant.</p><ol class="entonnoir" id="entonnoir"></ol></section>
+
+  <section><h2>Les métiers où il manque du monde</h2><p class="aide">Sur 30 jours, rangés par manque : c’est là qu’il faut inscrire des travailleurs en premier.</p>
+    <p class="legende"><span><i class="s1"></i>Personnes qui ont cherché</span><span><i class="s2"></i>Travailleurs inscrits</span></p>
+    <ul class="metiers2" id="metiers"></ul>
+    <details><summary>Voir le tableau</summary><div class="defile" id="t-metiers"></div></details></section>
+
+  <section><h2>Semaine après semaine</h2><p class="aide">Douze périodes de 7 jours. Chaque courbe a sa propre échelle.</p><div class="petites" id="semaines"></div>
+    <details><summary>Voir le tableau</summary><div class="defile" id="t-semaines"></div></details></section>
+
+  <section class="calcul"><h2>Combien d’inscrits pour qu’une recherche aboutisse ?</h2>
+    <p class="aide">Pour préparer un lancement, commune par commune. Changez les trois valeurs.</p>
+    <div class="deux"><form id="calcul">
+      <label>Adultes dans la zone <output></output><input type="range" name="p" min="10000" max="400000" step="10000" value="100000"></label>
+      <label>Contacts ajoutés par personne <output></output><input type="range" name="c" min="20" max="300" step="10" value="100"></label>
+      <label>Travailleurs inscrits dans le métier <output></output><input type="range" name="s" min="1" max="60" step="1" value="10"></label></form>
+      <div><p class="grand" id="reponse" aria-live="polite"></p><figure id="courbe"></figure></div></div>
+    <p class="source">Calcul : 1 − e<sup>−S·C²/P</sup>, comme si les répertoires étaient tirés au hasard dans la zone. Comparé au moteur de l’application, l’écart ne dépasse pas 3 points. Dans la vraie vie, les voisins et les collègues se connaissent entre eux : le résultat change d’un quartier à l’autre, et seul un essai sur place le dira.</p></section>
+</main>
+<div id="bulle" role="status" hidden></div>
+</body>
+</html>

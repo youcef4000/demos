@@ -84,6 +84,22 @@ la démo ne montre ni le nom ni les coordonnées du client.
 - Rafraîchir le catalogue : `python3 tools/grossiste-chr/scrape.py /tmp/mcf` puis
   `python3 tools/grossiste-chr/generer.py /tmp/mcf sites/grossiste-chr`.
 
+## Référini — trouver quelqu'un par un contact en commun (`sites/referini/`, `projets/referini/`)
+
+Application installable (PWA), en français et en arabe : on cherche un métier, elle montre les personnes disponibles avec
+qui on a un contact en commun, et ce que ce contact en dit. Nom, logo (les deux « i » sont deux personnes, le point
+au-dessus du « n » leur contact commun) et identité créés pour la démo. Lien privé : https://demos.bornzstudio.com/referini/
+
+- **Application** (`app/`) : 57 métiers cherchés en français, en arabe ou en darija, 69 wilayas, fil « vous, votre contact, la personne »,
+  avis demandé au contact par WhatsApp, demandes, équipe avec travaux réguliers et rappels, carte à partager que chaque contact peut
+  recommander, contacts ajoutés par le sélecteur du téléphone, un fichier `.vcf` ou à la main. Tout reste dans le téléphone (`localStorage`).
+- **Site** : `python3 tools/referini/site.py` écrit les pages en français et en arabe. Aperçu de partage : `tools/referini/apercu.html`.
+- **Pilotage** (`pilotage/`) : tableau de bord, et calcul du nombre d'inscrits nécessaires pour lancer une commune.
+- **Réel** : les chiffres de l'ONS, avec leur source. **Exemples** : toutes les personnes de la recherche et les chiffres du pilotage.
+- **Version complète** : le serveur est écrit et testé dans `projets/referini/` (`npm test`), mais il n'est pas déployé. Étude de
+  marché, stratégie et liste avant ouverture dans `projets/referini/docs/`.
+- Après une modification de l'application, changer `VERSION` dans `app/sw.js`.
+
 ## Sarraf — carnet du cambiste (`sites/sarraf/`)
 
 Application installable (PWA) : après chaque appel, un mémo (vocal ou écrit) devient une fiche à vérifier — sommes,

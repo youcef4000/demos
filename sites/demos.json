@@ -6,6 +6,14 @@
   },
   "demos": [
     {
+      "slug": "referini",
+      "title": "Référini — quelqu’un que vous connaissez le connaît déjà",
+      "sector": "Application · travail et recommandation",
+      "city": "Algérie",
+      "color": "#23498f",
+      "public": false
+    },
+    {
       "slug": "veille",
       "title": "Veille — plus jamais prélevé par surprise",
       "sector": "Application · abonnements et finances perso",

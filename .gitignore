@@ -5,3 +5,6 @@ node_modules/
 
 # Caches Python des outils
 __pycache__/
+
+# Base locale du serveur Référini (numéros chiffrés, jamais dans le dépôt)
+projets/referini/*.db*
