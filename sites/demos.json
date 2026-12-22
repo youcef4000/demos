@@ -164,6 +164,14 @@
       "city": "Algérie / Europe",
       "color": "#2C46CF",
       "public": false
+    },
+    {
+      "slug": "batima",
+      "title": "Batima",
+      "sector": "Plateforme et application · apprendre un métier",
+      "city": "Algérie / francophonie",
+      "color": "#4a0d1d",
+      "public": false
     }
   ]
 }
