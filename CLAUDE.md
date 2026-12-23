@@ -37,7 +37,9 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   Ex. `projets/referini/` : serveur de l'application Référini (contacts en commun), étude de marché et stratégie, tests avec `npm test`.
   Ex. `projets/batima/` : serveur de la plateforme Batima (`sites/batima/`) : comptes, paiement Chargily et Stripe, paie des formateurs, tests avec `npm test`.
   Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
-  numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`).
+  numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`, `sites/cette-nuit-la/`).
+  `sites/cette-nuit-la/` : les clés de déblocage ne sont que dans Stripe ; `index.html` et `en/index.html` sont générés par
+  `projets/produits-digitaux/outils/cette-nuit-la/pages.py`.
 
 ## Hooked Academy (à part)
 

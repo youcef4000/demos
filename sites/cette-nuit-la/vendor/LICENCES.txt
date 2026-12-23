@@ -1,0 +1,20 @@
+Logiciels, données et polices utilisés par « Cette nuit-là »
+
+astronomy-engine       Don Cross et contributeurs            MIT          https://github.com/cosinekitty/astronomy
+fflate                 Arjun Barrett                         MIT          https://github.com/101arrowz/fflate
+qrcode-generator       Kazuhiko Arase                        MIT          https://github.com/kazuhikoarase/qrcode-generator
+GSAP, ScrollTrigger    Webflow, Inc.                         licence standard GSAP (gratuite)   https://gsap.com/standard-license/
+d3-celestial (données) Olaf Frohn                            BSD-3-Clause https://github.com/ofrohn/d3-celestial
+GeoNames (villes)      GeoNames                              CC BY 4.0    https://www.geonames.org/  (données réduites et reformatées)
+IM Fell                Igino Marini, The Fell Types          SIL OFL 1.1  https://iginomarini.com/fell/
+Familjen Grotesk       Familjen STHLM AB                     SIL OFL 1.1  https://github.com/Familjen/Familjen-Grotesk
+
+« QR Code » est une marque déposée de DENSO WAVE INCORPORATED.
+
+Licence MIT : l'autorisation est accordée, gratuitement, à toute personne obtenant une copie du logiciel, de l'utiliser sans
+restriction, à condition de reproduire la notice de droit d'auteur et cette autorisation. Le logiciel est fourni « tel quel »,
+sans garantie d'aucune sorte. Textes complets aux adresses ci-dessus.
+
+BSD-3-Clause (d3-celestial) : Copyright (c) 2015, Olaf Frohn. Redistribution et utilisation permises, avec ou sans modification,
+à condition de conserver la notice de droit d'auteur, la liste des conditions et l'avertissement ; le nom de l'auteur ne peut
+servir à promouvoir un produit dérivé sans autorisation. Fourni « tel quel », sans garantie.

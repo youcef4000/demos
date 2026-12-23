@@ -6,6 +6,14 @@
   },
   "demos": [
     {
+      "slug": "cette-nuit-la",
+      "title": "Cette nuit-là",
+      "sector": "Boutique et application · cadeau numérique",
+      "city": "France / international",
+      "color": "#123f6e",
+      "public": true
+    },
+    {
       "slug": "referini",
       "title": "Référini — quelqu’un que vous connaissez le connaît déjà",
       "sector": "Application · travail et recommandation",

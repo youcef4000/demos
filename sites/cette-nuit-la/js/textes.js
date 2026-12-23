@@ -1,0 +1,51 @@
+// Textes de l'application : éditeur, livraison, cadeau.
+import { lang, prix, REGLAGES } from './commun.js';
+const en = lang === 'en', P = REGLAGES.offres;
+export const OCCASIONS = en ? {
+  rencontre: ['How we met', 'The night we met', "We lost track of time. The stars didn't. These are the ones that were above us when it all began."],
+  naissance: ['A birth', 'Your first night', 'You had just arrived. This is everything that was shining above you on your very first night.'],
+  mariage: ['A wedding', 'The night we said yes', 'Everyone was still dancing, and this was the sky above us. I would do it all again tomorrow.'],
+  hommage: ['In memory', 'Under the same sky', 'This is the sky from an evening when we were all together. When I miss you, I listen to it.'],
+  anniversaire: ['A birthday', 'The sky you arrived under', 'The world already had all these stars. It was still missing you.'],
+  demande: ['A proposal', 'You said yes', 'I had a speech ready and forgot every word. The sky remembers that night.']
+} : {
+  rencontre: ['Une rencontre', 'Le soir de notre rencontre', 'On n’avait pas vu l’heure. Les étoiles, si. Voici celles qui étaient au-dessus de nous quand tout a commencé.'],
+  naissance: ['Une naissance', 'Ta première nuit', 'Tu venais d’arriver. Voici tout ce qui brillait au-dessus de toi pendant ta première nuit.'],
+  mariage: ['Un mariage', 'La nuit du grand oui', 'Tout le monde dansait encore, et au-dessus de nous il y avait ce ciel. Je le referais demain.'],
+  hommage: ['Un souvenir', 'Sous le même ciel', 'Voici le ciel d’un soir où nous étions encore tous ensemble. Quand tu me manques, je l’écoute.'],
+  anniversaire: ['Un anniversaire', 'Le ciel de ton arrivée', 'Le monde avait déjà toutes ces étoiles. Il lui manquait encore toi.'],
+  demande: ['Une demande', 'Tu as dit oui', 'J’avais préparé des phrases, je les ai toutes oubliées. Le ciel, lui, n’a rien oublié.']
+};
+export const STYLES = { rencontre: ['cyano', 'rond'], naissance: ['papier', 'rond'], mariage: ['poudre', 'rond'], hommage: ['nuit', 'rond'], anniversaire: ['olivier', 'rond'], demande: ['braise', 'coeur'] };
+export const T = en ? {
+  titreCreer: 'Create your sky | That Night', titreMerci: 'Your files | That Night', marque: 'That Night', retour: '../en/',
+  h1: 'Your sky', occasion: 'What is it for?', date: 'Date', heure: 'Time', lieu: 'Place', heureNote: "Not sure? Keep 10 pm: the season's constellations stay the same.",
+  titre: 'Title', prenoms: 'Names', prenomsPh: 'Inès & Samir', ambiance: 'Mood', forme: 'Shape', rond: 'Round', coeur: 'Heart', plein: 'Full sky', lignes: 'Constellation lines', noms: 'Constellation names',
+  mot: 'Your message', motNote: 'It appears at the end of the animated gift and inside the folding card.', exemple: 'Give me an example', de: 'Signed', dePh: 'Samir',
+  ecouter: 'Listen', arreter: 'Stop', cadeau: 'Gift', cadeauLong: 'See the animated gift', ecouterLong: 'Hear this sky', choisir: 'Get my sky', des: `from ${prix(P.affiche.prix)}`,
+  dlgH: 'What are you giving?', a: 'The poster', aL: ['PDF to print, A3 and A4', 'High-resolution image, 30 × 40 cm', 'Phone wallpaper'], c: 'The complete gift', cL: ['The poster, in every format', 'The animated gift with sound, by link', 'The folding card with its QR code', 'The melody as an audio file'],
+  payerA: `Pay ${prix(P.affiche.prix)}`, payerC: `Pay ${prix(P.complet.prix)}`, dlgP: 'Payment by Stripe: card, Apple Pay or Google Pay. Files available immediately, unlimited changes, 14-day refund.', fermer: 'Close', bientot: 'Payment opens in a few minutes. Your sky is saved on this phone.',
+  actif: 'Your purchase is active. Every change is included.', telecharger: 'Get my files', essai: 'Preview of the gift', garde: 'Saved on this device',
+  erreur: 'The sky could not load. Check your connection and reload.', installer: 'Add the app to my home screen',
+  mH: 'It’s yours.', mSous: 'Everything is ready. Files are made here, on your device, when you press the button.', mAff: 'The poster', mCad: 'The gift', a3: 'Poster A3 (PDF)', a3n: 'For a print shop or a large frame', a4: 'Poster A4 (PDF)', a4n: 'For your own printer', p30: 'Image 30 × 40 cm (JPEG)', p30n: 'For a photo service', fond: 'Phone wallpaper', fondn: 'Fits all recent phones',
+  lien: 'Animated gift link', lienn: 'Send it by message. It opens with their first tap.', copier: 'Copy link', copie: 'Link copied', envoyer: 'Send', ouvrir: 'Open', carte: 'Folding card (PDF)', carten: 'Print both sides on A4, short-edge flip, then fold', son: 'The melody (audio)', sonn: '35 seconds, WAV format', faire: 'Download', prep: 'Preparing…', pret: 'Save', modifier: 'Change something',
+  secours: 'Keep access to this page', secoursP: 'This link reopens your files on any device. Keep it to yourself.', secoursB: 'Copy my access link', recu: 'It is also in your Stripe invoice.',
+  sansH: 'This page opens after payment', sansP: 'If you have already paid, open the access link in the Stripe invoice you received by email. It works on any device.', sansB: 'Create a sky', refaireH: 'Your purchase is active', refaireP: 'Your sky was created in another browser. Enter the date and the words again here: everything is already paid.', refaireB: 'Fill in my sky', aide: 'Need help?',
+  suiteH: 'Make it an animated gift', suiteP: 'Add the sky that opens on their phone, the folding card and the melody. You only pay the difference.', suiteB: 'Add it for', integre: 'This app’s built-in browser may block downloads. If nothing happens, copy your access link and open it in Safari or Chrome.', partage: 'I made you something. Turn the sound on:', echec: 'That did not work. Try again, or open your access link in Safari or Chrome.', imprimer: 'Long-press the image to save it.'
+} : {
+  titreCreer: 'Créez votre ciel | Cette nuit-là', titreMerci: 'Vos fichiers | Cette nuit-là', marque: 'Cette nuit-\u200alà', retour: '../',
+  h1: 'Votre ciel', occasion: 'C’est pour quoi ?', date: 'Date', heure: 'Heure', lieu: 'Lieu', heureNote: 'Pas sûr ? Gardez 22 h : les constellations de la saison restent les mêmes.',
+  titre: 'Titre', prenoms: 'Prénoms', prenomsPh: 'Inès & Samir', ambiance: 'Ambiance', forme: 'Forme', rond: 'Rond', coeur: 'Cœur', plein: 'Plein ciel', lignes: 'Tracer les constellations', noms: 'Écrire leurs noms',
+  mot: 'Votre message', motNote: 'Il apparaît à la fin du cadeau animé et à l’intérieur de la carte.', exemple: 'Donnez-moi un exemple', de: 'Signature', dePh: 'Samir',
+  ecouter: 'Écouter', arreter: 'Arrêter', cadeau: 'Cadeau', cadeauLong: 'Voir le cadeau animé', ecouterLong: 'Écouter ce ciel', choisir: 'Obtenir mon ciel', des: `dès ${prix(P.affiche.prix)}`,
+  dlgH: 'Qu’est-ce que vous offrez ?', a: 'L’affiche', aL: ['PDF à imprimer, en A3 et en A4', 'Image haute définition, 30 × 40 cm', 'Fond d’écran pour téléphone'], c: 'Le cadeau complet', cL: ['L’affiche, dans tous ses formats', 'Le cadeau animé et sonore, par lien', 'La carte à plier avec son QR code', 'La mélodie en fichier audio'],
+  payerA: `Payer ${prix(P.affiche.prix)}`, payerC: `Payer ${prix(P.complet.prix)}`, dlgP: 'Paiement par Stripe : carte, Apple Pay ou Google Pay. Fichiers disponibles tout de suite, corrections illimitées, remboursé pendant 14 jours si ça ne va pas.', fermer: 'Fermer', bientot: 'Le paiement ouvre dans quelques minutes. Votre ciel est gardé sur ce téléphone.',
+  actif: 'Votre achat est actif. Toutes les corrections sont comprises.', telecharger: 'Récupérer mes fichiers', essai: 'Aperçu du cadeau', garde: 'Gardé sur cet appareil',
+  erreur: 'Le ciel n’a pas pu se charger. Vérifiez la connexion et rechargez la page.', installer: 'Ajouter l’application à mon écran d’accueil',
+  mH: 'C’est à vous.', mSous: 'Tout est prêt. Les fichiers se fabriquent ici, sur votre appareil, quand vous appuyez.', mAff: 'L’affiche', mCad: 'Le cadeau', a3: 'Affiche A3 (PDF)', a3n: 'Pour un imprimeur ou un grand cadre', a4: 'Affiche A4 (PDF)', a4n: 'Pour votre imprimante', p30: 'Image 30 × 40 cm (JPEG)', p30n: 'Pour un service photo', fond: 'Fond d’écran', fondn: 'Pour tous les téléphones récents',
+  lien: 'Lien du cadeau animé', lienn: 'Envoyez-le par message. Il s’ouvre au premier appui.', copier: 'Copier le lien', copie: 'Lien copié', envoyer: 'Envoyer', ouvrir: 'Ouvrir', carte: 'Carte à plier (PDF)', carten: 'A4 recto verso, retournement sur le bord court, puis pliez', son: 'La mélodie (audio)', sonn: '35 secondes, format WAV', faire: 'Télécharger', prep: 'Préparation…', pret: 'Enregistrer', modifier: 'Changer quelque chose',
+  secours: 'Garder l’accès à cette page', secoursP: 'Ce lien rouvre vos fichiers sur n’importe quel appareil. Gardez-le pour vous.', secoursB: 'Copier mon lien d’accès', recu: 'Il figure aussi dans votre facture Stripe.',
+  sansH: 'Cette page s’ouvre après le paiement', sansP: 'Si vous avez déjà payé, ouvrez le lien d’accès qui figure dans la facture Stripe reçue par e-mail. Il marche sur n’importe quel appareil.', sansB: 'Créer un ciel', refaireH: 'Votre achat est actif', refaireP: 'Votre ciel a été créé dans un autre navigateur. Redonnez ici la date et les mots : tout est déjà payé.', refaireB: 'Remplir mon ciel', aide: 'Besoin d’aide ?',
+  suiteH: 'En faire un cadeau animé', suiteP: 'Ajoutez le ciel qui s’ouvre sur son téléphone, la carte à plier et la mélodie. Vous ne payez que la différence.', suiteB: 'Ajouter pour', integre: 'Le navigateur intégré à cette application peut bloquer les téléchargements. Si rien ne se passe, copiez votre lien d’accès et ouvrez-le dans Safari ou Chrome.', partage: 'J’ai quelque chose pour toi. Monte le son :', echec: 'Ça n’a pas marché. Réessayez, ou ouvrez votre lien d’accès dans Safari ou Chrome.', imprimer: 'Appuyez longuement sur l’image pour l’enregistrer.'
+};
+export function poserTextes(e = document) { e.querySelectorAll('[data-t]').forEach(n => { n.textContent = T[n.dataset.t]; }); e.querySelectorAll('[data-ph]').forEach(n => { n.placeholder = T[n.dataset.ph]; }); e.querySelectorAll('[data-al]').forEach(n => { n.setAttribute('aria-label', T[n.dataset.al]); }); e.querySelectorAll('ul[data-l]').forEach(n => { n.replaceChildren(...T[n.dataset.l].map(x => { const li = document.createElement('li'); li.textContent = x; return li; })); }); }

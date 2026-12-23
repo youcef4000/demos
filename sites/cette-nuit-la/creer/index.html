@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr" data-racine="../" data-app>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://connect.facebook.net; img-src 'self' data: blob: https://www.facebook.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://www.facebook.com https://connect.facebook.net; media-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self' https://www.facebook.com">
+<title>Créez votre ciel | Cette nuit-là</title>
+<meta name="description" content="Choisissez la date, le lieu et les mots. L’aperçu est gratuit et se met à jour tout de suite.">
+<meta name="theme-color" content="#0a2747">
+<link rel="canonical" href="https://demos.bornzstudio.com/cette-nuit-la/creer/">
+<meta property="og:title" content="Créez votre ciel | Cette nuit-là"><meta property="og:description" content="Choisissez la date, le lieu et les mots. L’aperçu est gratuit."><meta property="og:image" content="https://demos.bornzstudio.com/cette-nuit-la/img/og.jpg">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icone-180.png"><link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../css/polices.css"><link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/app.css">
+<script src="../vendor/astronomy.min.js" defer></script>
+<script type="module" src="../js/creer.js"></script>
+</head>
+<body class="app">
+<header class="barre"><a class="marque" href="../" data-t="marque">Cette nuit-là</a><small id="etat" role="status"></small></header>
+<main class="atelier">
+  <section class="vue">
+    <button class="outil" type="button" id="ecoute"><i></i><span class="court"></span><span class="long"></span></button>
+    <div class="cadre"><canvas id="affiche" role="img"></canvas><canvas id="dessus" aria-hidden="true"></canvas></div>
+    <button class="outil or" type="button" id="cadeau"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1h10a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3zm0 3v14h10V4zm5 15.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM10 7.5l5 3.5-5 3.5z"/></svg></i><span class="court" data-t="cadeau"></span><span class="long" data-t="cadeauLong"></span></button>
+  </section>
+  <form class="reglages" autocomplete="off">
+    <h1 data-t="h1">Votre ciel</h1>
+    <fieldset><legend data-t="occasion"></legend><div class="choix" id="occasions"></div></fieldset>
+    <div class="bloc">
+      <div class="deux">
+        <div class="champ"><label for="date" data-t="date"></label><input type="date" id="date" name="date" min="1900-01-01" required></div>
+        <div class="champ"><label for="heure" data-t="heure"></label><input type="time" id="heure" name="heure" required></div>
+      </div>
+      <div class="champ"><label for="lieu" data-t="lieu"></label><input type="text" id="lieu" name="lieu"></div>
+      <p class="aide" data-t="heureNote"></p>
+      <div class="faits" aria-live="polite"></div>
+    </div>
+    <div class="bloc">
+      <div class="champ"><label for="titre" data-t="titre"></label><input type="text" id="titre" name="titre" maxlength="48"></div>
+      <div class="champ"><label for="prenoms" data-t="prenoms"></label><input type="text" id="prenoms" name="prenoms" maxlength="48" data-ph="prenomsPh"></div>
+    </div>
+    <div class="bloc">
+      <fieldset><legend data-t="ambiance"></legend><div class="choix tons" id="tons"></div></fieldset>
+      <fieldset><legend data-t="forme"></legend><div class="choix formes" id="formes"></div></fieldset>
+      <div><label class="bascule"><span data-t="lignes"></span><input type="checkbox" name="lignes" id="lignes" role="switch"></label><label class="bascule"><span data-t="noms"></span><input type="checkbox" name="noms" id="noms" role="switch"></label></div>
+    </div>
+    <div class="bloc">
+      <div class="champ"><label for="message" data-t="mot"></label><textarea id="message" name="message" rows="4" maxlength="400" aria-describedby="mn"></textarea></div>
+      <p class="aide" id="mn"><span data-t="motNote"></span> <span class="compte"></span></p>
+      <button class="lien" type="button" id="exemple" data-t="exemple"></button>
+      <div class="champ"><label for="de" data-t="de"></label><input type="text" id="de" name="de" maxlength="40" data-ph="dePh"></div>
+      <button class="lien" type="button" id="installer" data-t="installer" hidden></button>
+    </div>
+  </form>
+</main>
+<div class="caisse"><p></p><button class="btn" type="button" id="obtenir" data-t="choisir"></button></div>
+<dialog id="offres" aria-labelledby="oh"><div class="boite">
+  <div class="boite-h"><h2 id="oh" data-t="dlgH"></h2><button class="ferme" type="button" data-al="fermer">×</button></div>
+  <div class="duo">
+    <article class="offre"><h3 data-t="a"></h3><ul data-l="aL"></ul><button class="btn" type="button" data-offre="affiche" data-t="payerA"></button></article>
+    <article class="offre forte"><h3 data-t="c"></h3><ul data-l="cL"></ul><button class="btn" type="button" data-offre="complet" data-t="payerC"></button></article>
+  </div><p class="aide" data-t="dlgP"></p>
+</div></dialog>
+</body>
+</html>
