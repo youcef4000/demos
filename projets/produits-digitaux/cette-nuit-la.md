@@ -73,4 +73,6 @@ Le panier moyen et les taux d'achat sont des hypothèses. Le seuil est simple : 
 python3 projets/produits-digitaux/outils/cette-nuit-la/pages.py          # accueils français et anglais
 python3 -m http.server 8123 -d sites &                                    # puis :
 node projets/produits-digitaux/outils/cette-nuit-la/images.js             # exemples, images de partage, icônes
+node projets/produits-digitaux/outils/cette-nuit-la/annonces.js images     # visuels 4:5 et 9:16, dans sites/cette-nuit-la/ads/
+node projets/produits-digitaux/outils/cette-nuit-la/annonces.js video fr-noel   # aussi : fr, en-noel
 ```
