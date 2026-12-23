@@ -143,7 +143,8 @@ le téléphone, sans serveur. Lien privé : https://demos.bornzstudio.com/benna/
   quatre plats prêts à la même heure, ou au coucher du soleil), convertisseur, SOS, valeurs nutritives et allergènes.
 - **Revenir** : défi de la semaine, passeport des pays et des régions, étiquettes, tirelire, carnet, image à partager,
   cahier de famille avec le secret et la voix de la personne, transmis par un lien.
-- **Abonnés et pros** : planificateur (semaine, Ramadan), atelier Pro (prix de revient, devis, commandes).
+- **Planifier et vendre** : menus de la semaine et du Ramadan, atelier Pro (prix de revient, devis, commandes). Tout est
+  ouvert pendant la démo (`proDemo` dans `js/config.js`).
 
 Repères pour modifier :
 
