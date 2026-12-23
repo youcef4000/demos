@@ -27,7 +27,7 @@ export function pageRecette(recette) {
 <meta property="og:image" content="${domaine}${photo}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../style.css">
-<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
 <script defer src="../../js/ouvrir-recette.js"></script>
 </head>
 <body data-recette="${recette.id}">

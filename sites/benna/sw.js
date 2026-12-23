@@ -3,11 +3,11 @@
 // - Images, polices, vidéos : cache d'abord, rafraîchi en arrière-plan.
 // Changer VERSION à chaque modification de ce fichier : les anciens caches sont supprimés.
 
-const VERSION = 'benna-deux-mondes-2';
+const VERSION = 'benna-deux-mondes-3';
 // Photos gardées à la demande (réglages) : ce cache survit aux mises à jour.
 const PHOTOS = 'benna-photos';
 const COQUILLE = [
-  './', 'style.css', 'manifest.webmanifest', 'img/icone.svg', 'img/icone-192.png',
+  './', 'style.css', 'manifest.webmanifest', 'img/logo.svg', 'img/logo-192.png',
   'fonts/lalezar-arabic-400-normal.woff2', 'fonts/lalezar-latin-400-normal.woff2',
   'fonts/readex-pro-arabic-wght-normal.woff2', 'fonts/readex-pro-latin-wght-normal.woff2',
   'fonts/baloo-bhaijaan-2-arabic-wght-normal.woff2', 'fonts/baloo-bhaijaan-2-latin-wght-normal.woff2',
@@ -26,7 +26,7 @@ const COQUILLE = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(COQUILLE.map((u) => new URL(u, self.registration.scope)))));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(COQUILLE.map((u) => new Request(new URL(u, self.registration.scope), { cache: 'no-cache' })))));
   self.skipWaiting();
 });
 
@@ -44,7 +44,8 @@ const statique = (p) => /\.(png|svg|webp|jpe?g|ico|woff2?|mp4|webm)$/i.test(p);
 async function reseauDabord(req) {
   const cache = await caches.open(VERSION);
   try {
-    const res = await fetch(req);
+    // Toujours vérifier auprès du site : sinon le navigateur ressort sa copie pendant plusieurs minutes.
+    const res = await fetch(req, { cache: 'no-cache' });
     if (res.ok) cache.put(req, res.clone());
     return res;
   } catch (err) {

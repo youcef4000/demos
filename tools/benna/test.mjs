@@ -174,6 +174,12 @@ for (const dossier of ['js/', 'js/data/', 'js/vues/', 'fonts/']) {
   for (const x of readdirSync(new URL(dossier, racine))) if (/\.(js|woff2)$/.test(x) && !/^(admin|ouvrir-recette|pages-recettes)/.test(x) && !coquille.includes(dossier + x)) dire(`sw.js : ${dossier + x} manque`);
 }
 
+// Installation : les icônes annoncées existent, et l'identité de Benna ne se confond pas avec celle des autres démos
+const app = JSON.parse(readFileSync(new URL('manifest.webmanifest', racine), 'utf8'));
+for (const i of [...app.icons, ...app.shortcuts.flatMap((x) => x.icons)]) if (!existsSync(new URL(i.src, racine))) dire(`manifest : ${i.src} n'existe pas`);
+if (new URL(app.id, 'https://demos.bornzstudio.com').pathname !== '/benna/') dire(`manifest : identité ${app.id} partagée avec d'autres démos`);
+for (const page of ['index.html', 'admin.html', 'licences.html']) for (const [, x] of readFileSync(new URL(page, racine), 'utf8').matchAll(/(?:href|src)="(img\/[^"?]+)/g)) if (!existsSync(new URL(x, racine))) dire(`${page} : ${x} n'existe pas`);
+
 console.log(`${RECETTES.length} recettes, ${Object.keys(INGREDIENTS).length} ingrédients, ${GESTES.length} gestes, ${SOS.length} fiches SOS, ${PARCOURS.length} parcours, ${ASTUCES.length} astuces`);
 console.log('groupes :', [...groupes].join(', '));
 const couts = RECETTES.map((r) => [r.id, Math.round(c.coutParPart(r, 'DZD')), c.coutParPart(r, 'EUR').toFixed(2), c.tempsTotal(r)]);
