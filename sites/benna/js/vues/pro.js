@@ -24,7 +24,11 @@ const matieresDe = (f) => {
   return coutRecette(r, f.pieces, f.devise, etat.prix);
 };
 
-const prixPro = (n, devise) => new Intl.NumberFormat(lang(), { style: 'currency', currency: devise }).format(n);
+// Même écriture que le reste de l'application : « DA » (ou دج), avec les centimes pour que pièce × quantité tombe juste.
+const prixPro = (n, devise) =>
+  devise === 'DZD'
+    ? `${new Intl.NumberFormat('fr', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(n)}\u00a0${lang() === 'ar' ? 'دج' : 'DA'}`
+    : new Intl.NumberFormat(lang(), { style: 'currency', currency: devise }).format(n);
 
 const calcul = (f) => prixDeRevient({ matieres: matieresDe(f), pieces: Number(f.pieces) || 1, emballage: Number(f.emballage) || 0, frais: Number(f.frais) || 0, heures: Number(f.heures) || 0, taux: Number(f.taux) || 0, marge: Number(f.marge) || 0 });
 
@@ -91,7 +95,7 @@ export function pro(sous) {
   return `<div class="page">
     ${entete(t('atelierPro'))}
     ${CONFIG.proDemo ? `<p class="intro">${esc(t('edition.proDemo'))}</p>` : ''}
-    <p class="note">${esc(t('devise'))} · ${esc(etat.devise)} · <a href="#/reglages">${esc(t('reglages'))}</a></p>
+    <p class="note">${esc(t('devise'))} · ${esc(t(`devise.${etat.devise}`))} · <a href="#/reglages">${esc(t('reglages'))}</a></p>
     <section class="bloc">
       <div class="bloc-tete"><h2>${esc(t('proFiches'))}</h2><button class="bouton petit" data-a="proNouvelle">${ico('plus')}${esc(t('nouvelle'))}</button></div>
       ${

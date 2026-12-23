@@ -44,6 +44,6 @@ Les ingrédients, les substitutions et les indications de cuisson relèvent de l
 
 ## État éditorial et publication
 
-La démo compte 39 recettes en trois langues. Les nouveaux visuels culinaires sont des illustrations générées. La base, les photos d’étape et les doses de la recette vedette ont fait l’objet de vérifications techniques. Des essais en cuisine restent à mener pour qualifier le catalogue de recettes testées. Les prix de référence sont indicatifs et modifiables. Au Canada, les valeurs CAD de départ sont converties depuis le barème EUR à un coefficient fixe. Les réglages, les listes, les favoris, les fiches Pro et la progression sont enregistrés sur l’appareil, sans synchronisation entre appareils.
+La démo compte 76 recettes en trois langues. Les nouveaux visuels culinaires sont des illustrations générées. La base, les photos d’étape et les doses de la recette vedette ont fait l’objet de vérifications techniques. Des essais en cuisine restent à mener pour qualifier le catalogue de recettes testées. Les prix de référence sont indicatifs et modifiables. Au Canada, les valeurs CAD de départ sont converties depuis le barème EUR à un coefficient fixe. Les réglages, les listes, les favoris, les fiches Pro et la progression sont enregistrés sur l’appareil, sans synchronisation entre appareils.
 
 Le code habite dans `sites/benna`. Pour régénérer les pages d’aperçu des recettes après une modification du catalogue, lancer `node tools/benna/generer-partage.mjs` à la racine du dépôt. [Ouvrir Benna](https://demos.bornzstudio.com/benna/)

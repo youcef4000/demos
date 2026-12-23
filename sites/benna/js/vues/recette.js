@@ -5,7 +5,7 @@ import { etat, sauver, appliquerRegion, REGIONS } from '../etat.js';
 import { photoGeste, videoGeste } from '../data/editorial.js';
 import { RECETTES, PAR_ID, GESTES, REMPLACEMENTS, SOS, REGIONS_DZ } from '../data/index.js';
 import { ico, esc, duree, quantite, nomIngredient, prix, pays, vignette, feuille, fermerFeuille, toast, partager, partagerImage, points, carte, reduirePhoto, date, vide, entete, nomsAllergenes } from '../ui.js';
-import { lignes, coutRecette, UNITES_COMPTEES, facteurMoule, nutrition, allergenes, besoins } from '../core.js';
+import { lignes, coutRecette, UNITES_COMPTEES, facteurMoule, nutrition, compositionConnue, allergenes, besoins } from '../core.js';
 import { ingredientsEtape } from '../etapes.js';
 import { aEviter } from '../criteres.js';
 import { celebrer } from '../progres.js';
@@ -131,6 +131,7 @@ function doses(r, i, parts) {
 function blocNutrition(r) {
   const n = nutrition(r);
   const contient = allergenes(r);
+  if (!compositionConnue(r)) return contient.length ? `<p class="cout">${esc(t('contient', { liste: nomsAllergenes(contient) }))}</p>` : '';
   return `<section class="bloc"><h2>${esc(t('nutri.titre'))}</h2>
     <ul class="nutri">${[['kcal', n.kcal], ['prot', `${n.prot} g`], ['gluc', `${n.gluc} g`], ['lip', `${n.lip} g`]].map(([k, v]) => `<li><b>${v}</b><small>${esc(t(`nutri.${k}`))}</small></li>`).join('')}</ul>
     <p class="note">${esc(t(r.per === 'pcs' ? 'nutri.notePiece' : 'nutri.note'))}</p>

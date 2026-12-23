@@ -435,8 +435,8 @@ const T = {
   'pm.4.x': ['Quand l’ingrédient est dans la liste, votre produit est proposé au moment de l’achat.', 'عندما يكون المكوّن في القائمة يُقترح منتجكم لحظة الشراء.', 'When the ingredient is on the list, your product is suggested at the moment of purchase.'],
   pmRegles: ['Nos règles', 'قواعدنا', 'Our rules'],
   'pmRegle.1': ['Tout contenu payé porte la mention « Sponsorisé ».', 'كل محتوى مدفوع يحمل عبارة «برعاية».', 'All paid content is labelled “Sponsored”.'],
-  'pmRegle.2': ['Les recettes sont testées avant publication.', 'تُجرَّب الوصفات قبل نشرها.', 'Recipes are tested before publication.'],
-  'pmRegle.3': ['Un bilan vous est remis à la fin : affichages, recettes cuisinées, ajouts à la liste.', 'تُسلَّم لكم حصيلة في النهاية: المشاهدات والوصفات المحضّرة والإضافات إلى القائمة.', 'You receive a report at the end: views, recipes cooked, additions to the list.'],
+  'pmRegle.2': ['Chaque recette de marque est cuisinée et testée avant publication.', 'تُطبخ كل وصفة خاصة بعلامة تجارية وتُجرَّب قبل نشرها.', 'Every brand recipe is cooked and tested before publication.'],
+  'pmRegle.3': ['Aucune donnée personnelle des lecteurs n’est collectée ni transmise.', 'لا تُجمع أي بيانات شخصية للقرّاء ولا تُرسل إلى أحد.', 'No personal data about readers is collected or passed on.'],
   pmBouton: ['Recevoir le dossier partenaires', 'اطلب ملف الشراكة', 'Get the partner pack'],
   pmMessage: ['Bonjour, je souhaite recevoir le dossier partenaires de Benna.', 'السلام عليكم، أريد الحصول على ملف الشراكة الخاص ببنّة.', 'Hello, I would like to receive the Benna partner pack.'],
 
@@ -519,17 +519,20 @@ const ORDRE = { fr: 0, ar: 1, en: 2 };
 export const lang = () => (ORDRE[etat.lang] != null ? etat.lang : 'fr');
 export const dir = () => (lang() === 'ar' ? 'rtl' : 'ltr');
 
+// En français, « : ; ! ? » et les guillemets ne se séparent pas du mot voisin en fin de ligne.
+const soigner = (texte) => (lang() === 'fr' ? texte.replace(/ (?=[:;!?»%€])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/(\d) (?=(?:°|g|kg|ml|l|cm|min|h|DA)\b|°)/g, '$1\u00a0') : texte);
+
 export function t(cle, valeurs) {
   const codeCategorie = cle.startsWith('cat.') ? cle.slice(4) : null;
   if (codeCategorie && Object.hasOwn(contenu.categories || {}, codeCategorie)) return tl(contenu.categories[codeCategorie]);
   const ligne = T[cle];
   let texte = ligne ? ligne[ORDRE[lang()]] : cle;
   if (valeurs) for (const [k, v] of Object.entries(valeurs)) texte = texte.replaceAll(`{${k}}`, v);
-  return texte;
+  return soigner(texte);
 }
 
 // Texte d'un objet { fr, ar, en } dans la langue courante.
-export const tl = (o) => (o ? o[lang()] ?? o.fr ?? '' : '');
+export const tl = (o) => (o ? soigner(String(o[lang()] ?? o.fr ?? '')) : '');
 
 export const CLES = Object.keys(T);
 

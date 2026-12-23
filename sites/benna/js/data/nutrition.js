@@ -38,16 +38,16 @@ export const NUTRITION = {
 // Allergènes à déclarer présents dans chaque ingrédient.
 export const ALLERGENES = {
   gluten: ['farine', 'semoule-fine', 'semoule-moyenne', 'semoule-grosse', 'couscous', 'frik', 'vermicelle', 'nouille', 'rechta', 'berkoukes', 'rougag', 'boulgour', 'lasagne', 'feuille-brick', 'baguette', 'tortilla', 'pain-burger', 'pain-pita', 'biscuit-cuillere', 'biscuit-sec', 'sauce-soja', 'surimi'],
-  lait: ['lait', 'beurre', 'creme-liquide', 'yaourt', 'fromage-portion', 'fromage-frais', 'mascarpone', 'mozzarella', 'fromage-tranche', 'fromage-rape', 'parmesan', 'smen', 'lait-concentre', 'biscuit-sec'],
-  oeuf: ['oeuf', 'mayonnaise', 'biscuit-cuillere', 'surimi'],
+  lait: ['lait', 'beurre', 'creme-liquide', 'yaourt', 'fromage-portion', 'fromage-frais', 'mascarpone', 'mozzarella', 'fromage-tranche', 'fromage-rape', 'parmesan', 'smen', 'lait-concentre', 'biscuit-sec', 'chocolat-noir', 'vermicelle-chocolat', 'pain-burger'],
+  oeuf: ['oeuf', 'mayonnaise', 'biscuit-cuillere', 'surimi', 'nouille', 'lasagne'],
   'fruits-coque': ['amande-poudre', 'amande-entiere', 'amande-effilee', 'pistache', 'noix'],
   arachide: ['cacahuete'],
-  sesame: ['sesame', 'tahini'],
+  sesame: ['sesame', 'tahini', 'pain-burger'],
   poisson: ['thon', 'surimi', 'sardine'],
   crustaces: ['crevette', 'surimi'],
-  soja: ['sauce-soja'],
+  soja: ['sauce-soja', 'chocolat-noir', 'vermicelle-chocolat'],
   moutarde: ['moutarde', 'mayonnaise'],
-  celeri: ['celeri-branche'],
+  celeri: ['celeri-branche', 'ketchup'],
 };
 
 // Au-delà de cette quantité, l'huile est un bain de friture : on ne compte que ce que l'aliment absorbe.

@@ -132,18 +132,29 @@ Lien privé : https://demos.bornzstudio.com/veille/
   de la boîte mail, alertes e-mail / WhatsApp / SMS, comptes et synchronisation. Tout le reste tourne déjà sans serveur
   (données dans `localStorage`).
 
-## Benna — la cuisine pas à pas (`sites/benna/`)
+## Benna, la cuisine pas à pas (`sites/benna/`)
 
-Application installable (PWA), en français, en arabe et en anglais : 38 recettes d'Algérie et du monde, mode cuisine
-pas à pas (minuteurs, lecture à voix haute, commande vocale), portions et mesures ajustables (grammes, verres, cups),
-coût par part, liste de courses envoyée sur WhatsApp, frigo, « Ce soir on mange quoi ? », SOS cuisine, gestes en
-boucle, parcours, carnet d'essais. Abonnés : planificateur (semaine, Ramadan) et atelier Pro (prix de revient, devis,
-commandes). Tout reste dans le téléphone, sans serveur. Lien privé : https://demos.bornzstudio.com/benna/
+Application installable (PWA), en français, en arabe et en anglais : 76 recettes d'Algérie et du monde. Tout reste dans
+le téléphone, sans serveur. Lien privé : https://demos.bornzstudio.com/benna/
 
-- Réglages (prix des offres, numéro WhatsApp, date du Ramadan, clé publique) : `sites/benna/js/config.js`.
-- Liens d'activation des abonnements : `sites/benna/admin.html`, avec la clé privée, qui n'est **pas** dans le dépôt.
-- Ajouter une recette : un objet dans `sites/benna/js/data/recettes-*.js`, sa photo dans `img/r/<id>.webp`.
-- Vérifier les données et les calculs : `node tools/benna/test.mjs`.
+- **Choisir** : un plat du jour sous la cloche, « Ce soir on mange quoi ? », vote de la famille par WhatsApp, frigo avec
+  les produits à finir vite, calendrier des saisons, filtres (pays, budget, temps, ce qu'on évite).
+- **Cuisiner** : quantités à chaque étape, voix, minuteurs qui suivent d'une page à l'autre, chef d'orchestre (deux à
+  quatre plats prêts à la même heure, ou au coucher du soleil), convertisseur, SOS, valeurs nutritives et allergènes.
+- **Revenir** : défi de la semaine, passeport des pays et des régions, étiquettes, tirelire, carnet, image à partager,
+  cahier de famille avec le secret et la voix de la personne, transmis par un lien.
+- **Abonnés et pros** : planificateur (semaine, Ramadan), atelier Pro (prix de revient, devis, commandes).
+
+Repères pour modifier :
+
+- Couleurs : six palettes dans `style.css` (`html[data-palette='…']`) et `js/theme.js` ; textes dans `js/i18n.js` et `js/textes.js`.
+- Réglages (prix des offres, numéro WhatsApp, date du Ramadan, clé publique) : `js/config.js`.
+- Liens d'activation : `licences.html`, avec la clé privée, qui n'est **pas** dans le dépôt. Contenu : `admin.html`
+  (voir `projets/benna/ADMINISTRATION.md`).
+- Ajouter une recette : un objet dans `js/data/recettes-*.js`, sa photo dans `img/r/<id>.webp` (960 × 723), sa vignette
+  dans `img/v/<id>.webp` (480 px), puis `node tools/benna/generer-partage.mjs`.
+- Nouveau fichier JS ou nouvelle police : l'ajouter à la liste de `sw.js` et changer `VERSION`.
+- Vérifier : `node tools/benna/test.mjs` (données, calculs, fichiers hors connexion) et `node tools/benna/cles.mjs` (textes).
 - Photos des plats et boucles de gestes : illustrations générées par ordinateur, à remplacer par des prises de vue.
 
 ## Cabinet d'expertise comptable (`sites/cabinet-expert-comptable/`, `projets/cabinet-expert-comptable/`)

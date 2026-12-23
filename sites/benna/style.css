@@ -830,3 +830,12 @@ textarea, input[type='text'] { unicode-bidi: plaintext; }
   #toast, body[data-vue='cuisine'] #toast { top: calc(70px + env(safe-area-inset-top, 0px)); bottom: auto; transform: translateY(-14px); }
   #toast.vu { transform: none; }
 }
+
+@media (max-width: 380px) {
+  .cuisine footer { gap: 8px; padding-inline: 12px; }
+  .cuisine footer .bouton { min-height: 58px; padding-inline: 10px; font-size: .98rem; gap: 6px; }
+}
+@media print {
+  h2, h3 { break-after: avoid; }
+  .cout a { display: none; }
+}

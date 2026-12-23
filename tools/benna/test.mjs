@@ -1,8 +1,10 @@
 // Vérifie les données et les calculs de Benna : node tools/benna/test.mjs
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
-import { RECETTES, PAR_ID, INGREDIENTS, PAYS, GESTES, SOS, PARCOURS, ASTUCES, REMPLACEMENTS } from '../../sites/benna/js/data/index.js';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { RECETTES, PAR_ID, INGREDIENTS, PAYS, GESTES, SOS, PARCOURS, ASTUCES, REMPLACEMENTS, NUTRITION, ALLERGENES, REGIONS_DZ } from '../../sites/benna/js/data/index.js';
 import * as c from '../../sites/benna/js/core.js';
+import { ingredientsEtape } from '../../sites/benna/js/etapes.js';
+import { PRODUITS, platDeSaison } from '../../sites/benna/js/saison.js';
 
 const LANGUES = ['fr', 'ar', 'en'];
 const UNITES = ['g', 'ml', 'cs', 'cc', 'pincee', ...c.UNITES_COMPTEES];
@@ -90,6 +92,63 @@ assert.equal(Math.round(pr.vente), 215);
 assert.equal(c.chercher(RECETTES, 'شوربة', 'ar')[0].id, 'chorba-frik');
 assert.ok(c.chercher(RECETTES, 'chocolat', 'fr').length >= 2);
 assert.equal(c.chercher(RECETTES, 'genoise', 'fr')[0].id, 'genoise');
+
+// Quantités à chaque étape : jamais plus que la recette entière, jamais un ingrédient étranger
+for (const r of RECETTES) {
+  if (!existsSync(new URL(`img/v/${r.id}.webp`, racine))) dire(`${r.id} : vignette manquante`);
+  if (!existsSync(new URL(`recettes/${r.id}/index.html`, racine))) dire(`${r.id} : page de partage manquante (generer-partage.mjs)`);
+  if (r.reg && !REGIONS_DZ[r.reg]) dire(`${r.id} : région inconnue ${r.reg}`);
+  const total = new Map();
+  for (const [id, q] of r.ing) if (id !== '#' && q != null) total.set(id, (total.get(id) || 0) + q);
+  r.steps.forEach((s, i) => {
+    for (const x of ingredientsEtape(r, i, r.serves)) {
+      if (!r.ing.some(([id]) => id === x.id)) dire(`${r.id} étape ${i + 1} : ${x.id} n'est pas dans la recette`);
+      if (x.q != null && x.q > total.get(x.id) * 1.001) dire(`${r.id} étape ${i + 1} : trop de ${x.id}`);
+    }
+  });
+  const n = c.nutrition(r);
+  if (!(n.kcal >= 0 && n.kcal < 1300)) dire(`${r.id} : ${n.kcal} kcal par part`);
+  if (!c.compositionConnue(r)) dire(`${r.id} : ingrédient sans fiche nutritive`);
+}
+for (const [id, v] of Object.entries(NUTRITION)) if (v.length !== 4 || v.some((x) => typeof x !== 'number')) dire(`valeurs nutritives de ${id}`);
+for (const id of [...Object.keys(NUTRITION), ...Object.values(ALLERGENES).flat(), ...PRODUITS.flatMap(([ids]) => ids)]) if (!INGREDIENTS[id]) dire(`ingrédient inconnu : ${id}`);
+for (const [id, voulus] of [['burger', ['gluten', 'lait', 'sesame']], ['houmous', ['sesame']], ['maki', ['poisson']], ['paella', ['crustaces']], ['pad-thai', ['arachide', 'soja']], ['fondant-chocolat', ['gluten', 'lait', 'oeuf']]]) {
+  const vus = c.allergenes(PAR_ID[id]);
+  for (const a of voulus) if (!vus.includes(a)) dire(`${id} : allergène ${a} oublié`);
+}
+
+// Chef d'orchestre : ordre des étapes, deux mains seulement, tout fini à l'heure
+const fin = Date.UTC(2027, 1, 10, 17, 30);
+for (const menu of [['chorba-frik', 'bourek-viande', 'tajine-zitoune', 'mhalbi'], ['lasagnes', 'tiramisu'], ['couscous-sept-legumes', 'makrout', 'hmiss'], ['paella']]) {
+  const plan = c.orchestrer(menu.map((id) => PAR_ID[id]), fin);
+  assert.equal(plan.taches.length, menu.reduce((n, id) => n + PAR_ID[id].steps.length, 0));
+  assert.ok(plan.taches.every((x) => x.fin <= fin && x.debut < x.fin), menu.join());
+  for (const id of menu) {
+    const siennes = plan.taches.filter((x) => x.recette === id).sort((a, b) => a.etape - b.etape);
+    siennes.slice(1).forEach((x, i) => assert.ok(x.debut >= siennes[i].fin, `${id} étape ${x.etape}`));
+  }
+  const mains = plan.taches.filter((x) => x.actif).sort((a, b) => a.debut - b.debut);
+  mains.slice(1).forEach((x, i) => assert.ok(x.debut >= mains[i].fin, `deux gestes à la fois : ${menu.join()}`));
+}
+
+// Coucher du soleil, à trois minutes près
+const ecart = (d, h, m) => Math.abs(d.getUTCHours() * 60 + d.getUTCMinutes() - h * 60 - m);
+assert.ok(ecart(c.coucherSoleil(new Date(Date.UTC(2026, 11, 23, 12)), 36.754, 3.059), 16, 35) <= 3); // Alger, 17 h 35
+assert.ok(ecart(c.coucherSoleil(new Date(Date.UTC(2026, 5, 21, 12)), 48.857, 2.352), 19, 57) <= 3); // Paris, 21 h 57
+
+// Saison, repas du soir, frigo à finir vite
+assert.ok(platDeSaison(PAR_ID['veloute-potiron'], 12) && !platDeSaison(PAR_ID['veloute-potiron'], 6));
+assert.ok(c.ceSoir(RECETTES, { devise: 'DZD' }, () => 0.5).every((x) => x.recette.kind === 'sale'));
+assert.ok(c.ceSoir(RECETTES, { envie: 'sucre', devise: 'DZD' }, () => 0.5).every((x) => x.recette.kind === 'sucre'));
+assert.ok(c.selonFrigo(RECETTES, [], ['courgette'])[0].sauve.includes('courgette'));
+
+// Hors connexion : tous les fichiers de l'application sont dans la liste du service worker, et ils existent
+const sw = readFileSync(new URL('sw.js', racine), 'utf8');
+const coquille = [...sw.slice(sw.indexOf('COQUILLE'), sw.indexOf('];')).matchAll(/'([^']+)'/g)].map((m) => m[1]);
+for (const x of coquille) if (x !== './' && !existsSync(new URL(x, racine))) dire(`sw.js : ${x} n'existe pas`);
+for (const dossier of ['js/', 'js/data/', 'js/vues/', 'fonts/']) {
+  for (const x of readdirSync(new URL(dossier, racine))) if (/\.(js|woff2)$/.test(x) && !/^(admin|ouvrir-recette|pages-recettes)/.test(x) && !coquille.includes(dossier + x)) dire(`sw.js : ${dossier + x} manque`);
+}
 
 console.log(`${RECETTES.length} recettes, ${Object.keys(INGREDIENTS).length} ingrédients, ${GESTES.length} gestes, ${SOS.length} fiches SOS, ${PARCOURS.length} parcours, ${ASTUCES.length} astuces`);
 console.log('groupes :', [...groupes].join(', '));

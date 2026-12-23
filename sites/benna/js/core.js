@@ -299,6 +299,9 @@ export function nutrition(recette) {
   return { kcal: Math.round(kcal / 10) * 10, prot: Math.round(prot), gluc: Math.round(gluc), lip: Math.round(lip) };
 }
 
+// Un ingrédient ajouté par l'administration n'a pas de fiche : dans ce cas, on ne promet rien.
+export const compositionConnue = (recette) => recette.ing.every(([id]) => id === '#' || NUTRITION[id]);
+
 export function allergenes(recette) {
   const ids = new Set(recette.ing.map(([id]) => id));
   return Object.keys(ALLERGENES).filter((a) => ALLERGENES[a].some((id) => ids.has(id)));
