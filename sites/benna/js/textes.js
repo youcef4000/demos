@@ -9,6 +9,7 @@ export const TEXTES = {
   'monde.sale.x': ['Plats, soupes, pains, cuisine de rue', 'أطباق، شوربات، خبز، أكل الشارع', 'Mains, soups, breads, street food'],
   'monde.sucre.x': ['Pâtisserie, viennoiserie, gâteaux d’Orient', 'حلويات، مورّقات، حلويات شرقية', 'Pastries, bakes, sweets of the East'],
   'monde.changer': ['Changer d’univers', 'غيّر العالم', 'Switch side'],
+  'porte.page': ['Benna · Salé ou sucré ? Les recettes du monde, pas à pas', 'بنّة · مالح أم حلو؟ وصفات العالم خطوة بخطوة', 'Benna · Savoury or sweet? The world’s recipes, step by step'],
   'porte.titre': ['On part sur quoi aujourd’hui ?', 'واش نطيّبو اليوم؟', 'What are you in the mood for?'],
   'passage.sale': ['Passer côté salé', 'إلى عالم المالح', 'Over to savoury'],
   'passage.sucre': ['Passer côté sucré', 'إلى عالم الحلو', 'Over to sweet'],

@@ -6,6 +6,7 @@ import { ico, esc, fermerFeuille, toast } from './ui.js';
 import { CONFIG } from './config.js';
 import { logo } from './logo.js';
 import { monde, autre, choisirMonde, estMonde } from './monde.js';
+import { SAVOIR, PARCOURS } from './data/index.js';
 import * as porte from './vues/porte.js';
 import * as accueil from './vues/accueil.js';
 import * as decouvrir from './vues/decouvrir.js';
@@ -94,9 +95,14 @@ function afficher(garderDefilement = false) {
     choisirMonde(arg);
     arg = '';
   }
-  const ouverte = ['r', 'cuisine'].includes(nom) ? recette.trouver(arg) : null;
-  if (ouverte && !etat.monde && estMonde(ouverte.kind)) choisirMonde(ouverte.kind);
-  mondeAffiche = ouverte && estMonde(ouverte.kind) ? ouverte.kind : monde();
+  const univers = {
+    r: () => recette.trouver(arg)?.kind,
+    cuisine: () => recette.trouver(arg)?.kind,
+    savoir: () => SAVOIR.find((x) => x.id === arg)?.m,
+    parcours: () => PARCOURS.find((x) => x.id === arg)?.m,
+  }[nom]?.();
+  if (estMonde(univers) && !etat.monde) choisirMonde(univers);
+  mondeAffiche = estMonde(univers) ? univers : monde();
   appliquerTheme();
   if (nom !== 'cuisine') recette.quitterCuisine();
   const y = window.scrollY;
@@ -133,7 +139,7 @@ function afficher(garderDefilement = false) {
   const bouton = document.getElementById('bouton-installer');
   if (bouton) bouton.hidden = !installation;
   const h1 = vue.querySelector('h1');
-  document.title = estMonde(nom) ? t(`monde.${nom}`) : h1 && nom ? `${h1.textContent} · ${CONFIG.nom}` : `${CONFIG.nom} · ${t('edition.titre1')} ${t('edition.titre2')}`;
+  document.title = estMonde(nom) ? t(`monde.${nom}`) : h1 && nom ? `${h1.textContent} · ${CONFIG.nom}` : t('porte.page');
 }
 
 // Salé ou sucré : la bascule est toujours à portée, sur toutes les pages.
@@ -145,7 +151,7 @@ function dessinerNav() {
   enTete.innerHTML = `<div class="en-tete-interieur">
     <a class="marque" href="#/" aria-label="${esc(t('edition.logo'))} · ${esc(t('porte.titre'))}">${logo(lang())}</a>
     ${bascule()}
-    <nav class="en-tete-nav" aria-label="${esc(t('outils'))}">
+    <nav class="en-tete-nav" aria-label="Benna">
       ${lien(mondeAffiche, 'sale sucre', 'nav.accueil')}
       ${lien('explorer', 'explorer r', 'nav.explorer')}
       ${lien('cesoir', 'cesoir frigo plan orchestre vote', mondeAffiche === 'sucre' ? 'nav.envie' : 'nav.cesoir')}
@@ -235,7 +241,7 @@ document.addEventListener('click', (e) => {
     // Les pages communes aux deux univers restent ouvertes ; les autres mènent à l'accueil.
     const m = el.dataset.m || autre(mondeAffiche);
     const { nom: page, arg } = route();
-    if (m === mondeAffiche && m === monde() && !['r', 'cuisine'].includes(page)) return app.aller(`#/${m}`);
+    if (m === mondeAffiche && m === monde() && !['r', 'cuisine', 'savoir', 'parcours'].includes(page)) return app.aller(`#/${m}`);
     if (page === 'explorer') decouvrir.chercherDans(decouvrir.rechercheEnCours());
     app.entrer(m, null, { explorer: '#/explorer', cesoir: '#/cesoir', apprendre: `#/apprendre/${arg}` }[page] || `#/${m}`);
     return;

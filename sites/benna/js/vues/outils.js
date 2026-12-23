@@ -88,7 +88,7 @@ function frigoResultats() {
   if (!etat.frigo.length && !etat.presse.length) return `<p class="note">${esc(t('frigoVide'))}</p>`;
   const liste = selonFrigo(RECETTES.filter((r) => !aEviter(r).length && r.kind === frigoMonde), etat.frigo, etat.presse).filter((x) => x.score >= 0.4 || (x.sauve.length && x.manque.length <= 6)).slice(0, 12);
   if (!liste.length) return `<p class="note">${esc(t('frigoPeu'))}</p>`;
-  return `<div class="grille">${liste.map((x) => carte(x.recette, manque(x))).join('')}</div>`;
+  return `<h2 class="hors-vue">${esc(t('nav.explorer'))}</h2><div class="grille">${liste.map((x) => carte(x.recette, manque(x))).join('')}</div>`;
 }
 
 // Le frigo est commun ; on choisit ce qu'on veut en faire.

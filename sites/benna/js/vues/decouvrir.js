@@ -61,7 +61,7 @@ function resultats() {
   const ailleurs = filtres.q || filtres.pays || filtres.region ? trouvees(autre(monde())) : [];
   const suite = ailleurs.length ? `<section class="section ailleurs ${autre(monde())}"><div class="section-tete"><h2>${marque()}${esc(t(`ailleurs.${autre(monde())}`))}</h2></div><div class="defile">${ailleurs.slice(0, 12).map((r) => carte(r)).join('')}</div></section>` : '';
   if (!liste.length) return suite || vide('oeuf', t('aucunResultat'), t('aucunResultatTexte'), `<button class="bouton contour" data-a="filtresVider">${esc(t('filtresVider'))}</button>`);
-  return `<div class="grille">${liste.map((r) => carte(r)).join('')}</div>${suite}`;
+  return `<h2 class="hors-vue">${esc(t('nav.explorer'))}</h2><div class="grille">${liste.map((r) => carte(r)).join('')}</div>${suite}`;
 }
 
 const compte = () => esc(t('nRecettes', { n: trouvees().length }));

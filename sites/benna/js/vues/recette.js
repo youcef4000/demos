@@ -445,13 +445,13 @@ export function cuisine(id) {
     brouillon = { etoiles: brouillon.etoiles || 0, photo: brouillon.photo };
     return `<div class="cuisine fin">
       <header><a class="rond" href="#/r/${r.id}" aria-label="${esc(t('fermer'))}">${ico('fermer')}</a></header>
-      <main>
+      <div class="scene">
         ${dessin('cloche', 'bravo')}
         <h1>${esc(t('bravo'))}</h1>
         <p>${esc(t('bravoTexte'))}</p>
         ${formulaireCarnet(r.id)}
         <a class="lien" href="#/r/${r.id}">${esc(t('plusTard'))}</a>
-      </main>
+      </div>
     </div>`;
   }
   const s = r.steps[i];
@@ -460,12 +460,12 @@ export function cuisine(id) {
   return `<div class="cuisine">
     <header>
       <a class="rond" href="#/r/${r.id}" aria-label="${esc(t('fermer'))}">${ico('fermer')}</a>
-      <div class="progres" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${i + 1}">${r.steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="progres" role="progressbar" aria-label="${esc(t('etapeN', { n: i + 1, total: n }))}" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${i + 1}">${r.steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
       <button class="rond" data-a="ingredientsCuisine" data-id="${r.id}" aria-label="${esc(t('ingredients'))}">${ico('liste')}</button>
       <button class="rond ${etat.voix ? 'actif' : ''}" data-a="voix" aria-pressed="${etat.voix}" aria-label="${esc(t('voix'))}">${ico('son')}</button>
       ${reco ? `<button class="rond ${ecoute ? 'actif' : ''}" data-a="micro" aria-pressed="${!!ecoute}" aria-label="${esc(t('commandeVocale'))}">${ico('micro')}</button>` : ''}
     </header>
-    <main>
+    <div class="scene">
       <p class="etape-n">${esc(t('etapeN', { n: i + 1, total: n }))}</p>
       <h1 class="cuisine-recette">${esc(tl(r.t))}</h1>
       ${illustration(s)}
@@ -475,7 +475,7 @@ export function cuisine(id) {
       ${s.tip ? `<p class="conseil">${ico('idee')}${esc(tl(s.tip))}</p>` : ''}
       <div class="cuisine-outils">${s.m ? blocMinuteur(`${r.id}:${i}`, tl(r.t), s.m) : ''}${aideCuisine(r)}</div>
       ${autresMinuteurs(`${r.id}:${i}`)}
-    </main>
+    </div>
     <footer>
       <button class="bouton contour" data-a="pasPrecedent" ${i ? '' : 'disabled'}>${ico('retour', 'dir')}<span>${esc(t('precedent'))}</span></button>
       <button class="bouton" data-a="pasSuivant"><span>${esc(t(i === n - 1 ? 'terminer' : 'suivantEtape'))}</span>${ico(i === n - 1 ? 'ok' : 'suivant', 'dir')}</button>

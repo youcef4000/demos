@@ -224,7 +224,7 @@ const defiEtAstuce = () => {
   const liste = ASTUCES.filter((a) => !a.m || a.m === monde());
   const astuce = liste[Math.floor(Date.now() / 86400000) % liste.length];
   return `<section class="section duo">${carteDefi()}
-    <aside class="astuce">${dessin(monde() === 'sucre' ? 'fouet' : 'oeuf')}<div><h2>${esc(t('astuceJour'))}</h2><p>${esc(tl(astuce))}</p></div></aside></section>`;
+    <div class="astuce">${dessin(monde() === 'sucre' ? 'fouet' : 'oeuf')}<div><h2>${esc(t('astuceJour'))}</h2><p>${esc(tl(astuce))}</p></div></div></section>`;
 };
 
 const reglage = () => (etat.foyer.fait ? '' : `<button class="bandeau zeste" data-a="maCuisine">${dessin('toque')}<span><strong>${esc(t('regler.titre'))}</strong><small>${esc(t('regler.texte'))}</small></span>${ico('suivant', 'dir')}</button>`);
@@ -252,7 +252,7 @@ function finDePage() {
     </aside>
     <footer class="pied">
       <div><strong>${esc(t('edition.logo'))}</strong><p>${esc(t('edition.bas'))}</p></div>
-      <nav aria-label="${esc(t('outils'))}"><a href="#/outils">${esc(t('boite.titre'))}</a><a href="#/apprendre/sos">${esc(t('outilSos'))}</a><a href="#/plan/semaine">${esc(t('outilPlan'))}</a><a href="#/pro">${esc(t('atelierPro'))}</a><a href="#/apropos">${esc(t('aPropos'))}</a></nav>
+      <nav aria-label="${esc(t('boite.titre'))}"><a href="#/outils">${esc(t('boite.titre'))}</a><a href="#/apprendre/sos">${esc(t('outilSos'))}</a><a href="#/plan/semaine">${esc(t('outilPlan'))}</a><a href="#/pro">${esc(t('atelierPro'))}</a><a href="#/apropos">${esc(t('aPropos'))}</a></nav>
     </footer>`;
 }
 

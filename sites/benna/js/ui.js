@@ -116,7 +116,7 @@ export function date(iso) {
 
 /* ---------- Cartes ---------- */
 
-export const points = (n) => `<span class="pts" aria-label="${esc(t('difficulte'))} ${n}/3">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+export const points = (n) => `<span class="pts" role="img" aria-label="${esc(t('difficulte'))} ${n}/3">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
 
 // Photo d'une recette. Les listes utilisent la petite version, la fiche la grande.
 export function vignette(r, classe = '') {

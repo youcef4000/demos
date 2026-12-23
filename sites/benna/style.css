@@ -398,7 +398,7 @@ textarea { resize: vertical; min-height: 84px; }
 .progres { flex: 1; display: flex; gap: 4px; margin: 0 6px; }
 .progres i { flex: 1; height: 8px; border-radius: 4px; background: var(--ligne); }
 .progres i.on { background: var(--accent); }
-.cuisine main { display: flex; flex-direction: column; justify-content: center; gap: 15px; padding: 6px 22px 20px; }
+.cuisine .scene { display: flex; flex-direction: column; justify-content: center; gap: 15px; padding: 6px 22px 20px; }
 .etape-n { color: var(--accent-fonce); font-weight: 600; font-size: .95rem; }
 .cuisine-recette { color: var(--encre-2); font-size: 1.16rem; margin-top: -10px; }
 .etape-texte { font: 500 clamp(1.3rem, 5.6vw, 1.85rem)/1.42 var(--texte); text-wrap: pretty; }
@@ -419,7 +419,7 @@ html[lang='ar'] .etape-texte { line-height: 1.75; }
 .minuteur.petit output { flex: none; font-size: 1.3rem; }
 .cuisine footer { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; padding: 12px 18px calc(18px + var(--bas)); }
 .cuisine footer .bouton { min-height: 64px; font-size: 1.08rem; border-radius: 18px; }
-.cuisine.fin main { justify-content: flex-start; align-items: stretch; padding-top: 0; gap: 14px; }
+.cuisine.fin .scene { justify-content: flex-start; align-items: stretch; padding-top: 0; gap: 14px; }
 .bravo { width: 104px; height: 104px; margin: 0 auto; }
 .cuisine.fin h1 { font-size: 2.7rem; text-align: center; }
 .cuisine.fin h1 + p { text-align: center; color: var(--encre-2); }
@@ -765,7 +765,7 @@ body[data-vue='cuisine'] #toast { bottom: calc(110px + var(--bas)); }
 .vedette { display: grid; border-radius: 26px; overflow: hidden; background: var(--accent); color: var(--sur-accent); }
 .vedette img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .vedette > span { display: grid; align-content: center; gap: 6px; padding: 18px 20px 22px; }
-.vedette small { font-weight: 600; opacity: .92; }
+.vedette small { font-weight: 600; }
 .vedette strong { font: var(--poids) 1.9rem/1.02 var(--titre); }
 .produits { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .produits span { display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px 5px 7px; border-radius: 999px; background: #fff; color: #14261b; font-weight: 500; font-size: .9rem; }
@@ -869,6 +869,9 @@ html[lang='ar'] .logo-mot { height: 107.700%; margin-bottom: -7.700%; }
 .marque:hover .logo-b .bol.sale { transform: translateY(-3%) rotate(-5deg); }
 .marque:hover .logo-b .bol.sucre { transform: translateY(3%) rotate(5deg); }
 
+#en-tete .logo-b .bol { animation: gonfle .55s cubic-bezier(.3, 1.7, .5, 1); }
+@keyframes gonfle { from { transform: scale(.7); } }
+
 /* Bascule salé / sucré */
 .mondes { display: flex; padding: 3px; border-radius: 999px; background: color-mix(in srgb, #000 20%, var(--enseigne)); }
 .mondes a { display: grid; place-items: center; min-width: 54px; height: 34px; padding: 0 12px; border-radius: 999px; color: var(--sur-enseigne); font-weight: 600; font-size: .88rem; line-height: 1; white-space: nowrap; }
@@ -909,7 +912,7 @@ html[lang='ar'] .bol-texte small { font-size: .74rem; padding: 4px 9px; }
 html[lang='ar'] .bol-porte strong { line-height: 1.15; }
 html[lang='en'] .bol-texte strong { font-size: clamp(1.7rem, 8vw, 4.200rem); } html[lang='en'] .bol-porte.sucre strong { font-size: clamp(1.6rem, 7.600vw, 3.900rem); }
 .bol-texte span { max-width: 27vw; font-size: clamp(.84rem, 3.500vw, 1.12rem); line-height: 1.35; font-weight: 500; }
-.bol-texte small { justify-self: start; white-space: nowrap; padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, .2); font-weight: 600; font-size: .8rem; }
+.bol-texte small { justify-self: start; white-space: nowrap; padding: 4px 11px; border-radius: 999px; background: rgba(0, 0, 0, .2); font-weight: 600; font-size: .8rem; }
 .bol-porte.sucre small { background: rgba(255, 255, 255, .55); }
 .bol-photos { position: absolute; inset: 0 5% 0 41%; display: flex; flex-direction: row-reverse; align-items: center; }
 .bol-porte.sucre .bol-photos { inset-inline: 43% 8%; }
@@ -1068,3 +1071,8 @@ html[data-monde='sucre'] .vignette.grande { border-radius: 0 0 44px 44px; }
   html[data-monde='sucre'] .etal strong { font-size: 1.450rem; }
 }
 @media (min-width: 960px) and (max-width: 1199px) { .region-menu { display: none; } .en-tete-interieur { gap: 12px; } .en-tete-nav a { padding: 9px 9px; } .logo-b + .logo-mot { display: none; } .porte .logo-mot { display: block; } }
+
+/* Le temps que l'application se charge */
+.demarrage { display: grid; place-items: center; min-height: 100dvh; }
+.demarrage img { animation: souffle 1.1s ease-in-out infinite alternate; }
+@keyframes souffle { to { transform: scale(1.08); } }
