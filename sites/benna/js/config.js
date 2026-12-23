@@ -4,7 +4,7 @@ import { PARTENARIAT } from './data/editorial.js';
 
 export const CONFIG = {
   nom: 'Benna',
-  version: '3.0',
+  version: '4.0',
   proDemo: true,
 
   // Numéro WhatsApp qui reçoit les demandes d'abonnement et de partenariat (format international, sans +).

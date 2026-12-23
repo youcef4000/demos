@@ -172,7 +172,7 @@ export const lienAutre = (n, q) => `<button class="bandeau vers-autre ${autre(mo
 /* Orient, Occident, Asie, Afrique */
 const HORIZONS = ['orient', 'occident', 'asie', 'afrique'];
 let horizonChoisi = 'orient';
-const parHorizon = (h) => recettesDe().filter((r) => horizon(r) === h && r.cat !== 'base');
+const parHorizon = (h) => recettesDe().filter((r) => horizon(r) === h).sort((a, b) => (a.cat === 'base') - (b.cat === 'base'));
 
 function horizons() {
   const dispo = HORIZONS.filter((h) => parHorizon(h).length > 1);
