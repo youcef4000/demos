@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Batima, l’immeuble où chaque porte t’apprend un métier</title>
-<meta name="description" content="Photo, IA, couture, pâtisserie, données, solaire : douze portes, douze métiers. Des leçons de quatre minutes qui finissent par un geste. Six leçons ouvertes sans compte.">
-<meta name="theme-color" content="#c3dbab">
+<meta name="description" content="Photo, IA, couture, pâtisserie, données, solaire : douze portes, soixante-douze leçons de quatre minutes qui finissent par un geste. La première de chaque porte est gratuite.">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://demos.bornzstudio.com/batima/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Batima">
 <meta property="og:title" content="Batima, chaque porte t’apprend un métier">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" href="fonts/savate-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/batima.css"><link rel="stylesheet" href="css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -33,31 +33,31 @@
     <p class="chapo">Sonne à une porte. On te montre un geste en quatre minutes. Puis c’est toi qui le fais, sur ton téléphone, depuis chez toi.</p>
     <p class="actions"><a class="sonne" href="#interphone">Sonner à une porte</a><a class="lien" href="#lecon">Essayer une leçon</a></p>
   </div>
-  <div class="immeuble" aria-hidden="true"><div class="toit"><svg viewBox="0 0 600 120" preserveAspectRatio="xMidYMax meet"><path fill="none" stroke="#4a0d1d" stroke-width="3" d="M330 120V34M560 120V34M330 42q115 26 230 0"/><path fill="#7c1c31" d="M362 48l52 6-3 44-20-2-2-14-6 13-24-3z"/><path fill="#1d3c9c" d="M430 56h44v36h-44z"/><path fill="#fff" d="M486 54l46-6 5 40-46 6z"/><rect x="150" y="52" width="86" height="50" rx="8" fill="#1d3c9c"/><path stroke="#4a0d1d" stroke-width="5" d="M164 102v18M222 102v18"/><path fill="#e6e9dc" stroke="#4a0d1d" stroke-width="3" d="M44 40a40 40 0 0 0 56 56z"/><path stroke="#4a0d1d" stroke-width="4" d="M72 68l24-26M76 84v36"/></svg></div><div class="facade" id="facade"></div></div>
+  <div class="immeuble" aria-hidden="true"><div class="facade" id="facade"></div></div>
 </section>
 
-<section class="interphone mur" id="interphone">
+<section class="interphone" id="interphone">
   <div class="cadre">
     <h2>À qui tu sonnes&nbsp;?</h2>
     <div class="combine">
       <div class="visio">
-        <div class="ecran"><div class="piece" id="ecran"><img src="img/hall.webp" alt="" width="1700" height="1059" loading="lazy"></div><span class="led" id="led"></span></div>
-        <div class="reponse" aria-live="polite"><p id="reponse">Appuie sur un bouton. Six portes répondent déjà.</p><p id="monter"></p></div>
+        <div class="ecran"><div class="piece allumee" id="ecran"><img src="img/hall.webp" alt="" width="1440" height="1080" loading="lazy"></div></div>
+        <div class="reponse" aria-live="polite"><p id="reponse">Appuie sur un bouton. Quelqu’un répond à chaque porte.</p><p id="monter"></p></div>
       </div>
       <div class="platine"><div class="noms" id="noms"></div><button class="muet" id="muet" type="button" aria-pressed="false">Son activé</button></div>
     </div>
   </div>
 </section>
 
-<section class="montee nuit" id="etages" aria-label="Les six étages">
-  <div class="cage"><div class="cadran" aria-hidden="true"><svg viewBox="0 0 200 116"><path d="M8 108a92 92 0 0 1 184 0z" fill="#f4f6ee"/><path d="M8 108a92 92 0 0 1 184 0z" fill="none" stroke="#ffc52e" stroke-width="6"/><g id="chiffres"></g><g id="aiguille"><path d="M96 108L100 38l4 70z" fill="#c4321c"/></g><circle cx="100" cy="106" r="8" fill="#4a0d1d"/></svg></div><div class="tour" id="tour"></div></div>
+<section class="montee" id="etages" aria-label="Les six étages">
+  <div class="cage"><div class="tour" id="tour"></div><div class="gaine2" aria-hidden="true"><div class="cabine2" id="cabine"><i></i><b>1</b><span></span></div></div></div>
 </section>
 
 <section class="lecon nuit" id="lecon">
   <div class="scene"><canvas id="oeuf" role="img" aria-label="Un œuf sur une table, éclairé par une lampe que tu déplaces"></canvas><span class="lampe" id="lampe" aria-hidden="true"></span><p class="soustitre" id="soustitre" aria-live="polite"></p></div>
   <div class="consigne">
     <h2>Essaie. Là, tout de suite.</h2>
-    <p>Première leçon de la porte Photo. Écoute trente secondes, puis attrape la lampe et trouve la lumière des portraitistes.</p>
+    <p>Première leçon de la porte Photo. Écoute trente secondes, puis attrape la lampe et cherche la lumière des portraitistes.</p>
     <p><button class="sonne" id="ecouter" type="button">Écouter la leçon</button></p>
     <div class="reglages">
       <label>Côté <input type="range" id="az" min="-88" max="88" step="1" value="4"></label>
@@ -91,27 +91,27 @@
   </div>
 </section>
 
-<section class="cles nuit" id="cles">
+<section class="cles" id="cles">
   <div class="cadre">
     <div class="cles-tete"><h2>Prends une clé.</h2><div class="choix monnaie" role="radiogroup" aria-label="Monnaie"><label><input type="radio" name="m" value="da" checked><span>Algérie, en dinars</span></label><label><input type="radio" name="m" value="eur"><span>Ailleurs, en euros</span></label></div></div>
     <div class="tableau" id="tableau"></div>
-    <ul class="compris"><li>Les douze portes et les nouvelles</li><li>Les explications en français et en darija</li><li>Les leçons hors connexion</li><li>Ta clé s’arrête toute seule : aucun prélèvement surprise</li></ul>
-    <p class="sans">Sans clé, la première leçon de chaque porte ouverte reste gratuite.</p>
+    <ul class="compris"><li>Les douze portes, leurs soixante-douze leçons et les nouvelles</li><li>Les explications en français et en darija, lues à voix haute</li><li>Les leçons hors connexion</li><li>Ta clé s’arrête toute seule : aucun prélèvement surprise</li></ul>
+    <p class="sans">Sans clé, la première leçon de chaque porte reste gratuite.</p>
   </div>
 </section>
 
-<section class="porte-libre granito" id="enseigner">
+<section class="porte-libre" id="enseigner">
   <div class="cadre">
-    <div class="battant" id="battant" aria-hidden="true"><div class="vitre"></div><div class="vitre"></div><div class="nomplaque"><span id="surporte">Ton nom ici</span></div><i></i></div>
-    <div><h2>Il reste des portes sans nom.</h2>
-      <p>Couturière, barbier, électricien, analyste : si tu sais faire et que tu sais montrer, une porte t’attend. On vient filmer. Tu ne paies rien.</p>
+    <div class="battant" id="battant" aria-hidden="true"><div class="nomplaque"><span id="surporte">Ton nom ici</span></div><i></i></div>
+    <div><h2>Mets ton nom sur une porte.</h2>
+      <p>Aujourd’hui, la maison tient les douze portes. Chacune cherche son formateur : couturière, barbier, électricien, analyste. Si tu sais faire et montrer, on vient filmer. Tu ne paies rien.</p>
       <p><label class="champ">Écris ton nom sur la porte<input id="nom" type="text" maxlength="22" autocomplete="given-name" placeholder="Yasmine, couturière"></label></p>
-      <p><a class="sonne sombre" id="versporte" href="createurs/">Voir comment ça marche</a></p></div>
+      <p><a class="sonne" id="versporte" href="createurs/">Voir comment ça marche</a></p></div>
   </div>
 </section>
 
 <section class="terrasse" id="terrasse">
-  <img src="img/terrasse.webp" alt="" width="1920" height="1080" loading="lazy">
+  <img src="img/terrasse.webp" alt="" width="1760" height="990" loading="lazy">
   <div class="ciel"><h2>Là-haut, on étend ce qu’on a fait.</h2><p>Au bout de six leçons, tu montes sur la terrasse avec quelque chose de fait par toi.</p></div>
   <div class="corde" id="corde"></div>
   <p class="final"><a class="sonne" href="app/">Entrer dans l’immeuble</a></p>
@@ -124,7 +124,8 @@
       <details><summary>Il faut un ordinateur&nbsp;?</summary><p>Non. Tout est pensé pour le téléphone, tenu d’une main. L’ordinateur sert seulement si tu préfères voir plus grand.</p></details>
       <details><summary>Je pars de zéro. C’est pour moi&nbsp;?</summary><p>Oui. Le premier geste de chaque porte prend moins de deux minutes et n’est jamais noté. C’est là que la plupart des gens abandonnent ailleurs.</p></details>
       <details><summary>Comment je sais qu’une leçon est à jour&nbsp;?</summary><p>Chaque leçon porte une date de vérification et une date limite, comme un yaourt. Une leçon sur l’IA se revérifie tous les trois mois, un sablé tous les cinq ans.</p></details>
-      <details><summary>Comment je paie depuis l’Algérie&nbsp;?</summary><p>Par carte CIB ou Edahabia, d’avance, pour la durée de ta clé. Le paiement n’est pas encore branché sur cette démonstration.</p></details>
+      <details><summary>Comment je paie depuis l’Algérie&nbsp;?</summary><p>Par carte CIB ou Edahabia, d’avance, pour la durée de ta clé.<!--demo--> Sur cette démonstration, la clé est offerte : aucune carte n’est demandée.<!--/demo--></p></details>
+      <details><summary>Qui a écrit les leçons&nbsp;?</summary><p>La maison, en attendant les formateurs. Quand quelqu’un prend une porte, il refait les leçons avec ses mains et sa voix, et son nom s’affiche sur la plaque.</p></details>
       <details><summary>Et si ça ne me plaît pas&nbsp;?</summary><p>Tu as sept jours pour rendre ta clé. On te rembourse, même si tu as regardé des leçons.</p></details>
     </div>
   </div>
@@ -134,8 +135,9 @@
 <footer class="pied">
   <div class="haut"><a class="logo" href="./" aria-label="Batima, accueil"><span data-logo></span>batima</a>
     <div><a href="app/">L’application</a><a href="createurs/">Enseigner ici</a><a href="studio/">Le studio du formateur</a></div>
-    <div><a href="#cles">Les clés</a><a href="#questions">Questions</a><a href="https://bornzstudio.com">Bornz Studio</a></div></div>
-  <p class="note">Site de démonstration. Les leçons ouvertes fonctionnent vraiment ; les autres programmes sont des exemples et leurs formateurs restent à recruter. Les pièces sont des images créées par IA et les voix sont synthétiques.</p>
+    <div><a href="#cles">Les clés</a><a href="aide/">Aide</a><a href="https://bornzstudio.com">Bornz Studio</a></div>
+    <div><a href="legal/#conditions">Conditions</a><a href="legal/#donnees">Tes données</a><a href="legal/#mentions">Mentions légales</a></div></div>
+  <p class="note"><!--demo-->Site de démonstration. <!--/demo-->Les soixante-douze leçons se jouent vraiment ; elles sont écrites par la maison, et les formateurs restent à recruter. Les pièces sont des images créées par IA et les voix sont synthétiques.</p>
 </footer>
 <script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
 <script type="module" src="js/site.js"></script>
