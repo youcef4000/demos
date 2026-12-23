@@ -173,7 +173,7 @@ const PLAN = {
   'goulash': 'goulash-0 loubia-1@goulash-1 goulash-2 goulash-3 =',
   'escalope-viennoise': 'chorba-frik-0@escalope-viennoise-0 c-jaunes-blanchis@escalope-viennoise-1 escalope-viennoise-2 =',
   'thieboudienne': 'thieboudienne-0 thieboudienne-1 thieboudienne-2 thieboudienne-3 =',
-  'nasi-goreng': 'nasi-goreng-0 sardines-dersa-1@nasi-goreng-1 ../g/saisir@nasi-goreng-2 ../r/riz-cantonais@nasi-goreng-3 =',
+  'nasi-goreng': 'nasi-goreng-0 nasi-goreng-1 nasi-goreng-2 nasi-goreng-3 =',
 };
 
 const VUS = {
