@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr" data-racine="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; media-src 'self' blob:; base-uri 'self'; form-action 'none'">
+<title>Un ciel pour vous</title>
+<meta name="description" content="Ouvrez, puis montez le son.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#123f6e">
+<meta property="og:type" content="website"><meta property="og:title" content="Quelqu’un vous offre un ciel"><meta property="og:description" content="Ouvrez, puis montez le son."><meta property="og:image" content="https://demos.bornzstudio.com/cette-nuit-la/img/og-cadeau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="../data/ciel.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="../css/polices.css"><link rel="stylesheet" href="../css/cadeau.css">
+<script src="../vendor/astronomy.min.js" defer></script>
+<script type="module" src="../js/ouvrir.js"></script>
+</head>
+<body>
+<main id="scene" data-etape="attente">
+  <canvas id="ciel" role="img"></canvas>
+  <section class="couv"><h1></h1><p></p><button type="button" id="ouvrir" disabled></button></section>
+  <section class="temps" aria-hidden="true"><span></span><b></b></section>
+  <section class="faits" aria-live="polite"><p></p></section>
+  <section class="mots"><h2></h2><p class="noms"></p><p class="quand"></p><p class="message"></p><p class="de"></p><div class="gestes"></div><a class="fin" hidden></a></section>
+</main>
+<p class="ruban" hidden></p>
+<button class="son" type="button" hidden></button>
+</body>
+</html>
