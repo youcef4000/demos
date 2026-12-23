@@ -16,6 +16,8 @@ export const PRODUITS = [
   [['potiron'], 'potiron', { fr: 'Potiron', ar: 'قرع أحمر (كابويا)', en: 'Pumpkin' }, de(9, 2)],
   [['champignon'], 'champignon', { fr: 'Champignon', ar: 'فطر', en: 'Mushroom' }, de(9, 12)],
   [['olive-verte'], 'olive', { fr: 'Olive fraîche', ar: 'زيتون جديد', en: 'Fresh olive' }, de(10, 1)],
+  [['pomme'], 'pomme', { fr: 'Pomme', ar: 'تفاح', en: 'Apple' }, de(9, 3)],
+  [['cerise'], 'cerise', { fr: 'Cerise', ar: 'كرز (حب الملوك)', en: 'Cherry' }, de(5, 7)],
   [['orange'], 'orange', { fr: 'Orange', ar: 'برتقال', en: 'Orange' }, de(11, 4)],
   [['citron'], 'citron', { fr: 'Citron', ar: 'ليمون', en: 'Lemon' }, de(11, 5)],
   [['carotte', 'navet'], 'carotte', { fr: 'Carotte et navet', ar: 'جزر ولفت', en: 'Carrot and turnip' }, de(10, 5)],

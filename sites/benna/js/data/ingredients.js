@@ -37,6 +37,19 @@ const LIGNES = [
   ['banane', 'Banane', 'موز', 'Banana', 'legumes', 0, 120, 450, 2, 'kg'],
   ['orange', 'Orange', 'برتقال', 'Orange', 'legumes', 0, 200, 200, 2.2, 'kg'],
   ['datte', 'Datte', 'تمر (دقلة نور)', 'Date', 'legumes', 0, 9, 600, 8, 'kg'],
+  ['pomme', 'Pomme', 'تفاح', 'Apple', 'legumes', 0, 180, 350, 2.5, 'kg'],
+  ['cerise', 'Cerises', 'كرز (حب الملوك)', 'Cherries', 'legumes', 0, 8, 900, 8, 'kg'],
+  ['myrtille', 'Myrtilles', 'توت أزرق', 'Blueberries', 'legumes', 0, 0, 3500, 14, 'kg'],
+  ['mangue', 'Mangue', 'مانغو', 'Mango', 'legumes', 0, 350, 500, 2, 'pc'],
+  ['oignon-rouge', 'Oignon rouge', 'بصل أحمر', 'Red onion', 'legumes', 0, 110, 120, 2.2, 'kg'],
+  ['tomate-cerise', 'Tomates cerises', 'طماطم كرزية', 'Cherry tomatoes', 'legumes', 0, 15, 350, 5, 'kg'],
+  ['citron-vert', 'Citron vert', 'ليمون أخضر', 'Lime', 'legumes', 0, 70, 600, 5, 'kg'],
+  ['epinard', 'Épinards', 'سبانخ (سلق)', 'Spinach', 'legumes', 0, 0, 150, 4, 'kg'],
+  ['ciboule', 'Ciboule (oignon vert)', 'بصل أخضر', 'Spring onion', 'legumes', 0, 100, 60, 1.2, 'pc'],
+  ['patate-douce', 'Patate douce', 'بطاطا حلوة', 'Sweet potato', 'legumes', 0, 200, 250, 2.8, 'kg'],
+  ['gingembre-frais', 'Gingembre frais', 'زنجبيل طازج', 'Fresh ginger', 'legumes', 0, 0, 1200, 8, 'kg'],
+  ['romarin', 'Romarin', 'إكليل الجبل', 'Rosemary', 'legumes', 0, 4, 10, 0.2, 'pc'],
+  ['thym-frais', 'Thym frais', 'زعتر طازج', 'Fresh thyme', 'legumes', 0, 2, 10, 0.2, 'pc'],
 
   // Viandes, volaille, poisson
   ['agneau', 'Agneau (épaule ou collier)', 'لحم غنمي', 'Lamb (shoulder or neck)', 'boucherie', 0, 0, 2800, 18, 'kg'],
@@ -47,6 +60,13 @@ const LIGNES = [
   ['surimi', 'Surimi', 'سوريمي', 'Surimi sticks', 'boucherie', 0, 15, 1500, 9, 'kg'],
   ['sardine', 'Sardines fraîches', 'سردين طازج', 'Fresh sardines', 'boucherie', 0, 35, 700, 7, 'kg'],
   ['crevette', 'Crevettes', 'جمبري (قمرون)', 'Prawns', 'boucherie', 0, 12, 2500, 15, 'kg'],
+  ['cuisse-poulet', 'Pilon ou haut de cuisse de poulet', 'فخذ دجاج', 'Chicken drumstick or thigh', 'boucherie', 0, 130, 480, 5, 'kg'],
+  ['boeuf-braiser', 'Bœuf à mijoter', 'لحم بقري للطهي البطيء', 'Stewing beef', 'boucherie', 0, 0, 2200, 14, 'kg'],
+  ['boeuf-tendre', 'Bœuf tendre à griller', 'لحم بقري طري للشواء', 'Tender beef steak', 'boucherie', 0, 0, 3000, 22, 'kg'],
+  ['veau-escalope', 'Escalope de veau', 'شريحة لحم عجل', 'Veal escalope', 'boucherie', 0, 0, 3200, 24, 'kg'],
+  ['fume', 'Dinde fumée (ou bœuf fumé)', 'ديك رومي مدخن (أو لحم بقري مدخن)', 'Smoked turkey (or smoked beef)', 'boucherie', 0, 0, 2200, 14, 'kg'],
+  ['poisson-blanc', 'Poisson blanc (merlan, cabillaud…)', 'سمك أبيض (مرلان…)', 'White fish (hake, cod…)', 'boucherie', 0, 0, 1800, 15, 'kg'],
+  ['anchois', 'Filet d’anchois', 'فيليه أنشوجة', 'Anchovy fillet', 'boucherie', 0, 4, 4000, 25, 'kg'],
 
   // Œufs et produits laitiers
   ['oeuf', 'Œuf', 'بيض', 'Egg', 'cremerie', 0, 55, 18, 0.3, 'pc'],
@@ -63,6 +83,11 @@ const LIGNES = [
   ['parmesan', 'Parmesan', 'جبن بارميزان', 'Parmesan', 'cremerie', 0.45, 0, 4500, 18, 'kg'],
   ['smen', 'Smen', 'سمن', 'Clarified butter (smen)', 'cremerie', 0.92, 0, 1600, 12, 'kg'],
   ['lait-concentre', 'Lait concentré sucré', 'حليب مركز محلى', 'Sweetened condensed milk', 'cremerie', 1.3, 397, 350, 2.5, 'pc'],
+  ['creme-fraiche', 'Crème fraîche épaisse', 'كريمة طازجة ثخينة', 'Sour cream', 'cremerie', 1, 0, 1000, 5, 'kg'],
+  ['lben', 'Lait fermenté (lben)', 'لبن', 'Buttermilk (lben)', 'cremerie', 1.03, 0, 100, 1.6, 'l'],
+  ['ricotta', 'Ricotta', 'ريكوتا', 'Ricotta', 'cremerie', 0, 0, 1200, 6, 'kg'],
+  ['feta', 'Feta', 'جبن فيتا', 'Feta', 'cremerie', 0, 0, 2200, 10, 'kg'],
+  ['lait-poudre', 'Lait en poudre', 'حليب مجفف', 'Milk powder', 'cremerie', 0.5, 0, 1100, 9, 'kg'],
 
   // Épicerie
   ['farine', 'Farine', 'فرينة (دقيق)', 'Flour', 'epicerie', 0.55, 0, 70, 1, 'kg'],
@@ -109,6 +134,20 @@ const LIGNES = [
   ['cafe', 'Café fort refroidi', 'قهوة مركزة باردة', 'Strong cold coffee', 'epicerie', 1, 0, 150, 1, 'l'],
   ['eau', 'Eau', 'ماء', 'Water', 'epicerie', 1, 0, 0, 0, 'l'],
   ['sel', 'Sel', 'ملح', 'Salt', 'epicerie', 1.2, 0, 30, 0.6, 'kg'],
+  ['spaghetti', 'Spaghettis', 'سباغيتي', 'Spaghetti', 'epicerie', 0, 0, 180, 1.8, 'kg'],
+  ['macaroni', 'Macaronis', 'ماكاروني', 'Macaroni', 'epicerie', 0, 0, 160, 1.8, 'kg'],
+  ['riz-gluant', 'Riz gluant', 'أرز لزج', 'Sticky rice', 'epicerie', 0.85, 0, 900, 5, 'kg'],
+  ['farine-riz-gluant', 'Farine de riz gluant', 'دقيق الأرز اللزج', 'Glutinous rice flour', 'epicerie', 0.6, 0, 1000, 6, 'kg'],
+  ['haricot-rouge', 'Haricots rouges cuits', 'فاصوليا حمراء مسلوقة', 'Cooked red kidney beans', 'epicerie', 0, 250, 180, 1, 'pc'],
+  ['mais', 'Maïs doux', 'ذرة حلوة', 'Sweetcorn', 'epicerie', 0, 285, 200, 1.2, 'pc'],
+  ['lait-coco', 'Lait de coco', 'حليب جوز الهند', 'Coconut milk', 'epicerie', 1, 0, 1200, 5, 'l'],
+  ['bouillon', 'Cube de bouillon (légumes ou volaille)', 'مكعب مرق (خضر أو دجاج)', 'Stock cube (vegetable or chicken)', 'epicerie', 0, 10, 10, 0.15, 'pc'],
+  ['sauce-poisson', 'Sauce poisson', 'صلصة السمك', 'Fish sauce', 'epicerie', 1.2, 0, 2500, 9, 'l'],
+  ['huile-sesame', 'Huile de sésame', 'زيت السمسم', 'Sesame oil', 'epicerie', 0.92, 0, 3500, 14, 'l'],
+  ['olive-noire', 'Olives noires', 'زيتون أسود', 'Black olives', 'epicerie', 0, 0, 550, 8, 'kg'],
+  ['cornichon', 'Cornichon', 'خيار مخلل', 'Gherkin', 'epicerie', 0, 15, 700, 6, 'kg'],
+  ['jus-raisin', 'Jus de raisin noir', 'عصير العنب الأسود', 'Red grape juice', 'epicerie', 1, 0, 250, 2.5, 'l'],
+  ['eau-gazeuse', 'Eau gazeuse', 'ماء غازي', 'Sparkling water', 'epicerie', 1, 0, 40, 0.5, 'l'],
 
   // Pains, feuilles et biscuits
   ['feuille-brick', 'Feuille de brick (dioul)', 'ورق الديول', 'Brick pastry sheet', 'pain', 0, 15, 12, 0.25, 'pc'],
@@ -119,6 +158,12 @@ const LIGNES = [
   ['nori', "Feuille d'algue nori", 'ورق النوري', 'Nori sheet', 'pain', 0, 3, 60, 0.3, 'pc'],
   ['biscuit-cuillere', 'Biscuits à la cuillère', 'بسكويت بودوار', 'Ladyfingers', 'pain', 0, 8, 1200, 6, 'kg'],
   ['biscuit-sec', 'Biscuits secs (petit-beurre)', 'بسكويت جاف', 'Plain butter biscuits', 'pain', 0, 8, 500, 4, 'kg'],
+  ['pain-mie', 'Pain de mie', 'خبز التوست', 'Sandwich bread', 'pain', 0, 28, 400, 2.5, 'kg'],
+  ['pain-tranche', 'Pain de campagne', 'خبز ريفي', 'Country bread', 'pain', 0, 40, 200, 4, 'kg'],
+  ['chapelure', 'Chapelure', 'فتات الخبز', 'Breadcrumbs', 'pain', 0.45, 0, 300, 3, 'kg'],
+  ['pate-feuilletee', 'Pâte feuilletée', 'عجينة مورقة', 'Puff pastry', 'pain', 0, 250, 200, 1.5, 'pc'],
+  ['filo', 'Feuille de filo', 'ورقة فيلو', 'Filo sheet', 'pain', 0, 20, 15, 0.15, 'pc'],
+  ['kadaif', 'Kadaïf (cheveux d’ange)', 'كنافة (قطايف)', 'Kataifi pastry', 'pain', 0, 0, 600, 8, 'kg'],
 
   // Pâtisserie
   ['levure-chimique', 'Levure chimique', 'خميرة الحلويات', 'Baking powder', 'patisserie', 0.9, 10, 15, 0.15, 'pc'],
@@ -141,6 +186,13 @@ const LIGNES = [
   ['noix', 'Cerneaux de noix', 'جوز', 'Walnuts', 'patisserie', 0.45, 0, 2800, 14, 'kg'],
   ['cacahuete', 'Cacahuètes', 'فول سوداني (كاوكاو)', 'Peanuts', 'patisserie', 0.6, 0, 500, 5, 'kg'],
   ['vermicelle-chocolat', 'Vermicelles au chocolat', 'حبيبات الشوكولاتة', 'Chocolate sprinkles', 'patisserie', 0.7, 0, 1200, 9, 'kg'],
+  ['noisette', 'Noisettes', 'بندق', 'Hazelnuts', 'patisserie', 0, 1.2, 3000, 16, 'kg'],
+  ['noix-coco', 'Noix de coco râpée', 'جوز الهند مبشور', 'Desiccated coconut', 'patisserie', 0.35, 0, 900, 9, 'kg'],
+  ['chocolat-lait', 'Chocolat au lait', 'شوكولاتة بالحليب', 'Milk chocolate', 'patisserie', 0, 0, 1800, 9, 'kg'],
+  ['pate-pistache', 'Pâte de pistache', 'معجون الفستق', 'Pistachio paste', 'patisserie', 1, 0, 6000, 30, 'kg'],
+  ['agar', 'Agar-agar', 'أغار أغار', 'Agar-agar', 'patisserie', 0, 2, 150, 0.6, 'pc'],
+  ['colorant', 'Colorant alimentaire', 'ملون غذائي', 'Food colouring', 'patisserie', 0, 1, 30, 0.3, 'pc'],
+  ['eau-rose', 'Eau de rose', 'ماء الورد', 'Rose water', 'patisserie', 1, 0, 400, 6, 'l'],
 
   // Épices et aromates
   ['paprika', 'Paprika', 'فلفل أحمر حلو (بابريكا)', 'Paprika', 'epices', 0.45, 0, 800, 15, 'kg'],
@@ -160,6 +212,10 @@ const LIGNES = [
   ['safran', 'Safran', 'زعفران', 'Saffron', 'epices', 0.2, 0, 900000, 6000, 'kg'],
   ['thym', 'Thym séché', 'زعيترة', 'Dried thyme', 'epices', 0.2, 0, 1500, 25, 'kg'],
   ['laurier', 'Feuille de laurier', 'ورق الغار (الرند)', 'Bay leaf|Bay leaves', 'epices', 0, 0.3, 2000, 40, 'kg'],
+  ['anis', 'Anis vert moulu', 'حبة حلاوة مطحونة (يانسون)', 'Ground aniseed', 'epices', 0.45, 0, 1500, 20, 'kg'],
+  ['ail-poudre', 'Ail en poudre', 'ثوم مجفف', 'Garlic powder', 'epices', 0.5, 0, 1200, 15, 'kg'],
+  ['garam-masala', 'Garam masala', 'غارام ماسالا', 'Garam masala', 'epices', 0.45, 0, 2000, 25, 'kg'],
+  ['piment-poudre', 'Piment en poudre', 'فلفل حار مطحون', 'Chilli powder', 'epices', 0.45, 0, 1000, 18, 'kg'],
 ];
 
 export const INGREDIENTS = contenu.ingredients || Object.fromEntries(
@@ -174,6 +230,56 @@ export const RAYONS = ['legumes', 'boucherie', 'cremerie', 'epicerie', 'pain', '
 
 // Par quoi remplacer un ingrédient qu'on n'a pas (ou qu'on ne trouve pas ici).
 export const REMPLACEMENTS = contenu.remplacements || {
+  ricotta: {
+    fr: 'Fromage frais égoutté, ou lait caillé au citron puis égoutté une heure dans un linge.',
+    ar: 'جبن طازج مصفى، أو حليب مخثر بالليمون يُصفى ساعة في قماش.',
+    en: 'Drained fresh cheese, or milk curdled with lemon and strained for an hour in a cloth.',
+  },
+  'riz-gluant': {
+    fr: 'Riz rond, avec 10 % d’eau en plus : il collera un peu moins.',
+    ar: 'أرز قصير الحبة مع زيادة الماء 10٪: يلتصق أقل قليلاً.',
+    en: 'Short-grain rice with 10% more water: slightly less sticky.',
+  },
+  'pate-pistache': {
+    fr: 'Pistaches non salées mixées longuement avec une cuillère d’huile neutre et un peu de sucre glace.',
+    ar: 'فستق غير مملح يُطحن طويلاً مع ملعقة زيت وقليل من السكر الناعم.',
+    en: 'Unsalted pistachios blended for a long time with a spoon of neutral oil and a little icing sugar.',
+  },
+  agar: {
+    fr: 'Pour une crème : 1 c. à s. de maïzena pour 250 ml, cuite jusqu’à épaississement. La texture sera plus proche d’un flan.',
+    ar: 'للكريمات: ملعقة كبيرة مايزينا لكل 250 مل تُطهى حتى تتخثر. القوام يصبح أقرب إلى الفلان.',
+    en: 'For a cream: 1 tbsp cornstarch per 250 ml, cooked until thick. The texture will be closer to custard.',
+  },
+  'pate-feuilletee': {
+    fr: 'Feuilles de brick ou de filo beurrées, superposées par six.',
+    ar: 'أوراق ديول أو فيلو مدهونة بالزبدة، ست طبقات.',
+    en: 'Buttered brick or filo sheets, stacked in sixes.',
+  },
+  'lait-coco': {
+    fr: '100 g de noix de coco râpée mixés avec 400 ml d’eau chaude, puis pressés dans un linge.',
+    ar: '100 غ جوز هند مبشور يُطحن مع 400 مل ماء ساخن ثم يُعصر في قماش.',
+    en: '100 g desiccated coconut blended with 400 ml hot water, then squeezed through a cloth.',
+  },
+  'sauce-poisson': {
+    fr: 'Sauce soja avec un filet d’anchois écrasé pour deux cuillères.',
+    ar: 'صلصة صويا مع فيليه أنشوجة مهروس لكل ملعقتين.',
+    en: 'Soy sauce with one crushed anchovy fillet per two spoons.',
+  },
+  feta: {
+    fr: 'Un autre fromage blanc en saumure, bien égoutté.',
+    ar: 'جبن أبيض آخر في المحلول الملحي، مصفى جيداً.',
+    en: 'Another white cheese in brine, well drained.',
+  },
+  'creme-fraiche': {
+    fr: 'Yaourt épais égoutté deux heures dans un linge.',
+    ar: 'ياغورت ثخين يُصفى ساعتين في قماش.',
+    en: 'Thick yogurt strained for two hours in a cloth.',
+  },
+  kadaif: {
+    fr: 'Vermicelles fins ou feuilles de filo coupées en fils très fins.',
+    ar: 'شعيرية رفيعة أو أوراق فيلو مقطعة خيوطاً رقيقة جداً.',
+    en: 'Fine vermicelli or filo sheets cut into very thin threads.',
+  },
   'creme-liquide': {
     fr: 'Pour une sauce : 200 ml de lait, 1 c. à s. de maïzena et 20 g de beurre. Pour une chantilly, rien ne la remplace.',
     ar: 'للصلصات: 200 مل حليب مع ملعقة كبيرة مايزينا و20 غ زبدة. أما الكريمة المخفوقة فلا بديل لها.',

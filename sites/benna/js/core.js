@@ -255,12 +255,12 @@ export function selonFrigo(recettes, frigo, presse = []) {
 
 // « Ce soir on mange quoi ? » : filtre selon le temps, le budget et l'envie, puis tire au sort
 // en favorisant ce que le frigo permet. `alea` est injectable pour les tests.
-export function ceSoir(recettes, { minutes, budget, envie, frigo = [], presse = [], devise, perso }, alea = Math.random) {
+export function ceSoir(recettes, { minutes, budget, envie, univers, frigo = [], presse = [], devise, perso }, alea = Math.random) {
   const ok = recettes.filter((r) => {
     if (['base', 'boisson', 'pain', 'accompagnement'].includes(r.cat)) return false;
     if (minutes && tempsTotal(r) > minutes) return false;
-    // Un vrai repas, sauf si on demande du sucré.
-    if (r.kind !== (envie === 'sucre' ? 'sucre' : 'sale')) return false;
+    // Un vrai repas, sauf côté sucré ou si on demande du sucré.
+    if (r.kind !== (envie === 'sucre' || univers === 'sucre' ? 'sucre' : 'sale')) return false;
     if (envie === 'leger' && !(r.tags.includes('vegetarien') || r.cat === 'soupe')) return false;
     if (budget && niveauBudget(coutParPart(r, devise, perso), devise) > budget) return false;
     return true;

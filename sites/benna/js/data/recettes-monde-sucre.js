@@ -181,7 +181,7 @@ export default [
     ],
   },
   {
-    id: 'cookies', c: 'us', cat: 'gateau', kind: 'sucre', prep: 15, cook: 11, rest: 40, diff: 1, serves: 16, per: 'pcs',
+    id: 'cookies', c: 'us', cat: 'biscuit', kind: 'sucre', prep: 15, cook: 11, rest: 40, diff: 1, serves: 16, per: 'pcs',
     tags: ['economique'], eq: ['four'],
     t: { fr: 'Cookies aux pépites de chocolat', ar: 'كوكيز بقطع الشوكولاتة', en: 'Chocolate chip cookies' },
     d: {

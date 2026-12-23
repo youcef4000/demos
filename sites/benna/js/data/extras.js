@@ -1,4 +1,5 @@
 import contenu from './contenu.js';
+import { GESTES_SUITE, SOS_SUITE, PARCOURS_SUITE, ASTUCES_SUITE } from './extras-suite.js';
 
 // Ce qui entoure les recettes : pays, gestes, SOS cuisine, parcours, astuces.
 
@@ -26,6 +27,19 @@ export const PAYS = {
   ng: { f: '🇳🇬', fr: 'Nigeria', ar: 'نيجيريا', en: 'Nigeria' },
   br: { f: '🇧🇷', fr: 'Brésil', ar: 'البرازيل', en: 'Brazil' },
   gb: { f: '🇬🇧', fr: 'Royaume-Uni', ar: 'المملكة المتحدة', en: 'United Kingdom' },
+  se: { f: '🇸🇪', fr: 'Suède', ar: 'السويد', en: 'Sweden' },
+  pl: { f: '🇵🇱', fr: 'Pologne', ar: 'بولندا', en: 'Poland' },
+  be: { f: '🇧🇪', fr: 'Belgique', ar: 'بلجيكا', en: 'Belgium' },
+  pt: { f: '🇵🇹', fr: 'Portugal', ar: 'البرتغال', en: 'Portugal' },
+  de: { f: '🇩🇪', fr: 'Allemagne', ar: 'ألمانيا', en: 'Germany' },
+  at: { f: '🇦🇹', fr: 'Autriche', ar: 'النمسا', en: 'Austria' },
+  hu: { f: '🇭🇺', fr: 'Hongrie', ar: 'المجر', en: 'Hungary' },
+  ps: { f: '🇵🇸', fr: 'Palestine', ar: 'فلسطين', en: 'Palestine' },
+  ae: { f: '🇦🇪', fr: 'Émirats arabes unis', ar: 'الإمارات العربية المتحدة', en: 'United Arab Emirates' },
+  ar: { f: '🇦🇷', fr: 'Argentine', ar: 'الأرجنتين', en: 'Argentina' },
+  vn: { f: '🇻🇳', fr: 'Vietnam', ar: 'فيتنام', en: 'Vietnam' },
+  id: { f: '🇮🇩', fr: 'Indonésie', ar: 'إندونيسيا', en: 'Indonesia' },
+  nz: { f: '🇳🇿', fr: 'Nouvelle-Zélande', ar: 'نيوزيلندا', en: 'New Zealand' },
 };
 
 // Régions d'Algérie auxquelles certains plats sont souvent associés. Un plat voyage : c'est un repère, pas une frontière.
@@ -132,6 +146,7 @@ export const GESTES = contenu.gestes || [
       { fr: 'Ne touchez plus : la croûte se forme. Raclez bien sous le steak pour la décoller entière.', ar: 'لا نلمسها بعد ذلك حتى تتكون القشرة. نكشط جيداً تحت الشريحة لنزعها كاملة.', en: 'Leave it alone while the crust forms. Scrape well under the patty to lift the crust whole.' },
     ],
   },
+  ...GESTES_SUITE,
 ];
 
 // SOS cuisine : un symptôme, sa cause, comment rattraper, comment l'éviter.
@@ -156,7 +171,7 @@ export const SOS = contenu.sos || [
     why: { fr: 'L’eau était trop chaude et a tué la levure, la levure est périmée, ou la pièce est froide.', ar: 'كان الماء ساخناً فقتل الخميرة، أو الخميرة منتهية الصلاحية، أو المكان بارد.', en: 'The water was too hot and killed the yeast, the yeast is out of date, or the room is cold.' },
     now: { fr: 'Placez-la dans le four éteint, avec un bol d’eau bouillante à côté. Toujours rien après une heure ? Délayez une nouvelle levure dans un peu d’eau tiède et repétrissez.', ar: 'نضعها في فرن مطفأ مع وعاء ماء مغلي بجانبها. لا شيء بعد ساعة؟ نذيب خميرة جديدة في قليل من الماء الدافئ ونعيد العجن.', en: 'Put it in the switched-off oven with a bowl of boiling water beside it. Still nothing after an hour? Dissolve fresh yeast in a little lukewarm water and knead again.' },
     next: { fr: 'L’eau doit être tiède au poignet, jamais chaude. Testez la levure dans un peu d’eau sucrée : elle doit mousser en dix minutes.', ar: 'يجب أن يكون الماء دافئاً على المعصم لا ساخناً. نختبر الخميرة في قليل من الماء المحلى: يجب أن ترغي في عشر دقائق.', en: 'The water should feel lukewarm on your wrist, never hot. Test yeast in a little sugared water: it should foam within ten minutes.' } },
-  { id: 'makrout-effrite', cat: 'pates',
+  { id: 'makrout-effrite', cat: 'gateaux',
     t: { fr: 'Mes makrouts s’effritent', ar: 'المقروط يتفتت', en: 'My makrout crumbles' },
     why: { fr: 'La semoule n’a pas assez reposé avec le beurre, ou elle manque d’eau au moment de rassembler.', ar: 'لم يرتح السميد كفاية مع الزبدة، أو ينقصه الماء عند جمع العجينة.', en: 'The semolina did not rest long enough with the butter, or lacks water when brought together.' },
     now: { fr: 'Aspergez d’un peu d’eau de fleur d’oranger, mélangez du bout des doigts et laissez reposer dix minutes avant de façonner.', ar: 'نرش قليلاً من ماء الزهر ونخلط بأطراف الأصابع ونتركها ترتاح عشر دقائق قبل التشكيل.', en: 'Sprinkle with a little orange blossom water, mix with your fingertips and rest ten minutes before shaping.' },
@@ -216,19 +231,20 @@ export const SOS = contenu.sos || [
     why: { fr: 'Le feu était trop fort, la marmite a le fond mince, ou la préparation n’a pas été remuée après l’ajout d’un féculent.', ar: 'كانت النار قوية أو قاع القدر رقيق، أو لم يُحرّك الطعام بعد إضافة مادة نشوية.', en: 'The heat was too high, the pot has a thin base, or it was not stirred after a starch was added.' },
     now: { fr: 'Ne grattez surtout pas. Transvasez dans une autre marmite sans toucher au fond. Un goût de brûlé léger se masque avec un demi-oignon cru, laissé dix minutes dans la sauce.', ar: 'لا نكشط القاع أبداً. ننقل الطعام إلى قدر آخر دون لمس القاع. طعم الاحتراق الخفيف يخفيه نصف بصلة نيئة تُترك عشر دقائق في المرق.', en: 'Do not scrape. Pour into another pot without touching the bottom. A slight burnt taste is masked by half a raw onion left in the sauce for ten minutes.' },
     next: { fr: 'Baissez le feu dès l’ajout du frik, de la farine ou des vermicelles, et remuez souvent.', ar: 'نخفض النار حال إضافة الفريك أو الفرينة أو الشعيرية ونحرك كثيراً.', en: 'Lower the heat as soon as freekeh, flour or vermicelli go in, and stir often.' } },
+  ...SOS_SUITE,
 ];
 
 // Parcours : une suite de gestes ('g') et de recettes ('r') à faire dans l'ordre.
 export const PARCOURS = contenu.parcours || [
-  { id: 'premiers-pas', niveau: 1,
+  { id: 'premiers-pas', m: 'sale', niveau: 1,
     t: { fr: 'Premiers pas', ar: 'الخطوات الأولى', en: 'First steps' },
     d: { fr: 'Cinq recettes faciles pour prendre confiance.', ar: 'خمس وصفات سهلة لاكتساب الثقة.', en: 'Five easy recipes to build confidence.' },
-    etapes: [['r', 'chakchouka'], ['r', 'crepes'], ['r', 'houmous'], ['r', 'kesra'], ['r', 'tamina']] },
-  { id: 'semoule', niveau: 2,
+    etapes: [['r', 'chakchouka'], ['r', 'adas'], ['r', 'houmous'], ['r', 'kesra'], ['r', 'hmiss']] },
+  { id: 'semoule', m: 'sucre', niveau: 2,
     t: { fr: 'La semoule dans tous ses états', ar: 'السميد بكل أشكاله', en: 'Semolina in all its forms' },
-    d: { fr: 'Du pain de tous les jours aux gâteaux de fête, un seul geste à maîtriser.', ar: 'من خبز كل يوم إلى حلويات الأعياد، حركة واحدة يجب إتقانها.', en: 'From everyday bread to festive cakes, one technique to master.' },
-    etapes: [['g', 'sabler'], ['r', 'kesra'], ['r', 'baghrir'], ['r', 'tamina'], ['r', 'kalb-el-louz'], ['r', 'makrout']] },
-  { id: 'patisserie', niveau: 2,
+    d: { fr: 'De la tamina toute simple au makrout de fête, un seul geste à maîtriser.', ar: 'من الطمينة البسيطة إلى مقروط الأعياد، حركة واحدة يجب إتقانها.', en: 'From simple tamina to festive makrout, one technique to master.' },
+    etapes: [['g', 'sabler'], ['r', 'tamina'], ['r', 'baghrir'], ['r', 'basboussa'], ['r', 'kalb-el-louz'], ['r', 'makrout']] },
+  { id: 'patisserie', m: 'sucre', niveau: 2,
     t: { fr: 'Les bases de la pâtisserie', ar: 'أساسيات الحلويات', en: 'Pastry basics' },
     d: { fr: 'Génoise, crème, chocolat : de quoi faire tous les gâteaux d’anniversaire.', ar: 'جينواز وكريمة وشوكولاتة: كل ما يلزم لكعكات أعياد الميلاد.', en: 'Sponge, cream, chocolate: all you need for birthday cakes.' },
     etapes: [['g', 'ruban'], ['g', 'incorporer'], ['r', 'genoise'], ['r', 'creme-patissiere'], ['r', 'fondant-chocolat'], ['r', 'cookies']] },
@@ -236,14 +252,15 @@ export const PARCOURS = contenu.parcours || [
     t: { fr: 'La table du Ramadan', ar: 'مائدة رمضان', en: 'The Ramadan table' },
     d: { fr: 'La soupe, le bourek, le plat et les douceurs de la soirée.', ar: 'الشوربة والبوراك والطبق الرئيسي وحلويات السهرة.', en: 'The soup, the bourek, the main dish and the evening sweets.' },
     etapes: [['r', 'chorba-frik'], ['g', 'rouler-bourek'], ['r', 'bourek-viande'], ['r', 'tajine-zitoune'], ['r', 'mhalbi'], ['r', 'kalb-el-louz']] },
-  { id: 'aid', niveau: 3, plus: true,
+  { id: 'aid', m: 'sucre', niveau: 3, plus: true,
     t: { fr: 'Les gâteaux de l’Aïd', ar: 'حلويات العيد', en: 'Eid cakes' },
     d: { fr: 'Trois classiques du plateau, du plus simple au plus technique.', ar: 'ثلاث حلويات تقليدية من الأسهل إلى الأصعب.', en: 'Three tray classics, from the simplest to the most technical.' },
     etapes: [['r', 'mchewek'], ['g', 'etaler'], ['r', 'sables-confiture'], ['g', 'sabler'], ['r', 'makrout']] },
-  { id: 'monde', niveau: 3, plus: true,
+  { id: 'monde', m: 'sale', niveau: 3, plus: true,
     t: { fr: 'Le tour du monde en six plats', ar: 'جولة حول العالم في ستة أطباق', en: 'Around the world in six dishes' },
     d: { fr: 'Italie, Inde, Chine, Mexique, Japon, Sénégal : six techniques, six voyages.', ar: 'إيطاليا والهند والصين والمكسيك واليابان والسنغال: ست تقنيات وست رحلات.', en: 'Italy, India, China, Mexico, Japan, Senegal: six techniques, six journeys.' },
     etapes: [['g', 'petrir'], ['r', 'pizza-margherita'], ['r', 'butter-chicken'], ['r', 'nouilles-sautees'], ['r', 'tacos-poulet'], ['g', 'rouler-maki'], ['r', 'maki'], ['r', 'yassa']] },
+  ...PARCOURS_SUITE,
 ];
 
 // Astuces : une par jour sur l'accueil.
@@ -262,4 +279,5 @@ export const ASTUCES = contenu.astuces || [
   { fr: 'Le pain de la veille retrouve sa croûte : passez-le sous l’eau, puis cinq minutes au four chaud.', ar: 'خبز الأمس يستعيد قشرته: نمرره تحت الماء ثم ندخله خمس دقائق في فرن ساخن.', en: 'Yesterday’s bread gets its crust back: run it under water, then five minutes in a hot oven.' },
   { fr: 'Goûtez à chaque étape. Une recette donne les proportions, votre langue donne la justesse.', ar: 'نتذوق في كل مرحلة. الوصفة تعطي المقادير واللسان يعطي الدقة.', en: 'Taste at every stage. A recipe gives proportions, your tongue gives accuracy.' },
   { fr: 'Pour une friture légère, égouttez toujours sur une grille plutôt que sur du papier : la vapeur s’échappe par-dessous.', ar: 'لمقليات خفيفة نصفيها دائماً على شبكة لا على الورق: يخرج البخار من الأسفل.', en: 'For lighter frying, always drain on a rack rather than paper: the steam escapes from underneath.' },
+  ...ASTUCES_SUITE,
 ];

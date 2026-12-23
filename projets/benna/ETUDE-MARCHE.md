@@ -1,6 +1,6 @@
 # Benna — analyse du marché et lancement
 
-9 décembre 2026
+9 décembre 2026, mise à jour le 23 décembre 2026
 
 ## La place de Benna
 
@@ -29,6 +29,20 @@ Les chiffres algériens guident le choix des canaux de diffusion. L’intérêt 
 | Jow | Menus en fonction du foyer et passage à la liste ou à l’achat. [Jow](https://jow.fr/) | Garder une liste utilisable dans les commerces de son choix. Donner une raison de l’ouvrir pendant la préparation. |
 | Samsung Food | Enregistrement de recettes, organisation des repas et listes de courses partageables. [Samsung Food](https://samsungfood.com/) | L’import seul ne distingue pas Benna. L’avantage à tester est l’ensemble composé des mesures locales, du contenu algérien trilingue, de la version partagée et des conseils SOS à l’étape utile. |
 
+## Deux univers : Benna salé et Benna sucré
+
+On ouvre une application de cuisine avec une intention déjà formée : préparer un repas, ou se faire plaisir avec une douceur. Mélanger les deux oblige à trier avant de commencer. Depuis le 23 décembre 2026, l’entrée de Benna pose donc une seule question, salé ou sucré, et chaque réponse a son menu, ses couleurs, ses outils et ses conseils.
+
+| Constat | Ce que nous en avons fait |
+| --- | --- |
+| Les classements de desserts mettent côte à côte Orient et Occident : le pastel de nata est en tête chez [TasteAtlas](https://www.tasteatlas.com/best/desserts), et le [makrout el louz](https://www.algerie360.com/patisserie-algerienne-makrout-el-louz-tasteatlas/) y est bien placé. | 83 recettes sucrées, du croissant au knafeh, avec un rayon « Douceurs d’Orient » et une étagère par région du monde. |
+| Les recherches de recettes sucrées portent sur des classiques simples, comme les cookies ou le banana bread. [Tendances relevées en Australie](https://www.yourlifechoices.com.au/life/australias-top-trending-recipes-reveal-a-sweet-pantry-surprise/) | Des recettes de tous niveaux, un filtre « Facile », et un seul grand gâteau par semaine pour ceux qui veulent un défi. |
+| Les plats les plus reconnus viennent de toutes les cuisines. [TasteAtlas](https://www.tasteatlas.com/best/dishes) | 87 recettes salées : Algérie et Maghreb, Levant, France, Italie, Japon, Corée, Inde, Vietnam, Afrique de l’Ouest. |
+| En pâtisserie, on rate pour des raisons techniques : température, repos, cuisson. | « L’école du sucré » : pâtes, crèmes, cuissons du sucre, levures, chocolat, moules, conservation. Dix nouvelles fiches SOS et quatre parcours. |
+| Certains ingrédients sont chers ou difficiles à trouver selon le pays. | Ingrédients vérifiés un par un, sans alcool ni porc, avec remplacements et prix indicatif par part. |
+
+À mesurer pendant les essais : la part des personnes qui choisissent chaque univers, celles qui passent de l’un à l’autre, et celles qui reviennent directement dans le même.
+
 ## Faire passer de la vue à la casserole
 
 1. **Acquisition.** Choisir trois usages à filmer pour obtenir des signaux comparables. Le couscous pour la préparation guidée, la génoise pour le changement de moule, et la chorba pour le passage du verre à la balance. Chaque vidéo montre le résultat et invite à faire une seule action dans Benna.
@@ -44,6 +58,6 @@ Les ingrédients, les substitutions et les indications de cuisson relèvent de l
 
 ## État éditorial et publication
 
-La démo compte 76 recettes en trois langues. Les nouveaux visuels culinaires sont des illustrations générées. La base, les photos d’étape et les doses de la recette vedette ont fait l’objet de vérifications techniques. Des essais en cuisine restent à mener pour qualifier le catalogue de recettes testées. Les prix de référence sont indicatifs et modifiables. Au Canada, les valeurs CAD de départ sont converties depuis le barème EUR à un coefficient fixe. Les réglages, les listes, les favoris, les fiches Pro et la progression sont enregistrés sur l’appareil, sans synchronisation entre appareils.
+La démo compte 170 recettes en trois langues, 87 salées et 83 sucrées. Les visuels culinaires sont des images générées par intelligence artificielle. La base, les photos d’étape et les doses de la recette vedette ont fait l’objet de vérifications techniques. Des essais en cuisine restent à mener pour qualifier le catalogue de recettes testées. Les prix de référence sont indicatifs et modifiables. Au Canada, les valeurs CAD de départ sont converties depuis le barème EUR à un coefficient fixe. Les réglages, les listes, les favoris, les fiches Pro et la progression sont enregistrés sur l’appareil, sans synchronisation entre appareils.
 
 Le code habite dans `sites/benna`. Pour régénérer les pages d’aperçu des recettes après une modification du catalogue, lancer `node tools/benna/generer-partage.mjs` à la racine du dépôt. [Ouvrir Benna](https://demos.bornzstudio.com/benna/)

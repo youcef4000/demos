@@ -3,9 +3,10 @@
 import { t, tl, lang } from '../i18n.js';
 import { etat, sauver, acces } from '../etat.js';
 import { RECETTES, INGREDIENTS, RAYONS, PLACARD } from '../data/index.js';
-import { carte, ico, esc, entete, vide, toast, feuille, fermerFeuille, nomIngredient, quantite, prix, vignette, whatsapp, unite } from '../ui.js';
+import { carte, ico, esc, duree, entete, vide, toast, feuille, fermerFeuille, nomIngredient, quantite, prix, vignette, whatsapp, unite } from '../ui.js';
 import { ceSoir, selonFrigo, besoins, listeCourses, coutRecette, simplifier, UNITES_COMPTEES } from '../core.js';
-import { aEviter } from '../criteres.js';
+import { CRITERES, aEviter } from '../criteres.js';
+import { monde, recettesDe } from '../monde.js';
 import { trouver } from './recette.js';
 import { CONFIG } from '../config.js';
 
@@ -20,7 +21,14 @@ const manque = (x) =>
 
 /* ---------- Ce soir on mange quoi ? ---------- */
 
-const soir = { minutes: 30, budget: 0, envie: '', frigo: false, idees: null };
+// Trois questions, trois idées. Côté salé on cherche un repas, côté sucré une douceur.
+const soir = { m: '', minutes: 30, budget: 0, envie: '', frigo: false, idees: null };
+const QUESTIONS = {
+  sale: { titre: 'ceSoirTitre', temps: [20, 30, 45, 60], minutes: 30, envies: ['leger', 'vegetarien', 'enfants', 'mer'] },
+  sucre: { titre: 'envie.question', temps: [30, 60, 120, 240], minutes: 60, envies: ['chocolat', 'fruits', 'amandes', 'sansfour'] },
+};
+const nomEnvie = (e) => t(e === 'leger' ? 'envie.leger' : `f.${e}`);
+const nomTemps = (m) => (m > 60 ? duree(m) : `${m} ${t('min')}`);
 
 function idees() {
   if (!soir.idees) return '';
@@ -31,16 +39,19 @@ function idees() {
 }
 
 export function cesoir() {
+  const m = monde();
+  const q = QUESTIONS[m];
+  if (soir.m !== m) Object.assign(soir, { m, minutes: q.minutes, envie: '', idees: null });
   return `<div class="page">
-    ${entete(t('ceSoirTitre'), { retour: false })}
+    ${entete(t(q.titre), { retour: false })}
     <section class="question"><h2>${esc(t('qTemps'))}</h2><div class="puces fixes">
-      ${[20, 30, 45, 60].map((m) => puce('soirTemps', m, `${m} ${t('min')}`, soir.minutes === m)).join('')}${puce('soirTemps', 0, t('peuImporte'), !soir.minutes)}
+      ${q.temps.map((x) => puce('soirTemps', x, nomTemps(x), soir.minutes === x)).join('')}${puce('soirTemps', 0, t('peuImporte'), !soir.minutes)}
     </div></section>
     <section class="question"><h2>${esc(t('qBudget'))}</h2><div class="puces fixes">
       ${[1, 2].map((b) => puce('soirBudget', b, t(`budget.${b}`), soir.budget === b)).join('')}${puce('soirBudget', 0, t('peuImporte'), !soir.budget)}
     </div></section>
     <section class="question"><h2>${esc(t('qEnvie'))}</h2><div class="puces fixes">
-      ${['sale', 'sucre', 'leger'].map((e) => puce('soirEnvie', e, t(`envie.${e}`), soir.envie === e)).join('')}${puce('soirEnvie', '', t('peuImporte'), !soir.envie)}
+      ${q.envies.map((e) => puce('soirEnvie', e, nomEnvie(e), soir.envie === e)).join('')}${puce('soirEnvie', '', t('peuImporte'), !soir.envie)}
     </div></section>
     <label class="bascule"><input type="checkbox" data-c="soirFrigo" ${soir.frigo ? 'checked' : ''}><span>${esc(t('avecFrigo', { n: new Set([...etat.frigo, ...etat.presse]).size }))}</span><a href="#/frigo">${esc(t('outilFrigo'))}</a></label>
     <button class="bouton large" data-a="proposer">${ico('idee')}${esc(t('proposer'))}</button>
@@ -51,6 +62,7 @@ export function cesoir() {
 /* ---------- Frigo ---------- */
 
 let frigoRecherche = '';
+let frigoMonde = '';
 const utiles = [...new Set(RECETTES.flatMap(besoins))];
 
 // Une puce a trois états : absent, dans le frigo, à finir vite.
@@ -74,19 +86,23 @@ function frigoChoix() {
 
 function frigoResultats() {
   if (!etat.frigo.length && !etat.presse.length) return `<p class="note">${esc(t('frigoVide'))}</p>`;
-  const liste = selonFrigo(RECETTES.filter((r) => !aEviter(r).length), etat.frigo, etat.presse).filter((x) => x.score >= 0.4 || (x.sauve.length && x.manque.length <= 6)).slice(0, 12);
+  const liste = selonFrigo(RECETTES.filter((r) => !aEviter(r).length && r.kind === frigoMonde), etat.frigo, etat.presse).filter((x) => x.score >= 0.4 || (x.sauve.length && x.manque.length <= 6)).slice(0, 12);
   if (!liste.length) return `<p class="note">${esc(t('frigoPeu'))}</p>`;
   return `<div class="grille">${liste.map((x) => carte(x.recette, manque(x))).join('')}</div>`;
 }
 
+// Le frigo est commun ; on choisit ce qu'on veut en faire.
+const frigoBascule = () => `<div class="segment" role="group">${['sale', 'sucre'].map((m) => `<button data-a="frigoMonde" data-v="${m}" class="${frigoMonde === m ? 'actif' : ''}" aria-pressed="${frigoMonde === m}">${esc(t(m))}</button>`).join('')}</div>`;
+
 export function frigo() {
+  frigoMonde ||= monde();
   return `<div class="page">
     ${entete(t('outilFrigo'))}
     <p class="intro">${esc(t('frigoIntro'))}</p>
     <p class="legende-frigo"><span><i></i>${esc(t('frigo.jai'))}</span><span><i class="presse"></i>${esc(t('frigo.presse'))}</span></p>
     <label class="recherche">${ico('chercher')}<input type="search" data-s="frigoRecherche" value="${esc(frigoRecherche)}" placeholder="${esc(t('frigoChercher'))}" aria-label="${esc(t('frigoChercher'))}" autocomplete="off"></label>
     <div id="frigo-choix" class="frigo-choix">${frigoChoix()}</div>
-    <section class="bloc"><h2>${esc(t('frigoPossible'))}</h2><div id="frigo-resultats">${frigoResultats()}</div></section>
+    <section class="bloc"><h2>${esc(t('frigoPossible'))}</h2><div id="frigo-monde">${frigoBascule()}</div><div id="frigo-resultats">${frigoResultats()}</div></section>
     <button class="lien danger" id="frigo-vider" data-a="frigoVider" ${etat.frigo.length + etat.presse.length ? '' : 'hidden'}>${esc(t('frigo.vider'))}</button>
   </div>`;
 }
@@ -168,7 +184,7 @@ function candidats(creneau) {
     soupe: dans('soupe'),
     entree: (r) => r.kind === 'sale' && dans('entree', 'street')(r),
     plat: dans('plat'),
-    douceur: (r) => r.kind === 'sucre' && dans('dessert', 'gateau', 'petit-dej')(r),
+    douceur: (r) => r.kind === 'sucre' && !dans('boisson', 'base')(r),
   }[creneau];
   const liste = RECETTES.filter(regle);
   const surs = liste.filter((r) => !aEviter(r).length);
@@ -254,9 +270,15 @@ export const actions = {
   soirBudget(el, e, app) { soir.budget = Number(el.dataset.v); soir.idees = null; app.rafraichir(); },
   soirEnvie(el, e, app) { soir.envie = el.dataset.v; soir.idees = null; app.rafraichir(); },
   proposer(el, e, app) {
-    soir.idees = ceSoir(RECETTES.filter((r) => !aEviter(r).length), { minutes: soir.minutes, budget: soir.budget, envie: soir.envie, frigo: soir.frigo ? etat.frigo : [], presse: soir.frigo ? etat.presse : [], devise: etat.devise, perso: etat.prix });
+    const critere = soir.envie && soir.envie !== 'leger' ? CRITERES[soir.envie] : () => true;
+    soir.idees = ceSoir(recettesDe().filter((r) => !aEviter(r).length && critere(r)), { minutes: soir.minutes, budget: soir.budget, envie: soir.envie, univers: monde(), frigo: soir.frigo ? etat.frigo : [], presse: soir.frigo ? etat.presse : [], devise: etat.devise, perso: etat.prix });
     app.rafraichir();
     document.getElementById('idees')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  },
+  frigoMonde(el) {
+    frigoMonde = el.dataset.v;
+    document.getElementById('frigo-monde').innerHTML = frigoBascule();
+    document.getElementById('frigo-resultats').innerHTML = frigoResultats();
   },
   frigoBascule(el) {
     const { id } = el.dataset;

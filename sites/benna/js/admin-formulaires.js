@@ -169,7 +169,7 @@ function ressources(c, sous, index) {
     ? langues(p, 'Astuce', t, true)
     : texte(p + '.id', 'Identifiant', t.id, t.idVerrouille ? ' readonly' : '') + langues(p + '.t', 'Titre', t.t);
   if (sous === 'sos') {
-    contenu += select(p + '.cat', 'Type de problème', [['gateaux', 'Gâteaux'], ['pates', 'Pâtes'], ['sale', 'Cuisine salée']], t.cat);
+    contenu += select(p + '.cat', 'Type de problème', [['gateaux', 'Gâteaux'], ['viennoiseries', 'Viennoiseries et tartes'], ['cremes', 'Crèmes et caramel'], ['pates', 'Pâtes'], ['sale', 'Cuisine salée']], t.cat);
     contenu += [['why', 'Cause'], ['now', 'Rattraper'], ['next', 'Réussir la prochaine fois']].map(([cle, nom]) => langues(p + '.' + cle, nom, t[cle], true)).join('');
   }
   if (sous === 'parcours') {

@@ -136,7 +136,7 @@ const ajouter = (ids) => {
 
 export const actions = {
   orchChoisir() {
-    const cats = ['soupe', 'entree', 'plat', 'street', 'accompagnement', 'pain', 'dessert', 'gateau'];
+    const cats = ['soupe', 'entree', 'plat', 'street', 'accompagnement', 'pain', 'dessert', 'oriental', 'gateau', 'tarte', 'patisserie', 'biscuit'];
     feuille(`<h2>${esc(t('orch.ajouter'))}</h2>${cats.map((c) => {
       const liste = RECETTES.filter((r) => r.cat === c && !o().ids.includes(r.id) && !aEviter(r).length);
       return liste.length ? `<h3>${esc(t(`cat.${c}`))}</h3><div class="choix-liste">${liste.map((r) => `<button data-a="orchPrendre" data-id="${r.id}">${vignette(r)}<span>${esc(tl(r.t))}</span><small class="note">${duree(tempsTotal(r))}</small></button>`).join('')}</div>` : '';

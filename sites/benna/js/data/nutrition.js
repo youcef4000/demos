@@ -33,21 +33,30 @@ export const NUTRITION = {
   paprika: [280, 14, 20, 13], 'poivre-noir': [250, 10, 38, 3], cannelle: [245, 4, 27, 1], cumin: [375, 18, 34, 22], curcuma: [310, 10, 45, 3], gingembre: [335, 9, 58, 4],
   'ras-el-hanout': [300, 10, 40, 8], 'coriandre-moulue': [300, 12, 13, 18], cardamome: [310, 11, 40, 7], 'clou-girofle': [270, 6, 32, 13], muscade: [525, 6, 28, 36],
   origan: [265, 9, 26, 4], 'menthe-seche': [285, 20, 22, 6], laurier: [310, 8, 49, 8], nigelle: [345, 16, 40, 15], safran: [310, 11, 61, 6], thym: [275, 9, 27, 7],
+  pomme: [52, 0.3, 12, 0.2], cerise: [63, 1, 14, 0.3], myrtille: [57, 0.7, 12, 0.3], mangue: [60, 0.8, 14, 0.4], 'oignon-rouge': [40, 1.1, 8, 0.1], 'tomate-cerise': [20, 1, 3.5, 0.2],
+  'citron-vert': [30, 0.7, 7, 0.2], epinard: [23, 2.9, 1.5, 0.4], ciboule: [32, 1.8, 5, 0.2], 'patate-douce': [86, 1.6, 18, 0.1], 'gingembre-frais': [80, 1.8, 16, 0.8], romarin: [130, 3.3, 7, 6], 'thym-frais': [100, 5.6, 10, 1.7],
+  'cuisse-poulet': [190, 18, 0, 13], 'boeuf-braiser': [190, 20, 0, 12], 'boeuf-tendre': [160, 21, 0, 8], 'veau-escalope': [110, 21, 0, 2.5], fume: [110, 20, 1.5, 3], 'poisson-blanc': [82, 18, 0, 0.8], anchois: [200, 28, 0, 9.5],
+  'creme-fraiche': [292, 2.4, 3, 30], lben: [40, 3.3, 4.5, 1], ricotta: [165, 9, 3.5, 12.5], feta: [270, 15, 2, 22], 'lait-poudre': [490, 26, 38, 26],
+  spaghetti: [355, 12, 71, 1.5], macaroni: [355, 12, 71, 1.5], 'riz-gluant': [355, 7, 79, 0.6], 'farine-riz-gluant': [360, 6, 80, 0.8], 'haricot-rouge': [105, 7.5, 13, 0.6], mais: [85, 2.8, 15, 1.3],
+  'lait-coco': [190, 2, 3, 19], bouillon: [230, 9, 17, 14], 'sauce-poisson': [45, 7, 3.5, 0], 'huile-sesame': [900, 0, 0, 100], 'olive-noire': [160, 1.2, 2, 16], cornichon: [15, 0.6, 2, 0.2], 'jus-raisin': [65, 0.4, 15.5, 0.1], 'eau-gazeuse': [0, 0, 0, 0],
+  'pain-mie': [275, 8, 49, 4.5], 'pain-tranche': [250, 8.5, 50, 1.3], chapelure: [370, 12, 71, 3], 'pate-feuilletee': [400, 5.5, 37, 25], filo: [300, 8, 60, 3], kadaif: [310, 9, 63, 2],
+  noisette: [640, 15, 7, 61], 'noix-coco': [660, 6, 8, 64], 'chocolat-lait': [540, 7, 57, 31], 'pate-pistache': [590, 18, 22, 46], agar: [180, 1, 5, 0.3], colorant: [0, 0, 0, 0], 'eau-rose': [0, 0, 0, 0],
+  anis: [340, 18, 35, 16], 'ail-poudre': [340, 17, 63, 0.7], 'garam-masala': [330, 13, 35, 14], 'piment-poudre': [300, 13, 25, 15],
 };
 
 // Allergènes à déclarer présents dans chaque ingrédient.
 export const ALLERGENES = {
-  gluten: ['farine', 'semoule-fine', 'semoule-moyenne', 'semoule-grosse', 'couscous', 'frik', 'vermicelle', 'nouille', 'rechta', 'berkoukes', 'rougag', 'boulgour', 'lasagne', 'feuille-brick', 'baguette', 'tortilla', 'pain-burger', 'pain-pita', 'biscuit-cuillere', 'biscuit-sec', 'sauce-soja', 'surimi'],
-  lait: ['lait', 'beurre', 'creme-liquide', 'yaourt', 'fromage-portion', 'fromage-frais', 'mascarpone', 'mozzarella', 'fromage-tranche', 'fromage-rape', 'parmesan', 'smen', 'lait-concentre', 'biscuit-sec', 'chocolat-noir', 'vermicelle-chocolat', 'pain-burger'],
+  gluten: ['farine', 'semoule-fine', 'semoule-moyenne', 'semoule-grosse', 'couscous', 'frik', 'vermicelle', 'nouille', 'rechta', 'berkoukes', 'rougag', 'boulgour', 'lasagne', 'feuille-brick', 'baguette', 'tortilla', 'pain-burger', 'pain-pita', 'biscuit-cuillere', 'biscuit-sec', 'sauce-soja', 'surimi', 'spaghetti', 'macaroni', 'pain-mie', 'pain-tranche', 'chapelure', 'pate-feuilletee', 'filo', 'kadaif'],
+  lait: ['lait', 'beurre', 'creme-liquide', 'yaourt', 'fromage-portion', 'fromage-frais', 'mascarpone', 'mozzarella', 'fromage-tranche', 'fromage-rape', 'parmesan', 'smen', 'lait-concentre', 'biscuit-sec', 'chocolat-noir', 'vermicelle-chocolat', 'pain-burger', 'creme-fraiche', 'lben', 'ricotta', 'feta', 'lait-poudre', 'chocolat-lait', 'pate-feuilletee'],
   oeuf: ['oeuf', 'mayonnaise', 'biscuit-cuillere', 'surimi', 'nouille', 'lasagne'],
-  'fruits-coque': ['amande-poudre', 'amande-entiere', 'amande-effilee', 'pistache', 'noix'],
+  'fruits-coque': ['amande-poudre', 'amande-entiere', 'amande-effilee', 'pistache', 'noix', 'noisette', 'pate-pistache'],
   arachide: ['cacahuete'],
-  sesame: ['sesame', 'tahini', 'pain-burger'],
-  poisson: ['thon', 'surimi', 'sardine'],
+  sesame: ['sesame', 'tahini', 'pain-burger', 'huile-sesame'],
+  poisson: ['thon', 'surimi', 'sardine', 'poisson-blanc', 'anchois', 'sauce-poisson'],
   crustaces: ['crevette', 'surimi'],
-  soja: ['sauce-soja', 'chocolat-noir', 'vermicelle-chocolat'],
+  soja: ['sauce-soja', 'chocolat-noir', 'vermicelle-chocolat', 'chocolat-lait', 'pain-mie'],
   moutarde: ['moutarde', 'mayonnaise'],
-  celeri: ['celeri-branche', 'ketchup'],
+  celeri: ['celeri-branche', 'ketchup', 'bouillon'],
 };
 
 // Au-delà de cette quantité, l'huile est un bain de friture : on ne compte que ce que l'aliment absorbe.
@@ -57,4 +66,5 @@ export const FRITURE = { seuil: 250, absorbe: 0.12 };
 export const COMESTIBLE = {
   poulet: 0.65, agneau: 0.75, sardine: 0.6, crevette: 0.6, banane: 0.65, orange: 0.7, avocat: 0.7, potiron: 0.8, citron: 0.4,
   datte: 0.88, courgette: 0.95, 'pomme-de-terre': 0.85,
+  'cuisse-poulet': 0.65, mangue: 0.65, cerise: 0.88, pomme: 0.88, 'citron-vert': 0.45,
 };

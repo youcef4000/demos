@@ -29,19 +29,22 @@ export function appliquerRegion(region) {
   if (Object.hasOwn(REGIONS, region)) Object.assign(etat, { region, ...REGIONS[region] });
 }
 
-const VERSION = 3;
+const VERSION = 4;
 
 const DEFAUT = () => ({
   v: VERSION,
   lang: langueParDefaut(),
   theme: 'clair', // clair, sombre, auto
-  palette: 'tomate', // une des palettes de theme.js, ou « saison »
+  monde: '', // dernier univers ouvert : sale ou sucre
+  palette: 'tomate', // une des palettes salées de theme.js, ou « saison »
+  paletteSucre: 'fraise', // une des palettes sucrées de theme.js, ou « saison »
   region: regionParDefaut(),
   ...REGIONS[regionParDefaut()],
   favoris: [],
   foyer: { n: null, evite: [], fait: false }, // nombre de personnes à table, allergènes à éviter
   ville: '', // pour l'heure du coucher du soleil
   cloche: { jour: '', ouverte: false, n: 0 }, // plat du jour : dévoilé ou non, nombre de changements
+  ecrin: { jour: '', ouverte: false, n: 0 }, // douceur du jour, dans sa boîte de pâtisserie
   journal: [], // { id, date, etoiles, note, photo, parts }
   gestesVus: [],
   courses: [], // { id, parts }
@@ -86,6 +89,8 @@ function fusionner(lu) {
   for (const ligne of [...charge.pro.fiches, ...charge.pro.commandes]) ligne.devise ||= charge.devise;
   // Avant la version 3, l'apparence « automatique » était imposée : on revient au thème clair.
   if (!(lu?.v >= 3)) charge.theme = 'clair';
+  // Avant la version 4, il n'y avait qu'une palette : celles de pâtisserie passent côté sucré.
+  if (!(lu?.v >= 4) && ['fraise', 'figue'].includes(charge.palette)) Object.assign(charge, { paletteSucre: charge.palette, palette: 'tomate' });
   charge.v = VERSION;
   return charge;
 }

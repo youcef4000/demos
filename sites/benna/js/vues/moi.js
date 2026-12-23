@@ -12,7 +12,8 @@ import { etiquettes, tirelire, passeport, PAYS_CATALOGUE } from '../progres.js';
 import { VILLES, villeParDefaut } from '../villes.js';
 import { agenda } from '../agenda.js';
 import { effacerToutesLesVoix } from '../memoire.js';
-import { carteDefi } from './decouvrir.js';
+import { carteDefi } from './accueil.js';
+import { monde } from '../monde.js';
 
 const segment = (action, valeurs, actuel, libelle) => `<div class="segment" role="group">
   ${valeurs.map((v) => `<button data-a="${action}" data-v="${v}" data-m="${v}" data-l="${v}" class="${actuel === v ? 'actif' : ''}" aria-pressed="${actuel === v}">${esc(libelle(v))}</button>`).join('')}
@@ -70,11 +71,14 @@ export function moi() {
 /* ---------- Réglages ---------- */
 
 const REGIONS_CUISINE = ['dz', 'fr', 'ca'];
-const choixPalette = () => {
-  const { PALETTES } = window.BennaTheme;
-  return `<div class="palettes" role="group" aria-label="${esc(t('palette'))}">${Object.entries(PALETTES).map(([id, [a, b, c]]) => `<button class="palette ${etat.palette === id ? 'actif' : ''}" data-a="palette" data-v="${id}" aria-pressed="${etat.palette === id}"><i style="--a:${a};--b:${b};--c:${c}"></i>${esc(t(`palette.${id}`))}${etat.palette === id ? ico('ok') : ''}</button>`).join('')}
-    <button class="palette quatre ${etat.palette === 'saison' ? 'actif' : ''}" data-a="palette" data-v="saison" aria-pressed="${etat.palette === 'saison'}"><i></i>${esc(t('palette.saison'))}${etat.palette === 'saison' ? ico('ok') : ''}</button></div>`;
+// Chaque univers garde ses propres couleurs.
+const choixPalettes = (m) => {
+  const palettes = window.BennaTheme.PALETTES[m];
+  const actuelle = m === 'sucre' ? etat.paletteSucre : etat.palette;
+  const bouton = (id, contenu, classe = '') => `<button class="palette ${classe} ${actuelle === id ? 'actif' : ''}" data-a="palette" data-m="${m}" data-v="${id}" aria-pressed="${actuelle === id}">${contenu}${esc(t(`palette.${id}`))}${actuelle === id ? ico('ok') : ''}</button>`;
+  return `<div class="palettes" role="group" aria-label="${esc(t(`monde.${m}`))}">${Object.entries(palettes).map(([id, [a, b, c]]) => bouton(id, `<i style="--a:${a};--b:${b};--c:${c}"></i>`)).join('')}${bouton('saison', `<i class="${m}"></i>`, 'quatre')}</div>`;
 };
+const choixPalette = () => `<p class="label">${esc(t('monde.sale'))}</p>${choixPalettes('sale')}<p class="label">${esc(t('monde.sucre'))}</p>${choixPalettes('sucre')}`;
 const pasFoyer = () => `<div class="plan-reglage"><span>${ico('parts')}${esc(t('foyer.nous'))}</span><div class="pas petit"><button class="rond" data-a="foyer" data-d="-1" aria-label="${esc(t('moins'))}">${ico('moins')}</button><output><b>${etat.foyer.n || 4}</b></output><button class="rond" data-a="foyer" data-d="1" aria-label="${esc(t('plus'))}">${ico('plus')}</button></div></div>`;
 const pucesEvite = () => `<div class="puces fixes">${Object.keys(ALLERGENES).map((a) => `<button class="puce ${etat.foyer.evite.includes(a) ? 'actif' : ''}" data-a="eviter" data-id="${a}" aria-pressed="${etat.foyer.evite.includes(a)}">${esc(t(`al.${a}`))}</button>`).join('')}</div>`;
 const segmentRegion = () => segment('regionBouton', REGIONS_CUISINE, etat.region, (v) => t(`edition.region.${v}`));
@@ -86,7 +90,7 @@ const feuilleCuisine = () => `<h2>${esc(t('regler.titre'))}</h2><div id="ma-cuis
   <p class="label">${esc(t('edition.region'))}</p>${segmentRegion()}
   <p class="label">${esc(t('mesures'))}</p>${segmentMesure()}
   <p class="label">${esc(t('eviter.titre'))}</p>${pucesEvite()}
-  <p class="label">${esc(t('palette'))}</p>${choixPalette()}
+  <p class="label">${esc(t('palette'))}</p>${choixPalettes(monde())}
   <button class="bouton large" data-a="cuisinePrete">${ico('ok')}${esc(t('regler.pret'))}</button></div>`;
 
 export function reglages() {
@@ -230,7 +234,7 @@ export const actions = {
     toast(t('regler.fini'));
   },
   palette(el, e, app) {
-    etat.palette = el.dataset.v;
+    etat[el.dataset.m === 'sucre' ? 'paletteSucre' : 'palette'] = el.dataset.v;
     apresReglage(app);
   },
   foyer(el, e, app) {

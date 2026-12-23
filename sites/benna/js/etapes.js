@@ -21,12 +21,17 @@ const MOTS = {
   pistache: 'pistaches?', 'raisin-sec': 'raisins?', 'cerise-confite': 'cerises?', 'pate-dattes': 'dattes?', 'eau-fleur-oranger': 'fleur d.oranger', sesame: 'sesame', noix: '\\bnoix(?! de)(?<!d.une noix)|cerneaux', cacahuete: 'cacahuetes?', 'vermicelle-chocolat': 'vermicelles?',
   'poivre-noir': 'poivre|poivrez', 'coriandre-moulue': 'coriandre moulue|coriandre', 'clou-girofle': 'girofle', muscade: 'muscade', 'menthe-seche': 'menthe', nigelle: 'nigelle|sanoudj', laurier: 'laurier', 'ras-el-hanout': 'ras el hanout', citron: 'citrons?', orange: 'oranges?(?<!fleur d.orange)', cafe: 'cafe',
   vinaigre: 'vinaigre', oignon: 'oignons?', ail: '\\bail\\b', fraise: 'fraises?', gingembre: 'gingembre', 'abricot-sec': 'abricots?', pruneau: 'pruneaux?',
+  pomme: 'pommes?(?! de terre)', cerise: 'cerises?(?! confites)', 'oignon-rouge': 'oignons?(?: rouges?)?', 'tomate-cerise': 'tomates?(?: cerises?)?', 'citron-vert': 'citrons?(?: verts?)?', epinard: 'epinards?', ciboule: 'ciboules?|oignons? verts?', 'patate-douce': 'patates? douces?',
+  'gingembre-frais': 'gingembre', 'thym-frais': 'thym', 'cuisse-poulet': 'poulet', 'boeuf-braiser': 'boeuf(?! tendre)|viande', 'boeuf-tendre': 'boeuf|viande', 'veau-escalope': 'escalopes?|veau', fume: 'dinde|fumee?', 'poisson-blanc': 'poisson(?<!sauce poisson)', anchois: 'anchois',
+  'creme-fraiche': 'creme fraiche|creme', lben: 'lait fermente|lben', 'lait-poudre': 'lait en poudre', macaroni: 'macaronis?|pates', spaghetti: 'spaghettis?|pates', 'riz-gluant': 'riz\\b', 'farine-riz-gluant': 'farine de riz', 'haricot-rouge': 'haricots?', mais: '\\bmais\\b', 'lait-coco': 'lait de coco', bouillon: 'bouillon',
+  'sauce-poisson': 'sauce poisson', 'huile-sesame': 'huile de sesame', 'olive-noire': 'olives?(?<!d.olive)', cornichon: 'cornichons?', 'jus-raisin': 'jus de raisin', 'eau-gazeuse': 'eau gazeuse', 'pain-mie': 'pain|tranches?', 'pain-tranche': 'pain|tranches?|croutons', chapelure: 'chapelure',
+  'pate-feuilletee': 'pate feuilletee|feuilletage|pate', filo: 'filo|feuilles?', kadaif: 'kadaif|cheveux d.ange', noisette: 'noisettes?', 'noix-coco': 'noix de coco|coco', 'chocolat-lait': 'chocolat au lait|chocolat', 'pate-pistache': 'pate de pistaches?|pistaches?', 'eau-rose': 'eau de rose|\\brose\\b', 'ail-poudre': 'ail en poudre', 'garam-masala': 'garam', 'piment-poudre': 'piment', anis: '\\banis\\b',
 };
 const motsDe = (id, tous) => {
   if (id === 'huile-olive' && tous.has('huile')) return 'huile d.olive';
   return MOTS[id] || `${simplifier(INGREDIENTS[id]?.n.fr || id).split('|')[0].replace(/ .*/, '').replace(/s$/, '')}s?x?`;
 };
-const EPICES = new Set(['paprika', 'cannelle', 'cumin', 'curcuma', 'gingembre', 'ras-el-hanout', 'coriandre-moulue', 'cardamome', 'clou-girofle', 'muscade', 'origan', 'menthe-seche', 'thym', 'laurier', 'poivre-noir', 'safran']);
+const EPICES = new Set(['paprika', 'cannelle', 'cumin', 'curcuma', 'gingembre', 'ras-el-hanout', 'coriandre-moulue', 'cardamome', 'clou-girofle', 'muscade', 'origan', 'menthe-seche', 'thym', 'laurier', 'poivre-noir', 'safran', 'anis', 'ail-poudre', 'garam-masala', 'piment-poudre']);
 const HERBES = new Set(['persil', 'coriandre', 'menthe', 'basilic']);
 const PARTS = [[/deux tiers/, 2 / 3], [/moitie/, 0.5], [/\btiers\b/, 1 / 3], [/\bquart\b/, 0.25]];
 const SOUS_PREPARATIONS = /^(farce|pate|sauce|sirop|coulis|bechamel|caramel|guacamole|creme|marinade|garniture|boulettes)\b/;

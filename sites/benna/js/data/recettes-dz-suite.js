@@ -221,7 +221,7 @@ export default [
     ],
   },
   {
-    id: 'griwech', c: 'dz', cat: 'gateau', kind: 'sucre', prep: 60, cook: 25, rest: 30, diff: 3, serves: 30, per: 'pcs',
+    id: 'griwech', c: 'dz', cat: 'oriental', kind: 'sucre', prep: 60, cook: 25, rest: 30, diff: 3, serves: 30, per: 'pcs',
     tags: ['aid', 'ramadan', 'sans-four'], eq: ['poele'], alt: 'griwache chebakia',
     t: { fr: 'Griwech', ar: 'قريوش', en: 'Griwech (honey pastries)' },
     d: { fr: 'Rubans de pâte tressés, frits puis plongés dans le miel et le sésame.', ar: 'شرائط عجين مضفورة تُقلى ثم تُغمس في العسل والسمسم.', en: 'Braided pastry ribbons, fried then dipped in honey and sesame.' },
@@ -254,7 +254,7 @@ export default [
     ],
   },
   {
-    id: 'baklawa', c: 'dz', reg: 'constantine', cat: 'gateau', kind: 'sucre', prep: 90, cook: 60, rest: 480, diff: 3, serves: 40, per: 'pcs',
+    id: 'baklawa', c: 'dz', reg: 'constantine', cat: 'oriental', kind: 'sucre', prep: 90, cook: 60, rest: 480, diff: 3, serves: 40, per: 'pcs',
     tags: ['aid', 'fete'], eq: ['four'], alt: 'baklava baqlawa',
     t: { fr: 'Baklawa constantinoise', ar: 'بقلاوة قسنطينية', en: 'Constantine baklawa' },
     d: { fr: 'Fines couches de pâte au smen, farce aux noix et aux amandes, sirop au miel.', ar: 'طبقات رقيقة من العجين بالسمن وحشوة الجوز واللوز وشراب بالعسل.', en: 'Fine layers of pastry with smen, walnut and almond filling, honey syrup.' },
@@ -274,7 +274,7 @@ export default [
     ],
   },
   {
-    id: 'tcharek', c: 'dz', reg: 'alger', cat: 'gateau', kind: 'sucre', prep: 60, cook: 20, rest: 30, diff: 3, serves: 30, per: 'pcs',
+    id: 'tcharek', c: 'dz', reg: 'alger', cat: 'oriental', kind: 'sucre', prep: 60, cook: 20, rest: 30, diff: 3, serves: 30, per: 'pcs',
     tags: ['aid', 'fete'], eq: ['four'], alt: 'tcharak msaker corne de gazelle',
     t: { fr: 'Tcharek m’saker', ar: 'تشاراك مسكّر', en: 'Tcharek (sugared crescents)' },
     d: { fr: 'Croissants fondants aux amandes, enrobés de sucre glace.', ar: 'أهلّة هشة باللوز مغطاة بالسكر الناعم.', en: 'Melting almond crescents coated in icing sugar.' },
@@ -292,7 +292,7 @@ export default [
     ],
   },
   {
-    id: 'bradj', c: 'dz', reg: 'constantine', cat: 'gateau', kind: 'sucre', prep: 30, cook: 20, rest: 15, diff: 1, serves: 16, per: 'pcs',
+    id: 'bradj', c: 'dz', reg: 'constantine', cat: 'oriental', kind: 'sucre', prep: 30, cook: 20, rest: 15, diff: 1, serves: 16, per: 'pcs',
     tags: ['economique', 'vegetarien', 'sans-four'], eq: ['poele'], alt: 'braj mbradja printemps',
     t: { fr: 'Bradj', ar: 'براج', en: 'Bradj (date semolina squares)' },
     d: { fr: 'Carrés de semoule fourrés aux dattes, cuits à la poêle : le gâteau du printemps.', ar: 'مربعات سميد محشوة بالتمر تُطهى على الطاجين: حلوى الربيع.', en: 'Date-filled semolina squares cooked in a pan: the cake of spring.' },

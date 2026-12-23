@@ -151,8 +151,6 @@ const T = {
   // Explorer
   rechercher: ['Chercher un plat, un ingrédient…', 'ابحث عن طبق أو مكوّن…', 'Search a dish, an ingredient…'],
   tout: ['Tout', 'الكل', 'All'],
-  sale: ['Salé', 'مالح', 'Savoury'],
-  sucre: ['Sucré', 'حلو', 'Sweet'],
   'f.rapide': ['30 min', '30 د', '30 min'],
   'f.budget': ['Petit budget', 'ميزانية صغيرة', 'Budget'],
   'f.facile': ['Facile', 'سهل', 'Easy'],
@@ -341,7 +339,7 @@ const T = {
   gestesIntro: ['Quelques secondes pour voir le bon geste, sans chercher dans une longue vidéo.', 'ثوانٍ قليلة لمشاهدة الحركة الصحيحة دون البحث في فيديو طويل.', 'A few seconds to see the right technique, without digging through a long video.'],
   vu: ['Vu', 'شوهد', 'Seen'],
   sosIntro: ['Quelque chose a raté ? Trouvez pourquoi, comment rattraper, et comment l’éviter.', 'هل فشل شيء ما؟ اعرف السبب وكيف تصلحه وكيف تتفاداه.', 'Something went wrong? Find out why, how to rescue it, and how to avoid it.'],
-  'sos.gateaux': ['Gâteaux et crèmes', 'الحلويات والكريمات', 'Cakes and creams'],
+  'sos.gateaux': ['Gâteaux et douceurs', 'الكعك والحلويات', 'Cakes and sweets'],
   'sos.pates': ['Pâtes et semoule', 'العجائن والسميد', 'Doughs and semolina'],
   'sos.sale': ['Plats salés', 'الأطباق المالحة', 'Savoury dishes'],
   sosPourquoi: ['Pourquoi', 'السبب', 'Why'],

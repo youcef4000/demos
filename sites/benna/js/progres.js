@@ -5,6 +5,7 @@ import { etat, semaine, stats, sauver, jourLocal } from './etat.js';
 import { RECETTES, PAR_ID, GESTES } from './data/index.js';
 import { coutRecette } from './core.js';
 import { CRITERES } from './criteres.js';
+import { monde } from './monde.js';
 
 const recetteDe = (j) => PAR_ID[j.id];
 const cuisinees = () => [...new Set(etat.journal.map((j) => j.id))].map((id) => PAR_ID[id]).filter(Boolean);
@@ -12,7 +13,7 @@ const cuisinees = () => [...new Set(etat.journal.map((j) => j.id))].map((id) => 
 /* ---------- Défi de la semaine ---------- */
 
 // id, dessin, lien vers des idées, condition sur la recette cuisinée et sa note dans le carnet.
-const DEFIS = [
+const DEFIS = { sale: [
   ['soupe', 'marmites', '#/explorer/soupe', CRITERES.soupe],
   ['pays', 'olive', '#/passeport', (r, j) => !etat.journal.some((x) => x !== j && x.date < j.date && recetteDe(x)?.c === r.c)],
   ['pain', 'pain', '#/explorer/pain', CRITERES.pain],
@@ -22,20 +23,32 @@ const DEFIS = [
   ['mer', 'poisson', '#/explorer/mer', CRITERES.mer],
   ['rapide', 'piment', '#/explorer/rapide', CRITERES.rapide],
   ['secs', 'ble', '#/explorer/secs', CRITERES.secs],
-  ['gateau', 'miel', '#/explorer/gateau', CRITERES.gateau],
   ['terroir', 'datte', '#/explorer/terroir', CRITERES.terroir],
   ['note', 'carnet', '#/explorer', (r, j) => !!j.note],
   ['saison', 'potiron', '#/explorer/saison', CRITERES.saison],
   ['duo', 'cloche', '#/orchestre', (r, j) => etat.journal.some((x) => x !== j && x.id !== j.id && jourLocal(x.date) === jourLocal(j.date))],
   ['technique', 'toque', '#/explorer/technique', CRITERES.technique],
   ['sansfour', 'basilic', '#/explorer/sansfour', CRITERES.sansfour],
-];
+], sucre: [
+  ['gateau', 'part', '#/explorer/gateau', CRITERES.gateau],
+  ['viennoiserie', 'croissant', '#/explorer/cat-viennoiserie', CRITERES.viennoiserie],
+  ['oriental', 'miel', '#/explorer/cat-oriental', CRITERES.oriental],
+  ['chocolat', 'chocolat', '#/explorer/chocolat', CRITERES.chocolat],
+  ['fruits', 'fraise', '#/explorer/fruits', CRITERES.fruits],
+  ['photo', 'cupcake', '#/explorer', (r, j) => !!j.photo],
+  ['pays', 'macaron', '#/passeport', (r, j) => !etat.journal.some((x) => x !== j && x.date < j.date && recetteDe(x)?.c === r.c)],
+  ['technique', 'fouet', '#/explorer/technique', CRITERES.technique],
+  ['sansfour', 'grenade', '#/explorer/sansfour', CRITERES.sansfour],
+  ['note', 'carnet', '#/explorer', (r, j) => !!j.note],
+] };
 
-export function defiDeLaSemaine(date = new Date()) {
-  const cle = semaine(date);
-  const [an, n] = cle.split('-S').map(Number);
-  const [id, dessin, lien, ok] = DEFIS[(an * 53 + n) % DEFIS.length];
-  const reussi = !!etat.defis[cle] || etat.journal.some((j) => semaine(j.date) === cle && recetteDe(j) && ok(recetteDe(j), j));
+// Un défi par semaine et par univers. Seule une recette de cet univers peut le réussir.
+export function defiDeLaSemaine(m = monde(), date = new Date()) {
+  const cette = semaine(date);
+  const cle = m === 'sucre' ? `${cette}-sucre` : cette;
+  const [an, n] = cette.split('-S').map(Number);
+  const [id, dessin, lien, ok] = DEFIS[m][(an * 53 + n) % DEFIS[m].length];
+  const reussi = !!etat.defis[cle] || etat.journal.some((j) => semaine(j.date) === cette && recetteDe(j)?.kind === m && ok(recetteDe(j), j));
   return { cle, id, dessin, lien, reussi };
 }
 
@@ -95,11 +108,11 @@ export const etiquettes = () => BADGES.map(([id, dessin, but, mesure]) => ({ id,
 
 // À appeler après chaque recette cuisinée : retient le défi réussi et renvoie les étiquettes nouvellement gagnées.
 export function celebrer() {
-  const defi = defiDeLaSemaine();
-  const defiGagne = defi.reussi && !etat.defis[defi.cle];
+  const defi = ['sale', 'sucre'].map((m) => defiDeLaSemaine(m)).find((d) => d.reussi && !etat.defis[d.cle]);
+  const defiGagne = !!defi;
   if (defiGagne) etat.defis[defi.cle] = true;
   const nouvelles = etiquettes().filter((b) => b.gagnee && !etat.badges.includes(b.id));
   etat.badges.push(...nouvelles.map((b) => b.id));
   if (defiGagne || nouvelles.length) sauver();
-  return { defi: defiGagne ? defi : null, nouvelles };
+  return { defi: defi || null, nouvelles };
 }

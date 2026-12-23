@@ -3,24 +3,26 @@
 // - Images, polices, vidéos : cache d'abord, rafraîchi en arrière-plan.
 // Changer VERSION à chaque modification de ce fichier : les anciens caches sont supprimés.
 
-const VERSION = 'benna-marche-1';
+const VERSION = 'benna-deux-mondes-1';
 // Photos gardées à la demande (réglages) : ce cache survit aux mises à jour.
 const PHOTOS = 'benna-photos';
 const COQUILLE = [
   './', 'style.css', 'manifest.webmanifest', 'img/icone.svg', 'img/icone-192.png',
   'fonts/lalezar-arabic-400-normal.woff2', 'fonts/lalezar-latin-400-normal.woff2',
   'fonts/readex-pro-arabic-wght-normal.woff2', 'fonts/readex-pro-latin-wght-normal.woff2',
+  'fonts/baloo-bhaijaan-2-arabic-wght-normal.woff2', 'fonts/baloo-bhaijaan-2-latin-wght-normal.woff2',
   'js/agenda.js', 'js/app.js', 'js/carte.js', 'js/config.js', 'js/core.js', 'js/criteres.js',
-  'js/dessins.js', 'js/etapes.js', 'js/etat.js', 'js/i18n.js', 'js/memoire.js', 'js/minuteurs.js',
+  'js/dessins.js', 'js/etapes.js', 'js/etat.js', 'js/i18n.js', 'js/logo.js', 'js/memoire.js', 'js/minuteurs.js', 'js/monde.js',
   'js/progres.js', 'js/saison.js', 'js/textes.js', 'js/theme.js', 'js/ui.js', 'js/villes.js',
-  'js/data/contenu.js', 'js/data/editorial.js', 'js/data/extras.js', 'js/data/index.js',
+  'js/data/contenu.js', 'js/data/editorial.js', 'js/data/extras.js', 'js/data/extras-suite.js', 'js/data/index.js',
   'js/data/ingredients.js', 'js/data/nutrition.js', 'js/data/recette-vedette.js', 'js/data/recettes-dz-sale.js',
   'js/data/recettes-dz-sucre.js', 'js/data/recettes-dz-suite.js', 'js/data/recettes-monde-sale.js', 'js/data/recettes-monde-sucre.js',
-  'js/data/recettes-monde-suite.js',
-  'js/vues/apprendre.js', 'js/vues/boite.js', 'js/vues/decouvrir.js', 'js/vues/famille.js', 'js/vues/moi.js',
-  'js/vues/orchestre.js', 'js/vues/outils.js', 'js/vues/pro.js', 'js/vues/recette.js',
+  'js/data/recettes-monde-suite.js', 'js/data/recettes-sale-monde-1.js', 'js/data/recettes-sale-monde-2.js',
+  'js/data/recettes-sucre-monde-1.js', 'js/data/recettes-sucre-monde-2.js', 'js/data/savoir.js',
+  'js/vues/accueil.js', 'js/vues/apprendre.js', 'js/vues/boite.js', 'js/vues/decouvrir.js', 'js/vues/famille.js', 'js/vues/moi.js',
+  'js/vues/orchestre.js', 'js/vues/outils.js', 'js/vues/porte.js', 'js/vues/pro.js', 'js/vues/recette.js',
   'img/v/couscous-sept-legumes.webp', 'img/v/chorba-frik.webp', 'img/v/makrout.webp',
-  'img/v/butter-chicken.webp', 'img/v/tiramisu.webp',
+  'img/v/butter-chicken.webp', 'img/v/tiramisu.webp', 'img/v/croissant.webp', 'img/v/fraisier.webp',
 ];
 
 self.addEventListener('install', (e) => {

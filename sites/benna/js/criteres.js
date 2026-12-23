@@ -5,6 +5,9 @@ import { coutParPart, niveauBudget, tempsTotal, allergenes } from './core.js';
 import { platDeSaison } from './saison.js';
 
 const LEGUMES_SECS = ['lentille', 'pois-chiche-sec', 'pois-chiches-cuits', 'haricot-blanc'];
+const FRUITS = ['pomme', 'fraise', 'orange', 'banane', 'myrtille', 'cerise', 'mangue', 'datte', 'pate-dattes', 'pruneau', 'abricot-sec', 'raisin-sec'];
+const AMANDES = ['amande-poudre', 'amande-entiere', 'amande-effilee', 'noisette', 'pistache', 'pate-pistache', 'noix', 'cacahuete'];
+const CHOCOLAT = ['chocolat-noir', 'chocolat-lait', 'cacao'];
 const contient = (r, ids) => r.ing.some(([id]) => ids.includes(id));
 
 export const budget = (r) => niveauBudget(coutParPart(r, etat.devise, etat.prix), etat.devise);
@@ -32,5 +35,12 @@ export const CRITERES = {
   matable: (r) => !aEviter(r).length,
   soupe: (r) => r.cat === 'soupe',
   pain: (r) => r.cat === 'pain',
-  gateau: (r) => r.kind === 'sucre' && ['gateau', 'dessert'].includes(r.cat),
+  gateau: (r) => r.kind === 'sucre' && !['boisson', 'base'].includes(r.cat),
+  viennoiserie: (r) => r.cat === 'viennoiserie',
+  oriental: (r) => r.kind === 'sucre' && ['dz', 'ma', 'tn', 'eg', 'lb', 'sy', 'ps', 'tr', 'ae'].includes(r.c),
+  chocolat: (r) => contient(r, CHOCOLAT),
+  // Le citron parfume presque tout : il ne compte que s'il est le sujet de la recette.
+  fruits: (r) => r.kind === 'sucre' && (contient(r, FRUITS) || r.ing.some(([id, q]) => id === 'citron' && q >= 2)),
+  amandes: (r) => contient(r, AMANDES),
+  enfants: (r) => r.tags.includes('enfants'),
 };

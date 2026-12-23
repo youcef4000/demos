@@ -14,6 +14,8 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&a
 
 const TRACES = {
   cloche: '<path d="M4 17a8 8 0 0 1 16 0zM2.5 20h19M12 9V7"/><circle cx="12" cy="5.500" r="1.500"/>',
+  ecrin: '<path d="M4 9h16v10a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19zM3 9V6.500h18V9M12 6.500v14M12 6.500C10 2 5.500 2.500 6.500 5.500c.4 1 3 1 5.500 1zM12 6.500c2-4.500 6.500-4 5.500-1-.4 1-3 1-5.500 1z"/>',
+  cupcake: '<path d="M6 12.500h12l-1.700 7.300a1.500 1.500 0 0 1-1.500 1.200H9.200a1.500 1.500 0 0 1-1.500-1.200zM5.500 12.500c-2-2-.5-4.700 1.500-4.500C7 5.500 9 4.500 10 5c.8-1.500 3.200-1.500 4 0 1-.5 3 .5 3 3 2-.2 3.500 2.500 1.500 4.500M10.500 15.500l.5 3M13.500 15.500l-.5 3"/>',
   palette: '<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 2-2 0-1.500-1-1.800-1-3 0-1 .8-1.500 2-1.500h2.500A3.500 3.500 0 0 0 21 11c0-4.500-4-8-9-8z"/><path d="M7.500 12h.01M9.500 8h.01M14.500 8h.01"/>',
   imprimer: '<path d="M7 8V3.500h10V8M7 17H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-3"/><path d="M7 14h10v6.500H7z"/>',
   outils: '<path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 1.500-3 4-3 7 0 2 1 3 3 3zM17 13v8"/>',
@@ -104,6 +106,7 @@ export const quantite = (id, q, u) => ecrire(id, q, u, etat.mesure === 'cups' &&
 export const prix = (n) => ecrirePrix(n, etat.devise, lang());
 
 export const image = (r) => (r.perso ? '' : photoRecette(r));
+export const petiteImage = (r) => r.photo || `img/v/${r.id}.webp`;
 
 export const pays = (c) => (PAYS[c] ? `${PAYS[c].f} ${PAYS[c][lang()]}` : '');
 
@@ -119,7 +122,7 @@ export const points = (n) => `<span class="pts" aria-label="${esc(t('difficulte'
 export function vignette(r, classe = '') {
   if (r.perso && !r.photo) return `<div class="vignette perso ${classe}" aria-hidden="true"><span>${esc((r.t.fr || '?').trim().charAt(0).toUpperCase())}</span></div>`;
   const petite = !r.photo && !classe.includes('grande');
-  return `<img class="vignette ${classe}" src="${esc(petite ? `img/v/${r.id}.webp` : r.photo || image(r))}" alt="" ${classe.includes('grande') ? 'fetchpriority="high"' : 'loading="lazy"'} ${petite ? 'width="480" height="360"' : 'width="960" height="723"'}>`;
+  return `<img class="vignette ${classe}" src="${esc(petite ? petiteImage(r) : r.photo || image(r))}" alt="" ${classe.includes('grande') ? 'fetchpriority="high"' : 'loading="lazy"'} ${petite ? 'width="480" height="360"' : 'width="1040" height="780"'}>`;
 }
 
 export const nomsAllergenes = (liste) => liste.map((a) => t(`al.${a}`)).join(lang() === 'ar' ? '، ' : ', ');

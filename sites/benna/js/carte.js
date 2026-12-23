@@ -4,6 +4,7 @@ import { t, tl, lang, dir } from './i18n.js';
 import { etat } from './etat.js';
 import { image, pays, prix } from './ui.js';
 import { coutParPart } from './core.js';
+import { BOL_SALE, BOL_SUCRE, POINT_SALE, POINT_SUCRE, ENNA, BENNA_AR, CHEDDA } from './logo.js';
 
 const L = 1080;
 const H = 1920;
@@ -33,12 +34,49 @@ function couper(c, texte, largeur) {
   return lignes;
 }
 
+// Le logo, dessiné à partir de ses tracés. Renvoie sa largeur.
+function logo(c, x, y, taille, encre, poser = true) {
+  const ar = lang() === 'ar';
+  const [marque, mot] = [73, ar ? 138 : 241];
+  const k = taille / 100;
+  const largeur = (marque + 6 + mot) * k;
+  if (!poser) return largeur;
+  const rond = ([a, b, r], couleur) => {
+    c.fillStyle = couleur;
+    c.beginPath();
+    c.arc(a, b, r, 0, Math.PI * 2);
+    c.fill();
+  };
+  c.save();
+  c.translate(x + (ar ? (mot + 6) * k : 0), y);
+  c.scale(k, k);
+  c.fillStyle = '#fff1dc';
+  c.fill(new Path2D(BOL_SALE));
+  rond(POINT_SALE, '#e2371f');
+  c.fillStyle = '#ffc2d6';
+  c.fill(new Path2D(BOL_SUCRE));
+  rond(POINT_SUCRE, '#4f7d1c');
+  c.translate(ar ? -(mot + 6) : marque + 6, 0);
+  c.fillStyle = encre;
+  c.fill(new Path2D(ar ? BENNA_AR : ENNA), 'evenodd');
+  if (ar) {
+    Object.assign(c, { strokeStyle: encre, lineWidth: 7, lineCap: 'round', lineJoin: 'round' });
+    c.stroke(new Path2D(CHEDDA));
+  }
+  c.restore();
+  return largeur;
+}
+
 // `essai` : { etoiles, photo, note } du carnet, ou null pour partager la recette elle-même.
 export async function dessinerCarte(r, essai = null) {
   const { PALETTES } = window.BennaTheme;
-  const [accent, , zeste] = PALETTES[document.documentElement.dataset.palette] || PALETTES.tomate;
-  const clair = '#fffdf6';
-  await Promise.all([document.fonts.load("400 90px 'Lalezar'", tl(r.t)), document.fonts.load("500 40px 'Readex Pro'", tl(r.t))]).catch(() => {});
+  const sucre = r.kind === 'sucre';
+  const choix = Object.values(PALETTES[sucre ? 'sucre' : 'sale']);
+  const [accent, , zeste] = PALETTES[sucre ? 'sucre' : 'sale'][document.documentElement.dataset.palette] || choix[0];
+  const clair = sucre ? '#fff6f0' : '#fffdf6';
+  const police = sucre ? 'Baloo Bhaijaan 2' : 'Lalezar';
+  const poids = sucre ? 800 : 400;
+  await Promise.all([document.fonts.load(`${poids} 90px '${police}'`, tl(r.t)), document.fonts.load("500 40px 'Readex Pro'", tl(r.t))]).catch(() => {});
 
   const toile = document.createElement('canvas');
   toile.width = L;
@@ -46,27 +84,47 @@ export async function dessinerCarte(r, essai = null) {
   const c = toile.getContext('2d');
   c.direction = dir();
   c.textAlign = 'center';
-  const titre = (px) => { c.font = `400 ${px}px 'Lalezar', 'Arial Black', sans-serif`; };
+  const titre = (px) => { c.font = `${poids} ${px}px '${police}', 'Arial Black', sans-serif`; };
   const texte = (px, gras = 500) => { c.font = `${gras} ${px}px 'Readex Pro', sans-serif`; };
 
   c.fillStyle = clair;
   c.fillRect(0, 0, L, H);
 
-  // Nappe à carreaux
   c.globalAlpha = 0.13;
   c.fillStyle = accent;
-  for (let x = 0; x < L; x += 120) c.fillRect(x, 0, 60, H);
-  for (let y = 0; y < H; y += 120) c.fillRect(0, y, L, 60);
+  if (sucre) {
+    // Napperon à pois
+    for (let x = 30; x < L; x += 60) for (let y = 30; y < H; y += 60) {
+      c.beginPath();
+      c.arc(x, y, 8, 0, Math.PI * 2);
+      c.fill();
+    }
+  } else {
+    // Nappe à carreaux
+    for (let x = 0; x < L; x += 120) c.fillRect(x, 0, 60, H);
+    for (let y = 0; y < H; y += 120) c.fillRect(0, y, L, 60);
+  }
   c.globalAlpha = 1;
 
-  // Auvent rayé
-  const bande = L / 9;
-  for (let i = 0; i < 9; i += 1) {
-    c.fillStyle = i % 2 ? clair : accent;
-    c.fillRect(i * bande, 0, bande + 1, 190);
-    c.beginPath();
-    c.arc((i + 0.5) * bande, 190, bande / 2, 0, Math.PI);
-    c.fill();
+  if (sucre) {
+    // Nappage qui coule
+    c.fillStyle = accent;
+    c.fillRect(0, 0, L, 120);
+    [190, 150, 240, 165, 205, 145, 260, 170, 210].forEach((bas, i) => {
+      c.beginPath();
+      c.roundRect(i * 120 + 16, 60, 88, bas, 44);
+      c.fill();
+    });
+  } else {
+    // Auvent rayé
+    const bande = L / 9;
+    for (let i = 0; i < 9; i += 1) {
+      c.fillStyle = i % 2 ? clair : accent;
+      c.fillRect(i * bande, 0, bande + 1, 190);
+      c.beginPath();
+      c.arc((i + 0.5) * bande, 190, bande / 2, 0, Math.PI);
+      c.fill();
+    }
   }
 
   // Assiette et photo
@@ -78,6 +136,13 @@ export async function dessinerCarte(r, essai = null) {
   c.fillStyle = '#fff';
   c.beginPath();
   c.arc(cx, cy, rayon + 46, 0, Math.PI * 2);
+  // Côté sucré, l'assiette est un napperon festonné.
+  if (sucre) for (let i = 0; i < 24; i += 1) {
+    const a = (i * Math.PI) / 12;
+    const [x, y] = [cx + Math.cos(a) * (rayon + 40), cy + Math.sin(a) * (rayon + 40)];
+    c.moveTo(x + 58, y);
+    c.arc(x, y, 58, 0, Math.PI * 2);
+  }
   c.fill();
   c.restore();
   c.save();
@@ -144,9 +209,7 @@ export async function dessinerCarte(r, essai = null) {
   // Signature
   c.fillStyle = accent;
   c.fillRect(0, H - 110, L, 110);
-  c.fillStyle = '#fff';
-  titre(64);
-  c.fillText(t('edition.logo'), cx, H - 34);
+  logo(c, cx - logo(c, 0, 0, 66, '', false) / 2, H - 88, 66, '#fff');
 
   return new Promise((ok) => toile.toBlob(ok, 'image/jpeg', 0.9));
 }

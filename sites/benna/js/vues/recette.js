@@ -9,6 +9,7 @@ import { lignes, coutRecette, UNITES_COMPTEES, facteurMoule, nutrition, composit
 import { ingredientsEtape } from '../etapes.js';
 import { aEviter } from '../criteres.js';
 import { celebrer } from '../progres.js';
+import { horizon } from '../monde.js';
 import { dessin } from '../dessins.js';
 import { blocMinuteur, autresMinuteurs, quandCaSonne, tic } from '../minuteurs.js';
 import { dessinerCarte } from '../carte.js';
@@ -158,9 +159,14 @@ const ACCORDS = {
   yassa: ['citronnade', 'smoothie-dattes'], jollof: ['citronnade', 'mouskoutchou'],
   'pad-thai': ['maki', 'citronnade'], 'nouilles-sautees': ['maki', 'citronnade'], 'riz-cantonais': ['poulet-coreen', 'citronnade'], 'poulet-coreen': ['riz-cantonais', 'citronnade'], maki: ['nouilles-sautees', 'cheesecake'],
 };
+// Sans accord particulier, une recette salée appelle un accompagnement et un dessert du même coin du monde.
+const PAR_HORIZON = {
+  orient: ['taboule', 'khobz-dar', 'basboussa'], occident: ['salade-cesar', 'baguette-maison', 'creme-brulee'],
+  asie: ['samoussas', 'mango-sticky-rice', 'mochi'], afrique: ['citronnade', 'mouskoutchou'],
+};
 export function accords(r) {
   if (r.perso || r.cat === 'base') return [];
-  const ids = ACCORDS[r.id] || (r.cat === 'boisson' ? ['makrout', 'baghrir', 'mchewek'] : r.kind === 'sucre' ? ['the-menthe', 'citronnade'] : []);
+  const ids = ACCORDS[r.id] || (r.cat === 'boisson' ? ['makrout', 'baghrir', 'madeleines'] : r.kind === 'sucre' ? ['the-menthe', 'citronnade'] : PAR_HORIZON[horizon(r)] || []);
   return ids.filter((id) => id !== r.id).map(trouver).filter((x) => x && !x.archive && !aEviter(x).length);
 }
 

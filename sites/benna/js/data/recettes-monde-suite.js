@@ -232,7 +232,7 @@ export default [
     ],
   },
   {
-    id: 'brigadeiros', c: 'br', cat: 'gateau', kind: 'sucre', prep: 20, cook: 12, rest: 60, diff: 1, serves: 24, per: 'pcs',
+    id: 'brigadeiros', c: 'br', cat: 'biscuit', kind: 'sucre', prep: 20, cook: 12, rest: 60, diff: 1, serves: 24, per: 'pcs',
     tags: ['fete', 'sans-four', 'sans-gluten', 'enfants'], eq: [], alt: 'truffe chocolat bresil bouchee',
     t: { fr: 'Brigadeiros', ar: 'بريغاديرو', en: 'Brigadeiros' },
     d: { fr: 'Les truffes des anniversaires brésiliens : trois ingrédients et des mains d’enfants.', ar: 'كرات أعياد الميلاد البرازيلية: ثلاثة مكونات وأيدي الأطفال.', en: 'Brazilian birthday truffles: three ingredients and children’s hands.' },

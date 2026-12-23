@@ -2,7 +2,7 @@
 
 export default [
   {
-    id: 'makrout', c: 'dz', reg: 'constantine', cat: 'gateau', kind: 'sucre', prep: 45, cook: 25, rest: 60, diff: 3, serves: 30, per: 'pcs',
+    id: 'makrout', c: 'dz', reg: 'constantine', cat: 'oriental', kind: 'sucre', prep: 45, cook: 25, rest: 60, diff: 3, serves: 30, per: 'pcs',
     tags: ['aid', 'fete'], eq: ['four'],
     t: { fr: 'Makrout au four', ar: 'مقروط الكوشة', en: 'Baked makrout' },
     d: {
@@ -38,7 +38,7 @@ export default [
     ],
   },
   {
-    id: 'kalb-el-louz', c: 'dz', cat: 'gateau', kind: 'sucre', prep: 20, cook: 60, rest: 240, diff: 2, serves: 16, per: 'pcs',
+    id: 'kalb-el-louz', c: 'dz', cat: 'oriental', kind: 'sucre', prep: 20, cook: 60, rest: 240, diff: 2, serves: 16, per: 'pcs',
     tags: ['ramadan'], eq: ['four'],
     t: { fr: 'Kalb el louz', ar: 'قلب اللوز', en: 'Kalb el louz' },
     d: {
@@ -78,7 +78,7 @@ export default [
     ],
   },
   {
-    id: 'mchewek', c: 'dz', cat: 'gateau', kind: 'sucre', prep: 25, cook: 15, diff: 1, serves: 25, per: 'pcs',
+    id: 'mchewek', c: 'dz', cat: 'oriental', kind: 'sucre', prep: 25, cook: 15, diff: 1, serves: 25, per: 'pcs',
     tags: ['aid', 'sans-gluten'], eq: ['four'],
     t: { fr: 'Mchewek', ar: 'مشوّك', en: 'Mchewek (almond cookies)' },
     d: {
@@ -110,7 +110,7 @@ export default [
     ],
   },
   {
-    id: 'sables-confiture', c: 'dz', cat: 'gateau', kind: 'sucre', prep: 30, cook: 12, rest: 30, diff: 1, serves: 25, per: 'pcs',
+    id: 'sables-confiture', c: 'dz', cat: 'biscuit', kind: 'sucre', prep: 30, cook: 12, rest: 30, diff: 1, serves: 25, per: 'pcs',
     tags: ['aid'], eq: ['four'],
     t: { fr: 'Sablés à la confiture', ar: 'صابلي بالمربى', en: 'Jam sandwich biscuits' },
     d: {
@@ -141,7 +141,7 @@ export default [
     ],
   },
   {
-    id: 'tamina', c: 'dz', cat: 'dessert', kind: 'sucre', prep: 5, cook: 12, diff: 1, serves: 6,
+    id: 'tamina', c: 'dz', cat: 'oriental', kind: 'sucre', prep: 5, cook: 12, diff: 1, serves: 6,
     tags: ['rapide', 'sans-four', 'fete'], eq: ['poele'],
     t: { fr: 'Tamina', ar: 'طمينة', en: 'Tamina (toasted semolina with honey)' },
     d: {
@@ -166,7 +166,7 @@ export default [
     ],
   },
   {
-    id: 'mhalbi', c: 'dz', cat: 'dessert', kind: 'sucre', prep: 5, cook: 15, rest: 120, diff: 1, serves: 6,
+    id: 'mhalbi', c: 'dz', cat: 'oriental', kind: 'sucre', prep: 5, cook: 15, rest: 120, diff: 1, serves: 6,
     tags: ['ramadan', 'sans-four', 'sans-gluten', 'economique'], eq: [],
     t: { fr: 'Mhalbi', ar: 'محلبي', en: 'Mhalbi (rice cream)' },
     d: {

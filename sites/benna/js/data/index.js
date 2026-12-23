@@ -12,9 +12,13 @@ import dzSuite from './recettes-dz-suite.js';
 import mondeSale from './recettes-monde-sale.js';
 import mondeSucre from './recettes-monde-sucre.js';
 import mondeSuite from './recettes-monde-suite.js';
+import saleMonde1 from './recettes-sale-monde-1.js';
+import saleMonde2 from './recettes-sale-monde-2.js';
+import sucreMonde1 from './recettes-sucre-monde-1.js';
+import sucreMonde2 from './recettes-sucre-monde-2.js';
 import { couscousSeptLegumes } from './recette-vedette.js';
 
-export const RECETTES_ADMIN = contenu.recettes || [couscousSeptLegumes, ...dzSale, ...dzSucre, ...dzSuite, ...mondeSale, ...mondeSucre, ...mondeSuite];
+export const RECETTES_ADMIN = contenu.recettes || [couscousSeptLegumes, ...dzSale, ...dzSucre, ...dzSuite, ...mondeSale, ...mondeSucre, ...mondeSuite, ...sucreMonde1, ...sucreMonde2, ...saleMonde1, ...saleMonde2];
 export const RECETTES = RECETTES_ADMIN.filter((r) => !r.archive);
 export const PAR_ID = Object.fromEntries(RECETTES_ADMIN.map((r) => [r.id, r]));
 
@@ -22,3 +26,4 @@ export { INGREDIENTS, PLACARD, RAYONS, REMPLACEMENTS } from './ingredients.js';
 export { PAYS, GESTES, SOS, PARCOURS, ASTUCES } from './extras.js';
 export { NUTRITION, ALLERGENES, FRITURE } from './nutrition.js';
 export { REGIONS_DZ } from './extras.js';
+export { SAVOIR } from './savoir.js';

@@ -1,10 +1,14 @@
 // Vérifie les données et les calculs de Benna : node tools/benna/test.mjs
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { RECETTES, PAR_ID, INGREDIENTS, PAYS, GESTES, SOS, PARCOURS, ASTUCES, REMPLACEMENTS, NUTRITION, ALLERGENES, REGIONS_DZ } from '../../sites/benna/js/data/index.js';
+import { RECETTES, PAR_ID, INGREDIENTS, PAYS, GESTES, SOS, PARCOURS, ASTUCES, REMPLACEMENTS, NUTRITION, ALLERGENES, REGIONS_DZ, SAVOIR } from '../../sites/benna/js/data/index.js';
 import * as c from '../../sites/benna/js/core.js';
 import { ingredientsEtape } from '../../sites/benna/js/etapes.js';
 import { PRODUITS, platDeSaison } from '../../sites/benna/js/saison.js';
+import { MONDES, CATEGORIES, horizon, photosDuJour } from '../../sites/benna/js/monde.js';
+import { CRITERES } from '../../sites/benna/js/criteres.js';
+import { DESSINS_DISPONIBLES } from '../../sites/benna/js/dessins.js';
+import { TEXTES } from '../../sites/benna/js/textes.js';
 
 const LANGUES = ['fr', 'ar', 'en'];
 const UNITES = ['g', 'ml', 'cs', 'cc', 'pincee', ...c.UNITES_COMPTEES];
@@ -40,6 +44,26 @@ for (const r of RECETTES) {
 }
 for (const i of Object.values(INGREDIENTS)) trois(i.n, `ingrédient ${i.id}`);
 for (const g of GESTES) { trois(g.t, `geste ${g.id}`); g.pts.forEach((p) => trois(p, `geste ${g.id} repère`)); }
+for (const g of GESTES) if (!existsSync(new URL(`img/g/${g.id}.webp`, racine))) dire(`geste ${g.id} : photo manquante`);
+
+// Les deux univers : chaque recette a une catégorie de son univers et un coin du monde, chaque fiche est complète.
+for (const r of RECETTES) {
+  if (!CATEGORIES[r.kind].some(([cat]) => cat === r.cat)) dire(`${r.id} : catégorie ${r.cat} absente de l'univers ${r.kind}`);
+  if (!horizon(r)) dire(`${r.id} : aucun horizon pour ${r.c}`);
+}
+for (const m of MONDES) {
+  assert.ok(RECETTES.filter((r) => r.kind === m).length >= 80, `${m} : moins de 80 recettes`);
+  for (const [cat, id] of CATEGORIES[m]) if (PAR_ID[id]?.cat !== cat || !TEXTES[`cats.${cat}`]) dire(`catégorie ${m}/${cat} : illustration ou nom incorrect`);
+  for (let j = 0; j < 40; j += 1) for (const id of photosDuJour(m, `jour ${j}`)) if (PAR_ID[id]?.kind !== m) dire(`porte ${m} : ${id}`);
+}
+for (const f of SAVOIR) {
+  trois(f.t, `savoir ${f.id}`); trois(f.d, `savoir ${f.id}`); f.pts.forEach((p) => trois(p, `savoir ${f.id} règle`));
+  if (!PAR_ID[f.photo]) dire(`savoir ${f.id} : photo ${f.photo}`);
+  for (const l of [f.tete, ...f.lignes]) if (l.length !== f.tete.length) dire(`savoir ${f.id} : ligne incomplète`);
+}
+// Tout dessin demandé par le code existe.
+for (const nom of ['croissant', 'fouet', 'cupcake', 'chocolat', 'part', 'macaron', 'pomme', 'cerise', ...PRODUITS.map((p) => p[1]), ...SAVOIR.map((f) => f.dessin)]) if (!DESSINS_DISPONIBLES.includes(nom)) dire(`dessin manquant : ${nom}`);
+for (const k of ['chocolat', 'fruits', 'amandes', 'oriental', 'viennoiserie']) assert.ok(RECETTES.filter(CRITERES[k]).length >= 8, `critère ${k} trop vide`);
 for (const s of SOS) for (const k of ['t', 'why', 'now', 'next']) trois(s[k], `sos ${s.id} ${k}`);
 for (const p of PARCOURS) {
   trois(p.t, `parcours ${p.id}`); trois(p.d, `parcours ${p.id}`);

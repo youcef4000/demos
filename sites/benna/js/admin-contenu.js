@@ -101,7 +101,7 @@ export function validerContenu(c, origine, fichiers) {
   }
   affirmer(c.astuces.length > 0 && c.astuces.every(texte3), 'Gardez une astuce au minimum et renseignez ses trois langues.');
   for (const s of c.sos) {
-    affirmer(identifiant(s.id) && ['gateaux', 'pates', 'sale'].includes(s.cat) && [s.t, s.why, s.now, s.next].every(texte3), `Fiche SOS ${s.id} · complétez tous les textes.`);
+    affirmer(identifiant(s.id) && ['gateaux', 'viennoiseries', 'cremes', 'pates', 'sale'].includes(s.cat) && [s.t, s.why, s.now, s.next].every(texte3), `Fiche SOS ${s.id} · complétez tous les textes.`);
   }
   for (const p of c.parcours) {
     affirmer(c.parcours.length > 0 && identifiant(p.id) && texte3(p.t) && texte3(p.d) && [1, 2, 3].includes(p.niveau) &&

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Benna, la cuisine pas à pas",
+  "name": "Benna, salé et sucré pas à pas",
   "short_name": "Benna",
-  "description": "76 recettes d’Algérie et du monde pas à pas : quantités à chaque étape, plusieurs plats prêts à la même heure, frigo, courses, coût et SOS quand ça rate.",
+  "description": "170 recettes d’Orient et d’Occident en deux univers, Benna salé et Benna sucré : quantités à chaque étape, plats prêts à la même heure, frigo, courses, coût et SOS quand ça rate.",
   "lang": "fr",
   "dir": "auto",
   "start_url": "./?source=pwa",
@@ -44,9 +44,20 @@
   ],
   "shortcuts": [
     {
-      "name": "Ce soir, on mange quoi ?",
-      "short_name": "Ce soir",
-      "url": "./#/cesoir",
+      "name": "Benna salé",
+      "short_name": "Salé",
+      "url": "./#/sale",
+      "icons": [
+        {
+          "src": "img/icone-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Benna sucré",
+      "short_name": "Sucré",
+      "url": "./#/sucre",
       "icons": [
         {
           "src": "img/icone-192.png",
@@ -58,17 +69,6 @@
       "name": "Liste de courses",
       "short_name": "Courses",
       "url": "./#/courses",
-      "icons": [
-        {
-          "src": "img/icone-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Chef d’orchestre",
-      "short_name": "Orchestre",
-      "url": "./#/orchestre",
       "icons": [
         {
           "src": "img/icone-192.png",
