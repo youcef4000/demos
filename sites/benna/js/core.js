@@ -2,6 +2,7 @@
 // Testé par tools/benna/test.mjs (node tools/benna/test.mjs).
 
 import { INGREDIENTS, PLACARD, RAYONS } from './data/ingredients.js';
+import { NUTRITION, ALLERGENES, FRITURE, COMESTIBLE } from './data/nutrition.js';
 
 export const VERRE = 200; // le verre d'eau ordinaire, en ml
 export const CUP = 240;
@@ -239,16 +240,17 @@ export function besoins(recette) {
   return [...new Set(recette.ing.filter(([id]) => id !== '#' && !PLACARD.includes(id)).map(([id]) => id))];
 }
 
-// Pour chaque recette : part des ingrédients disponibles et liste de ceux qui manquent.
-export function selonFrigo(recettes, frigo) {
-  const ai = new Set(frigo);
+// Pour chaque recette : part des ingrédients disponibles, liste de ceux qui manquent, et de ceux à finir vite (`presse`).
+export function selonFrigo(recettes, frigo, presse = []) {
+  const ai = new Set([...frigo, ...presse]);
   return recettes
     .map((r) => {
       const b = besoins(r);
       const manque = b.filter((id) => !ai.has(id));
-      return { recette: r, score: b.length ? (b.length - manque.length) / b.length : 0, manque };
+      const sauve = b.filter((id) => presse.includes(id));
+      return { recette: r, score: b.length ? (b.length - manque.length) / b.length : 0, manque, sauve };
     })
-    .sort((a, b) => b.score - a.score || a.manque.length - b.manque.length);
+    .sort((a, b) => b.score + b.sauve.length * 0.35 - (a.score + a.sauve.length * 0.35) || a.manque.length - b.manque.length);
 }
 
 // « Ce soir on mange quoi ? » : filtre selon le temps, le budget et l'envie, puis tire au sort
@@ -280,6 +282,95 @@ export function prixDeRevient({ matieres, pieces, emballage = 0, frais = 0, heur
   return { lot, revient, vente, benefice: (vente - revient) * n, travail, parPiece: { matieres: matieres / n, emballage, frais: frais / n, travail: travail / n } };
 }
 
+/* ---------- Nutrition et allergènes ---------- */
+
+// Ordre de grandeur par personne ou par pièce : { kcal, prot, gluc, lip }.
+export function nutrition(recette) {
+  const total = [0, 0, 0, 0];
+  for (const l of lignes(recette, recette.serves)) {
+    const valeurs = l.id && l.q != null && NUTRITION[l.id];
+    if (!valeurs) continue;
+    const ing = INGREDIENTS[l.id];
+    let g = enGrammes(ing, l.q, l.u) * (COMESTIBLE[l.id] ?? 1);
+    if ((l.id === 'huile' || l.id === 'huile-olive') && enMl(ing, l.q, l.u) >= FRITURE.seuil) g *= FRITURE.absorbe;
+    valeurs.forEach((v, i) => { total[i] += (v * g) / 100; });
+  }
+  const [kcal, prot, gluc, lip] = total.map((v) => v / recette.serves);
+  return { kcal: Math.round(kcal / 10) * 10, prot: Math.round(prot), gluc: Math.round(gluc), lip: Math.round(lip) };
+}
+
+export function allergenes(recette) {
+  const ids = new Set(recette.ing.map(([id]) => id));
+  return Object.keys(ALLERGENES).filter((a) => ALLERGENES[a].some((id) => ids.has(id)));
+}
+
+/* ---------- Chef d'orchestre : plusieurs plats prêts à la même heure ---------- */
+
+const EN_CONTINU = /sans cesser de remuer|sans arr[êe]t|p[ée]trissez/i;
+
+// Découpe une recette en tâches. Une tâche occupe les mains (`actif`) ou cuit et repose toute seule.
+export function taches(recette) {
+  const sansDuree = recette.steps.filter((s) => !s.m).length;
+  const parGeste = Math.min(20, Math.max(3, Math.round((recette.prep || 15) / Math.max(1, sansDuree - 0.5))));
+  const service = (i) => i === recette.steps.length - 1 && i > 0;
+  return recette.steps.map((s, i) => {
+    const actif = !s.m || s.m < 10 || s.g === 'petrir' || (s.m <= 20 && EN_CONTINU.test(s.fr));
+    return { recette: recette.id, etape: i, min: s.m || (service(i) ? Math.min(4, parGeste) : parGeste), actif, four: !!s.m && /enfourn|au four/i.test(s.fr) };
+  });
+}
+
+// Place toutes les tâches à rebours depuis l'heure du repas : deux gestes ne se chevauchent jamais.
+// `fin` en millisecondes. Renvoie { taches: [{ recette, etape, min, actif, debut, fin }], debut, fours }.
+export function orchestrer(recettes, fin) {
+  const files = recettes.map((r) => ({ reste: taches(r), limite: fin }));
+  const placees = [];
+  let mains = fin; // à partir de cet instant, les mains sont prises
+  while (files.some((f) => f.reste.length)) {
+    const f = files.filter((x) => x.reste.length).sort((a, b) => b.limite - a.limite)[0];
+    const x = f.reste.pop();
+    const finTache = x.actif ? Math.min(f.limite, mains) : f.limite;
+    const debut = finTache - x.min * 60000;
+    if (x.actif) mains = debut;
+    f.limite = debut;
+    placees.push({ ...x, debut, fin: finTache });
+  }
+  placees.sort((a, b) => a.debut - b.debut || a.fin - b.fin);
+  const auFour = placees.filter((x) => x.four);
+  const fours = auFour.some((a) => auFour.some((b) => a.recette !== b.recette && a.debut < b.fin && b.debut < a.fin));
+  return { taches: placees, debut: placees[0]?.debut ?? fin, fours };
+}
+
+/* ---------- Coucher du soleil ---------- */
+
+const RAD = Math.PI / 180;
+
+// Heure du coucher du soleil (maghrib astronomique), à une ou deux minutes près. Renvoie une Date.
+export function coucherSoleil(jour, lat, lon) {
+  const midi = Date.UTC(jour.getFullYear(), jour.getMonth(), jour.getDate(), 12);
+  const n = Math.round(midi / 86400000 - 10957.5); // jours depuis le 1er janvier 2000 à midi
+  const jSolaire = n - lon / 360;
+  const M = (357.5291 + 0.98560028 * jSolaire) % 360;
+  const C = 1.9148 * Math.sin(M * RAD) + 0.02 * Math.sin(2 * M * RAD) + 0.0003 * Math.sin(3 * M * RAD);
+  const lambda = (M + C + 180 + 102.9372) % 360;
+  const transit = jSolaire + 0.0053 * Math.sin(M * RAD) - 0.0069 * Math.sin(2 * lambda * RAD);
+  const decl = Math.asin(Math.sin(lambda * RAD) * Math.sin(23.4397 * RAD));
+  const angle = Math.acos((Math.sin(-0.833 * RAD) - Math.sin(lat * RAD) * Math.sin(decl)) / (Math.cos(lat * RAD) * Math.cos(decl))) / RAD;
+  return new Date(Date.UTC(2000, 0, 1, 12) + (transit + angle / 360) * 86400000);
+}
+
+/* ---------- Hasard qui ne change pas de la journée ---------- */
+
+// Nombre entre 0 et 1 tiré d'un texte : le même texte donne toujours le même nombre.
+export function hasard(texte) {
+  let h = 2166136261;
+  for (let i = 0; i < texte.length; i += 1) h = Math.imul(h ^ texte.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  h = Math.imul(h ^ (h >>> 13), 3266489909);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+export const melanger = (liste, graine) => liste.map((x, i) => [hasard(`${graine}:${x.id || x}:${i}`), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+
 /* ---------- Recherche ---------- */
 
 // Enlève accents et signes arabes pour comparer des textes saisis à la main.
@@ -297,7 +388,7 @@ export function chercher(recettes, texte, lang) {
   if (!mots.length) return recettes;
   return recettes.filter((r) => {
     const foin = simplifier(
-      [r.t.fr, r.t.ar, r.t.en, r.d[lang], ...r.ing.filter(([id]) => id !== '#').map(([id]) => Object.values(INGREDIENTS[id]?.n || {}).join(' '))].join(' '),
+      [r.t.fr, r.t.ar, r.t.en, r.alt, r.d[lang], ...r.ing.filter(([id]) => id !== '#').map(([id]) => Object.values(INGREDIENTS[id]?.n || {}).join(' '))].join(' '),
     );
     return mots.every((m) => foin.includes(m));
   });

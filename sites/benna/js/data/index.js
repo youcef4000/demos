@@ -1,19 +1,24 @@
 // Catalogue complet.
 // Une recette : { id, c (pays), cat, kind ('sale' | 'sucre'), prep, cook, rest (minutes), diff (1 à 3),
 //   serves, per ('pcs' si on compte en pièces), tags, eq (matériel), t (titre), d (description),
+//   reg (région d'Algérie, voir REGIONS_DZ), alt (autres noms, pour la recherche),
 //   ing : lignes [idIngrédient, quantité | null, unité] ou ['#', groupe],
-//   steps : { fr, ar, en, m (minuteur en minutes), g (geste), tip } }.
+//   steps : { fr, ar, en, m (minuteur en minutes), g (geste), tip, i (ingrédients de l'étape, sinon devinés) } }.
 
 import contenu from './contenu.js';
 import dzSale from './recettes-dz-sale.js';
 import dzSucre from './recettes-dz-sucre.js';
+import dzSuite from './recettes-dz-suite.js';
 import mondeSale from './recettes-monde-sale.js';
 import mondeSucre from './recettes-monde-sucre.js';
+import mondeSuite from './recettes-monde-suite.js';
 import { couscousSeptLegumes } from './recette-vedette.js';
 
-export const RECETTES_ADMIN = contenu.recettes || [couscousSeptLegumes, ...dzSale, ...dzSucre, ...mondeSale, ...mondeSucre];
+export const RECETTES_ADMIN = contenu.recettes || [couscousSeptLegumes, ...dzSale, ...dzSucre, ...dzSuite, ...mondeSale, ...mondeSucre, ...mondeSuite];
 export const RECETTES = RECETTES_ADMIN.filter((r) => !r.archive);
 export const PAR_ID = Object.fromEntries(RECETTES_ADMIN.map((r) => [r.id, r]));
 
 export { INGREDIENTS, PLACARD, RAYONS, REMPLACEMENTS } from './ingredients.js';
 export { PAYS, GESTES, SOS, PARCOURS, ASTUCES } from './extras.js';
+export { NUTRITION, ALLERGENES, FRITURE } from './nutrition.js';
+export { REGIONS_DZ } from './extras.js';

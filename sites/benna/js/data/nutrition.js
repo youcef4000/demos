@@ -52,3 +52,9 @@ export const ALLERGENES = {
 
 // Au-delà de cette quantité, l'huile est un bain de friture : on ne compte que ce que l'aliment absorbe.
 export const FRITURE = { seuil: 250, absorbe: 0.12 };
+
+// Part qui se mange quand l'ingrédient est pesé avec ses os, sa peau ou son noyau.
+export const COMESTIBLE = {
+  poulet: 0.65, agneau: 0.75, sardine: 0.6, crevette: 0.6, banane: 0.65, orange: 0.7, avocat: 0.7, potiron: 0.8, citron: 0.4,
+  datte: 0.88, courgette: 0.95, 'pomme-de-terre': 0.85,
+};
