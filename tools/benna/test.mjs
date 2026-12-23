@@ -14,7 +14,6 @@ const LANGUES = ['fr', 'ar', 'en'];
 const UNITES = ['g', 'ml', 'cs', 'cc', 'pincee', ...c.UNITES_COMPTEES];
 const racine = new URL('../../sites/benna/', import.meta.url);
 let erreurs = 0;
-let attente = 0; // étapes qui montrent encore la photo du plat, faute de photo à elles
 const dire = (m) => { erreurs += 1; console.error('✗', m); };
 const trois = (o, ou) => { for (const l of LANGUES) if (!o || typeof o[l] !== 'string' || !o[l].trim()) dire(`${ou} : texte « ${l} » manquant`); };
 
@@ -41,8 +40,11 @@ for (const r of RECETTES) {
     // Pas à pas : chaque étape a sa photo (la dernière peut montrer le plat fini) et dit à quoi reconnaître que c'est réussi.
     if (s.vu) trois(s.vu, `${r.id} repère ${i + 1}`);
     if (s.img && !existsSync(new URL(`img/etapes/${s.img}.webp`, racine))) dire(`${r.id} étape ${i + 1} : photo ${s.img} introuvable`);
-    if (!s.img && !s.photo && s.vu) attente += 1;
+    if (!s.img && !s.photo && s.vu) dire(`${r.id} étape ${i + 1} : photo d'étape manquante`);
   });
+  // La photo suit l'étape : jamais deux fois la même image dans une recette.
+  const images = r.steps.map((s) => s.photo || s.img || `../r/${r.id}`);
+  images.forEach((x, i) => { if (images.indexOf(x) !== i) dire(`${r.id} étape ${i + 1} : même photo qu'à l'étape ${images.indexOf(x) + 1}`); });
   if (!existsSync(new URL(`img/r/${r.id}.webp`, racine))) dire(`${r.id} : image manquante`);
   const cp = c.coutParPart(r, 'DZD');
   if (!(cp > 0)) dire(`${r.id} : coût nul`);
