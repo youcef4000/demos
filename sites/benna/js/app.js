@@ -10,8 +10,12 @@ import * as outils from './vues/outils.js';
 import * as apprendre from './vues/apprendre.js';
 import * as moi from './vues/moi.js';
 import * as pro from './vues/pro.js';
+import * as famille from './vues/famille.js';
+import * as orchestre from './vues/orchestre.js';
+import * as boite from './vues/boite.js';
+import * as minuteurs from './minuteurs.js';
 
-const modules = [decouvrir, recette, outils, apprendre, moi, pro];
+const modules = [decouvrir, recette, outils, apprendre, moi, pro, famille, orchestre, boite, minuteurs];
 const actions = Object.assign({}, ...modules.map((m) => m.actions || {}));
 const saisies = Object.assign({}, ...modules.map((m) => m.saisies || {}));
 const changements = Object.assign({}, ...modules.map((m) => m.changements || {}));
@@ -35,16 +39,22 @@ const ROUTES = {
   apropos: () => moi.apropos(),
   prix: () => moi.carnetPrix(),
   pro: (s) => pro.pro(s),
-  'mes-recettes': (s) => pro.mesRecettes(s),
+  'mes-recettes': (s) => famille.mesRecettes(s),
+  recevoir: (code) => famille.recevoir(code),
+  vote: (ids) => famille.vote(ids),
+  reglages: () => moi.reglages(),
+  passeport: () => decouvrir.passeport(),
+  orchestre: () => orchestre.orchestre(),
+  outils: (nom) => boite.boite(nom),
 };
 
 // Onglet du bas allumé pour chaque vue.
 const ONGLET = {
   '': 'accueil', explorer: 'explorer', r: 'explorer',
-  cesoir: 'cesoir', frigo: 'cesoir', courses: 'cesoir', plan: 'cesoir',
+  cesoir: 'cesoir', frigo: 'cesoir', courses: 'cesoir', plan: 'cesoir', orchestre: 'cesoir', vote: 'cesoir',
   apprendre: 'apprendre', parcours: 'apprendre',
 };
-const ONGLETS = [['accueil', '#/', 'accueil'], ['explorer', '#/explorer', 'chercher'], ['cesoir', '#/cesoir', 'idee'], ['apprendre', '#/apprendre', 'livre'], ['moi', '#/moi', 'moi']];
+const ONGLETS = [['accueil', '#/', 'accueil'], ['explorer', '#/explorer', 'chercher'], ['cesoir', '#/cesoir', 'cloche'], ['apprendre', '#/apprendre', 'toque'], ['moi', '#/moi', 'livre']];
 
 const vue = document.getElementById('vue');
 const nav = document.getElementById('nav');
@@ -84,6 +94,10 @@ function afficher(garderDefilement = false) {
     else a.removeAttribute('aria-current');
   });
   enTete.querySelector('#region-menu').value = etat.region;
+  const n = etat.courses.length + etat.coursesLibres.filter((x) => !x.fait).length;
+  const compteur = enTete.querySelector('#compteur-courses');
+  compteur.textContent = n;
+  compteur.hidden = !n;
   enTete.querySelectorAll('[data-route]').forEach((a) => {
     if (a.dataset.route.split(' ').includes(nom || 'accueil')) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -94,6 +108,7 @@ function afficher(garderDefilement = false) {
     vue.focus({ preventScroll: true });
   }
   if (nom === 'cuisine') recette.apresCuisine();
+  else minuteurs.tic();
   const bouton = document.getElementById('bouton-installer');
   if (bouton) bouton.hidden = !installation;
   const h1 = vue.querySelector('h1');
@@ -107,7 +122,7 @@ function dessinerNav() {
     <nav class="en-tete-nav" aria-label="${esc(t('outils'))}">
       ${lien('', 'accueil', 'nav.accueil')}
       ${lien('explorer', 'explorer r', 'nav.explorer')}
-      ${lien('frigo', 'frigo cesoir plan', 'outilFrigo')}
+      ${lien('cesoir', 'cesoir frigo plan orchestre vote', 'nav.cesoir')}
       ${lien('apprendre', 'apprendre parcours', 'nav.apprendre')}
     </nav>
     <div class="en-tete-actions">
@@ -117,9 +132,10 @@ function dessinerNav() {
       <div class="langues" role="group" aria-label="${esc(t('langue'))}">
         ${[['fr', 'FR', 'Français'], ['ar', 'ع', 'العربية'], ['en', 'EN', 'English']].map(([l, court, nom]) => `<button data-a="langue" data-l="${l}" lang="${l}" aria-label="${nom}" class="${lang() === l ? 'actif' : ''}" aria-pressed="${lang() === l}">${court}</button>`).join('')}
       </div>
-      <a class="en-tete-rond" href="#/favoris" data-route="favoris" title="${esc(t('mesFavoris'))}" aria-label="${esc(t('mesFavoris'))}">${ico('coeur')}</a>
-      <a class="en-tete-rond" href="#/courses" data-route="courses" title="${esc(t('outilCourses'))}" aria-label="${esc(t('outilCourses'))}">${ico('panier')}</a>
-      <a class="en-tete-rond" href="#/moi" data-route="moi" title="${esc(t('reglages'))}" aria-label="${esc(t('reglages'))}">${ico('moi')}</a>
+      <a class="en-tete-rond" href="#/favoris" data-route="favoris" data-bureau title="${esc(t('mesFavoris'))}" aria-label="${esc(t('mesFavoris'))}">${ico('coeur')}</a>
+      <a class="en-tete-rond" href="#/courses" data-route="courses" title="${esc(t('outilCourses'))}" aria-label="${esc(t('outilCourses'))}">${ico('panier')}<b id="compteur-courses" hidden></b></a>
+      <a class="en-tete-rond" href="#/moi" data-route="moi mes-recettes carnet passeport" data-bureau title="${esc(t('nav.moi'))}" aria-label="${esc(t('nav.moi'))}">${ico('livre')}</a>
+      <a class="en-tete-rond" href="#/reglages" data-route="reglages" data-bureau title="${esc(t('reglages'))}" aria-label="${esc(t('reglages'))}">${ico('reglages')}</a>
       <a class="en-tete-pro" href="#/pro" data-route="pro">${ico('pro')}<span>Pro</span></a>
     </div>
   </div>`;
@@ -133,11 +149,7 @@ function appliquerLangue() {
   afficher();
 }
 
-function appliquerTheme() {
-  document.documentElement.dataset.theme = etat.theme;
-  const sombre = etat.theme === 'sombre' || (etat.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', sombre ? '#17120f' : '#fbf6ee');
-}
+const appliquerTheme = () => window.BennaTheme.appliquer(etat);
 
 const app = {
   rafraichir: () => afficher(true),
@@ -238,6 +250,8 @@ if (!['fr', 'ar', 'en'].includes(etat.lang)) etat.lang = 'fr';
 sauver();
 appliquerTheme();
 calculerDroits().then(appliquerLangue);
+
+setInterval(() => orchestre.surveiller(app), 20000);
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});

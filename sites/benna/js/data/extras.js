@@ -19,6 +19,24 @@ export const PAYS = {
   kr: { f: '🇰🇷', fr: 'Corée', ar: 'كوريا', en: 'Korea' },
   mx: { f: '🇲🇽', fr: 'Mexique', ar: 'المكسيك', en: 'Mexico' },
   sn: { f: '🇸🇳', fr: 'Sénégal', ar: 'السنغال', en: 'Senegal' },
+  sy: { f: '🇸🇾', fr: 'Syrie', ar: 'سوريا', en: 'Syria' },
+  tr: { f: '🇹🇷', fr: 'Turquie', ar: 'تركيا', en: 'Turkey' },
+  gr: { f: '🇬🇷', fr: 'Grèce', ar: 'اليونان', en: 'Greece' },
+  th: { f: '🇹🇭', fr: 'Thaïlande', ar: 'تايلاند', en: 'Thailand' },
+  ng: { f: '🇳🇬', fr: 'Nigeria', ar: 'نيجيريا', en: 'Nigeria' },
+  br: { f: '🇧🇷', fr: 'Brésil', ar: 'البرازيل', en: 'Brazil' },
+  gb: { f: '🇬🇧', fr: 'Royaume-Uni', ar: 'المملكة المتحدة', en: 'United Kingdom' },
+};
+
+// Régions d'Algérie auxquelles certains plats sont souvent associés. Un plat voyage : c'est un repère, pas une frontière.
+export const REGIONS_DZ = {
+  alger: { fr: 'Alger et sa région', ar: 'الجزائر العاصمة وما حولها', en: 'Algiers and around' },
+  oran: { fr: 'Oran et l’Ouest', ar: 'وهران والغرب', en: 'Oran and the west' },
+  constantine: { fr: 'Constantine et l’Est', ar: 'قسنطينة والشرق', en: 'Constantine and the east' },
+  kabylie: { fr: 'Kabylie', ar: 'منطقة القبائل', en: 'Kabylia' },
+  zibans: { fr: 'Biskra et les Zibans', ar: 'بسكرة والزيبان', en: 'Biskra and the Zibans' },
+  sahara: { fr: 'Sahara', ar: 'الصحراء', en: 'Sahara' },
+  cote: { fr: 'La côte', ar: 'الساحل', en: 'The coast' },
 };
 
 // Gestes : une boucle vidéo de quelques secondes (dossier video/, si le fichier existe) et trois repères.

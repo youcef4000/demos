@@ -114,7 +114,7 @@ export default [
     ],
   },
   {
-    id: 'rechta', c: 'dz', cat: 'plat', kind: 'sale', prep: 20, cook: 60, diff: 2, serves: 6,
+    id: 'rechta', c: 'dz', reg: 'alger', cat: 'plat', kind: 'sale', prep: 20, cook: 60, diff: 2, serves: 6,
     tags: ['fete', 'sans-four'], eq: ['couscoussier'],
     t: { fr: 'Rechta au poulet', ar: 'رشتة بالدجاج', en: 'Rechta with chicken' },
     d: {
@@ -164,7 +164,7 @@ export default [
       ['farine', 1, 'cs'], ['citron', 1, 'pc'], ['persil', 0.5, 'botte'], ['eau', 500, 'ml'],
     ],
     steps: [
-      { m: 5, fr: 'Plongez les olives dans l’eau bouillante, puis égouttez-les. Recommencez une fois : elles perdent leur amertume et leur sel.',
+      { m: 5, i: ['olive-verte'], fr: 'Plongez les olives dans l’eau bouillante, puis égouttez-les. Recommencez une fois : elles perdent leur amertume et leur sel.',
         ar: 'نغلي الزيتون في الماء ثم نصفّيه. نكرّر العملية مرة ثانية ليفقد مرارته وملوحته.',
         en: 'Blanch the olives in boiling water, then drain. Repeat once: they lose their bitterness and salt.' },
       { m: 8, fr: 'Faites revenir le poulet avec l’oignon râpé, l’ail, le curcuma et le poivre dans l’huile.',
@@ -185,7 +185,7 @@ export default [
     ],
   },
   {
-    id: 'garantita', c: 'dz', cat: 'street', kind: 'sale', prep: 10, cook: 45, rest: 30, diff: 1, serves: 8,
+    id: 'garantita', c: 'dz', reg: 'oran', cat: 'street', kind: 'sale', prep: 10, cook: 45, rest: 30, diff: 1, serves: 8,
     tags: ['economique', 'vegetarien'], eq: ['four', 'mixeur'],
     t: { fr: 'Garantita', ar: 'قرنطيطة (كرانتيكا)', en: 'Garantita (chickpea flan)' },
     d: {
@@ -216,7 +216,7 @@ export default [
     ],
   },
   {
-    id: 'mhadjeb', c: 'dz', cat: 'street', kind: 'sale', prep: 40, cook: 30, rest: 30, diff: 3, serves: 8, per: 'pcs',
+    id: 'mhadjeb', c: 'dz', reg: 'zibans', cat: 'street', kind: 'sale', prep: 40, cook: 30, rest: 30, diff: 3, serves: 8, per: 'pcs',
     tags: ['vegetarien', 'sans-four', 'economique'], eq: ['poele'],
     t: { fr: 'Mhadjeb', ar: 'محاجب', en: 'Mhadjeb (stuffed semolina flatbreads)' },
     d: {
@@ -230,7 +230,7 @@ export default [
       ['paprika', 1, 'cc'], ['huile', 2, 'cs'],
     ],
     steps: [
-      { m: 25, fr: 'Farce : faites fondre les oignons émincés dans les deux cuillerées d’huile. Ajoutez les tomates en dés, le concentré, le paprika, la harissa et du sel. Laissez cuire à découvert jusqu’à ce qu’il n’y ait plus de jus, puis laissez refroidir.',
+      { m: 25, i: ['oignon', 'tomate', 'concentre-tomate', 'paprika', 'harissa', ['huile', 1, 1]], fr: 'Farce : faites fondre les oignons émincés dans les deux cuillerées d’huile. Ajoutez les tomates en dés, le concentré, le paprika, la harissa et du sel. Laissez cuire à découvert jusqu’à ce qu’il n’y ait plus de jus, puis laissez refroidir.',
         ar: 'الحشوة: نذبّل البصل المقطع في ملعقتي الزيت. نضيف الطماطم مكعبات والمعجون والبابريكا والهريسة والملح. نطهوها مكشوفة حتى يجف ماؤها ثم نتركها تبرد.',
         en: 'Filling: soften the sliced onions in the two spoonfuls of oil. Add the diced tomatoes, paste, paprika, harissa and salt. Cook uncovered until no liquid is left, then let it cool.' },
       { m: 15, g: 'petrir', fr: 'Pâte : mélangez la semoule et le sel, ajoutez l’eau peu à peu. Pétrissez jusqu’à obtenir une pâte lisse, souple et élastique.',

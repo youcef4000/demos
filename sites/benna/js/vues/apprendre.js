@@ -6,6 +6,7 @@ import { GESTES, SOS, PARCOURS, ASTUCES, PAR_ID } from '../data/index.js';
 import { ico, esc, entete, vignette, duree } from '../ui.js';
 import { tempsActif } from '../core.js';
 import { videoGeste } from '../data/editorial.js';
+import { dessin, DESSINS_DISPONIBLES } from '../dessins.js';
 import { media } from './recette.js';
 
 const ONGLETS = ['parcours', 'gestes', 'sos', 'astuces'];
@@ -55,7 +56,7 @@ function listeSos() {
     .join('')}`;
 }
 
-const listeAstuces = () => `<ul class="astuces">${ASTUCES.map((a) => `<li>${ico('idee')}<p>${esc(tl(a))}</p></li>`).join('')}</ul>`;
+const listeAstuces = () => `<ul class="astuces">${ASTUCES.map((a, i) => `<li>${dessin(DESSINS_DISPONIBLES[(i * 5) % 22])}<p>${esc(tl(a))}</p></li>`).join('')}</ul>`;
 
 export function apprendre(onglet) {
   const actif = ONGLETS.includes(onglet) ? onglet : 'parcours';
@@ -64,6 +65,7 @@ export function apprendre(onglet) {
     ${entete(t('nav.apprendre'), { retour: false })}
     <div class="onglets" role="tablist">${ONGLETS.map((o) => `<a role="tab" aria-selected="${o === actif}" class="${o === actif ? 'actif' : ''}" href="#/apprendre/${o}">${esc(t(`onglet.${o}`))}</a>`).join('')}</div>
     ${corps}
+    <a class="bandeau" href="#/outils">${dessin('panier')}<span><strong>${esc(t('boite.titre'))}</strong><small>${esc(t('boite.texte'))}</small></span>${ico('suivant', 'dir')}</a>
   </div>`;
 }
 

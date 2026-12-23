@@ -2,7 +2,7 @@
 
 export default [
   {
-    id: 'makrout', c: 'dz', cat: 'gateau', kind: 'sucre', prep: 45, cook: 25, rest: 60, diff: 3, serves: 30, per: 'pcs',
+    id: 'makrout', c: 'dz', reg: 'constantine', cat: 'gateau', kind: 'sucre', prep: 45, cook: 25, rest: 60, diff: 3, serves: 30, per: 'pcs',
     tags: ['aid', 'fete'], eq: ['four'],
     t: { fr: 'Makrout au four', ar: 'مقروط الكوشة', en: 'Baked makrout' },
     d: {
@@ -176,7 +176,7 @@ export default [
     },
     ing: [['lait', 1000, 'ml'], ['farine-riz', 100, 'g'], ['sucre', 120, 'g'], ['eau-fleur-oranger', 2, 'cs'], ['cannelle', 1, 'cc'], ['pistache', 20, 'g']],
     steps: [
-      { fr: 'Délayez la farine de riz dans un verre de lait froid prélevé sur la quantité.',
+      { i: ['farine-riz', ['lait', 0.2]], fr: 'Délayez la farine de riz dans un verre de lait froid prélevé sur la quantité.',
         ar: 'نذيب دقيق الأرز في كأس من الحليب البارد مأخوذ من الكمية.',
         en: 'Whisk the rice flour into a glass of cold milk taken from the total.' },
       { fr: 'Chauffez le reste du lait avec le sucre. Au premier frémissement, versez le mélange en fouettant.',

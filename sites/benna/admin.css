@@ -1,4 +1,4 @@
-.administration { --vert-admin: #345744; --creme-admin: #f8f5ed; --trait-admin: #e2dbc9; --encre-admin: #262b24; --papier-admin: #fffdf7; color-scheme: light; background: var(--creme-admin); color: var(--encre-admin); }
+.administration { --vert-admin: #1f7a3d; --creme-admin: #f6f8f3; --trait-admin: #dfe5dc; --encre-admin: #14261b; --papier-admin: #ffffff; color-scheme: light; background: var(--creme-admin); color: var(--encre-admin); }
 .admin-tete { background: var(--papier-admin); border-bottom: 1px solid var(--trait-admin); }
 .admin-tete-interieur, .admin-page { max-width: 1340px; margin-inline: auto; padding-inline: clamp(16px, 4.4vw, 64px); }
 .admin-tete-interieur { min-height: 70px; display: flex; align-items: center; gap: 15px; }
@@ -7,11 +7,11 @@
 .admin-lien, .administration a:hover, .admin-connexion details a { color: var(--vert-admin); text-decoration: underline; text-underline-offset: 3px; }
 .admin-page { padding-block: clamp(20px, 4vw, 48px) 105px; }
 .admin-connexion { display: grid; grid-template-columns: 1fr minmax(0, .92fr); align-items: center; gap: 5%; margin-block: 4vh; }
-.admin-connexion-intro { border-radius: 24px; padding: clamp(22px, 5vw, 60px); color: #fdf8e9; background: radial-gradient(at 90% 5%, #527959, transparent 65%), #2e4e3d; }
+.admin-connexion-intro { border-radius: 24px; padding: clamp(22px, 5vw, 60px); color: #fff; background: #d9341f; }
 .admin-surtitre { text-transform: uppercase; font-size: .75rem; letter-spacing: .105em; font-weight: 780; color: var(--vert-admin); margin-bottom: 10px; }
-.admin-connexion-intro .admin-surtitre { color: #dbcba4; }
-.admin-connexion-intro h1 { font-size: clamp(2.55rem, 5vw, 5rem); letter-spacing: -.055em; margin-bottom: 17px; }
-.admin-connexion-intro > p:last-child { max-width: 35ch; color: #f2eddb; }
+.admin-connexion-intro .admin-surtitre { color: #fff; }
+.admin-connexion-intro h1 { font-size: clamp(2.55rem, 5vw, 5rem); margin-bottom: 17px; }
+.admin-connexion-intro > p:last-child { max-width: 35ch; color: #fff; }
 .admin-connexion form { background: var(--papier-admin); border: 1px solid var(--trait-admin); border-radius: 19px; padding: clamp(18px, 3vw, 35px); }
 .admin-connexion form > p { margin-top: 9px; }
 .admin-connexion form > .admin-champ { margin-top: 18px; }
@@ -20,7 +20,7 @@
 .admin-connexion summary { cursor: pointer; color: var(--vert-admin); font-weight: 760; }
 .admin-connexion details p { margin-top: 8px; }
 .admin-barre { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 23px; }
-.admin-barre h1 { font-size: clamp(2rem, 4vw, 3.65rem); font-weight: 580; letter-spacing: -.04em; }
+.admin-barre h1 { font-size: clamp(2rem, 4vw, 3.65rem); }
 .admin-layout { display: grid; grid-template-columns: 195px minmax(0, 1fr); align-items: start; gap: 22px; }
 .admin-nav { display: flex; flex-direction: column; gap: 3px; padding: 7px; border-radius: 13px; border: 1px solid var(--trait-admin); background: var(--papier-admin); }
 .admin-nav button, .admin-nav a { padding: 8px 11px; border-radius: 8px; font-weight: 650; font-size: .92rem; }
@@ -84,3 +84,4 @@
   .admin-media { grid-template-columns: 1fr; }
   .admin-media img, .admin-media video { max-height: 150px; }
 }
+.administration h1, .administration h2, .administration h3 { font-weight: 400; letter-spacing: 0; }
