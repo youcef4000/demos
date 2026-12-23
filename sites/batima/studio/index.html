@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Batima, le studio du formateur</title>
 <meta name="description" content="Qui regarde, où les gens décrochent, qui réussit le geste, et ce que tu gagnes. Le tableau de bord d’une porte, avec des chiffres d’exemple.">
-<meta name="theme-color" content="#4a0d1d">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://demos.bornzstudio.com/batima/studio/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Batima">
 <meta property="og:title" content="Batima, le studio du formateur">
@@ -14,24 +14,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="../img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icone-180.png">
-<link rel="preload" href="../fonts/savate-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/batima.css"><link rel="stylesheet" href="studio.css">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
 <div class="fond" id="fond" aria-hidden="true"><img src="../img/photo.webp" alt=""></div>
-<header class="bandeau nuit">
+<header class="bandeau">
   <a class="logo" href="../" aria-label="Batima, accueil"><span data-logo></span>batima</a>
-  <p class="laiton">Porte Photo, 1er étage</p>
-  <p class="exemple">Chiffres d’exemple</p>
-  <a class="lien" href="../createurs/">Avoir ma porte</a>
+  <p class="ou" id="ou"></p>
+  <p class="exemple" id="exemple">Chiffres d’exemple</p>
+  <a class="entrer" href="../createurs/" id="avoir">Avoir ma porte</a>
 </header>
 <main class="verriere" id="contenu">
-  <section class="carreau clair nuit"><img src="../img/photo.webp" alt=""><h1 id="titre"></h1><p id="soustitre"></p></section>
+  <section class="carreau clair"><img src="../img/photo.webp" alt="" id="piece"><h1 id="titre"></h1><p id="soustitre"></p></section>
   <section class="carreau cannelures sonnettes"><h2>On sonne chez toi</h2><ul id="questions"></ul></section>
-  <section class="carreau cannelures tient"><header><h2>Où les gens sortent</h2><button type="button" class="lien" id="tabl" aria-expanded="false">Voir le tableau</button></header><p id="fuite"></p><div id="fenetres"></div></section>
+  <section class="carreau cannelures tient"><h2>Où les gens sortent</h2><p id="fuite"></p><div id="fenetres"></div></section>
+  <section class="carreau cannelures paye" id="paye"></section>
   <section class="carreau cannelures jour"><header><h2>Minutes regardées</h2><p id="tot"></p></header><div class="trace" id="trace"></div></section>
-  <section class="carreau cannelures paye"><div class="ticket" id="paye"></div></section>
   <section class="carreau cannelures reussite"><h2>Le geste, du premier coup</h2><div id="gestes"></div></section>
   <section class="carreau cannelures dates"><h2>À relire</h2><ul id="dates"></ul></section>
 </main>

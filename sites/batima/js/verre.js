@@ -16,7 +16,7 @@ export class Verre{
   demande(){this.raf??=requestAnimationFrame(()=>{this.raf=null;this.dessine()})}
   dessine(){if(!this.src.width||!this.im)return;const b=this.boite.getBoundingClientRect();
     for(const el of this.carreaux){if(!this.vus.has(el))continue;const c=el.firstElementChild,r=el.getBoundingClientRect(),w=Math.ceil(r.width),h=Math.ceil(r.height/3);if(!w||!h)continue;if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;
-      const g=c.getContext('2d'),S=this.src,sy=(r.top-b.top)/3,X=r.left-b.left;g.fillStyle='#26060f';g.fillRect(0,0,w,h);
+      const g=c.getContext('2d'),S=this.src,sy=(r.top-b.top)/3,X=r.left-b.left;g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
       for(let x=0;x<w;x+=COTE){const L=COTE*LOUPE,sx=(X+x+COTE/2-L/2)/3;g.save();g.translate(x+COTE,0);g.scale(-1,1);
         const y0=Math.max(0,sy),y1=Math.min(S.height,sy+h);if(y1>y0)g.drawImage(S,Math.max(0,Math.min(S.width-L/3,sx)),y0,L/3,y1-y0,0,y0-sy,COTE+.6,y1-y0);g.restore()}}}
 }

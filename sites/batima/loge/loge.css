@@ -1,0 +1,16 @@
+/* La loge : mêmes carreaux que le studio, une façade au milieu. */
+body{--c:var(--analyse);--e:#fff}
+.hall{grid-column:1/8}.hall h1{max-width:13ch}.faire{grid-column:8/13}.facade{grid-column:1/9}.cles{grid-column:1/8}.offrir{grid-column:8/13}
+.faire li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid var(--trait);line-height:1.35}.faire li:first-child{border:0;padding-top:0}.faire b{display:block;font-weight:600}.faire li p{overflow-wrap:anywhere}.faire .petitb{min-width:92px}
+.faire .fait{color:var(--encre-2)}.faire .calme{display:block;font:600 1.5rem/1.2 var(--titre);letter-spacing:-.02em}
+#reste{font-weight:600}
+/* une bande par porte : sa couleur s'étire avec les minutes regardées */
+#portes{display:grid;gap:4px}.porte{position:relative;display:grid;grid-template-columns:58px minmax(140px,1.3fr) minmax(90px,1fr) 92px 112px 112px;gap:12px;align-items:center;min-height:58px;padding:0 10px 0 0;border-radius:14px;overflow:hidden;background:#ffffffb8;font-variant-numeric:tabular-nums}
+.porte::before{content:"";position:absolute;inset:auto 0 0 58px;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--w),#0d0d1214 0)}
+.porte>i{align-self:stretch;display:grid;place-items:center;background:var(--c);color:var(--e);font:700 1.05rem var(--titre);font-style:normal}.porte b{font-weight:600;line-height:1.2}.porte span{line-height:1.25}.porte .d{text-align:right;white-space:nowrap}.porte .vide{color:var(--encre-2)}
+.porte button{min-height:44px;border-radius:99px;font-weight:600;padding:0 14px;box-shadow:inset 0 0 0 2px var(--encre);background:#fff}.porte button:hover{background:var(--encre);color:#fff}.porte.vacante button{background:var(--encre);color:#fff}
+.porte.tete{min-height:0;background:none;color:var(--encre-2);font-size:.95rem;padding-bottom:4px}.porte.tete::before{display:none}
+.offrir form,#confier form{display:grid;gap:14px}.offrir label,#confier label{display:grid;gap:6px;font-weight:600}.offrir input,.offrir select,#confier input{min-height:52px;border:0;border-radius:99px;background:#fff;padding:0 20px;box-shadow:inset 0 0 0 2px var(--encre);font-weight:400;width:100%}.offrir .petitb{justify-self:start}
+#confier{border:0;border-radius:var(--r);padding:clamp(24px,4vw,40px);width:min(480px,calc(100vw - 32px));margin:auto;color:var(--encre)}#confier::backdrop{background:#0d0d12a6}#confier h2{font-size:2rem}#confier form>div{display:flex;gap:18px;align-items:center;margin-top:6px}#cerr:empty,#offert:empty{display:none}#cerr{font-weight:600}
+@media(max-width:1000px){.hall,.faire,.facade,.cles,.offrir{grid-column:1/-1}}
+@media(max-width:700px){.porte{grid-template-columns:48px minmax(0,1fr) auto;gap:0 12px;padding:9px 10px 14px 0;min-height:72px}.porte::before{left:48px}.porte>i{grid-row:1/4;margin:-9px 0 -14px}.porte .f{grid-column:2;grid-row:2}.porte .d{grid-column:2;grid-row:3;text-align:left;font-size:.97rem;color:var(--encre-2)}.porte .g{display:none}.porte button{grid-column:3;grid-row:1/4}.porte.tete{display:none}}

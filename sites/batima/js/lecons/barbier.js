@@ -1,0 +1,53 @@
+const crane='<path d="M120 200Q96 60 210 40t130 100q0 40-18 60l-6 40H190l-6-34z" fill="#6dbff6"/><ellipse cx="222" cy="172" rx="15" ry="23" fill="#fff" stroke="#0d0d12" stroke-width="3"/>';
+const profil='<path d="M250 24Q152 8 137 76L108 124q-4 8 14 9l-4 14 8 6-6 10q-2 28 30 34l36 8l1 10q-13 5-13 12t12 12l-6 21h150V110Q330 34 250 24z" fill="#6dbff6"/><path d="M252 92q-6 34-44 46-40 10-74 22-12 12-9 24 8 14 35 17l42 5q46-8 58-44l6-68z" fill="#0d0d12" opacity=".8"/><ellipse cx="270" cy="116" rx="14" ry="22" fill="#fff" stroke="#0d0d12" stroke-width="3"/><circle cx="152" cy="92" r="4" fill="#0d0d12"/>';
+export default[
+{c:[[35,44,3.2,'Un dégradé, ce n’est pas un flou. Ce sont trois lignes, puis on efface les lignes.','الديغرادي ماشي خلط. هوما ثلاث خطوط، ومن بعد نمسحو الخطوط.'],
+    [50,27,2.2,'La première, un doigt au-dessus de l’oreille. Les autres montent, bien espacées, sans dépasser l’arrondi du crâne.','الأولى، صبع فوق الوذن. والآخرين يطلعو، بيناتهم مسافة، بلا ما يفوتو الدوران تاع الراس.'],
+    [50,59,2.6,'Des lignes trop serrées, et tu n’as plus de place pour fondre.','خطوط قريبة بزاف، وما تبقالكش بلاصة باش تمسح.']],
+  k:['Place les trois lignes d’un dégradé moyen.','حط الثلاث خطوط تاع ديغرادي متوسط.'],
+  e:{t:'curseurs',plat:true,c:[['Ligne basse',0,10,.5,5,' cm'],['Ligne du milieu',0,10,.5,5.5,' cm'],['Ligne haute',0,10,.5,6,' cm']],vue:v=>`<svg viewBox="0 0 400 250"><defs><clipPath id="cr"><path d="M120 200Q96 60 210 40t130 100q0 40-18 60z"/></clipPath></defs>${crane}<g clip-path="url(#cr)">${v.map((c,i)=>`<path d="M90 ${156-c*11}Q220 ${140-c*11} 350 ${156-c*11}" fill="none" stroke="${['#0d0d12','#fff','#d3202a'][i]}" stroke-width="5"/>`).join('')}</g></svg>`,
+    dit:([b,m,h])=>!(b<m&&m<h)?[false,'Les lignes se croisent. La basse en bas, la haute en haut.']:b>2.5?[false,'La ligne basse est trop haute : un doigt au-dessus de l’oreille, environ 2 cm.']:b<1?[false,'Trop bas : tu coupes la bordure de l’oreille.']:h>8?[false,'La ligne haute dépasse l’arrondi : le dessus va paraître creusé.']:m-b<1.5||h-m<1.5?[false,'Trop serrées : laisse au moins un doigt et demi pour fondre.']:[true,'Trois lignes nettes, avec de la place entre elles. Tu peux fondre.']},
+  r:['Un doigt au-dessus de l’oreille, puis deux lignes bien espacées, sous l’arrondi.','صبع فوق الوذن، ومن بعد زوج خطوط متباعدين، تحت الدوران.'],
+  q:'Où places-tu la première ligne d’un dégradé moyen ?',a:'Environ un doigt au-dessus de l’oreille, soit à peu près deux centimètres.'},
+/*§*/
+{c:[[69,45,3.2,'La tondeuse coupe. Le peigne décide.','التوندوز تقطع. المشط يقرر.'],
+    [50,27,2.2,'Collé à plat contre la tête, il laisse une marche. Trop écarté, il ne coupe rien.','ملصّق على الراس، يخلّي درجة. بعيد بزاف، ما يقطع والو.'],
+    [35,44,3,'Pose la base des dents contre la peau, écarte le haut. En montant, tu t’éloignes doucement.','حط قاع السنين على الجلدة، وبعّد الفوق. كي تطلع، ابعد بشوية.']],
+  k:['Trouve l’angle qui efface la marche.','لقا الزاوية اللي تمسح الدرجة.'],
+  e:{t:'curseurs',c:[['Écart du peigne',0,80,5,0,'°']],vue:([a])=>{const r=a*Math.PI/180,x=160+Math.sin(r)*150,y=200-Math.cos(r)*150,m=a<20,rate=a>50;return`<svg viewBox="0 0 400 240"><path d="M0 0h150q20 110 10 240H0z" fill="#6dbff6"/><path d="${m?'M150 10h34v96h-26v104h-6z':rate?'M150 10q60 60 54 200h-44z':'M150 10h46Q196 120 160 210z'}" fill="#0d0d12"/><path d="M160 200L${x} ${y}" stroke="#d3202a" stroke-width="9" stroke-linecap="round"/><text x="250" y="222">${m?'une marche':rate?'rien n’est coupé':'ça fond'}</text></svg>`},
+    dit:([a])=>a<20?[false,'Trop à plat : tout est coupé à la même longueur, puis plus rien. On voit la marche.']:a>50?[false,'Trop écarté : le peigne ne prend presque plus de cheveux.']:[true,'La base touche, le haut s’éloigne : la longueur augmente toute seule.']},
+  r:['La base touche la peau, le haut s’écarte d’un tiers.','القاع يمس الجلدة، والفوق يبعد شوية.'],
+  q:'Tu vois une marche après être passé au peigne. Qu’est-ce qui était mal placé ?',a:'Le peigne était trop à plat contre la tête. Il faut écarter le haut en gardant la base contre la peau.'},
+/*§*/
+{c:[[35,44,3.2,'Chaque zone a son sabot. Tu montes d’un cran à chaque ligne.','كل منطقة عندها السابو تاعها. تزيد درجة في كل خط.'],
+    [69,45,3,'Entre deux zones, il reste un trait. Le levier à mi-course l’efface.','بين زوج مناطق، يبقى خط. الليفيي في النص يمسحو.'],
+    [50,27,2,'Un geste qui sort en arc, comme une pelle. Jamais tout droit vers le haut.','حركة تخرج قوس، كي البالة. ماشي ديريكت للفوق.']],
+  k:['Associe chaque zone au bon réglage.','كل منطقة مع الريقلاج تاعها.'],
+  e:{t:'paires',p:[['Sous la ligne basse','Sans sabot, levier fermé','Le plus court, contre la peau.'],['Entre la basse et le milieu','Sabot 1, environ 3 mm','Un cran de plus.'],['Entre le milieu et la haute','Sabot 2, environ 6 mm','Encore un cran.'],['Le trait qui reste entre deux zones','Levier à mi-course, avec le coin de la lame','On ne repasse que sur le trait, en arc.']],fin:'Trois longueurs, et le levier pour effacer. Ton dégradé fond.'},
+  r:['Zéro, un, deux. Puis le levier à mi-course sur les traits.','صفر، واحد، زوج. ومن بعد الليفيي في النص على الخطوط.'],
+  q:'Il reste un trait entre deux zones. Avec quoi l’effaces-tu ?',a:'Avec le levier à mi-course et le coin de la lame, en arc, seulement sur le trait.'},
+/*§*/
+{c:[[50,59,2.4,'La nuque, c’est ce que tout le monde voit, sauf ton client.','القفا يشوفوه كل الناس، غير الزبون تاعك لالا.'],
+    [50,27,2.2,'Suis la ligne naturelle des cheveux. Monter plus haut, c’est promettre une repousse moche dans quatre jours.','اتبع الخط الطبيعي. إذا طلعت بزاف، بعد ربع أيام يولّي شين.'],
+    [69,45,3,'Fondue, elle allonge le cou. Carrée, elle l’élargit.','مفندة، تطوّل الرقبة. مربعة، تعرّضها.']],
+  k:['Conseille ton client.','انصح الزبون تاعك.'],
+  e:{t:'choix',q:[{s:'Il a le cou court et large. Il hésite entre une nuque carrée et une nuque fondue.',r:[['Fondue : elle allonge le cou.',1,'Et elle repousse sans ligne visible.'],['Carrée : c’est plus propre.',0,'Une ligne droite élargit encore son cou.'],['Comme vous voulez.',0,'Il te paie aussi pour ton œil.']]},{s:'Il veut une ligne très haute, bien au-dessus de sa ligne naturelle.',r:[['Je la fais, c’est lui le client.',0,'Dans quatre jours, il aura une barbe dans le cou, et ton nom avec.'],['Je lui montre au miroir, et je propose la ligne naturelle, bien nette.',1,'Tu expliques, il choisit en sachant.'],['Je refuse.',0,'Montre d’abord. Il ne l’a peut-être jamais vue.']]}]},
+  r:['La ligne naturelle, fondue pour allonger, et on montre au miroir.','الخط الطبيعي، مفند باش يطوّل، ونوريوه في المراية.'],
+  q:'Quelle nuque conseilles-tu à quelqu’un qui a le cou court ?',a:'Une nuque fondue, sur sa ligne naturelle : elle allonge le cou.'},
+/*§*/
+{c:[[50,27,2.2,'Une barbe mal finie, c’est presque toujours une ligne de cou trop haute.','اللحية اللي ما هيش مقادة، غالبا خط الرقبة عالي بزاف.'],
+    [69,45,3,'Pose deux doigts au-dessus de la pomme d’Adam. C’est là que la barbe s’arrête.','حط زوج صباع فوق تفاحة آدم. تما تحبس اللحية.'],
+    [50,59,2.4,'Sur la joue, suis la ligne naturelle. N’enlève que ce qui dépasse.','في الخد، اتبع الخط الطبيعي. نحّي غير الزايد.']],
+  k:['Touche le bon endroit sur le profil.','مسّ البلاصة الصحيحة.'],
+  e:{t:'zone',h:262,svg:profil,q:[['Où est la pomme d’Adam ?',180,228,24,'C’est ton repère. Tout se mesure à partir d’elle.'],['Où s’arrête la barbe, dans le cou ?',206,205,22,'Deux doigts plus haut, là où le cou rejoint la mâchoire.'],['Où commence-t-elle, près de l’oreille ?',251,96,24,'À la patte. Elle doit se fondre dans le dégradé.'],['Quel point relie la joue à la bouche ?',138,160,24,'Le coin des lèvres. Relie-le à la patte, en suivant la pousse.']]},
+  r:['Deux doigts au-dessus de la pomme d’Adam, et la joue naturelle.','زوج صباع فوق تفاحة آدم، والخد طبيعي.'],
+  q:'Où s’arrête une barbe bien faite, dans le cou ?',a:'Environ deux doigts au-dessus de la pomme d’Adam, là où le cou rejoint la mâchoire.'},
+/*§*/
+{c:[[50,59,2.4,'Ton premier client ne juge pas ton dégradé. Il juge si tu as l’air de savoir où tu vas.','أول زبون ما يحكمش على الديغرادي. يحكم إذا راك عارف وين رايح.'],
+    [25,44,3,'Une lame passe d’une peau à l’autre. Tu la désinfectes devant lui, à chaque fois.','اللامة تفوت من جلدة لجلدة. عقّمها قدامو، كل مرة.'],
+    [50,27,2.2,'Reformule avant de couper : « court sur les côtés, on garde le dessus ». Il corrige, ou il dit oui.','عاود واش قال قبل ما تقطع: «قصير من الجناب، ونخلّيو الفوق». يصحّحلك ولا يقول إيه.']],
+  k:['Remets le rendez-vous dans l’ordre.','رتّب الموعد.'],
+  e:{t:'ordre',l:[['Demander ce qu’il veut, et le redire avec tes mots','Trente secondes qui évitent le pire.'],['Regarder la peau et le sens de pousse','Une plaie, une irritation ? On n’y touche pas.'],['Désinfecter lames et peigne devant lui','Il le voit, il s’en souvient.'],['Poser la bande de cou et la cape','La cape ne touche jamais la peau nue.'],['Couper, du plus long au plus court','On peut toujours raccourcir. Jamais rallonger.'],['Montrer la nuque au miroir','Il a le droit de voir, et de demander.'],['Proposer le prochain rendez-vous','« Dans trois semaines, même heure ? »']],fin:'Sept étapes. À la dixième fois, tu ne les compteras plus.'},
+  r:['Reformuler, désinfecter devant lui, partir du plus long, montrer.','عاود الكلام، عقّم قدامو، ابدا بالطويل، ووريلو.'],
+  q:'Pourquoi commencer par le plus long ?',a:'Parce qu’on peut toujours raccourcir, jamais rallonger.'},
+];

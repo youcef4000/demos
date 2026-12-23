@@ -1,0 +1,12 @@
+{
+  "name": "batima-serveur",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Serveur de Batima : comptes, progression, paiement, part des formateurs. Aucune dépendance.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node serveur.mjs",
+    "test": "node --test"
+  }
+}

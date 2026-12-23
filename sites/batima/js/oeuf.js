@@ -3,8 +3,8 @@
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;uniform vec2 R;uniform vec3 L;uniform float A;uniform float Q;
 float oeuf(vec3 p){p.y-=.62;float k=p.y>0.?1.42:1.02;vec3 q=vec3(p.x,p.y/k,p.z);float r=length(q);return (r-.6)*(r<.001?1.:.72);}
-float bois(vec3 p){vec3 q=abs(p-vec3(0.,-.08,.1))-vec3(1.9,.06,1.15);return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-.02;}
-float map(vec3 p){return min(oeuf(p),min(bois(p),p.z+2.7));}
+float table(vec3 p){vec3 q=abs(p-vec3(0.,-.08,.1))-vec3(1.9,.06,1.15);return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-.02;}
+float map(vec3 p){return min(oeuf(p),min(table(p),p.z+2.7));}
 vec3 N(vec3 p){vec2 e=vec2(.0015,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
 float ombre(vec3 o,vec3 d,float m){float t=.03,k=1.;for(int i=0;i<34;i++){float h=map(o+d*t);if(h<.001)return 0.;k=min(k,9.*h/t);t+=clamp(h,.03,.22);if(t>m)break;}return clamp(k,0.,1.);}
 float h1(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
@@ -12,18 +12,18 @@ float bruit(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1
 vec3 rendu(vec2 fc){vec2 u=(fc*2.-R)/R.y;if(R.x<R.y)u*=1.25;
 vec3 ro=vec3(0.,1.25,5.1),ta=vec3(0.,.62,0.),f=normalize(ta-ro),r=normalize(cross(f,vec3(0,1,0))),v=cross(r,f);
 vec3 rd=normalize(f*2.75+u.x*r+u.y*v);float t=1.;for(int i=0;i<90;i++){float h=map(ro+rd*t);if(h<.0008*t||t>12.)break;t+=h;}
-vec3 c=vec3(.02,.006,.01);
+vec3 c=vec3(.004,.012,.09);
 if(t<12.){vec3 p=ro+rd*t,n=N(p),l=L-p;float dl=length(l);l/=dl;vec3 a;float s=0.;
- if(oeuf(p)<.004){a=vec3(.93,.89,.82)+.02*(bruit(p.xy*42.)-.5);s=.22;}
- else if(p.z<-2.6){float y=p.y;a=y>1.02?vec3(.83,.81,.72):y>.965?vec3(.06,.03,.04):vec3(.03,.1,.42);a*=.93+.09*bruit(p.xy*7.)+.05*bruit(p.xy*31.);s=y<.965?.12:0.;}
- else if(p.y<.02&&p.y>-.2){float g=bruit(vec2(p.x*3.2,p.z*34.));a=mix(vec3(.34,.17,.08),vec3(.52,.29,.14),g);s=.05;}else a=vec3(.2);
+ if(oeuf(p)<.004){a=vec3(.95,.94,.93)+.02*(bruit(p.xy*42.)-.5);s=.16;}
+ else if(p.z<-2.6){a=vec3(.018,.085,.92)*(.97+.05*bruit(p.xy*5.));}
+ else if(p.y<.02&&p.y>-.2){a=vec3(.02,.1,.98);s=.03;}else a=vec3(.014,.06,.7);
  float d=max(dot(n,l),0.)*ombre(p+n*.006,l,dl);float att=15./(1.+dl*dl);
- vec3 chaud=vec3(1.,.8,.52);
- c=a*chaud*d*att+a*vec3(.10,.075,.085)*(.55+.45*n.y)+chaud*s*pow(max(dot(reflect(rd,n),l),0.),26.)*d*att*.6;
- if(oeuf(p)<.004)c+=a*vec3(.05,.03,.015)*max(-n.y,0.)*d;}
-c=c/(c+.62)*1.32;c=pow(c,vec3(.4545));c*=1.-.24*dot(u*.52,u*.52);return c;}
+ vec3 chaud=vec3(1.,.97,.93);
+ c=a*chaud*d*att+a*vec3(.2,.2,.24)*(.6+.4*n.y)+chaud*s*pow(max(dot(reflect(rd,n),l),0.),26.)*d*att*.6;
+ if(oeuf(p)<.004)c+=a*vec3(.01,.05,.3)*(max(-n.y,0.)*.9+.12);}
+c=c/(c+.62)*1.32;c=pow(c,vec3(.4545));c*=1.-.16*dot(u*.52,u*.52);return c;}
 void main(){vec3 c=vec3(0.);float n=0.;for(int i=0;i<4;i++){if(float(i)>=Q)break;vec2 o=Q<2.?vec2(0.):(i==0?vec2(-.375,-.125):i==1?vec2(.125,-.375):i==2?vec2(.375,.125):vec2(-.125,.375));c+=rendu(gl_FragCoord.xy+o);n+=1.;}
-c=c/n+(h1(gl_FragCoord.xy)-.5)*.02;gl_FragColor=vec4(mix(c*vec3(.35,.2,.24),c,A),1.);}`;
+c=c/n+(h1(gl_FragCoord.xy)-.5)*.02;gl_FragColor=vec4(mix(c*.35,c,A),1.);}`;
 
 export class Oeuf{
   constructor(canvas,{surChange}={}){
