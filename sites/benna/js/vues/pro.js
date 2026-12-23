@@ -1,4 +1,4 @@
-// Atelier Pro (prix de revient, fiches produit, devis, commandes) et recettes personnelles.
+// Atelier Pro : prix de revient, fiches produit, devis, commandes.
 
 import { t, tl, lang } from '../i18n.js';
 import { etat, sauver, acces } from '../etat.js';
@@ -10,7 +10,12 @@ import { CONFIG } from '../config.js';
 
 /* ---------- Atelier Pro ---------- */
 
-const nouvelleFiche = () => ({ id: `f${Date.now()}`, devise: etat.devise, nom: '', recette: 'makrout', pieces: 30, matieres: 0, emballage: 10, frais: 200, heures: 2, taux: 400, marge: 40 });
+// Valeurs de départ, à corriger : emballage par pièce, frais du lot, heure de travail.
+const DEPART = { DZD: [10, 200, 400], EUR: [0.15, 2, 12], CAD: [0.25, 3, 17] };
+const nouvelleFiche = () => {
+  const [emballage, frais, taux] = DEPART[etat.devise] || DEPART.DZD;
+  return { id: `f${Date.now()}`, devise: etat.devise, nom: '', recette: 'makrout', pieces: 30, matieres: 0, emballage, frais, heures: 2, taux, marge: 40 };
+};
 let fiche = null; // fiche en cours d'édition
 
 const matieresDe = (f) => {
@@ -86,7 +91,7 @@ export function pro(sous) {
   return `<div class="page">
     ${entete(t('atelierPro'))}
     ${CONFIG.proDemo ? `<p class="intro">${esc(t('edition.proDemo'))}</p>` : ''}
-    <p class="note">${esc(t('devise'))} · ${esc(etat.devise)} · <a href="#/moi">${esc(t('reglages'))}</a></p>
+    <p class="note">${esc(t('devise'))} · ${esc(etat.devise)} · <a href="#/reglages">${esc(t('reglages'))}</a></p>
     <section class="bloc">
       <div class="bloc-tete"><h2>${esc(t('proFiches'))}</h2><button class="bouton petit" data-a="proNouvelle">${ico('plus')}${esc(t('nouvelle'))}</button></div>
       ${
@@ -118,72 +123,7 @@ export function pro(sous) {
   </div>`;
 }
 
-/* ---------- Recettes personnelles ---------- */
-
-// Les intertitres explicites priment sur les heuristiques de détection.
-const ENTETE_INGREDIENTS = /^(?:ingr[ée]dients?|المكوّنات|المكونات|المقادير)\s*[:：]?$/i;
-const ENTETE_ETAPES = /^(?:pr[ée]paration|[ée]tapes?|method|steps?|instructions?|directions?|طريقة التحضير|التحضير|الطريقة)\s*[:：]?$/i;
-const NUMERO_ETAPE = /^[٠-٩\d]+[.)\]:-]\s*/;
-
-export function decouper(texte) {
-  const ingredients = [];
-  const etapes = [];
-  let section = null;
-  for (const brute of String(texte || '').split(/\r?\n/)) {
-    const ligne = brute.replace(/^[\s•*\-–—·✓✔▪◦]+/, '').trim();
-    if (!ligne || /^(?:https?:\/\/|#)/i.test(ligne)) continue;
-    if (ENTETE_INGREDIENTS.test(ligne)) {
-      section = ingredients;
-      continue;
-    }
-    if (ENTETE_ETAPES.test(ligne)) {
-      section = etapes;
-      continue;
-    }
-    if (section) {
-      section.push(section === etapes ? ligne.replace(NUMERO_ETAPE, '') : ligne);
-      continue;
-    }
-    const numerotee = NUMERO_ETAPE.test(ligne) && !/^\d+[.,]\d/.test(ligne);
-    const quantite = /^(?:[٠-٩\d]+(?:[.,/][٠-٩\d]+)?|[½¼¾⅓⅔]|un|une|deux|trois|a|an|one|two)(?:\s|$)/i.test(ligne);
-    if (!numerotee && (quantite || (brute.trim() !== ligne && ligne.length <= 50))) ingredients.push(ligne);
-    else etapes.push(numerotee ? ligne.replace(NUMERO_ETAPE, '') : ligne);
-  }
-  return { ingredients, etapes };
-}
-
-export function mesRecettes(sous) {
-  if (sous === 'nouvelle') {
-    const limite = !acces('plus') && etat.perso.length >= CONFIG.persoGratuites;
-    if (limite) {
-      return `<div class="page">${entete(t('nouvelleRecette'))}<div class="verrou">${ico('cadenas')}<h2>${esc(t('reserveA'))}</h2><p>${esc(t('persoLimite', { n: CONFIG.persoGratuites }))}</p><a class="bouton large" href="#/offres">${esc(t('voirOffres'))}</a></div></div>`;
-    }
-    return `<div class="page">
-      ${entete(t('nouvelleRecette'))}
-      <p class="intro">${esc(t('persoIntro'))}</p>
-      <label class="champ large"><span>${esc(t('persoTitre'))}</span><input type="text" id="perso-titre" maxlength="80"></label>
-      <label class="champ large"><span>${esc(t('persoLien'))}</span><input type="url" id="perso-lien" inputmode="url" placeholder="https://"></label>
-      <label class="champ large"><span>${esc(t('persoParts'))}</span><input type="number" id="perso-parts" min="1" max="60" value="4" inputmode="numeric"></label>
-      <label class="champ large"><span>${esc(t('edition.importTexte'))}</span><textarea id="perso-source" rows="5" placeholder="${esc(t('edition.importExemple'))}"></textarea></label>
-      <button class="bouton contour large" data-a="persoColler">${ico('liste')}${esc(t('edition.importOrganiser'))}</button>
-      <label class="champ large"><span>${esc(t('ingredients'))}</span><small>${esc(t('persoUneParLigne'))}</small><textarea id="perso-ingredients" rows="6"></textarea></label>
-      <label class="champ large"><span>${esc(t('preparation'))}</span><small>${esc(t('persoUneParLigne'))}</small><textarea id="perso-etapes" rows="7"></textarea></label>
-      <button class="bouton large" data-a="persoEnregistrer">${ico('ok')}${esc(t('enregistrer'))}</button>
-    </div>`;
-  }
-  return `<div class="page">
-    ${entete(t('mesRecettes'), { droite: `<a class="rond plein" href="#/mes-recettes/nouvelle" aria-label="${esc(t('nouvelleRecette'))}">${ico('plus')}</a>` })}
-    ${
-      etat.perso.length
-        ? `<ul class="fiches">${etat.perso.map((p) => `<li><a href="#/r/${p.id}"><strong>${esc(p.titre)}</strong><small>${esc(t('persoResume', { i: p.ingredients.length, e: p.etapes.length }))}</small></a><button class="rond" data-a="persoSupprimer" data-id="${p.id}" aria-label="${esc(t('supprimer'))}">${ico('corbeille')}</button></li>`).join('')}</ul>`
-        : vide('crayon', t('persoVide'), t('persoVideTexte'), `<a class="bouton" href="#/mes-recettes/nouvelle">${esc(t('nouvelleRecette'))}</a>`)
-    }
-  </div>`;
-}
-
 /* ---------- Actions ---------- */
-
-const lignesDe = (id) => (document.getElementById(id)?.value || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 
 export const actions = {
   proNouvelle(el, e, app) {
@@ -238,46 +178,6 @@ export const actions = {
   },
   proCommandeRetirer(el, e, app) {
     etat.pro.commandes.splice(Number(el.dataset.i), 1);
-    sauver();
-    app.rafraichir();
-  },
-  async persoColler() {
-    let texte = '';
-    texte = document.getElementById('perso-source').value;
-    if (!texte.trim()) {
-      try {
-        texte = await navigator.clipboard.readText();
-      } catch {
-        texte = '';
-      }
-    }
-    if (!texte.trim()) {
-      toast(t('persoPressePapier'));
-      return;
-    }
-    const d = decouper(texte);
-    document.getElementById('perso-ingredients').value = d.ingredients.join('\n');
-    document.getElementById('perso-etapes').value = d.etapes.join('\n');
-    toast(t('persoTrie'));
-  },
-  persoEnregistrer(el, e, app) {
-    const titre = document.getElementById('perso-titre')?.value.trim();
-    const etapes = lignesDe('perso-etapes');
-    if (!titre || !etapes.length) {
-      toast(t('persoIncomplet'));
-      return;
-    }
-    const lien = document.getElementById('perso-lien')?.value.trim();
-    const id = `p${Date.now()}`;
-    const serves = Math.min(60, Math.max(1, Math.round(Number(document.getElementById('perso-parts').value) || 4)));
-    etat.perso.push({ id, titre, lien: /^https?:\/\//i.test(lien) ? lien : '', serves, ingredients: lignesDe('perso-ingredients'), etapes });
-    sauver();
-    toast(t('enregistre'));
-    app.aller(`#/r/${id}`);
-  },
-  persoSupprimer(el, e, app) {
-    etat.perso = etat.perso.filter((p) => p.id !== el.dataset.id);
-    etat.favoris = etat.favoris.filter((id) => id !== el.dataset.id);
     sauver();
     app.rafraichir();
   },

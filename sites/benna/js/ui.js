@@ -1,16 +1,25 @@
 // Briques d'interface communes : icônes, cartes, feuille du bas, messages, formats.
 
 import { photoRecette } from './data/editorial.js';
+import { aEviter } from './criteres.js';
+import { dessin, DESSINS_DISPONIBLES } from './dessins.js';
 import { t, tl, lang } from './i18n.js';
-import { etat } from './etat.js';
+import { etat, dejaCuisine } from './etat.js';
 import { INGREDIENTS, PAYS } from './data/index.js';
-import { coutParPart, ecrirePrix, tempsActif, tempsTotal, ecrire } from './core.js';
+import { coutParPart, ecrirePrix, tempsTotal, ecrire } from './core.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 /* ---------- Icônes (tracés 24 × 24) ---------- */
 
 const TRACES = {
+  cloche: '<path d="M4 17a8 8 0 0 1 16 0zM2.5 20h19M12 9V7"/><circle cx="12" cy="5.500" r="1.500"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 2-2 0-1.500-1-1.800-1-3 0-1 .8-1.500 2-1.500h2.500A3.500 3.500 0 0 0 21 11c0-4.500-4-8-9-8z"/><path d="M7.500 12h.01M9.500 8h.01M14.500 8h.01"/>',
+  imprimer: '<path d="M7 8V3.500h10V8M7 17H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-3"/><path d="M7 14h10v6.500H7z"/>',
+  outils: '<path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 1.500-3 4-3 7 0 2 1 3 3 3zM17 13v8"/>',
+  passeport: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10.500" r="3.500"/><path d="M9 17.500h6M8.500 10.500h7"/>',
+  sauvegarde: '<path d="M12 3v10m0 0-3.500-3.500M12 13l3.500-3.500M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>',
+  vote: '<path d="M8 11v9H4v-9zM8 11l4-8c1.500 0 2.500 1 2.500 2.500L14 9h5a1.800 1.800 0 0 1 1.800 2.200l-1.500 7A2.300 2.300 0 0 1 17 20H8"/>',
   fleche: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   repere: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   toque: '<path d="M6 14a4 4 0 1 1 2-7 4 4 0 0 1 8 0 4 4 0 1 1 2 7v6H6zM6 17h12"/>',
@@ -70,7 +79,7 @@ export function duree(min) {
   if (min < 60) return `${min} ${t('min')}`;
   const h = Math.floor(min / 60);
   const m = min % 60;
-  return m ? `${h} ${t('h')} ${m}` : `${h} ${t('h')}`;
+  return m ? `${h} ${t('h')} ${String(m).padStart(2, '0')}` : `${h} ${t('h')}`;
 }
 
 // Libellé d'une unité, au singulier ou au pluriel.
@@ -106,25 +115,30 @@ export function date(iso) {
 
 export const points = (n) => `<span class="pts" aria-label="${esc(t('difficulte'))} ${n}/3">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
 
+// Photo d'une recette. Les listes utilisent la petite version, la fiche la grande.
 export function vignette(r, classe = '') {
-  if (r.perso) return `<div class="vignette perso ${classe}" aria-hidden="true"><span>${esc((r.t.fr || '?').trim().charAt(0).toUpperCase())}</span></div>`;
-  return `<img class="vignette ${classe}" src="${esc(image(r))}" alt="" loading="lazy" width="960" height="723">`;
+  if (r.perso && !r.photo) return `<div class="vignette perso ${classe}" aria-hidden="true"><span>${esc((r.t.fr || '?').trim().charAt(0).toUpperCase())}</span></div>`;
+  const petite = !r.photo && !classe.includes('grande');
+  return `<img class="vignette ${classe}" src="${esc(petite ? `img/v/${r.id}.webp` : r.photo || image(r))}" alt="" ${classe.includes('grande') ? 'fetchpriority="high"' : 'loading="lazy"'} ${petite ? 'width="480" height="360"' : 'width="960" height="723"'}>`;
 }
 
-export function carte(r, extra = '', { edition = false } = {}) {
+export const nomsAllergenes = (liste) => liste.map((a) => t(`al.${a}`)).join(lang() === 'ar' ? '، ' : ', ');
+
+export function carte(r, extra = '') {
   const fav = etat.favoris.includes(r.id);
-  const meta = edition
-    ? `<span>${ico('horloge')}${duree(tempsTotal(r))}</span><span>${ico('niveau')}${esc(t(`diff.${r.diff}`))}</span>`
-    : r.perso
-    ? `<span>${esc(t('maRecette'))}</span>`
-    : `<span>${ico('horloge')}${duree(tempsActif(r))}</span><span>${points(r.diff)}</span><span>${prix(coutParPart(r, etat.devise, etat.prix))}</span>`;
-  return `<article class="carte ${edition ? 'carte-edition' : ''}">
+  const evite = aEviter(r);
+  const meta = r.perso
+    ? `<span>${esc(r.de ? t('deQui', { nom: r.de }) : t('maRecette'))}</span>`
+    : `<span>${ico('horloge')}${duree(tempsTotal(r))}</span>${dejaCuisine(r.id) ? `<span>${ico('ok')}${esc(t('dejaFait'))}</span>` : `<span>${esc(t(`diff.${r.diff}`))}</span>`}`;
+  return `<article class="carte">
     <a class="carte-lien" href="#/r/${r.id}">
-      ${vignette(r)}
+      <div class="carte-image">${vignette(r)}
+        ${r.perso ? '' : `<span class="ardoise">${prix(coutParPart(r, etat.devise, etat.prix))} <small>${esc(t(r.per === 'pcs' ? 'laPiece' : 'parPers'))}</small></span>`}</div>
       <div class="carte-corps">
-        ${edition ? `<p class="carte-pays">${esc(pays(r.c))}</p>` : ''}
+        ${r.perso ? '' : `<p class="carte-pays">${esc(pays(r.c))}</p>`}
         <h3>${esc(tl(r.t))}</h3>
         <p class="meta">${meta}</p>
+        ${evite.length ? `<p class="manque sauve">${esc(t('contient', { liste: nomsAllergenes(evite) }))}</p>` : ''}
         ${extra}
       </div>
     </a>
@@ -138,7 +152,7 @@ export const entete = (titre, { retour = true, droite = '' } = {}) => `<header c
   <span class="barre-droite">${droite}</span>
 </header>`;
 
-export const vide = (icone, titre, texte, bouton = '') => `<div class="vide">${ico(icone)}<h2>${esc(titre)}</h2><p>${esc(texte)}</p>${bouton}</div>`;
+export const vide = (image, titre, texte, bouton = '') => `<div class="vide">${DESSINS_DISPONIBLES.includes(image) ? dessin(image) : ico(image)}<h2>${esc(titre)}</h2><p>${esc(texte)}</p>${bouton}</div>`;
 
 /* ---------- Message bref ---------- */
 
@@ -193,6 +207,30 @@ export async function partager(titre, texte, url) {
   } catch {
     toast(t('copieImpossible'));
   }
+}
+
+// Partage une image, ou la télécharge quand l'appareil ne sait pas partager un fichier.
+export async function partagerImage(blob, nom, texte) {
+  const fichier = new File([blob], nom, { type: blob.type });
+  if (navigator.canShare?.({ files: [fichier] })) {
+    try {
+      await navigator.share({ files: [fichier], text: texte });
+    } catch {
+      /* partage annulé */
+    }
+    return;
+  }
+  telecharger(blob, nom);
+  toast(t('imageEnregistree'));
+}
+
+export function telecharger(contenu, nom, type = 'application/octet-stream') {
+  const url = URL.createObjectURL(contenu instanceof Blob ? contenu : new Blob([contenu], { type }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nom;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
 export const whatsapp = (texte, numero = '') => `https://wa.me/${numero}?text=${encodeURIComponent(texte)}`;

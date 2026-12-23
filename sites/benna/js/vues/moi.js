@@ -1,11 +1,18 @@
-// Profil, réglages, offres et activation, page des marques, à propos, carnet de prix.
+// Mon cahier (progrès, étiquettes), réglages, offres et activation, page des marques, à propos, carnet de prix.
 
-import { t, lang } from '../i18n.js';
-import { etat, sauver, stats, droits, calculerDroits, lireJeton, toutEffacer } from '../etat.js';
-import { INGREDIENTS, RAYONS, GESTES } from '../data/index.js';
-import { ico, esc, entete, toast, nomIngredient, whatsapp, date } from '../ui.js';
+import { t, tl, lang } from '../i18n.js';
+import { etat, sauver, stats, droits, calculerDroits, lireJeton, toutEffacer, restaurer, appliquerRegion, aujourdhui } from '../etat.js';
+import { INGREDIENTS, RAYONS, RECETTES, ALLERGENES } from '../data/index.js';
+import { photoRecette } from '../data/editorial.js';
+import { ico, esc, entete, toast, nomIngredient, whatsapp, date, prix, feuille, fermerFeuille, telecharger } from '../ui.js';
 import { ecrirePrix, prixDe } from '../core.js';
 import { CONFIG } from '../config.js';
+import { dessin } from '../dessins.js';
+import { etiquettes, tirelire, passeport, PAYS_CATALOGUE } from '../progres.js';
+import { VILLES, villeParDefaut } from '../villes.js';
+import { agenda } from '../agenda.js';
+import { effacerToutesLesVoix } from '../memoire.js';
+import { carteDefi } from './decouvrir.js';
 
 const segment = (action, valeurs, actuel, libelle) => `<div class="segment" role="group">
   ${valeurs.map((v) => `<button data-a="${action}" data-v="${v}" data-m="${v}" data-l="${v}" class="${actuel === v ? 'actif' : ''}" aria-pressed="${actuel === v}">${esc(libelle(v))}</button>`).join('')}
@@ -19,44 +26,93 @@ function etatOffre() {
 
 export function moi() {
   const s = stats();
-  const lien = (href, icone, cle, badge = '') => `<a href="${href}">${ico(icone)}<span>${esc(t(cle))}</span>${badge}${ico('suivant', 'dir')}</a>`;
+  const poche = tirelire();
+  const autocollants = etiquettes();
+  const gagnees = autocollants.filter((b) => b.gagnee).length;
+  const lien = (href, icone, cle, n = 0) => `<a href="${href}">${ico(icone)}<span>${esc(t(cle))}</span>${n ? `<b>${n}</b>` : ''}${ico('suivant', 'dir')}</a>`;
   return `<div class="page moi">
-    ${entete(t('nav.moi'), { retour: false })}
+    ${entete(t('nav.moi'), { retour: false, droite: `<a class="rond" href="#/reglages" aria-label="${esc(t('reglages'))}">${ico('reglages')}</a>` })}
     <section class="profil">
-      <div class="toque">${ico('niveau')}</div>
+      ${dessin('toque')}
       <div><small>${esc(t('niveauN', { n: s.niveau }))}</small><h2>${esc(t(`rang.${s.niveau}`))}</h2>
-      <div class="jauge"><i style="width:${s.versSuivant}%"></i></div><small>${esc(t('xpVers', { n: 100 - s.versSuivant }))}</small></div>
+      ${s.niveau < 6 ? `<div class="jauge"><i style="width:${s.versSuivant}%"></i></div><small>${esc(t('xpVers', { n: 100 - s.versSuivant }))}</small>` : ''}</div>
     </section>
     <ul class="chiffres">
-      <li><b>${s.cuisinees}</b><small>${esc(t('stat.cuisinees'))}</small></li>
-      <li><b>${s.serie}</b><small>${esc(t('stat.serie'))}</small></li>
-      <li><b>${etat.gestesVus.length}/${GESTES.length}</b><small>${esc(t('stat.gestes'))}</small></li>
+      <li><b>${s.cuisinees}</b><small>${esc(t(s.cuisinees === 1 ? 'stat.cuisinees1' : 'stat.cuisinees'))}</small></li>
+      <li><b>${s.serie}</b><small>${esc(t(s.serie === 1 ? 'stat.serie1' : 'stat.serie'))}</small></li>
+      <li class="or"><b>${prix(poche.total)}</b><small>${esc(t('stat.tirelire'))}</small></li>
     </ul>
-    <a class="bandeau offre" href="#/offres"><span class="pastille or">Pro</span><span><strong>${esc(t('edition.gratuit'))}</strong><small>${esc(t('edition.gratuitDetail'))}</small></span>${ico('suivant', 'dir')}</a>
+    <p class="note">${esc(t('tirelire.note', { prix: prix(poche.dehors) }))} <a href="#/reglages">${esc(t('tirelire.changer'))}</a></p>
+    <section class="bloc">${carteDefi()}</section>
+    <section class="bloc"><div class="bloc-tete"><h2>${esc(t('badges.titre'))}</h2><b>${gagnees}/${autocollants.length}</b></div>
+      <div class="stickers">${autocollants.map((b) => `<div class="sticker ${b.gagnee ? '' : 'absent'}"><span>${dessin(b.dessin)}</span>${esc(t(`badge.${b.id}`))}${b.gagnee ? '' : `<small>${b.fait}/${b.but}</small>`}</div>`).join('')}</div></section>
     <nav class="menu">
-      ${lien('#/favoris', 'coeur', 'mesFavoris', etat.favoris.length ? `<b>${etat.favoris.length}</b>` : '')}
-      ${lien('#/carnet', 'livre', 'monCarnet', etat.journal.length ? `<b>${etat.journal.length}</b>` : '')}
-      ${lien('#/mes-recettes', 'crayon', 'mesRecettes', etat.perso.length ? `<b>${etat.perso.length}</b>` : '')}
-      ${lien('#/pro', 'pro', 'atelierPro')}
-      ${lien('#/prix', 'prix', 'carnetPrix')}
+      ${lien('#/passeport', 'passeport', 'passeport.titre', passeport().pays.size)}
+      ${lien('#/mes-recettes', 'crayon', 'mesRecettes', etat.perso.length)}
+      ${lien('#/carnet', 'livre', 'monCarnet', etat.journal.length)}
+      ${lien('#/favoris', 'coeur', 'mesFavoris', etat.favoris.length)}
     </nav>
-    <section class="bloc reglages">
-      <h2>${esc(t('reglages'))}</h2>
-      <p class="label">${esc(t('langue'))}</p>${segment('langue', ['fr', 'ar', 'en'], lang(), (v) => ({ fr: 'Français', ar: 'العربية', en: 'English' })[v])}
-      <p class="label">${esc(t('mesures'))}</p>${segment('mesure', ['metric', 'maison', 'cups'], etat.mesure, (v) => t(`mesure.${v}`))}
-      <p class="label">${esc(t('devise'))}</p>${segment('devise', ['DZD', 'EUR', 'CAD'], etat.devise, (v) => t(`devise.${v}`))}
-      <p class="label">${esc(t('theme'))}</p>${segment('theme', ['auto', 'clair', 'sombre'], etat.theme, (v) => t(`theme.${v}`))}
-    </section>
-    <section class="bloc installer">
-      <h2>${esc(t('installer'))}</h2>
-      <p>${esc(t('installerTexte'))}</p>
-      <button class="bouton contour large" data-a="installer" id="bouton-installer" hidden>${ico('installer')}${esc(t('installer'))}</button>
-      <p class="note">${esc(t('installerIos'))}</p>
-    </section>
     <nav class="menu">
+      ${lien('#/outils', 'outils', 'boite.titre')}
+      ${lien('#/plan/semaine', 'calendrier', 'outilPlan')}
+      ${lien('#/prix', 'prix', 'carnetPrix')}
+      ${lien('#/pro', 'pro', 'atelierPro')}
+      ${lien('#/reglages', 'reglages', 'reglages')}
+    </nav>
+    <nav class="menu">
+      ${lien('#/offres', 'etoile', 'offres')}
       ${lien('#/partenaires', 'message', 'pourMarques')}
       ${lien('#/apropos', 'info', 'aPropos')}
     </nav>
+  </div>`;
+}
+
+/* ---------- Réglages ---------- */
+
+const REGIONS_CUISINE = ['dz', 'fr', 'ca'];
+const choixPalette = () => {
+  const { PALETTES } = window.BennaTheme;
+  return `<div class="palettes" role="group" aria-label="${esc(t('palette'))}">${Object.entries(PALETTES).map(([id, [a, b, c]]) => `<button class="palette ${etat.palette === id ? 'actif' : ''}" data-a="palette" data-v="${id}" aria-pressed="${etat.palette === id}"><i style="--a:${a};--b:${b};--c:${c}"></i>${esc(t(`palette.${id}`))}${etat.palette === id ? ico('ok') : ''}</button>`).join('')}
+    <button class="palette quatre ${etat.palette === 'saison' ? 'actif' : ''}" data-a="palette" data-v="saison" aria-pressed="${etat.palette === 'saison'}"><i></i>${esc(t('palette.saison'))}${etat.palette === 'saison' ? ico('ok') : ''}</button></div>`;
+};
+const pasFoyer = () => `<div class="plan-reglage"><span>${ico('parts')}${esc(t('foyer.nous'))}</span><div class="pas petit"><button class="rond" data-a="foyer" data-d="-1" aria-label="${esc(t('moins'))}">${ico('moins')}</button><output><b>${etat.foyer.n || 4}</b></output><button class="rond" data-a="foyer" data-d="1" aria-label="${esc(t('plus'))}">${ico('plus')}</button></div></div>`;
+const pucesEvite = () => `<div class="puces fixes">${Object.keys(ALLERGENES).map((a) => `<button class="puce ${etat.foyer.evite.includes(a) ? 'actif' : ''}" data-a="eviter" data-id="${a}" aria-pressed="${etat.foyer.evite.includes(a)}">${esc(t(`al.${a}`))}</button>`).join('')}</div>`;
+const segmentRegion = () => segment('regionBouton', REGIONS_CUISINE, etat.region, (v) => t(`edition.region.${v}`));
+const segmentMesure = () => segment('mesure', ['metric', 'maison', 'cups'], etat.mesure, (v) => t(`mesure.${v}`));
+
+// Quatre réglages au premier lancement : le reste de l'application s'y adapte.
+const feuilleCuisine = () => `<h2>${esc(t('regler.titre'))}</h2><div id="ma-cuisine">
+  ${pasFoyer()}
+  <p class="label">${esc(t('edition.region'))}</p>${segmentRegion()}
+  <p class="label">${esc(t('mesures'))}</p>${segmentMesure()}
+  <p class="label">${esc(t('eviter.titre'))}</p>${pucesEvite()}
+  <p class="label">${esc(t('palette'))}</p>${choixPalette()}
+  <button class="bouton large" data-a="cuisinePrete">${ico('ok')}${esc(t('regler.pret'))}</button></div>`;
+
+export function reglages() {
+  const ville = Object.hasOwn(VILLES, etat.ville) ? etat.ville : villeParDefaut(etat.region);
+  return `<div class="page">
+    ${entete(t('reglages'))}
+    <section class="bloc"><h2>${esc(t('palette'))}</h2><p class="intro">${esc(t('palette.texte'))}</p>${choixPalette()}
+      <p class="label">${esc(t('theme'))}</p>${segment('theme', ['clair', 'sombre', 'auto'], etat.theme, (v) => t(`theme.${v}`))}
+      <p class="label">${esc(t('langue'))}</p>${segment('langue', ['fr', 'ar', 'en'], lang(), (v) => ({ fr: 'Français', ar: 'العربية', en: 'English' })[v])}</section>
+    <section class="bloc"><h2>${esc(t('foyer.titre'))}</h2>${pasFoyer()}
+      <p class="label">${esc(t('eviter.titre'))}</p>${pucesEvite()}<p class="note">${esc(t('eviter.note'))}</p>
+      <p class="label">${esc(t('edition.region'))}</p>${segmentRegion()}
+      <p class="label">${esc(t('mesures'))}</p>${segmentMesure()}
+      <p class="label">${esc(t('devise'))}</p>${segment('devise', ['DZD', 'EUR', 'CAD'], etat.devise, (v) => t(`devise.${v}`))}
+      <div class="champs" style="margin-top:18px"><label class="champ"><span>${esc(t('ville'))}</span><select data-c="ville">${Object.entries(VILLES).map(([id, [nom]]) => `<option value="${id}" ${ville === id ? 'selected' : ''}>${esc(tl(nom))}</option>`).join('')}</select></label>
+      <label class="champ"><span>${esc(t('tirelire.repas'))}</span><input type="number" min="0" inputmode="decimal" value="${etat.repasDehors[etat.devise]}" data-c="repasDehors"></label></div></section>
+    <section class="bloc"><h2>${esc(t('rappel.titre'))}</h2><p class="intro">${esc(t('rappel.texte'))}</p>
+      <div class="ajout"><input type="time" id="heure-rappel" value="17:00" aria-label="${esc(t('rappel.heure'))}"><button class="bouton contour" data-a="rappel">${ico('calendrier')}${esc(t('rappel.bouton'))}</button></div></section>
+    <section class="bloc"><h2>${esc(t('installer'))}</h2>
+      <p>${esc(t('installerTexte'))}</p>
+      <button class="bouton contour large" data-a="installer" id="bouton-installer" hidden>${ico('installer')}${esc(t('installer'))}</button>
+      <p class="note">${esc(t('installerIos'))}</p>
+      ${'caches' in window ? `<button class="bouton contour large" data-a="toutTelecharger">${ico('sauvegarde')}<span id="telechargement">${esc(t('hors.bouton'))}</span></button><p class="note">${esc(t('hors.texte', { mo: 9 }))}</p>` : ''}</section>
+    <section class="bloc"><h2>${esc(t('sauve.titre'))}</h2><p>${esc(t('sauve.texte'))}</p>
+      <button class="bouton contour large" data-a="sauvegarder">${ico('sauvegarde')}${esc(t('sauve.exporter'))}</button>
+      <label class="bouton contour large">${ico('relancer')}${esc(t('sauve.importer'))}<input type="file" accept="application/json,.json" data-c="restaurer" hidden></label></section>
     <button class="lien danger" data-a="effacer">${esc(t('effacer'))}</button>
   </div>`;
 }
@@ -95,7 +151,7 @@ export function offres() {
 export async function activer(jeton, app) {
   const propre = String(jeton || '').trim().split('#/activer/').pop();
   const contenu = await lireJeton(propre);
-  if (!contenu || contenu.x < new Date().toISOString().slice(0, 10)) {
+  if (!contenu || contenu.x < aujourdhui()) {
     toast(t('codeFaux'));
     return false;
   }
@@ -150,17 +206,89 @@ export function carnetPrix() {
 
 /* ---------- Actions ---------- */
 
+function apresReglage(app) {
+  sauver();
+  app.theme();
+  // La feuille « Ma cuisine » reste ouverte pendant qu'on choisit.
+  const ouverte = document.getElementById('ma-cuisine') && document.querySelector('.feuille-corps').scrollTop;
+  app.rafraichir();
+  if (typeof ouverte === 'number') {
+    feuille(feuilleCuisine());
+    document.querySelector('.feuille-corps').scrollTop = ouverte;
+  }
+}
+
 export const actions = {
+  maCuisine() {
+    feuille(feuilleCuisine());
+  },
+  cuisinePrete(el, e, app) {
+    etat.foyer.fait = true;
+    etat.foyer.n ||= 4;
+    fermerFeuille();
+    apresReglage(app);
+    toast(t('regler.fini'));
+  },
+  palette(el, e, app) {
+    etat.palette = el.dataset.v;
+    apresReglage(app);
+  },
+  foyer(el, e, app) {
+    etat.foyer.n = Math.min(20, Math.max(1, (etat.foyer.n || 4) + Number(el.dataset.d)));
+    apresReglage(app);
+  },
+  eviter(el, e, app) {
+    const { id } = el.dataset;
+    etat.foyer.evite = etat.foyer.evite.includes(id) ? etat.foyer.evite.filter((x) => x !== id) : [...etat.foyer.evite, id];
+    etat.cloche.id = null; // le plat du jour doit suivre
+    apresReglage(app);
+  },
+  regionBouton(el, e, app) {
+    appliquerRegion(el.dataset.v);
+    apresReglage(app);
+  },
+  mesure(el, e, app) {
+    etat.mesure = el.dataset.v || el.dataset.m;
+    apresReglage(app);
+  },
+  rappel() {
+    const [h, m] = (document.getElementById('heure-rappel').value || '17:00').split(':').map(Number);
+    const debut = new Date();
+    debut.setHours(h, m, 0, 0);
+    const url = new URL('./', document.baseURI).href;
+    telecharger(agenda({ titre: t('rappel.evenement'), detail: `${t('rappel.detail')} ${url}`, debut, fin: new Date(debut.getTime() + 600000), chaqueJour: true, url }), 'benna-rappel.ics', 'text/calendar');
+    toast(t('rappel.fait'));
+  },
+  async toutTelecharger(el) {
+    const libelle = document.getElementById('telechargement');
+    el.disabled = true;
+    const adresses = [...new Set(RECETTES.flatMap((r) => [r.photo ? '' : `img/v/${r.id}.webp`, photoRecette(r)]).filter(Boolean))];
+    try {
+      const cache = await caches.open('benna-photos');
+      let faits = 0;
+      // Par petits groupes, pour ne pas saturer une connexion lente.
+      for (let i = 0; i < adresses.length; i += 6) {
+        await Promise.all(adresses.slice(i, i + 6).map(async (a) => { if (!(await cache.match(a))) await cache.add(a); }));
+        faits = Math.min(adresses.length, i + 6);
+        libelle.textContent = t('hors.encours', { n: Math.round((faits / adresses.length) * 100) });
+      }
+      libelle.textContent = t('hors.fini');
+    } catch {
+      libelle.textContent = t('hors.erreur');
+      el.disabled = false;
+    }
+  },
+  sauvegarder() {
+    const { licence, essai, minuteurs, ...reste } = etat;
+    telecharger(JSON.stringify({ application: 'benna', date: new Date().toISOString(), etat: reste }), `benna-sauvegarde-${aujourdhui()}.json`, 'application/json');
+  },
   theme(el, e, app) {
     etat.theme = el.dataset.v;
-    sauver();
-    app.theme();
-    app.rafraichir();
+    apresReglage(app);
   },
   devise(el, e, app) {
     etat.devise = el.dataset.v;
-    sauver();
-    app.rafraichir();
+    apresReglage(app);
   },
   async essai(el, e, app) {
     if (!etat.essai) {
@@ -181,10 +309,12 @@ export const actions = {
     if (!window.confirm(t('effacerConfirm'))) return;
     const l = etat.lang;
     toutEffacer();
+    effacerToutesLesVoix().catch(() => {});
     etat.lang = l;
     sauver();
     await calculerDroits();
     toast(t('efface'));
+    app.theme();
     app.langue();
   },
   prixDefaut(el, e, app) {
@@ -195,6 +325,22 @@ export const actions = {
 };
 
 export const changements = {
+  repasDehors(el) {
+    etat.repasDehors[etat.devise] = Math.max(0, Number(el.value) || 0);
+    sauver();
+  },
+  async restaurer(el, e, app) {
+    try {
+      const lu = JSON.parse(await el.files[0].text());
+      if (lu?.application !== 'benna' || !lu.etat) throw new Error('format');
+      if (!window.confirm(t('sauve.confirmer'))) return;
+      toast(t(restaurer(lu.etat) ? 'sauve.fait' : 'photoTropLourde'));
+      app.theme();
+      app.langue();
+    } catch {
+      toast(t('sauve.erreur'));
+    }
+  },
   prixIngredient(el) {
     const id = el.dataset.id;
     const v = parseFloat(el.value);

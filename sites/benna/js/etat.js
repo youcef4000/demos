@@ -19,6 +19,7 @@ export const REGIONS = {
 function regionParDefaut() {
   const locale = navigator.language || '';
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  if (zone.startsWith('Africa/')) return 'dz'; // beaucoup de téléphones d'Algérie sont réglés en fr-FR
   if (/-CA$/i.test(locale) || /^(America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns))$/.test(zone)) return 'ca';
   if (/-FR$/i.test(locale) || zone.startsWith('Europe/')) return 'fr';
   return 'dz';
@@ -28,36 +29,70 @@ export function appliquerRegion(region) {
   if (Object.hasOwn(REGIONS, region)) Object.assign(etat, { region, ...REGIONS[region] });
 }
 
+const VERSION = 3;
+
 const DEFAUT = () => ({
+  v: VERSION,
   lang: langueParDefaut(),
-  theme: 'auto',
+  theme: 'clair', // clair, sombre, auto
+  palette: 'tomate', // une des palettes de theme.js, ou « saison »
   region: regionParDefaut(),
   ...REGIONS[regionParDefaut()],
   favoris: [],
-  journal: [], // { id, date, etoiles, note, photo }
+  foyer: { n: null, evite: [], fait: false }, // nombre de personnes à table, allergènes à éviter
+  ville: '', // pour l'heure du coucher du soleil
+  cloche: { jour: '', ouverte: false, n: 0 }, // plat du jour : dévoilé ou non, nombre de changements
+  journal: [], // { id, date, etoiles, note, photo, parts }
   gestesVus: [],
   courses: [], // { id, parts }
   coches: {}, // ingrédients cochés dans la liste
   coursesLibres: [], // { texte, fait }
   frigo: [],
+  presse: [], // ingrédients du frigo à finir vite
   plans: {}, // semaine, ramadan : [{ creneau: idRecette }]
   prix: { DZD: {}, EUR: {}, CAD: {} },
   portions: {},
   progression: {},
   minuteurs: [],
-  perso: [],
+  perso: [], // { id, titre, de, lien, serves, ingredients, etapes, photo }
+  secrets: {}, // idRecette : { texte, de, voix } ; l'enregistrement est dans memoire.js
+  orchestre: { ids: [], heure: '', fin: null, faits: {} },
+  defis: {}, // semaine : true quand le défi est réussi
+  badges: [], // étiquettes déjà gagnées
+  repasDehors: { DZD: 900, EUR: 14, CAD: 22 }, // prix d'un repas pris dehors, pour la tirelire
   pro: { fiches: [], commandes: [] },
   essai: null, // date de début de l'essai
   licence: null, // jeton signé
   voix: false,
 });
 
+// Réunit ce qui était enregistré et les valeurs par défaut, sans se fier à la forme de ce qui est lu.
+function fusionner(lu) {
+  const base = DEFAUT();
+  const charge = { ...base };
+  for (const cle of Object.keys(base)) {
+    const v = lu?.[cle];
+    if (v === undefined) continue;
+    const attendu = base[cle];
+    if (Array.isArray(attendu)) {
+      if (Array.isArray(v)) charge[cle] = v;
+    } else if (attendu && typeof attendu === 'object') {
+      if (v && typeof v === 'object' && !Array.isArray(v)) charge[cle] = { ...attendu, ...v };
+    } else if (attendu === null || typeof v === typeof attendu) charge[cle] = v;
+  }
+  if (typeof lu?.planParts === 'number') charge.planParts = lu.planParts;
+  charge.pro.fiches ||= [];
+  charge.pro.commandes ||= [];
+  for (const ligne of [...charge.pro.fiches, ...charge.pro.commandes]) ligne.devise ||= charge.devise;
+  // Avant la version 3, l'apparence « automatique » était imposée : on revient au thème clair.
+  if (!(lu?.v >= 3)) charge.theme = 'clair';
+  charge.v = VERSION;
+  return charge;
+}
+
 function charger() {
   try {
-    const charge = { ...DEFAUT(), ...JSON.parse(localStorage.getItem(CLE) || '{}') };
-    charge.prix = { DZD: {}, EUR: {}, CAD: {}, ...charge.prix };
-    for (const ligne of [...charge.pro.fiches, ...charge.pro.commandes]) ligne.devise ||= charge.devise;
-    return charge;
+    return fusionner(JSON.parse(localStorage.getItem(CLE) || '{}'));
   } catch {
     return DEFAUT();
   }
@@ -80,6 +115,15 @@ export function toutEffacer() {
   Object.assign(etat, { ...DEFAUT(), minuteurs: etat.minuteurs });
 }
 
+// Remet en place une sauvegarde. L'abonnement et l'essai en cours restent ceux de cet appareil.
+export function restaurer(lu) {
+  const { licence, essai } = etat;
+  const neuf = fusionner(lu);
+  etat.minuteurs.length = 0;
+  Object.assign(etat, neuf, { minuteurs: etat.minuteurs, licence, essai });
+  return sauver();
+}
+
 export const basculer = (liste, v) => {
   const i = liste.indexOf(v);
   if (i >= 0) liste.splice(i, 1);
@@ -89,22 +133,36 @@ export const basculer = (liste, v) => {
 
 /* ---------- Progression ---------- */
 
-export const aujourdhui = () => new Date().toISOString().slice(0, 10);
+const deux = (n) => String(n).padStart(2, '0');
+
+// Jour du calendrier de l'utilisateur (et non le jour UTC : à Montréal, le soir, il est déjà demain en UTC).
+export function jourLocal(d = new Date()) {
+  const x = new Date(d);
+  return `${x.getFullYear()}-${deux(x.getMonth() + 1)}-${deux(x.getDate())}`;
+}
+export const aujourdhui = () => jourLocal();
+
+// Semaine ISO : « 2026-S52 », du lundi au dimanche.
+export function semaine(d = new Date()) {
+  const x = new Date(d);
+  x.setHours(12, 0, 0, 0);
+  x.setDate(x.getDate() + 4 - (x.getDay() || 7));
+  const jours = Math.round((x - new Date(x.getFullYear(), 0, 1, 12)) / 86400000);
+  return `${x.getFullYear()}-S${deux(Math.floor(jours / 7) + 1)}`;
+}
 
 export function stats() {
-  const jours = [...new Set(etat.journal.map((j) => j.date.slice(0, 10)))].sort().reverse();
+  const semaines = new Set(etat.journal.map((j) => semaine(j.date)));
+  // La série tient si l'on a cuisiné cette semaine ou la semaine dernière, puis chaque semaine d'avant.
   let serie = 0;
   const d = new Date();
-  // La série tient si l'on a cuisiné aujourd'hui ou hier, puis chaque jour précédent.
-  if (jours[0] !== d.toISOString().slice(0, 10)) d.setDate(d.getDate() - 1);
-  for (const j of jours) {
-    if (j === d.toISOString().slice(0, 10)) {
-      serie += 1;
-      d.setDate(d.getDate() - 1);
-    } else if (j < d.toISOString().slice(0, 10)) break;
+  if (!semaines.has(semaine(d))) d.setDate(d.getDate() - 7);
+  while (semaines.has(semaine(d))) {
+    serie += 1;
+    d.setDate(d.getDate() - 7);
   }
   const cuisinees = new Set(etat.journal.map((j) => j.id)).size;
-  const xp = etat.journal.length * 20 + etat.gestesVus.length * 5;
+  const xp = etat.journal.length * 20 + etat.gestesVus.length * 5 + Object.keys(etat.defis).length * 30;
   return { cuisinees, fois: etat.journal.length, serie, xp, niveau: Math.min(6, Math.floor(xp / 100) + 1), versSuivant: xp % 100 };
 }
 

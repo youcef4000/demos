@@ -3,6 +3,7 @@
 
 import contenu from './data/contenu.js';
 import { etat } from './etat.js';
+import { TEXTES } from './textes.js';
 
 const T = {
   'edition.surtitre': ['Cuisine algérienne & du monde', 'مطبخ جزائري وعالمي', 'Algerian & world cooking'],
@@ -510,6 +511,8 @@ const T = {
   persoResume: ['{i} ingrédients, {e} étapes', '{i} مكونات، {e} خطوات', '{i} ingredients, {e} steps'],
   persoLimite: ['La version gratuite garde {n} recettes personnelles. Benna+ n’a pas de limite.', 'النسخة المجانية تحفظ {n} وصفات شخصية، وبنّة+ دون حد.', 'The free version keeps {n} personal recipes. Benna+ has no limit.'],
 };
+
+Object.assign(T, TEXTES);
 
 const ORDRE = { fr: 0, ar: 1, en: 2 };
 

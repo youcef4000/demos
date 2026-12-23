@@ -1,11 +1,18 @@
 // Fiche recette, mode cuisine pas à pas, fiche d'un geste, carnet d'essais.
 
 import { t, tl, lang } from '../i18n.js';
-import { etat, sauver, dejaCuisine, appliquerRegion, REGIONS } from '../etat.js';
+import { etat, sauver, appliquerRegion, REGIONS } from '../etat.js';
 import { photoGeste, videoGeste } from '../data/editorial.js';
-import { RECETTES, PAR_ID, GESTES, REMPLACEMENTS, SOS } from '../data/index.js';
-import { ico, esc, duree, quantite, nomIngredient, prix, pays, vignette, feuille, fermerFeuille, toast, partager, points, carte, reduirePhoto, date, vide } from '../ui.js';
-import { lignes, coutRecette, UNITES_COMPTEES, facteurMoule } from '../core.js';
+import { RECETTES, PAR_ID, GESTES, REMPLACEMENTS, SOS, REGIONS_DZ } from '../data/index.js';
+import { ico, esc, duree, quantite, nomIngredient, prix, pays, vignette, feuille, fermerFeuille, toast, partager, partagerImage, points, carte, reduirePhoto, date, vide, entete, nomsAllergenes } from '../ui.js';
+import { lignes, coutRecette, UNITES_COMPTEES, facteurMoule, nutrition, allergenes, besoins } from '../core.js';
+import { ingredientsEtape } from '../etapes.js';
+import { aEviter } from '../criteres.js';
+import { celebrer } from '../progres.js';
+import { dessin } from '../dessins.js';
+import { blocMinuteur, autresMinuteurs, quandCaSonne, tic } from '../minuteurs.js';
+import { dessinerCarte } from '../carte.js';
+import { blocSecret, lienRecette } from './famille.js';
 
 // Recettes du catalogue et recettes personnelles, sous une même forme.
 export function trouver(id) {
@@ -13,10 +20,11 @@ export function trouver(id) {
   const p = etat.perso.find((x) => x.id === id);
   if (!p) return null;
   const trois = (s) => ({ fr: s, ar: s, en: s });
-  return { ...p, perso: true, t: trois(p.titre), d: trois(''), ing: [], steps: p.etapes.map(trois), tags: [], eq: [], diff: 1, prep: 0, cook: 0 };
+  return { ...p, perso: true, reg: null, t: trois(p.titre), d: trois(''), ing: [], steps: p.etapes.map(trois), tags: [], eq: [], diff: 1, prep: 0, cook: 0 };
 }
 
-const partsDe = (r) => etat.portions[r.id] || r.serves;
+// Le nombre choisi sur la fiche, sinon celui du foyer, sinon celui de la recette.
+export const partsDe = (r) => etat.portions[r.id] || (r.per !== 'pcs' && etat.foyer.n) || r.serves;
 
 export function ouvrirVersion(id, options) {
   if (!Object.hasOwn(PAR_ID, id)) return;
@@ -40,7 +48,7 @@ function versionUrl(r, guide = false) {
   return url.href;
 }
 
-function texteEtape(etape) {
+export function texteEtape(etape) {
   return tl(etape).replace(/(\d{2,3})\s*°\s*C/gi, (mesure, c) => {
     const f = Math.round((Number(c) * 9 / 5 + 32) / 5) * 5;
     return etat.region === 'ca' ? `${f} °F (${c} °C)` : `${c} °C (${f} °F)`;
@@ -107,12 +115,62 @@ const segmentMesures = () => `<div class="segment" role="group" aria-label="${es
 </div>${etat.mesure === 'maison' ? `<p class="note">${esc(t('noteVerre'))}</p>` : ''}
   ${etat.mesure === 'cups' ? `<p class="note">${esc(t(etat.region === 'ca' ? 'edition.cupsNoteCA' : 'edition.cupsNote'))}</p>` : ''}`;
 
+// Ce qu'il faut sortir pour cette étape, à la quantité choisie.
+function doses(r, i, parts) {
+  if (r.perso) return '';
+  const liste = ingredientsEtape(r, i, parts).filter((x) => x.id !== 'sel');
+  if (!liste.length) return '';
+  return `<ul class="doses" aria-label="${esc(t('dosesEtape'))}">${liste
+    .map((x) => {
+      const q = x.q == null ? '' : quantite(x.id, x.q, x.u).principal;
+      return `<li>${q ? `<b>${esc(q)}</b>` : ''}${esc(nomIngredient(x.id, x.q || 1, x.u === 'pc').toLocaleLowerCase(lang()))}${x.enTout && q ? ` <small>${esc(t('enPlusieursFois'))}</small>` : ''}</li>`;
+    })
+    .join('')}</ul>`;
+}
+
+function blocNutrition(r) {
+  const n = nutrition(r);
+  const contient = allergenes(r);
+  return `<section class="bloc"><h2>${esc(t('nutri.titre'))}</h2>
+    <ul class="nutri">${[['kcal', n.kcal], ['prot', `${n.prot} g`], ['gluc', `${n.gluc} g`], ['lip', `${n.lip} g`]].map(([k, v]) => `<li><b>${v}</b><small>${esc(t(`nutri.${k}`))}</small></li>`).join('')}</ul>
+    <p class="note">${esc(t(r.per === 'pcs' ? 'nutri.notePiece' : 'nutri.note'))}</p>
+    <p class="cout">${esc(contient.length ? t('contient', { liste: nomsAllergenes(contient) }) : t('contientRien'))} <a href="#/reglages">${esc(t('eviter.regler'))}</a></p>
+  </section>`;
+}
+
+// Ce qui complète le repas : accords choisis à la main, puis un choix automatique pour le reste.
+const ACCORDS = {
+  'couscous-sept-legumes': ['hmiss', 'the-menthe', 'makrout'], 'couscous-poulet': ['hmiss', 'the-menthe', 'mchewek'],
+  'chorba-frik': ['bourek-viande', 'khobz-dar', 'kalb-el-louz'], 'bourek-viande': ['chorba-frik', 'tajine-zitoune', 'mhalbi'],
+  rechta: ['hmiss', 'citronnade', 'griwech'], 'tajine-zitoune': ['chorba-frik', 'khobz-dar', 'mhalbi'],
+  garantita: ['khobz-dar', 'citronnade'], mhadjeb: ['the-menthe', 'citronnade'], kesra: ['hmiss', 'chakchouka', 'the-menthe'],
+  chakchouka: ['kesra', 'citronnade', 'sables-confiture'], chakhchoukha: ['hmiss', 'the-menthe', 'bradj'], mtewem: ['chorba-frik', 'khobz-dar', 'kalb-el-louz'],
+  loubia: ['khobz-dar', 'hmiss', 'mouskoutchou'], adas: ['kesra', 'hmiss', 'mouskoutchou'], hmiss: ['kesra', 'sardines-dersa', 'citronnade'],
+  'dolma-courgettes': ['chorba-frik', 'khobz-dar', 'mhalbi'], 'sardines-dersa': ['hmiss', 'khobz-dar', 'citronnade'], berkoukes: ['hmiss', 'the-menthe', 'bradj'],
+  'khobz-dar': ['loubia', 'chorba-frik', 'hmiss'], mesfouf: ['the-menthe', 'smoothie-dattes'], 'lham-lahlou': ['chorba-frik', 'bourek-viande', 'khobz-dar'],
+  harira: ['brik-oeuf', 'msemen', 'smoothie-dattes'], 'brik-oeuf': ['harira', 'tajine-zitoune', 'mhalbi'], houmous: ['falafel', 'taboule', 'citronnade'],
+  falafel: ['houmous', 'taboule', 'citronnade'], kabsa: ['taboule', 'houmous', 'mhalbi'], taboule: ['shawarma', 'houmous', 'baklawa'],
+  shawarma: ['houmous', 'taboule', 'citronnade'], lahmacun: ['taboule', 'citronnade', 'baklawa'], moussaka: ['taboule', 'khobz-dar', 'baklawa'],
+  'pizza-margherita': ['tiramisu', 'citronnade'], lasagnes: ['tiramisu', 'citronnade'], tortilla: ['chakchouka', 'khobz-dar', 'creme-caramel'],
+  paella: ['tortilla', 'citronnade', 'creme-caramel'], 'gratin-dauphinois': ['veloute-potiron', 'fondant-chocolat'], 'veloute-potiron': ['khobz-dar', 'gratin-dauphinois', 'creme-caramel'],
+  'butter-chicken': ['smoothie-dattes', 'brigadeiros'], burger: ['citronnade', 'brownie', 'cookies'], 'tacos-poulet': ['citronnade', 'brownie'],
+  yassa: ['citronnade', 'smoothie-dattes'], jollof: ['citronnade', 'mouskoutchou'],
+  'pad-thai': ['maki', 'citronnade'], 'nouilles-sautees': ['maki', 'citronnade'], 'riz-cantonais': ['poulet-coreen', 'citronnade'], 'poulet-coreen': ['riz-cantonais', 'citronnade'], maki: ['nouilles-sautees', 'cheesecake'],
+};
+export function accords(r) {
+  if (r.perso || r.cat === 'base') return [];
+  const ids = ACCORDS[r.id] || (r.cat === 'boisson' ? ['makrout', 'baghrir', 'mchewek'] : r.kind === 'sucre' ? ['the-menthe', 'citronnade'] : []);
+  return ids.filter((id) => id !== r.id).map(trouver).filter((x) => x && !x.archive && !aEviter(x).length);
+}
+
 export function recette(id) {
   const r = trouver(id);
-  if (!r) return vide('chercher', t('introuvable'), t('introuvableTexte'), `<a class="bouton" href="#/explorer">${esc(t('nav.explorer'))}</a>`);
+  if (!r) return vide('cloche', t('introuvable'), t('introuvableTexte'), `<a class="bouton" href="#/explorer">${esc(t('nav.explorer'))}</a>`);
   const parts = partsDe(r);
   const fav = etat.favoris.includes(r.id);
   const dernier = [...etat.journal].reverse().find((j) => j.id === r.id);
+  const evite = aEviter(r);
+  const avec = accords(r);
   const total = r.perso ? 0 : coutRecette(r, parts, etat.devise, etat.prix);
   const avancer = (etat.progression[r.id] || 0) > 0 ? 'edition.reprendre' : 'cuisinerPasAPas';
   const reperes = r.perso
@@ -122,7 +180,7 @@ export function recette(id) {
       ${r.cook ? `<li>${ico('marmite')}<b>${duree(r.cook)}</b><small>${esc(t('cuisson'))}</small></li>` : ''}
       ${r.rest ? `<li>${ico('minuteur')}<b>${duree(r.rest)}</b><small>${esc(t('repos'))}</small></li>` : ''}
       <li>${points(r.diff)}<b>${esc(t(`diff.${r.diff}`))}</b><small>${esc(t('difficulte'))}</small></li>
-      <li>${ico('prix')}<b>${prix(total / parts)}</b><small>${esc(t(r.per === 'pcs' ? 'parPiece' : 'parPart'))}</small></li>
+      <li class="prix">${ico('prix')}<b>${prix(total / parts)}</b><small>${esc(t(r.per === 'pcs' ? 'parPiece' : 'parPart'))}</small></li>
     </ul>`;
   const etapes = r.steps
     .map(
@@ -130,6 +188,7 @@ export function recette(id) {
       <span class="num">${i + 1}</span>
       <div>
         <p>${esc(texteEtape(s))}</p>
+        ${doses(r, i, parts)}
         ${illustration(s, 'loading="lazy"')}
         <p class="etape-plus">
           ${s.m ? `<span class="pastille">${ico('minuteur')}${duree(s.m)}</span>` : ''}
@@ -152,15 +211,18 @@ export function recette(id) {
       </div>
     </div>
     <div class="fiche">
-      <p class="sur">${r.perso ? esc(t('maRecette')) : `${pays(r.c)} · ${esc(t(`cat.${r.cat}`))}`}</p>
+      <p class="sur">${r.perso ? esc(r.de ? t('deQui', { nom: r.de }) : t('maRecette')) : `<a href="#/explorer/pays-${r.c}">${pays(r.c)}</a>${r.reg ? ` · <a href="#/explorer/region-${r.reg}">${esc(tl(REGIONS_DZ[r.reg]))}</a>` : ''} · ${esc(t(`cat.${r.cat}`))}`}</p>
       <h1>${esc(tl(r.t))}</h1>
       ${tl(r.d) ? `<p class="desc">${esc(tl(r.d))}</p>` : ''}
       ${r.lien ? `<p><a class="bouton contour" href="${esc(r.lien)}" target="_blank" rel="noopener noreferrer">${ico('lien')}${esc(t('videoOrigine'))}</a></p>` : ''}
+      ${evite.length ? `<p class="alerte">${ico('info')}<span>${esc(t('eviter.alerte', { liste: nomsAllergenes(evite) }))}</span></p>` : ''}
       ${reperes}
       ${r.video ? `<section class="bloc"><h2>${esc(t('edition.videoRecette'))}</h2><video class="guide-illustre" src="${esc(r.video)}" controls playsinline preload="none"></video></section>` : ''}
       <div class="fiche-actions">
-        <a class="bouton" href="#/cuisine/${r.id}">${ico('lecture')}${esc(t(avancer))}</a>
-        ${r.perso ? '' : `<button class="bouton contour" data-a="partagerRecette" data-id="${r.id}">${ico('partager')}${esc(t('edition.partage'))}</button>`}
+        ${r.perso ? '' : `<button class="bouton contour" data-a="ajouterCourses" data-id="${r.id}">${ico('panier')}${esc(t('courses.ajout'))}</button>`}
+        <button class="bouton contour" data-a="partagerRecette" data-id="${r.id}">${ico('partager')}${esc(t('partager'))}</button>
+        <button class="bouton contour" data-a="imprimer">${ico('imprimer')}${esc(t('imprimer'))}</button>
+        ${r.perso ? `<a class="bouton contour" href="#/mes-recettes/${r.id}">${ico('crayon')}${esc(t('modifier'))}</a>` : ''}
       </div>
       ${dernier ? `<aside class="souvenir"><strong>${esc(t('derniereFois'))} · ${'★'.repeat(dernier.etoiles || 0)}</strong>${dernier.note ? `<p>${esc(dernier.note)}</p>` : ''}</aside>` : ''}
       <section class="bloc">
@@ -176,15 +238,18 @@ export function recette(id) {
         ${r.moule ? `<button class="bouton contour bouton-moule" data-a="ouvrirMoule" data-id="${r.id}">${ico('mesure')}${esc(t('edition.moule'))}</button>` : ''}
         ${listeIngredients(r, parts)}
         ${!r.perso && lignes(r, parts).some(({ id, q }) => id === 'oeuf' && !Number.isInteger(q)) ? `<p class="note">${esc(t('edition.portionsNote'))}</p>` : ''}
-        ${r.perso ? '' : `<p class="cout">${esc(t(r.per === 'pcs' ? 'coutEstimePiece' : 'coutEstime', { total: prix(total), part: prix(total / parts) }))} <a href="#/prix">${esc(t('modifierPrix'))}</a></p>
-        <button class="bouton contour large" data-a="ajouterCourses" data-id="${r.id}">${ico('panier')}${esc(t('ajouterCourses'))}</button>`}
+        ${r.perso ? '' : `<p class="cout">${esc(t(r.per === 'pcs' ? 'coutEstimePiece' : 'coutEstime', { total: prix(total), part: prix(total / parts) }))} <a href="#/prix">${esc(t('modifierPrix'))}</a></p>`}
       </section>
       ${r.eq.length ? `<section class="bloc"><h2>${esc(t('materiel'))}</h2><p class="puces fixes">${r.eq.map((e) => `<span class="puce">${esc(t(`eq.${e}`))}</span>`).join('')}</p></section>` : ''}
       <section class="bloc">
         <h2>${esc(t('preparation'))}</h2>
         <ol class="etapes">${etapes}</ol>
       </section>
-      <button class="bouton contour large" data-a="fait" data-id="${r.id}">${ico('ok')}${esc(t('jeLaiFait'))}</button>
+      <button class="bouton herbe large" data-a="fait" data-id="${r.id}">${ico('ok')}${esc(t('jeLaiFait'))}</button>
+      ${blocSecret(r)}
+      ${r.perso ? '' : blocNutrition(r)}
+      ${avec.length ? `<section class="bloc accords"><h2>${esc(t('accords.titre'))}</h2><div class="defile">${avec.map((x) => carte(x)).join('')}</div>
+        <button class="bouton contour large" data-a="orchestrerAvec" data-ids="${[r, ...avec].filter((x) => x.cat !== 'boisson').map((x) => x.id).join(',')}">${ico('marmite')}${esc(t('accords.orchestre'))}</button></section>` : ''}
     </div>
     <div class="barre-action"><a class="bouton large" href="#/cuisine/${r.id}">${ico('lecture')}${esc(t(avancer))}</a></div>
   </div>`;
@@ -249,7 +314,11 @@ export function ouvrirGeste(id) {
 
 let brouillon = { etoiles: 0, photo: null };
 
+// Produits frais du frigo que cette recette vient d'utiliser.
+const sortisDuFrigo = (r) => (r.perso ? [] : besoins(r).filter((id) => etat.frigo.includes(id) || etat.presse.includes(id)));
+
 function formulaireCarnet(id) {
+  const frais = sortisDuFrigo(trouver(id));
   return `<div class="carnet-form" data-id="${id}">
     <p class="label">${esc(t('votreNote'))}</p>
     <div class="etoiles" role="group" aria-label="${esc(t('votreNote'))}">
@@ -258,6 +327,7 @@ function formulaireCarnet(id) {
     <label class="label" for="note-carnet">${esc(t('noteLibre'))}</label>
     <textarea id="note-carnet" rows="3"></textarea>
     <label class="bouton contour photo-bouton">${ico('photo')}<span>${esc(t(brouillon.photo ? 'photoAjoutee' : 'ajouterPhoto'))}</span><input type="file" accept="image/*" data-c="photoCarnet" hidden></label>
+    ${frais.length ? `<p class="label">${esc(t('frigo.apres'))}</p><div class="puces fixes" id="sortis">${frais.map((x) => `<button class="puce" data-a="sortir" data-id="${x}" aria-pressed="false">${esc(nomIngredient(x))}</button>`).join('')}</div>` : ''}
     <button class="bouton large" data-a="enregistrerCarnet" data-id="${id}">${esc(t('enregistrer'))}</button>
   </div>`;
 }
@@ -265,71 +335,9 @@ function formulaireCarnet(id) {
 /* ---------- Mode cuisine ---------- */
 
 const cuisineEtat = { id: null, pas: 0, fini: false };
-const minuteurs = etat.minuteurs; // { cle, titre, fin, total, sonne }
-let horloge = null;
 let verrou = null;
 let demandeVerrou = false;
 let ecoute = null;
-
-const texteMinuteur = (s) => {
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = s % 60;
-  return h ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}` : `${m}:${String(sec).padStart(2, '0')}`;
-};
-
-function sonner() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    [0, 0.35, 0.7].forEach((d) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.frequency.value = 880;
-      o.connect(g);
-      g.connect(ctx.destination);
-      g.gain.setValueAtTime(0.25, ctx.currentTime + d);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + d + 0.28);
-      o.start(ctx.currentTime + d);
-      o.stop(ctx.currentTime + d + 0.3);
-    });
-  } catch {
-    /* pas de son disponible */
-  }
-  navigator.vibrate?.([300, 150, 300]);
-}
-
-function tic() {
-  const maintenant = Date.now();
-  for (const m of minuteurs) {
-    const reste = Math.max(0, Math.round((m.fin - maintenant) / 1000));
-    document.querySelectorAll(`[data-minuteur="${m.cle}"]`).forEach((el) => {
-      el.textContent = reste ? texteMinuteur(reste) : t('pret');
-      el.closest('.minuteur')?.classList.toggle('fini', !reste);
-    });
-    if (!reste && !m.sonne) {
-      m.sonne = true;
-      sauver();
-      sonner();
-      toast(t('minuteurFini', { titre: m.titre }));
-      if (etat.voix) dire(t('minuteurFini', { titre: m.titre }));
-    }
-  }
-  if (!minuteurs.some((m) => !m.sonne)) {
-    clearInterval(horloge);
-    horloge = null;
-  }
-}
-
-function blocMinuteur(r, i) {
-  const s = r.steps[i];
-  if (!s.m) return '';
-  const cle = `${r.id}:${i}`;
-  const m = minuteurs.find((x) => x.cle === cle);
-  if (!m) return `<button class="bouton contour minuteur-lancer" data-a="minuteur" data-cle="${cle}" data-min="${s.m}">${ico('minuteur')}${esc(t('lancerMinuteur'))} · ${duree(s.m)}</button>`;
-  const reste = Math.max(0, Math.round((m.fin - Date.now()) / 1000));
-  return `<div class="minuteur ${reste ? '' : 'fini'}">${ico('minuteur')}<output data-minuteur="${cle}">${reste ? texteMinuteur(reste) : esc(t('pret'))}</output>
-    <button class="rond" data-a="minuteurStop" data-cle="${cle}" aria-label="${esc(t('arreter'))}">${ico('fermer')}</button></div>`;
-}
 
 const LANGUES_VOIX = { fr: 'fr-FR', ar: 'ar-SA', en: 'en-US' };
 
@@ -343,6 +351,10 @@ function dire(texte) {
   u.rate = 0.95;
   speechSynthesis.speak(u);
 }
+
+quandCaSonne((message) => {
+  if (etat.voix) dire(message);
+});
 
 async function garderEcranAllume() {
   if (demandeVerrou || (verrou && !verrou.released) || !navigator.wakeLock) return;
@@ -427,7 +439,7 @@ export function cuisine(id) {
     return `<div class="cuisine fin">
       <header><a class="rond" href="#/r/${r.id}" aria-label="${esc(t('fermer'))}">${ico('fermer')}</a></header>
       <main>
-        <div class="bravo" aria-hidden="true">${ico('ok')}</div>
+        ${dessin('cloche', 'bravo')}
         <h1>${esc(t('bravo'))}</h1>
         <p>${esc(t('bravoTexte'))}</p>
         ${formulaireCarnet(r.id)}
@@ -452,9 +464,10 @@ export function cuisine(id) {
       ${illustration(s)}
       ${g ? `<button class="geste-apercu" data-a="geste" data-id="${g.id}">${media(g)}<span>${ico('video')}${esc(tl(g.t))}</span></button>` : ''}
       <p class="etape-texte" id="etape-texte">${esc(texteEtape(s))}</p>
+      ${doses(r, i, partsDe(r))}
       ${s.tip ? `<p class="conseil">${ico('idee')}${esc(tl(s.tip))}</p>` : ''}
-      <div class="cuisine-outils">${blocMinuteur(r, i)}${aideCuisine(r)}</div>
-      ${minuteurs.filter((m) => m.cle.startsWith(`${r.id}:`) && m.cle !== `${r.id}:${i}`).map((m) => `<div class="minuteur petit">${ico('minuteur')}<small>${esc(m.titre)}</small><output data-minuteur="${m.cle}"></output></div>`).join('')}
+      <div class="cuisine-outils">${s.m ? blocMinuteur(`${r.id}:${i}`, tl(r.t), s.m) : ''}${aideCuisine(r)}</div>
+      ${autresMinuteurs(`${r.id}:${i}`)}
     </main>
     <footer>
       <button class="bouton contour" data-a="pasPrecedent" ${i ? '' : 'disabled'}>${ico('retour', 'dir')}<span>${esc(t('precedent'))}</span></button>
@@ -466,13 +479,36 @@ export function cuisine(id) {
 // À appeler après l'affichage du mode cuisine : lecture de l'étape et remise à l'heure des minuteurs.
 export function apresCuisine() {
   tic();
-  if (!horloge && minuteurs.some((m) => !m.sonne)) horloge = setInterval(tic, 1000);
   if (etat.voix && !cuisineEtat.fini) actions.lireEtape();
 }
 
 /* ---------- Actions ---------- */
 
+document.addEventListener('visibilitychange', () => {
+  // Le téléphone relâche le verrou d'écran quand on change d'application : on le redemande au retour.
+  if (!document.hidden && document.body.dataset.vue === 'cuisine') garderEcranAllume();
+});
+
 export const actions = {
+  imprimer() {
+    window.print();
+  },
+  sortir(el) {
+    const oui = el.classList.toggle('actif');
+    el.setAttribute('aria-pressed', String(oui));
+  },
+  async carteImage(el) {
+    const { id, i } = el.dataset;
+    const r = trouver(id);
+    if (!r) return;
+    el.disabled = true;
+    try {
+      const blob = await dessinerCarte(r, i == null || i === '' ? null : etat.journal[Number(i)]);
+      await partagerImage(blob, `benna-${r.id}.jpg`, t(i ? 'carteTexte' : 'partagerTexte', { titre: tl(r.t) }));
+    } finally {
+      el.disabled = false;
+    }
+  },
   ouvrirMoule(el) {
     const r = trouver(el.dataset.id);
     if (!r?.moule) return;
@@ -499,11 +535,6 @@ export const actions = {
     app.rafraichir();
     document.querySelector(`[data-a="portion"][data-d="${el.dataset.d}"]`)?.focus({ preventScroll: true });
   },
-  mesure(el, e, app) {
-    etat.mesure = el.dataset.m;
-    sauver();
-    app.rafraichir();
-  },
   ajouterCourses(el) {
     const r = trouver(el.dataset.id);
     const deja = etat.courses.find((c) => c.id === r.id);
@@ -523,12 +554,19 @@ export const actions = {
     const r = trouver(el.dataset.id);
     if (!r) return;
     if (r.perso) {
-      partager(tl(r.t), t('partagerTexte', { titre: tl(r.t) }));
+      const lien = lienRecette(r.id);
+      feuille(`<h2>${esc(t('famille.envoyer'))}</h2><p>${esc(t(lien ? 'famille.envoyerTexte' : 'famille.tropLong'))}</p>
+        <div class="partage-options">
+          ${lien ? `<button class="bouton" data-a="envoyerFamille" data-id="${r.id}">${ico('partager')}${esc(t('famille.envoyerLien'))}</button>` : ''}
+          <button class="bouton contour" data-a="envoyerTexte" data-id="${r.id}">${ico('message')}${esc(t('famille.envoyerEcrit'))}</button>
+          <button class="bouton contour" data-a="carteImage" data-id="${r.id}">${ico('photo')}${esc(t('carteBouton'))}</button>
+        </div>`);
       return;
     }
     feuille(`<h2>${esc(t('edition.partage'))}</h2><p>${esc(t('edition.partageTexte'))}</p>
       <div class="partage-options">
         ${['edition.lienFiche', 'edition.lienGuide'].map((cle, i) => `<button class="bouton contour" data-a="copierVersion" data-id="${r.id}" data-guide="${i}">${ico('lien')}${esc(t(cle))}</button>`).join('')}
+        <button class="bouton contour" data-a="carteImage" data-id="${r.id}">${ico('photo')}${esc(t('carteBouton'))}</button>
         <input id="lien-version" class="partage-url" type="url" readonly dir="ltr" aria-label="${esc(t('edition.partage'))}" value="${esc(versionUrl(r))}">
       </div>`);
   },
@@ -562,18 +600,33 @@ export const actions = {
   enregistrerCarnet(el, e, app) {
     const id = el.dataset.id;
     const note = document.getElementById('note-carnet')?.value.trim() || '';
-    etat.journal.push({ id, date: new Date().toISOString(), etoiles: brouillon.etoiles, note, photo: brouillon.photo });
+    const r = trouver(id);
+    const sortis = [...document.querySelectorAll('#sortis .actif')].map((x) => x.dataset.id);
+    etat.frigo = etat.frigo.filter((x) => !sortis.includes(x));
+    etat.presse = etat.presse.filter((x) => !sortis.includes(x));
+    etat.journal.push({ id, date: new Date().toISOString(), etoiles: brouillon.etoiles, note, photo: brouillon.photo, parts: partsDe(r) });
     if (!sauver()) {
       // Stockage plein : on garde l'essai sans la photo.
       etat.journal[etat.journal.length - 1].photo = null;
       sauver();
+      toast(t('photoTropLourde'));
     }
+    const i = etat.journal.length - 1;
     brouillon = { etoiles: 0, photo: null };
     Object.assign(cuisineEtat, { id: null, pas: 0, fini: false });
+    delete etat.progression[id];
+    const { defi, nouvelles } = celebrer();
+    sauver();
     fermerFeuille();
-    toast(t('enregistre'));
     if (location.hash.startsWith('#/cuisine/')) app.aller(`#/r/${id}`);
     else app.rafraichir();
+    // Après le changement de page, qui referme les feuilles.
+    setTimeout(() => feuille(`<div class="fete">
+      ${defi || nouvelles.length ? `<div class="stickers">${nouvelles.map((b) => `<span class="sticker"><span>${dessin(b.dessin)}</span>${esc(t(`badge.${b.id}`))}</span>`).join('')}${defi ? `<span class="sticker"><span>${dessin(defi.dessin)}</span>${esc(t(`defi.${defi.id}`))}</span>` : ''}</div>` : dessin('toque', 'bravo')}
+      <h2>${esc(t(defi ? 'fete.defi' : nouvelles.length ? 'fete.badge' : 'enregistre'))}</h2>
+      <p>${esc(t('fete.texte'))}</p>
+      <button class="bouton large" data-a="carteImage" data-id="${id}" data-i="${i}">${ico('photo')}${esc(t('carteBouton'))}</button>
+      <a class="bouton contour large" href="#/moi" data-a="fermerFeuille">${esc(t('nav.moi'))}</a></div>`), 60);
   },
   pasSuivant(el, e, app) {
     const r = trouver(cuisineEtat.id);
@@ -594,21 +647,6 @@ export const actions = {
       etat.progression[cuisineEtat.id] = cuisineEtat.pas;
       sauver();
     }
-    app.rafraichir();
-  },
-  minuteur(el, e, app) {
-    const cle = el.dataset.cle;
-    const min = Number(el.dataset.min);
-    const r = trouver(cle.split(':')[0]);
-    minuteurs.push({ cle, titre: tl(r.t), fin: Date.now() + min * 60000, total: min * 60, sonne: false });
-    sauver();
-    if (!horloge) horloge = setInterval(tic, 1000);
-    app.rafraichir();
-  },
-  minuteurStop(el, e, app) {
-    const i = minuteurs.findIndex((m) => m.cle === el.dataset.cle);
-    if (i >= 0) minuteurs.splice(i, 1);
-    sauver();
     app.rafraichir();
   },
   voix(el, e, app) {
@@ -650,15 +688,15 @@ export const changements = {
 export function favoris() {
   const liste = etat.favoris.map(trouver).filter(Boolean);
   return `<div class="page">
-    <header class="barre"><button class="rond" data-a="retour" aria-label="${esc(t('retour'))}">${ico('retour', 'dir')}</button><h1>${esc(t('mesFavoris'))}</h1><span></span></header>
-    ${liste.length ? `<div class="grille">${liste.map((r) => carte(r)).join('')}</div>` : vide('coeur', t('aucunFavori'), t('aucunFavoriTexte'), `<a class="bouton" href="#/explorer">${esc(t('nav.explorer'))}</a>`)}
+    ${entete(t('mesFavoris'))}
+    ${liste.length ? `<div class="grille">${liste.map((r) => carte(r)).join('')}</div>` : vide('fraise', t('aucunFavori'), t('aucunFavoriTexte'), `<a class="bouton" href="#/explorer">${esc(t('nav.explorer'))}</a>`)}
   </div>`;
 }
 
 export function carnet() {
   const liste = [...etat.journal].reverse();
   return `<div class="page">
-    <header class="barre"><button class="rond" data-a="retour" aria-label="${esc(t('retour'))}">${ico('retour', 'dir')}</button><h1>${esc(t('monCarnet'))}</h1><span></span></header>
+    ${entete(t('monCarnet'))}
     ${
       liste.length
         ? `<ul class="carnet">${liste
@@ -668,14 +706,13 @@ export function carnet() {
               return `<li>
             ${j.photo ? `<img src="${j.photo}" alt="">` : vignette(r)}
             <div><a href="#/r/${r.id}"><strong>${esc(tl(r.t))}</strong></a>
-            <p class="meta"><span>${esc(date(j.date))}</span><span class="or">${'★'.repeat(j.etoiles || 0)}</span></p>
-            ${j.note ? `<p>${esc(j.note)}</p>` : ''}</div>
+            <p class="meta"><span>${esc(date(j.date))}</span><span class="etoiles-lues">${'★'.repeat(j.etoiles || 0)}</span></p>
+            ${j.note ? `<p>${esc(j.note)}</p>` : ''}
+            <button class="lien" data-a="carteImage" data-id="${r.id}" data-i="${etat.journal.indexOf(j)}">${esc(t('carteBouton'))}</button></div>
           </li>`;
             })
             .join('')}</ul>`
-        : vide('livre', t('carnetVide'), t('carnetVideTexte'), `<a class="bouton" href="#/explorer">${esc(t('nav.explorer'))}</a>`)
+        : vide('carnet', t('carnetVide'), t('carnetVideTexte'), `<a class="bouton" href="#/explorer">${esc(t('nav.explorer'))}</a>`)
     }
   </div>`;
 }
-
-export { dejaCuisine };

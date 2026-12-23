@@ -3,17 +3,24 @@
 // - Images, polices, vidéos : cache d'abord, rafraîchi en arrière-plan.
 // Changer VERSION à chaque modification de ce fichier : les anciens caches sont supprimés.
 
-const VERSION = 'benna-edition-3';
+const VERSION = 'benna-marche-1';
+// Photos gardées à la demande (réglages) : ce cache survit aux mises à jour.
+const PHOTOS = 'benna-photos';
 const COQUILLE = [
-  './', 'style.css', 'edition.css', 'manifest.webmanifest', 'img/icone.svg', 'img/icone-192.png',
-  'fonts/dm-sans-latin-wght-normal.woff2', 'fonts/fraunces-latin-wght-normal.woff2',
-  'fonts/tajawal-arabic-400-normal.woff2', 'fonts/tajawal-arabic-500-normal.woff2', 'fonts/tajawal-arabic-700-normal.woff2', 'fonts/tajawal-arabic-800-normal.woff2',
-  'js/app.js', 'js/config.js', 'js/core.js', 'js/etat.js', 'js/i18n.js', 'js/ui.js',
-  'js/data/index.js', 'js/data/contenu.js', 'js/data/editorial.js', 'js/data/recette-vedette.js', 'js/data/ingredients.js', 'js/data/extras.js',
-  'js/data/recettes-dz-sale.js', 'js/data/recettes-dz-sucre.js', 'js/data/recettes-monde-sale.js', 'js/data/recettes-monde-sucre.js',
-  'img/r/couscous-sept-legumes.webp', 'img/r/chorba-frik.webp', 'img/r/makrout.webp', 'img/r/butter-chicken.webp', 'img/r/tiramisu.webp',
-  'img/etapes/couscous-preparer.webp', 'img/etapes/couscous-dorer.webp', 'img/etapes/couscous-vapeur.webp', 'img/etapes/couscous-dresser.webp',
-  'js/vues/decouvrir.js', 'js/vues/recette.js', 'js/vues/outils.js', 'js/vues/apprendre.js', 'js/vues/moi.js', 'js/vues/pro.js',
+  './', 'style.css', 'manifest.webmanifest', 'img/icone.svg', 'img/icone-192.png',
+  'fonts/lalezar-arabic-400-normal.woff2', 'fonts/lalezar-latin-400-normal.woff2',
+  'fonts/readex-pro-arabic-wght-normal.woff2', 'fonts/readex-pro-latin-wght-normal.woff2',
+  'js/agenda.js', 'js/app.js', 'js/carte.js', 'js/config.js', 'js/core.js', 'js/criteres.js',
+  'js/dessins.js', 'js/etapes.js', 'js/etat.js', 'js/i18n.js', 'js/memoire.js', 'js/minuteurs.js',
+  'js/progres.js', 'js/saison.js', 'js/textes.js', 'js/theme.js', 'js/ui.js', 'js/villes.js',
+  'js/data/contenu.js', 'js/data/editorial.js', 'js/data/extras.js', 'js/data/index.js',
+  'js/data/ingredients.js', 'js/data/nutrition.js', 'js/data/recette-vedette.js', 'js/data/recettes-dz-sale.js',
+  'js/data/recettes-dz-sucre.js', 'js/data/recettes-dz-suite.js', 'js/data/recettes-monde-sale.js', 'js/data/recettes-monde-sucre.js',
+  'js/data/recettes-monde-suite.js',
+  'js/vues/apprendre.js', 'js/vues/boite.js', 'js/vues/decouvrir.js', 'js/vues/famille.js', 'js/vues/moi.js',
+  'js/vues/orchestre.js', 'js/vues/outils.js', 'js/vues/pro.js', 'js/vues/recette.js',
+  'img/v/couscous-sept-legumes.webp', 'img/v/chorba-frik.webp', 'img/v/makrout.webp',
+  'img/v/butter-chicken.webp', 'img/v/tiramisu.webp',
 ];
 
 self.addEventListener('install', (e) => {
@@ -25,7 +32,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((cles) => Promise.all(cles.filter((k) => k.startsWith('benna-') && k !== VERSION).map((k) => caches.delete(k))))
+      .then((cles) => Promise.all(cles.filter((k) => k.startsWith('benna-') && k !== VERSION && k !== PHOTOS).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -48,7 +55,7 @@ async function reseauDabord(req) {
 
 async function cacheDabord(req) {
   const cache = await caches.open(VERSION);
-  const hit = await cache.match(req);
+  const hit = (await cache.match(req)) || (await caches.match(req, { cacheName: PHOTOS }));
   const maj = fetch(req)
     .then((res) => {
       // Une réponse partielle (vidéo lue par morceaux) ne se met pas en cache.

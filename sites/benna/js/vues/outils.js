@@ -5,6 +5,7 @@ import { etat, sauver, acces } from '../etat.js';
 import { RECETTES, INGREDIENTS, RAYONS, PLACARD } from '../data/index.js';
 import { carte, ico, esc, entete, vide, toast, feuille, fermerFeuille, nomIngredient, quantite, prix, vignette, whatsapp, unite } from '../ui.js';
 import { ceSoir, selonFrigo, besoins, listeCourses, coutRecette, simplifier, UNITES_COMPTEES } from '../core.js';
+import { aEviter } from '../criteres.js';
 import { trouver } from './recette.js';
 import { CONFIG } from '../config.js';
 
@@ -12,9 +13,10 @@ const puce = (action, valeur, libelle, actif, attr = 'v') =>
   `<button class="puce ${actif ? 'actif' : ''}" data-a="${action}" data-${attr}="${valeur}" aria-pressed="${actif}">${esc(libelle)}</button>`;
 
 const manque = (x) =>
-  x.manque.length
+  (x.sauve?.length ? `<p class="manque sauve">${esc(t('frigo.sauve', { liste: x.sauve.map((id) => nomIngredient(id).toLowerCase()).join(lang() === 'ar' ? '، ' : ', ') }))}</p>` : '') +
+  (x.manque.length
     ? `<p class="manque">${esc(t('ilManque', { liste: x.manque.slice(0, 4).map((id) => nomIngredient(id)).join(lang() === 'ar' ? '، ' : ', ') }))}${x.manque.length > 4 ? ` +${x.manque.length - 4}` : ''}</p>`
-    : `<p class="manque ok">${ico('ok')}${esc(t('toutLa'))}</p>`;
+    : `<p class="manque ok">${ico('ok')}${esc(t('toutLa'))}</p>`);
 
 /* ---------- Ce soir on mange quoi ? ---------- */
 
@@ -22,9 +24,10 @@ const soir = { minutes: 30, budget: 0, envie: '', frigo: false, idees: null };
 
 function idees() {
   if (!soir.idees) return '';
-  if (!soir.idees.length) return vide('idee', t('aucuneIdee'), t('aucuneIdeeTexte'));
+  if (!soir.idees.length) return vide('oeuf', t('aucuneIdee'), t('aucuneIdeeTexte'));
   return `<div class="grille">${soir.idees.map((x) => carte(x.recette, soir.frigo ? manque(x) : '')).join('')}</div>
-    <button class="bouton contour large" data-a="proposer">${ico('relancer')}${esc(t('autresIdees'))}</button>`;
+    <div class="deux-boutons"><button class="bouton contour" data-a="proposer">${ico('relancer')}${esc(t('autresIdees'))}</button>
+    ${soir.idees.length > 1 ? `<button class="bouton" data-a="voter" data-ids="${soir.idees.map((x) => x.recette.id).join(',')}">${ico('vote')}${esc(t('vote.bouton'))}</button>` : ''}</div>`;
 }
 
 export function cesoir() {
@@ -39,7 +42,7 @@ export function cesoir() {
     <section class="question"><h2>${esc(t('qEnvie'))}</h2><div class="puces fixes">
       ${['sale', 'sucre', 'leger'].map((e) => puce('soirEnvie', e, t(`envie.${e}`), soir.envie === e)).join('')}${puce('soirEnvie', '', t('peuImporte'), !soir.envie)}
     </div></section>
-    <label class="bascule"><input type="checkbox" data-c="soirFrigo" ${soir.frigo ? 'checked' : ''}><span>${esc(t('avecFrigo', { n: etat.frigo.length }))}</span><a href="#/frigo">${esc(t('outilFrigo'))}</a></label>
+    <label class="bascule"><input type="checkbox" data-c="soirFrigo" ${soir.frigo ? 'checked' : ''}><span>${esc(t('avecFrigo', { n: new Set([...etat.frigo, ...etat.presse]).size }))}</span><a href="#/frigo">${esc(t('outilFrigo'))}</a></label>
     <button class="bouton large" data-a="proposer">${ico('idee')}${esc(t('proposer'))}</button>
     <div id="idees">${idees()}</div>
   </div>`;
@@ -50,6 +53,13 @@ export function cesoir() {
 let frigoRecherche = '';
 const utiles = [...new Set(RECETTES.flatMap(besoins))];
 
+// Une puce a trois états : absent, dans le frigo, à finir vite.
+const etatFrigo = (id) => (etat.presse.includes(id) ? 'presse' : etat.frigo.includes(id) ? 'actif' : '');
+const puceFrigo = (id) => {
+  const x = etatFrigo(id);
+  return `<button class="puce ${x === 'presse' ? 'actif presse' : x}" data-a="frigoBascule" data-id="${id}" aria-pressed="${!!x}" ${x === 'presse' ? `aria-label="${esc(nomIngredient(id))}, ${esc(t('frigo.presse'))}"` : ''}>${esc(nomIngredient(id))}</button>`;
+};
+
 function frigoChoix() {
   const q = simplifier(frigoRecherche);
   return RAYONS.map((rayon) => {
@@ -57,14 +67,14 @@ function frigoChoix() {
     if (!ids.length) return '';
     return `<h3>${esc(t(`rayon.${rayon}`))}</h3><div class="puces fixes">${ids
       .sort((a, b) => nomIngredient(a).localeCompare(nomIngredient(b), lang()))
-      .map((id) => puce('frigoBascule', id, nomIngredient(id), etat.frigo.includes(id), 'id'))
+      .map(puceFrigo)
       .join('')}</div>`;
   }).join('');
 }
 
 function frigoResultats() {
-  if (!etat.frigo.length) return `<p class="note">${esc(t('frigoVide'))}</p>`;
-  const liste = selonFrigo(RECETTES, etat.frigo).filter((x) => x.score >= 0.4).slice(0, 12);
+  if (!etat.frigo.length && !etat.presse.length) return `<p class="note">${esc(t('frigoVide'))}</p>`;
+  const liste = selonFrigo(RECETTES.filter((r) => !aEviter(r).length), etat.frigo, etat.presse).filter((x) => x.score >= 0.4 || (x.sauve.length && x.manque.length <= 6)).slice(0, 12);
   if (!liste.length) return `<p class="note">${esc(t('frigoPeu'))}</p>`;
   return `<div class="grille">${liste.map((x) => carte(x.recette, manque(x))).join('')}</div>`;
 }
@@ -73,9 +83,11 @@ export function frigo() {
   return `<div class="page">
     ${entete(t('outilFrigo'))}
     <p class="intro">${esc(t('frigoIntro'))}</p>
+    <p class="legende-frigo"><span><i></i>${esc(t('frigo.jai'))}</span><span><i class="presse"></i>${esc(t('frigo.presse'))}</span></p>
     <label class="recherche">${ico('chercher')}<input type="search" data-s="frigoRecherche" value="${esc(frigoRecherche)}" placeholder="${esc(t('frigoChercher'))}" aria-label="${esc(t('frigoChercher'))}" autocomplete="off"></label>
     <div id="frigo-choix" class="frigo-choix">${frigoChoix()}</div>
     <section class="bloc"><h2>${esc(t('frigoPossible'))}</h2><div id="frigo-resultats">${frigoResultats()}</div></section>
+    <button class="lien danger" id="frigo-vider" data-a="frigoVider" ${etat.frigo.length + etat.presse.length ? '' : 'hidden'}>${esc(t('frigo.vider'))}</button>
   </div>`;
 }
 
@@ -87,7 +99,7 @@ function ligneCourse(it) {
   const q = it.q == null ? '' : quantite(it.id, it.q, it.u).principal;
   const coche = !!etat.coches[it.id];
   return `<li class="${coche ? 'fait' : ''}"><label><input type="checkbox" data-c="coche" data-id="${it.id}" ${coche ? 'checked' : ''}>
-    <span>${esc(nomIngredient(it.id, it.q || 1, UNITES_COMPTEES.includes(it.u) && it.u === 'pc'))}</span></label>
+    <span>${esc(nomIngredient(it.id, it.q || 1, UNITES_COMPTEES.includes(it.u) && it.u === 'pc'))}${etat.frigo.includes(it.id) || etat.presse.includes(it.id) ? ` <small class="etiquette">${esc(t('courses.auFrigo'))}</small>` : ''}</span></label>
     <span class="qte">${q ? `<b>${esc(q)}</b>` : ''}${it.cout ? `<small>${prix(it.cout)}</small>` : ''}</span></li>`;
 }
 
@@ -110,8 +122,11 @@ export function courses() {
       ${formulaireArticle()}</div>`;
   }
   const l = listeCourses(choixCourses(), etat.devise, etat.prix);
+  const tous = [...l.rayons.flatMap((g) => g.items), ...l.placard];
+  const pris = tous.filter((x) => etat.coches[x.id]).length;
   return `<div class="page">
-    ${entete(t('outilCourses'))}
+    ${entete(t('outilCourses'), { droite: `<a class="rond" href="${whatsapp(texteCourses())}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('envoyerWhatsApp'))}">${ico('message')}</a>` })}
+    ${tous.length ? `<div class="jauge"><i style="width:${Math.round((pris / tous.length) * 100)}%"></i></div><p class="note" id="courses-compte">${esc(t('courses.compte', { n: pris, total: tous.length }))}</p>` : ''}
     <section class="bloc">
       <h2>${esc(t('recettesListe'))}</h2>
       <ul class="liste-recettes">${choisies
@@ -130,6 +145,7 @@ export function courses() {
     </section>
     <p class="total"><span>${esc(t('totalEstime'))}</span><b>${prix(l.total)}</b></p>
     <p class="note">${esc(t('prixIndicatifs'))} <a href="#/prix">${esc(t('modifierPrix'))}</a></p>
+    ${pris ? `<button class="bouton herbe large" data-a="coursesRanger">${ico('frigo')}${esc(t('courses.ranger'))}</button>` : ''}
     <a class="bouton large" href="${whatsapp(texteCourses())}" target="_blank" rel="noopener noreferrer">${ico('message')}${esc(t('envoyerWhatsApp'))}</a>
     <button class="bouton contour large" data-a="coursesVider">${ico('corbeille')}${esc(t('viderListe'))}</button>
   </div>`;
@@ -154,7 +170,9 @@ function candidats(creneau) {
     plat: dans('plat'),
     douceur: (r) => r.kind === 'sucre' && dans('dessert', 'gateau', 'petit-dej')(r),
   }[creneau];
-  return RECETTES.filter(regle);
+  const liste = RECETTES.filter(regle);
+  const surs = liste.filter((r) => !aEviter(r).length);
+  return surs.length ? surs : liste;
 }
 
 // Remplit tous les jours en faisant tourner les recettes mélangées : pas deux fois le même plat de suite.
@@ -168,7 +186,7 @@ function remplir(type) {
   sauver();
 }
 
-const partsPlan = (r) => (r.per === 'pcs' ? r.serves : etat.planParts || 4);
+const partsPlan = (r) => (r.per === 'pcs' ? r.serves : etat.planParts || etat.foyer.n || 4);
 
 function joursAffiches(type) {
   if (type === 'semaine') return [0, 7];
@@ -193,7 +211,7 @@ export function plan(type) {
   const autre = type === 'ramadan' ? 'semaine' : 'ramadan';
   const bascule = `<a class="lien" href="#/plan/${autre}">${esc(t(autre === 'ramadan' ? 'planRamadan' : 'planSemaine'))}</a>`;
   if (!jours) {
-    return `<div class="page">${entete(titre)}${vide('calendrier', t('planVide'), t('reserveTexte'), `<button class="bouton" data-a="planRemplir" data-type="${type}">${esc(t('remplirAuto'))}</button>`)}<p class="centre">${bascule}</p></div>`;
+    return `<div class="page">${entete(titre)}${vide('marmites', t('planVide'), t('reserveTexte'), `<button class="bouton" data-a="planRemplir" data-type="${type}">${esc(t('remplirAuto'))}</button>`)}<p class="centre">${bascule}</p></div>`;
   }
   const [debut, fin] = joursAffiches(type);
   const visibles = jours.slice(debut, fin);
@@ -207,7 +225,7 @@ export function plan(type) {
     ${onglets}
     <div class="plan-reglage">
       <span>${ico('parts')}${esc(t('personnes'))}</span>
-      <div class="pas petit"><button class="rond" data-a="planParts" data-d="-1" aria-label="${esc(t('moins'))}">${ico('moins')}</button><output><b>${etat.planParts || 4}</b></output><button class="rond" data-a="planParts" data-d="1" aria-label="${esc(t('plus'))}">${ico('plus')}</button></div>
+      <div class="pas petit"><button class="rond" data-a="planParts" data-d="-1" aria-label="${esc(t('moins'))}">${ico('moins')}</button><output><b>${etat.planParts || etat.foyer.n || 4}</b></output><button class="rond" data-a="planParts" data-d="1" aria-label="${esc(t('plus'))}">${ico('plus')}</button></div>
     </div>
     <ol class="plan">${visibles
       .map((j, k) => {
@@ -222,7 +240,7 @@ export function plan(type) {
           .join('')}</li>`;
       })
       .join('')}</ol>
-    <p class="total"><span>${esc(t('budgetPlan', { n: etat.planParts || 4 }))}</span><b>${prix(total)}</b></p>
+    <p class="total"><span>${esc(t('budgetPlan', { n: etat.planParts || etat.foyer.n || 4 }))}</span><b>${prix(total)}</b></p>
     <button class="bouton large" data-a="planCourses" data-type="${type}">${ico('panier')}${esc(t('planVersCourses'))}</button>
     <button class="bouton contour large" data-a="planRemplir" data-type="${type}">${ico('relancer')}${esc(t('autresMenus'))}</button>
     <p class="centre">${bascule}</p>
@@ -236,19 +254,39 @@ export const actions = {
   soirBudget(el, e, app) { soir.budget = Number(el.dataset.v); soir.idees = null; app.rafraichir(); },
   soirEnvie(el, e, app) { soir.envie = el.dataset.v; soir.idees = null; app.rafraichir(); },
   proposer(el, e, app) {
-    soir.idees = ceSoir(RECETTES, { minutes: soir.minutes, budget: soir.budget, envie: soir.envie, frigo: soir.frigo ? etat.frigo : [], devise: etat.devise, perso: etat.prix });
+    soir.idees = ceSoir(RECETTES.filter((r) => !aEviter(r).length), { minutes: soir.minutes, budget: soir.budget, envie: soir.envie, frigo: soir.frigo ? etat.frigo : [], presse: soir.frigo ? etat.presse : [], devise: etat.devise, perso: etat.prix });
     app.rafraichir();
     document.getElementById('idees')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   },
   frigoBascule(el) {
-    const id = el.dataset.id;
-    const i = etat.frigo.indexOf(id);
-    if (i >= 0) etat.frigo.splice(i, 1);
-    else etat.frigo.push(id);
+    const { id } = el.dataset;
+    const avant = etatFrigo(id);
+    etat.frigo = etat.frigo.filter((x) => x !== id);
+    etat.presse = etat.presse.filter((x) => x !== id);
+    if (!avant) etat.frigo.push(id);
+    else if (avant === 'actif') etat.presse.push(id);
     sauver();
-    el.classList.toggle('actif', i < 0);
-    el.setAttribute('aria-pressed', String(i < 0));
+    el.outerHTML = puceFrigo(id);
+    document.querySelector(`#frigo-choix [data-id="${id}"]`)?.focus({ preventScroll: true });
     document.getElementById('frigo-resultats').innerHTML = frigoResultats();
+    document.getElementById('frigo-vider').hidden = !(etat.frigo.length + etat.presse.length);
+  },
+  frigoVider(el, e, app) {
+    etat.frigo = [];
+    etat.presse = [];
+    sauver();
+    app.rafraichir();
+  },
+  coursesRanger(el, e, app) {
+    const l = listeCourses(choixCourses(), etat.devise, etat.prix);
+    const pris = [...l.rayons.flatMap((g) => g.items), ...l.placard].map((x) => x.id).filter((id) => etat.coches[id]);
+    etat.frigo = [...new Set([...etat.frigo, ...pris.filter((id) => utiles.includes(id) && !etat.presse.includes(id))])];
+    etat.courses = [];
+    etat.coches = {};
+    etat.coursesLibres = etat.coursesLibres.filter((x) => !x.fait);
+    sauver();
+    toast(t('courses.range', { n: pris.length }));
+    app.aller('#/frigo');
   },
   coursesParts(el, e, app) {
     const c = etat.courses.find((x) => x.id === el.dataset.id);
@@ -292,7 +330,7 @@ export const actions = {
     app.rafraichir();
   },
   planParts(el, e, app) {
-    etat.planParts = Math.min(20, Math.max(1, (etat.planParts || 4) + Number(el.dataset.d)));
+    etat.planParts = Math.min(20, Math.max(1, (etat.planParts || etat.foyer.n || 4) + Number(el.dataset.d)));
     sauver();
     app.rafraichir();
   },
@@ -342,11 +380,13 @@ export const changements = {
     soir.idees = null;
     document.getElementById('idees').innerHTML = '';
   },
-  coche(el) {
-    if (el.checked) etat.coches[el.dataset.id] = true;
-    else delete etat.coches[el.dataset.id];
+  coche(el, e, app) {
+    const { id } = el.dataset;
+    if (el.checked) etat.coches[id] = true;
+    else delete etat.coches[id];
     sauver();
-    el.closest('li').classList.toggle('fait', el.checked);
+    app.rafraichir();
+    document.querySelector(`[data-c="coche"][data-id="${id}"]`)?.focus({ preventScroll: true });
   },
   cocheLibre(el) {
     etat.coursesLibres[Number(el.dataset.i)].fait = el.checked;
