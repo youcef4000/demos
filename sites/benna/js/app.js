@@ -2,7 +2,7 @@
 
 import { etat, sauver, calculerDroits } from './etat.js';
 import { t, lang, dir } from './i18n.js';
-import { ico, esc, fermerFeuille, toast } from './ui.js';
+import { ico, esc, fermerFeuille, toast, choixDevise, boutonDevise } from './ui.js';
 import { CONFIG } from './config.js';
 import { logo } from './logo.js';
 import { monde, autre, choisirMonde, estMonde } from './monde.js';
@@ -97,7 +97,7 @@ function afficher(garderDefilement = false) {
   }
   const univers = {
     r: () => recette.trouver(arg)?.kind,
-    cuisine: () => recette.trouver(arg)?.kind,
+    cuisine: () => recette.trouver(recette.recetteDe(arg))?.kind,
     savoir: () => SAVOIR.find((x) => x.id === arg)?.m,
     parcours: () => PARCOURS.find((x) => x.id === arg)?.m,
   }[nom]?.();
@@ -118,7 +118,6 @@ function afficher(garderDefilement = false) {
     if (oui) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-  enTete.querySelector('#region-menu').value = etat.region;
   const n = etat.courses.length + etat.coursesLibres.filter((x) => !x.fait).length;
   const compteur = enTete.querySelector('#compteur-courses');
   compteur.textContent = n;
@@ -158,9 +157,8 @@ function dessinerNav() {
       ${lien('apprendre', 'apprendre parcours savoir', 'nav.apprendre')}
     </nav>
     <div class="en-tete-actions">
-      <label class="region-menu">${ico('repere')}<select id="region-menu" data-c="region" aria-label="${esc(t('edition.region'))}" title="${esc(t('edition.regionNote'))}">
-        ${['dz', 'fr', 'ca'].map((code) => `<option value="${code}" ${etat.region === code ? 'selected' : ''}>${esc(t('edition.region.' + code))}</option>`).join('')}
-      </select></label>
+      ${choixDevise()}
+      ${boutonDevise('en-tete-rond devise-mobile', true)}
       <div class="langues" role="group" aria-label="${esc(t('langue'))}">
         ${[['fr', 'FR', 'Français'], ['ar', 'ع', 'العربية'], ['en', 'EN', 'English']].map(([l, court, nom]) => `<button data-a="langue" data-l="${l}" lang="${l}" aria-label="${nom}" class="${lang() === l ? 'actif' : ''}" aria-pressed="${lang() === l}">${court}</button>`).join('')}
       </div>
@@ -203,12 +201,17 @@ function enchainer(adresse, el) {
 
 const app = {
   rafraichir: () => afficher(true),
+  afficher: () => afficher(),
   aller(adresse) {
     if (location.hash === adresse) afficher();
     else location.hash = adresse;
   },
   langue: appliquerLangue,
   theme: appliquerTheme,
+  nav() {
+    dessinerNav();
+    afficher(true);
+  },
   entrer(m, el, adresse = `#/${m}`) {
     choisirMonde(m);
     enchainer(adresse, el);
@@ -309,8 +312,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', appliquerT
 
 const entree = route();
 if (['r', 'cuisine'].includes(entree.nom) && entree.options.size) {
-  recette.ouvrirVersion(entree.arg, entree.options);
-  history.replaceState(null, '', `#/${entree.nom}/${encodeURIComponent(entree.arg)}`);
+  recette.ouvrirVersion(recette.recetteDe(entree.arg), entree.options);
+  history.replaceState(null, '', `#/${entree.nom}/${entree.arg.split('/').map(encodeURIComponent).join('/')}`);
 }
 
 if (!['fr', 'ar', 'en'].includes(etat.lang)) etat.lang = 'fr';

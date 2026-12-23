@@ -16,20 +16,17 @@ export const REGIONS = {
   ca: { mesure: 'cups', devise: 'CAD' },
 };
 
-function regionParDefaut() {
-  const locale = navigator.language || '';
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  if (zone.startsWith('Africa/')) return 'dz'; // beaucoup de téléphones d'Algérie sont réglés en fr-FR
-  if (/-CA$/i.test(locale) || /^(America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns))$/.test(zone)) return 'ca';
-  if (/-FR$/i.test(locale) || zone.startsWith('Europe/')) return 'fr';
-  return 'dz';
+// Benna s'adresse d'abord à l'Algérie : cuisine et prix algériens pour tous, quel que soit le réglage du téléphone.
+// L'Europe et le Canada se choisissent d'un bouton (monnaie dans l'en-tête, région dans les réglages).
+const REGION = 'dz';
+
+export function appliquerRegion(region, avecMonnaie = true) {
+  if (!Object.hasOwn(REGIONS, region)) return;
+  const { mesure, devise } = REGIONS[region];
+  Object.assign(etat, { region, mesure }, avecMonnaie ? { devise } : {});
 }
 
-export function appliquerRegion(region) {
-  if (Object.hasOwn(REGIONS, region)) Object.assign(etat, { region, ...REGIONS[region] });
-}
-
-const VERSION = 4;
+const VERSION = 5;
 
 const DEFAUT = () => ({
   v: VERSION,
@@ -38,8 +35,8 @@ const DEFAUT = () => ({
   monde: '', // dernier univers ouvert : sale ou sucre
   palette: 'tomate', // une des palettes salées de theme.js, ou « saison »
   paletteSucre: 'fraise', // une des palettes sucrées de theme.js, ou « saison »
-  region: regionParDefaut(),
-  ...REGIONS[regionParDefaut()],
+  region: REGION,
+  ...REGIONS[REGION],
   favoris: [],
   foyer: { n: null, evite: [], fait: false }, // nombre de personnes à table, allergènes à éviter
   ville: '', // pour l'heure du coucher du soleil
@@ -91,6 +88,8 @@ function fusionner(lu) {
   if (!(lu?.v >= 3)) charge.theme = 'clair';
   // Avant la version 4, il n'y avait qu'une palette : celles de pâtisserie passent côté sucré.
   if (!(lu?.v >= 4) && ['fraise', 'figue'].includes(charge.palette)) Object.assign(charge, { paletteSucre: charge.palette, palette: 'tomate' });
+  // Avant la version 5, un téléphone réglé en France voyait des euros sans les avoir demandés : retour au dinar.
+  if (!(lu?.v >= 5)) Object.assign(charge, { devise: 'DZD', region: charge.region === 'fr' ? REGION : charge.region });
   charge.v = VERSION;
   return charge;
 }

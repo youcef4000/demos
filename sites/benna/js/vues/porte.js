@@ -2,7 +2,7 @@
 
 import { t, lang } from '../i18n.js';
 import { etat } from '../etat.js';
-import { esc, ico, image } from '../ui.js';
+import { esc, ico, image, choixDevise } from '../ui.js';
 import { PAR_ID } from '../data/index.js';
 import { BOL_SUCRE, logo } from '../logo.js';
 import { recettesDe, photosDuJour } from '../monde.js';
@@ -24,7 +24,7 @@ export function porte() {
   const n = etat.courses.length + etat.coursesLibres.filter((x) => !x.fait).length;
   return `<div class="porte">
     <header class="porte-haut">${logo(lang())}
-      <div class="langues" role="group" aria-label="${esc(t('langue'))}">${langues.map(([l, court, nom]) => `<button data-a="langue" data-l="${l}" lang="${l}" aria-label="${nom}" class="${lang() === l ? 'actif' : ''}" aria-pressed="${lang() === l}">${court}</button>`).join('')}</div>
+      <div class="porte-choix">${choixDevise()}<div class="langues" role="group" aria-label="${esc(t('langue'))}">${langues.map(([l, court, nom]) => `<button data-a="langue" data-l="${l}" lang="${l}" aria-label="${nom}" class="${lang() === l ? 'actif' : ''}" aria-pressed="${lang() === l}">${court}</button>`).join('')}</div></div>
     </header>
     <h1>${esc(t('porte.titre'))}</h1>
     <nav class="porte-b" aria-label="${esc(t('porte.titre'))}">${bol('sale')}${bol('sucre')}</nav>

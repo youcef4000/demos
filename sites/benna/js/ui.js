@@ -105,6 +105,13 @@ export const quantite = (id, q, u) => ecrire(id, q, u, etat.mesure === 'cups' &&
 
 export const prix = (n) => ecrirePrix(n, etat.devise, lang());
 
+// Dinars pour l'Algérie, euros pour l'Europe : la monnaie des prix se change d'un toucher.
+const SIGNES = { DZD: () => (lang() === 'ar' ? 'دج' : 'DA'), EUR: () => '€', CAD: () => 'CA$' };
+export const signeDevise = (d = etat.devise) => SIGNES[d]();
+export const autreDevise = () => (etat.devise === 'DZD' ? 'EUR' : 'DZD');
+export const choixDevise = () => `<div class="langues devises" role="group" aria-label="${esc(t('devise'))}">${['DZD', 'EUR'].map((d) => `<button data-a="devise" data-v="${d}" class="${etat.devise === d ? 'actif' : ''}" aria-pressed="${etat.devise === d}" aria-label="${esc(t(`devise.${d}`))}">${signeDevise(d)}</button>`).join('')}</div>`;
+export const boutonDevise = (classe = 'changer-devise', court = false) => `<button class="${classe}" data-a="devise" data-v="${autreDevise()}" aria-label="${esc(t(`devise.voir.${autreDevise()}`))}">${court ? signeDevise() : `${ico('remplacer')}${signeDevise(autreDevise())}`}</button>`;
+
 export const image = (r) => (r.perso ? '' : photoRecette(r));
 export const petiteImage = (r) => r.photo || `img/v/${r.id}.webp`;
 

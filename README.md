@@ -134,15 +134,16 @@ Lien privé : https://demos.bornzstudio.com/veille/
 
 ## Benna, la cuisine pas à pas (`sites/benna/`)
 
-Application installable (PWA), en français, en arabe et en anglais : 76 recettes d'Algérie et du monde. Tout reste dans
+Application installable (PWA), en français, en arabe et en anglais : 170 recettes d'Algérie et du monde. Tout reste dans
 le téléphone, sans serveur. Lien privé : https://demos.bornzstudio.com/benna/
 
 - **Choisir** : un plat du jour sous la cloche, « Ce soir on mange quoi ? », vote de la famille par WhatsApp, frigo avec
   les produits à finir vite, calendrier des saisons, filtres (pays, budget, temps, ce qu'on évite).
-- **Cuisiner** : quantités à chaque étape, voix, minuteurs qui suivent d'une page à l'autre, chef d'orchestre (deux à
+- **Cuisiner** : une photo et un « bon repère » à chaque étape, quantités, retour en arrière même après la fin, voix, minuteurs qui suivent d'une page à l'autre, chef d'orchestre (deux à
   quatre plats prêts à la même heure, ou au coucher du soleil), convertisseur, SOS, valeurs nutritives et allergènes.
 - **Revenir** : défi de la semaine, passeport des pays et des régions, étiquettes, tirelire, carnet, image à partager,
   cahier de famille avec le secret et la voix de la personne, transmis par un lien.
+- **Prix** : en dinars pour tout le monde au départ ; un bouton DA / € dans l'en-tête et près des prix.
 - **Planifier et vendre** : menus de la semaine et du Ramadan, atelier Pro (prix de revient, devis, commandes). Tout est
   ouvert pendant la démo (`proDemo` dans `js/config.js`).
 
@@ -154,9 +155,11 @@ Repères pour modifier :
   (voir `projets/benna/ADMINISTRATION.md`).
 - Ajouter une recette : un objet dans `js/data/recettes-*.js`, sa photo dans `img/r/<id>.webp` (960 × 723), sa vignette
   dans `img/v/<id>.webp` (480 px), puis `node tools/benna/generer-partage.mjs`.
+- Pas à pas : `js/data/etapes-photos.js` associe à chaque étape sa photo (`img/etapes/<clé>.webp`, 640 × 480) et son bon
+  repère en trois langues. La dernière étape reprend la photo du plat.
 - Nouveau fichier JS ou nouvelle police : l'ajouter à la liste de `sw.js` et changer `VERSION`.
 - Vérifier : `node tools/benna/test.mjs` (données, calculs, fichiers hors connexion) et `node tools/benna/cles.mjs` (textes).
-- Photos des plats et boucles de gestes : illustrations générées par ordinateur, à remplacer par des prises de vue.
+- Photos des plats, des étapes et boucles de gestes : illustrations générées par ordinateur, à remplacer par des prises de vue.
 
 ## Cabinet d'expertise comptable (`sites/cabinet-expert-comptable/`, `projets/cabinet-expert-comptable/`)
 

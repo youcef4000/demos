@@ -4,7 +4,7 @@ import { t, tl, lang } from '../i18n.js';
 import { etat, sauver, appliquerRegion, REGIONS } from '../etat.js';
 import { photoGeste, videoGeste } from '../data/editorial.js';
 import { RECETTES, PAR_ID, GESTES, REMPLACEMENTS, SOS, REGIONS_DZ } from '../data/index.js';
-import { ico, esc, duree, quantite, nomIngredient, prix, pays, vignette, feuille, fermerFeuille, toast, partager, partagerImage, points, carte, reduirePhoto, date, vide, entete, nomsAllergenes } from '../ui.js';
+import { ico, esc, duree, quantite, nomIngredient, prix, boutonDevise, pays, image, vignette, feuille, fermerFeuille, toast, partager, partagerImage, points, carte, reduirePhoto, date, vide, entete, nomsAllergenes } from '../ui.js';
 import { lignes, coutRecette, UNITES_COMPTEES, facteurMoule, nutrition, compositionConnue, allergenes, besoins } from '../core.js';
 import { ingredientsEtape } from '../etapes.js';
 import { aEviter } from '../criteres.js';
@@ -30,7 +30,7 @@ export const partsDe = (r) => etat.portions[r.id] || (r.per !== 'pcs' && etat.fo
 export function ouvrirVersion(id, options) {
   if (!Object.hasOwn(PAR_ID, id)) return;
   const region = options.get('region');
-  if (Object.hasOwn(REGIONS, region)) appliquerRegion(region);
+  if (Object.hasOwn(REGIONS, region)) appliquerRegion(region, false); // un lien reçu ne change pas la monnaie
   const langue = options.get('lang');
   if (['fr', 'ar', 'en'].includes(langue)) etat.lang = langue;
   const mesure = options.get('mesure');
@@ -68,10 +68,21 @@ function aideCuisine(r) {
     : `<a class="bouton contour" href="#/apprendre/sos">${ico('sos')}${esc(t('edition.sosAction'))}</a>`;
 }
 
-const illustration = (etape, charge = '') => {
+// La photo d'une étape : celle de l'étape, sinon celle du plat (dernière étape, ou recette ajoutée sans photo).
+export const photoEtape = (r, etape) => etape.photo || (etape.img ? `img/etapes/${etape.img}.webp` : r.photo || image(r));
+
+const illustration = (r, etape, charge = '') => {
   if (etape.video) return `<video class="guide-illustre" src="${esc(etape.video)}" ${etape.photo ? `poster="${esc(etape.photo)}"` : ''} controls playsinline preload="metadata"></video>`;
-  const photo = etape.photo || (etape.img && `img/etapes/${etape.img}.webp`);
-  return photo ? `<img class="guide-illustre" src="${esc(photo)}" width="762" height="506" ${charge} alt="">` : '';
+  const photo = photoEtape(r, etape);
+  return photo ? `<img class="guide-illustre" src="${esc(photo)}" width="640" height="480" ${charge} alt="${etape.vu ? esc(tl(etape.vu)) : ''}">` : '';
+};
+
+// Une phrase par ligne : on lit une action à la fois, même de loin.
+const phrases = (texte) => {
+  const liste = texte.split(/(?<=[.!?؟])\s+(?=\p{L}|«|“)/u).filter(Boolean);
+  return liste.length > 1
+    ? `<ol class="etape-texte actions" id="etape-texte">${liste.map((x) => `<li>${esc(x)} </li>`).join('')}</ol>`
+    : `<p class="etape-texte" id="etape-texte">${esc(texte)}</p>`;
 };
 
 // Met à l’échelle une quantité en tête d’une ligne importée.
@@ -187,7 +198,7 @@ export function recette(id) {
       ${r.cook ? `<li>${ico('marmite')}<b>${duree(r.cook)}</b><small>${esc(t('cuisson'))}</small></li>` : ''}
       ${r.rest ? `<li>${ico('minuteur')}<b>${duree(r.rest)}</b><small>${esc(t('repos'))}</small></li>` : ''}
       <li>${points(r.diff)}<b>${esc(t(`diff.${r.diff}`))}</b><small>${esc(t('difficulte'))}</small></li>
-      <li class="prix">${ico('prix')}<b>${prix(total / parts)}</b><small>${esc(t(r.per === 'pcs' ? 'parPiece' : 'parPart'))}</small></li>
+      <li class="prix">${ico('prix')}<b>${prix(total / parts)}</b><small>${esc(t(r.per === 'pcs' ? 'parPiece' : 'parPart'))}</small>${boutonDevise()}</li>
     </ul>`;
   const etapes = r.steps
     .map(
@@ -196,7 +207,7 @@ export function recette(id) {
       <div>
         <p>${esc(texteEtape(s))}</p>
         ${doses(r, i, parts)}
-        ${illustration(s, 'loading="lazy"')}
+        ${illustration(r, s, 'loading="lazy"')}
         <p class="etape-plus">
           ${s.m ? `<span class="pastille">${ico('minuteur')}${duree(s.m)}</span>` : ''}
           ${s.g ? `<button class="pastille bouton-pastille" data-a="geste" data-id="${s.g}">${ico('video')}${esc(tl(GESTES.find((g) => g.id === s.g).t))}</button>` : ''}
@@ -332,7 +343,7 @@ function formulaireCarnet(id) {
       ${[1, 2, 3, 4, 5].map((n) => `<button data-a="etoile" data-n="${n}" class="${n <= brouillon.etoiles ? 'actif' : ''}" aria-label="${n}/5" aria-pressed="${n <= brouillon.etoiles}">${ico('etoile')}</button>`).join('')}
     </div>
     <label class="label" for="note-carnet">${esc(t('noteLibre'))}</label>
-    <textarea id="note-carnet" rows="3"></textarea>
+    <textarea id="note-carnet" rows="3">${esc(brouillon.note || '')}</textarea>
     <label class="bouton contour photo-bouton">${ico('photo')}<span>${esc(t(brouillon.photo ? 'photoAjoutee' : 'ajouterPhoto'))}</span><input type="file" accept="image/*" data-c="photoCarnet" hidden></label>
     ${frais.length ? `<p class="label">${esc(t('frigo.apres'))}</p><div class="puces fixes" id="sortis">${frais.map((x) => `<button class="puce" data-a="sortir" data-id="${x}" aria-pressed="false">${esc(nomIngredient(x))}</button>`).join('')}</div>` : ''}
     <button class="bouton large" data-a="enregistrerCarnet" data-id="${id}">${esc(t('enregistrer'))}</button>
@@ -341,7 +352,7 @@ function formulaireCarnet(id) {
 
 /* ---------- Mode cuisine ---------- */
 
-const cuisineEtat = { id: null, pas: 0, fini: false };
+const cuisineEtat = { id: null, pas: 0, fini: false }; // l'étape affichée, lue dans l'adresse
 let verrou = null;
 let demandeVerrou = false;
 let ecoute = null;
@@ -434,45 +445,101 @@ export function quitterCuisine() {
   window.speechSynthesis?.cancel();
 }
 
-export function cuisine(id) {
+// Chaque étape a son adresse : #/cuisine/<recette>/<n>, puis #/cuisine/<recette>/fin.
+// Le bouton retour du téléphone revient donc à l'étape d'avant, y compris depuis l'écran de fin.
+export const recetteDe = (arg) => String(arg).split('/')[0];
+const adressePas = (id, pas) => `#/cuisine/${encodeURIComponent(id)}/${pas === FIN ? FIN : pas + 1}`;
+const FIN = 'fin';
+
+function allerAuPas(app, pas) {
+  const { id } = cuisineEtat;
+  if (cuisineEtat.fini) brouillon.note = document.getElementById('note-carnet')?.value || ''; // la note commencée est gardée
+  const r = trouver(id);
+  if (!r) return;
+  const ici = cuisineEtat.fini ? FIN : cuisineEtat.pas;
+  if (pas === ici) return;
+  // Revenir d'une étape remonte dans l'historique quand c'est bien de là que l'on vient.
+  if (history.state?.pasAvant === pas && history.state.recette === id) history.back();
+  else {
+    history.pushState({ recette: id, pasAvant: ici }, '', adressePas(id, pas));
+    app.afficher();
+  }
+}
+
+// Retient l'étape ouverte, pour reprendre plus tard au même endroit.
+function retenir(id, pas) {
+  const avant = etat.progression[id];
+  if (pas > 0) etat.progression[id] = pas;
+  else delete etat.progression[id];
+  if (avant !== etat.progression[id]) sauver();
+}
+
+const petitePhoto = (r, s) => {
+  const photo = photoEtape(r, s);
+  return photo ? `<img src="${esc(photo)}" width="640" height="480" alt="" loading="lazy">` : `<span class="sans-photo">${ico('marmite')}</span>`;
+};
+
+const listeDesPas = (r) => `<ol class="tous-les-pas">${r.steps.map((s, k) => `<li><button data-a="allerPas" data-n="${k}" ${!cuisineEtat.fini && k === cuisineEtat.pas ? 'aria-current="step"' : ''}>${petitePhoto(r, s)}<span><small>${esc(t('etapeSeule', { n: k + 1 }))}</small>${esc(texteEtape(s))}</span></button></li>`).join('')}</ol>`;
+
+export function cuisine(arg) {
+  const [id, ou] = String(arg).split('/');
   const r = trouver(id);
   if (!r) return recette(id);
-  if (cuisineEtat.id !== id) Object.assign(cuisineEtat, { id, pas: Math.max(0, Math.min(r.steps.length - 1, etat.progression[id] || 0)), fini: false });
-  garderEcranAllume();
   const n = r.steps.length;
-  const i = cuisineEtat.pas;
-  if (cuisineEtat.fini) {
-    brouillon = { etoiles: brouillon.etoiles || 0, photo: brouillon.photo };
+  const demande = Number(ou);
+  const fini = ou === FIN;
+  // Sans numéro d'étape, on reprend là où l'on s'était arrêté.
+  const i = fini ? n - 1 : Math.max(0, Math.min(n - 1, Number.isInteger(demande) && demande > 0 ? demande - 1 : etat.progression[id] || 0));
+  if (!fini && ou !== String(i + 1)) history.replaceState(history.state, '', adressePas(id, i));
+  if (cuisineEtat.id !== id) brouillon = { etoiles: 0, photo: null };
+  Object.assign(cuisineEtat, { id, pas: i, fini });
+  garderEcranAllume();
+  if (fini) {
+    retenir(id, 0);
     return `<div class="cuisine fin">
-      <header><a class="rond" href="#/r/${r.id}" aria-label="${esc(t('fermer'))}">${ico('fermer')}</a></header>
+      <header>
+        <button class="rond" data-a="allerPas" data-n="${n - 1}" aria-label="${esc(t('derniereEtape'))}">${ico('retour', 'dir')}</button>
+        <span class="espace"></span>
+        <a class="rond" href="#/r/${r.id}" aria-label="${esc(t('fermer'))}">${ico('fermer')}</a>
+      </header>
       <div class="scene">
-        ${dessin('cloche', 'bravo')}
+        <div class="plat-fini">${vignette(r, 'grande')}</div>
         <h1>${esc(t('bravo'))}</h1>
         <p>${esc(t('bravoTexte'))}</p>
+        <div class="revenir">
+          <button class="bouton contour" data-a="allerPas" data-n="${n - 1}">${ico('retour', 'dir')}${esc(t('derniereEtape'))}</button>
+          <button class="bouton contour" data-a="toutesEtapes">${ico('liste')}${esc(t('toutesEtapes'))}</button>
+          <button class="bouton contour" data-a="recommencer">${ico('relancer')}${esc(t('recommencer'))}</button>
+        </div>
         ${formulaireCarnet(r.id)}
         <a class="lien" href="#/r/${r.id}">${esc(t('plusTard'))}</a>
       </div>
     </div>`;
   }
+  retenir(id, i);
   const s = r.steps[i];
   const g = s.g && GESTES.find((x) => x.id === s.g);
   const reco = 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window;
   return `<div class="cuisine">
     <header>
       <a class="rond" href="#/r/${r.id}" aria-label="${esc(t('fermer'))}">${ico('fermer')}</a>
-      <div class="progres" role="progressbar" aria-label="${esc(t('etapeN', { n: i + 1, total: n }))}" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${i + 1}">${r.steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
-      <button class="rond" data-a="ingredientsCuisine" data-id="${r.id}" aria-label="${esc(t('ingredients'))}">${ico('liste')}</button>
+      <nav class="progres" aria-label="${esc(t('etapeN', { n: i + 1, total: n }))}">${r.steps.map((_, k) => `<button class="${k <= i ? 'on' : ''}" data-a="allerPas" data-n="${k}" aria-label="${esc(t('etapeSeule', { n: k + 1 }))}" ${k === i ? 'aria-current="step"' : ''}><i></i></button>`).join('')}</nav>
+      <button class="rond" data-a="ingredientsCuisine" data-id="${r.id}" aria-label="${esc(t('ingredients'))}">${ico('mesure')}</button>
       <button class="rond ${etat.voix ? 'actif' : ''}" data-a="voix" aria-pressed="${etat.voix}" aria-label="${esc(t('voix'))}">${ico('son')}</button>
       ${reco ? `<button class="rond ${ecoute ? 'actif' : ''}" data-a="micro" aria-pressed="${!!ecoute}" aria-label="${esc(t('commandeVocale'))}">${ico('micro')}</button>` : ''}
     </header>
     <div class="scene">
-      <p class="etape-n">${esc(t('etapeN', { n: i + 1, total: n }))}</p>
-      <h1 class="cuisine-recette">${esc(tl(r.t))}</h1>
-      ${illustration(s)}
-      ${g ? `<button class="geste-apercu" data-a="geste" data-id="${g.id}">${media(g)}<span>${ico('video')}${esc(tl(g.t))}</span></button>` : ''}
-      <p class="etape-texte" id="etape-texte">${esc(texteEtape(s))}</p>
+      ${illustration(r, s)}
+      <div class="pas-titre">
+        <p class="etape-n">${esc(t('etapeN', { n: i + 1, total: n }))}</p>
+        <button class="lien" data-a="toutesEtapes">${ico('liste')}${esc(t('toutesEtapes'))}</button>
+        <h1 class="cuisine-recette">${esc(tl(r.t))}</h1>
+      </div>
+      ${phrases(texteEtape(s))}
+      ${s.vu ? `<p class="repere-visuel">${ico('ok')}<span><b>${esc(t('repereVisuel'))}</b> ${esc(tl(s.vu))}</span></p>` : ''}
       ${doses(r, i, partsDe(r))}
       ${s.tip ? `<p class="conseil">${ico('idee')}${esc(tl(s.tip))}</p>` : ''}
+      ${g ? `<button class="geste-apercu" data-a="geste" data-id="${g.id}">${media(g)}<span>${ico('video')}<b>${esc(tl(g.t))}</b><small>${esc(t('voirGeste'))}</small></span></button>` : ''}
       <div class="cuisine-outils">${s.m ? blocMinuteur(`${r.id}:${i}`, tl(r.t), s.m) : ''}${aideCuisine(r)}</div>
       ${autresMinuteurs(`${r.id}:${i}`)}
     </div>
@@ -483,9 +550,25 @@ export function cuisine(id) {
   </div>`;
 }
 
+// Charge d'avance les photos des étapes à venir : la suivante est prête quand on passe, et une connexion
+// qui coupe en pleine cuisine ne fait pas disparaître les images.
+let prechargee = '';
+function precharger(r, pas) {
+  const charger = (s) => {
+    const img = new Image();
+    img.src = photoEtape(r, s) || '';
+  };
+  if (r.steps[pas + 1]) charger(r.steps[pas + 1]);
+  if (prechargee === r.id) return;
+  prechargee = r.id;
+  setTimeout(() => { if (cuisineEtat.id === r.id) r.steps.forEach(charger); }, 1500);
+}
+
 // À appeler après l'affichage du mode cuisine : lecture de l'étape et remise à l'heure des minuteurs.
 export function apresCuisine() {
   tic();
+  const r = trouver(cuisineEtat.id);
+  if (r && !cuisineEtat.fini) precharger(r, cuisineEtat.pas);
   if (etat.voix && !cuisineEtat.fini) actions.lireEtape();
 }
 
@@ -620,7 +703,6 @@ export const actions = {
     }
     const i = etat.journal.length - 1;
     brouillon = { etoiles: 0, photo: null };
-    Object.assign(cuisineEtat, { id: null, pas: 0, fini: false });
     delete etat.progression[id];
     const { defi, nouvelles } = celebrer();
     sauver();
@@ -633,28 +715,29 @@ export const actions = {
       <h2>${esc(t(defi ? 'fete.defi' : nouvelles.length ? 'fete.badge' : 'enregistre'))}</h2>
       <p>${esc(t('fete.texte'))}</p>
       <button class="bouton large" data-a="carteImage" data-id="${id}" data-i="${i}">${ico('photo')}${esc(t('carteBouton'))}</button>
+      <a class="bouton contour large" href="#/cuisine/${id}/1" data-a="fermerFeuille">${ico('relancer')}${esc(t('refaire'))}</a>
       <a class="bouton contour large" href="#/moi" data-a="fermerFeuille">${esc(t('nav.moi'))}</a></div>`), 60);
   },
   pasSuivant(el, e, app) {
     const r = trouver(cuisineEtat.id);
-    if (!r) return;
-    if (cuisineEtat.pas >= r.steps.length - 1) {
-      cuisineEtat.fini = true;
-      delete etat.progression[r.id];
-    } else {
-      cuisineEtat.pas += 1;
-      etat.progression[r.id] = cuisineEtat.pas;
-    }
-    sauver();
-    app.rafraichir();
+    if (!r || cuisineEtat.fini) return;
+    allerAuPas(app, cuisineEtat.pas >= r.steps.length - 1 ? FIN : cuisineEtat.pas + 1);
   },
   pasPrecedent(el, e, app) {
-    if (cuisineEtat.pas > 0) {
-      cuisineEtat.pas -= 1;
-      etat.progression[cuisineEtat.id] = cuisineEtat.pas;
-      sauver();
-    }
-    app.rafraichir();
+    if (cuisineEtat.fini) allerAuPas(app, cuisineEtat.pas); // de « Bravo » à la dernière étape
+    else if (cuisineEtat.pas > 0) allerAuPas(app, cuisineEtat.pas - 1);
+  },
+  allerPas(el, e, app) {
+    fermerFeuille();
+    allerAuPas(app, Number(el.dataset.n));
+  },
+  toutesEtapes() {
+    const r = trouver(cuisineEtat.id);
+    if (r) feuille(`<h2>${esc(t('toutesEtapes'))}</h2>${listeDesPas(r)}<button class="bouton contour large" data-a="recommencer">${ico('relancer')}${esc(t('recommencer'))}</button>`);
+  },
+  recommencer(el, e, app) {
+    fermerFeuille();
+    allerAuPas(app, 0);
   },
   voix(el, e, app) {
     etat.voix = !etat.voix;

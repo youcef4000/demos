@@ -10,7 +10,7 @@
 
 ## Modifier et publier
 
-- **Recettes.** Créez ou ouvrez une fiche, complétez les titres, descriptions et étapes dans les trois langues, choisissez les unités et ajoutez les minuteurs. L’archivage retire la fiche du catalogue et de la recherche. Les anciens liens directs restent utilisables.
+- **Recettes.** Créez ou ouvrez une fiche, complétez les titres, descriptions et étapes dans les trois langues, choisissez les unités et ajoutez les minuteurs. Chaque étape accepte une photo ou une vidéo, un conseil et un « bon repère » : ce qu’on doit voir quand l’étape est réussie. L’archivage retire la fiche du catalogue et de la recherche. Les anciens liens directs restent utilisables.
 - **Photos et vidéos.** Importez des images JPEG, PNG ou WebP et des vidéos MP4 ou WebM jusqu’à 20 Mo par fichier. Une photo importée est convertie en WebP. Associez vos médias à une recette, à une étape ou à un geste. Un média peut être retiré de la bibliothèque après avoir retiré ses associations.
 - **Nouvel ingrédient.** Il s’utilise tout de suite dans les recettes. Tant qu’il n’a pas de fiche dans `js/data/nutrition.js`, Benna n’affiche ni calories ni « aucun allergène » sur les recettes qui le contiennent.
 - **Contenu éditorial.** Gérez les gestes filmés, les ingrédients et substitutions, les astuces, les fiches SOS, les parcours, les catégories et la sélection d’accueil.

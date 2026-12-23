@@ -3,7 +3,7 @@
 // - Images, polices, vidéos : cache d'abord, rafraîchi en arrière-plan.
 // Changer VERSION à chaque modification de ce fichier : les anciens caches sont supprimés.
 
-const VERSION = 'benna-deux-mondes-3';
+const VERSION = 'benna-deux-mondes-4';
 // Photos gardées à la demande (réglages) : ce cache survit aux mises à jour.
 const PHOTOS = 'benna-photos';
 const COQUILLE = [
@@ -14,7 +14,7 @@ const COQUILLE = [
   'js/agenda.js', 'js/app.js', 'js/carte.js', 'js/config.js', 'js/core.js', 'js/criteres.js',
   'js/dessins.js', 'js/etapes.js', 'js/etat.js', 'js/i18n.js', 'js/logo.js', 'js/memoire.js', 'js/minuteurs.js', 'js/monde.js',
   'js/progres.js', 'js/saison.js', 'js/textes.js', 'js/theme.js', 'js/ui.js', 'js/villes.js',
-  'js/data/contenu.js', 'js/data/editorial.js', 'js/data/extras.js', 'js/data/extras-suite.js', 'js/data/index.js',
+  'js/data/contenu.js', 'js/data/editorial.js', 'js/data/etapes-photos.js', 'js/data/extras.js', 'js/data/extras-suite.js', 'js/data/index.js',
   'js/data/ingredients.js', 'js/data/nutrition.js', 'js/data/recette-vedette.js', 'js/data/recettes-dz-sale.js',
   'js/data/recettes-dz-sucre.js', 'js/data/recettes-dz-suite.js', 'js/data/recettes-monde-sale.js', 'js/data/recettes-monde-sucre.js',
   'js/data/recettes-monde-suite.js', 'js/data/recettes-sale-monde-1.js', 'js/data/recettes-sale-monde-2.js',

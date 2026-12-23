@@ -102,6 +102,7 @@ function recette(c, index, apercu) {
       <div class="admin-groupe">${langues(champ, 'Instructions', s, true)}
       <div class="admin-paire">${entier(champ + '.m', 'Minuteur (min)', s.m, 0, 2880)}
       ${select(champ + '.g', 'Démonstration', [['', 'Aucune'], ...c.gestes.map((g) => [g.id, g.t.fr || g.id])], s.g)}</div>
+      ${langues(champ + '.vu', 'Bon repère facultatif : ce qu’on doit voir quand l’étape est réussie', s.vu, true)}
       ${langues(champ + '.tip', 'Conseil facultatif', s.tip, true)}
       ${media(champ + '.photo', 'Photo de l’étape', 'photo', s.photo, c, apercu, s.img ? `img/etapes/${s.img}.webp` : '')}
       ${media(champ + '.video', 'Vidéo de l’étape', 'video', s.video, c, apercu)}

@@ -87,6 +87,7 @@ export function validerContenu(c, origine, fichiers) {
     for (const s of r.steps) {
       affirmer(texte3(s) && (s.m == null || nombre(s.m, 0, 2880)) && (!s.g || gestes.has(s.g)), `${nom} · complétez chaque étape et vérifiez le geste associé.`);
       affirmer(!s.tip || texte3(s.tip), `${nom} · traduisez le conseil d’étape dans les trois langues.`);
+      affirmer(!s.vu || texte3(s.vu), `${nom} · traduisez le bon repère de l’étape dans les trois langues.`);
       reference(s.photo, 'photo', nom);
       reference(s.video, 'video', nom);
     }

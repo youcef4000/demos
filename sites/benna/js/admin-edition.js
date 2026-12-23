@@ -104,6 +104,7 @@ function preparer() {
   contenu.recettes.forEach((r) => {
     r.steps.forEach((s) => {
       if (s.tip && Object.values(s.tip).every((val) => !val.trim())) delete s.tip;
+      if (s.vu && Object.values(s.vu).every((val) => !val.trim())) delete s.vu;
     });
     if (!r.rest) delete r.rest;
     if (!r.moule) delete r.moule;

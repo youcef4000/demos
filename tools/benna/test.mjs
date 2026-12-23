@@ -14,6 +14,7 @@ const LANGUES = ['fr', 'ar', 'en'];
 const UNITES = ['g', 'ml', 'cs', 'cc', 'pincee', ...c.UNITES_COMPTEES];
 const racine = new URL('../../sites/benna/', import.meta.url);
 let erreurs = 0;
+let attente = 0; // étapes qui montrent encore la photo du plat, faute de photo à elles
 const dire = (m) => { erreurs += 1; console.error('✗', m); };
 const trois = (o, ou) => { for (const l of LANGUES) if (!o || typeof o[l] !== 'string' || !o[l].trim()) dire(`${ou} : texte « ${l} » manquant`); };
 
@@ -37,12 +38,19 @@ for (const r of RECETTES) {
     trois(s, `${r.id} étape ${i + 1}`);
     if (s.tip) trois(s.tip, `${r.id} astuce ${i + 1}`);
     if (s.g && !GESTES.find((g) => g.id === s.g)) dire(`${r.id} : geste inconnu ${s.g}`);
+    // Pas à pas : chaque étape a sa photo (la dernière peut montrer le plat fini) et dit à quoi reconnaître que c'est réussi.
+    if (s.vu) trois(s.vu, `${r.id} repère ${i + 1}`);
+    if (s.img && !existsSync(new URL(`img/etapes/${s.img}.webp`, racine))) dire(`${r.id} étape ${i + 1} : photo ${s.img} introuvable`);
+    if (!s.img && !s.photo && s.vu) attente += 1;
   });
   if (!existsSync(new URL(`img/r/${r.id}.webp`, racine))) dire(`${r.id} : image manquante`);
   const cp = c.coutParPart(r, 'DZD');
   if (!(cp > 0)) dire(`${r.id} : coût nul`);
 }
 for (const i of Object.values(INGREDIENTS)) trois(i.n, `ingrédient ${i.id}`);
+// Typographie : l'apostrophe française est ’ dans tous les textes affichés.
+const textesFr = [...RECETTES.flatMap((r) => [r.t, r.d, ...r.steps, ...r.steps.flatMap((s) => [s.tip, s.vu])]), ...Object.values(INGREDIENTS).map((i) => i.n)];
+for (const x of textesFr) if (x?.fr?.includes("'")) dire(`apostrophe droite : ${x.fr.slice(0, 60)}`);
 for (const g of GESTES) { trois(g.t, `geste ${g.id}`); g.pts.forEach((p) => trois(p, `geste ${g.id} repère`)); }
 for (const g of GESTES) if (!existsSync(new URL(`img/g/${g.id}.webp`, racine))) dire(`geste ${g.id} : photo manquante`);
 

@@ -134,7 +134,7 @@ export default [
     steps: [
       { m: 5, i: [['creme-liquide', 0.33], 'chocolat-noir'], fr: 'Faites chauffer un tiers de la crème et versez-la sur le chocolat haché. Lissez.', ar: 'نسخن ثلث الكريمة ونصبها على الشوكولاتة المفرومة. نحرك حتى تصبح ملساء.', en: 'Heat a third of the cream and pour over the chopped chocolate. Stir smooth.' },
       { i: [], fr: 'Laissez tiédir : la ganache doit être fluide, mais à peine chaude.', ar: 'نتركها تفتر: يجب أن تكون الغاناش سائلة وبالكاد دافئة.', en: 'Cool: the ganache should be fluid but barely warm.', tip: { fr: 'Trop chaude, elle fait retomber la crème ; trop froide, elle fait des paillettes.', ar: 'الساخنة جداً تُسقط الكريمة والباردة جداً تصنع حبيبات.', en: 'Too hot, it deflates the cream; too cold, it goes grainy.' } },
-      { g: 'incorporer', i: [['creme-liquide', 0.67], 'sucre-glace', 'vanille'], fr: 'Fouettez le reste de la crème avec le sucre glace et la vanille, puis incorporez-la en trois fois.', ar: 'نخفق باقي الكريمة مع السكر الناعم والفانيلا ثم ندمجها على ثلاث دفعات.', en: 'Whip the rest of the cream with the icing sugar and vanilla, then fold in in three goes.' },
+      { g: 'incorporer', i: [['creme-liquide', 0.67], 'sucre-glace', 'vanille'], fr: 'Fouettez le reste de la crème avec le sucre glace et la vanille, puis incorporez-la en trois fois.', ar: 'نخفق باقي الكريمة مع السكر الناعم والفانيلا ثم ندمجها على ثلاث دفعات.', en: 'Whip the rest of the cream with the icing sugar and vanilla, then fold it in, in three goes.' },
       { m: 180, fr: 'Versez dans des verres et laissez prendre au frais. Décorez d’une fraise.', ar: 'نصبها في الكؤوس ونتركها تتماسك في البرد. نزينها بحبة فراولة.', en: 'Pour into glasses and chill until set. Top with a strawberry.' },
     ],
   },

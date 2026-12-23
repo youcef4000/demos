@@ -2,7 +2,7 @@
 
 import { t, tl, lang } from '../i18n.js';
 import { etat, sauver, stats, droits, calculerDroits, lireJeton, toutEffacer, restaurer, appliquerRegion, aujourdhui } from '../etat.js';
-import { INGREDIENTS, RAYONS, RECETTES, ALLERGENES } from '../data/index.js';
+import { INGREDIENTS, RAYONS, RECETTES, ALLERGENES, POIDS_ETAPES_MO } from '../data/index.js';
 import { photoRecette } from '../data/editorial.js';
 import { ico, esc, entete, toast, nomIngredient, whatsapp, date, prix, feuille, fermerFeuille, telecharger } from '../ui.js';
 import { ecrirePrix, prixDe } from '../core.js';
@@ -13,6 +13,7 @@ import { VILLES, villeParDefaut } from '../villes.js';
 import { agenda } from '../agenda.js';
 import { effacerToutesLesVoix } from '../memoire.js';
 import { carteDefi } from './accueil.js';
+import { photoEtape } from './recette.js';
 import { monde } from '../monde.js';
 
 const segment = (action, valeurs, actuel, libelle) => `<div class="segment" role="group">
@@ -82,12 +83,14 @@ const choixPalette = () => `<p class="label">${esc(t('monde.sale'))}</p>${choixP
 const pasFoyer = () => `<div class="plan-reglage"><span>${ico('parts')}${esc(t('foyer.nous'))}</span><div class="pas petit"><button class="rond" data-a="foyer" data-d="-1" aria-label="${esc(t('moins'))}">${ico('moins')}</button><output><b>${etat.foyer.n || 4}</b></output><button class="rond" data-a="foyer" data-d="1" aria-label="${esc(t('plus'))}">${ico('plus')}</button></div></div>`;
 const pucesEvite = () => `<div class="puces fixes">${Object.keys(ALLERGENES).map((a) => `<button class="puce ${etat.foyer.evite.includes(a) ? 'actif' : ''}" data-a="eviter" data-id="${a}" aria-pressed="${etat.foyer.evite.includes(a)}">${esc(t(`al.${a}`))}</button>`).join('')}</div>`;
 const segmentRegion = () => segment('regionBouton', REGIONS_CUISINE, etat.region, (v) => t(`edition.region.${v}`));
+const segmentDevise = () => segment('devise', ['DZD', 'EUR', 'CAD'], etat.devise, (v) => t(`devise.${v}`));
 const segmentMesure = () => segment('mesure', ['metric', 'maison', 'cups'], etat.mesure, (v) => t(`mesure.${v}`));
 
 // Quatre réglages au premier lancement : le reste de l'application s'y adapte.
 const feuilleCuisine = () => `<h2>${esc(t('regler.titre'))}</h2><div id="ma-cuisine">
   ${pasFoyer()}
   <p class="label">${esc(t('edition.region'))}</p>${segmentRegion()}
+  <p class="label">${esc(t('devise'))}</p>${segmentDevise()}
   <p class="label">${esc(t('mesures'))}</p>${segmentMesure()}
   <p class="label">${esc(t('eviter.titre'))}</p>${pucesEvite()}
   <p class="label">${esc(t('palette'))}</p>${choixPalettes(monde())}
@@ -102,9 +105,9 @@ export function reglages() {
       <p class="label">${esc(t('langue'))}</p>${segment('langue', ['fr', 'ar', 'en'], lang(), (v) => ({ fr: 'Français', ar: 'العربية', en: 'English' })[v])}</section>
     <section class="bloc"><h2>${esc(t('foyer.titre'))}</h2>${pasFoyer()}
       <p class="label">${esc(t('eviter.titre'))}</p>${pucesEvite()}<p class="note">${esc(t('eviter.note'))}</p>
-      <p class="label">${esc(t('edition.region'))}</p>${segmentRegion()}
+      <p class="label">${esc(t('edition.region'))}</p>${segmentRegion()}<p class="note">${esc(t('edition.regionNote'))}</p>
       <p class="label">${esc(t('mesures'))}</p>${segmentMesure()}
-      <p class="label">${esc(t('devise'))}</p>${segment('devise', ['DZD', 'EUR', 'CAD'], etat.devise, (v) => t(`devise.${v}`))}
+      <p class="label">${esc(t('devise'))}</p>${segmentDevise()}
       <div class="champs" style="margin-top:18px"><label class="champ"><span>${esc(t('ville'))}</span><select data-c="ville">${Object.entries(VILLES).map(([id, [nom]]) => `<option value="${id}" ${ville === id ? 'selected' : ''}>${esc(tl(nom))}</option>`).join('')}</select></label>
       <label class="champ"><span>${esc(t('tirelire.repas'))}</span><input type="number" min="0" inputmode="decimal" value="${etat.repasDehors[etat.devise]}" data-c="repasDehors"></label></div></section>
     <section class="bloc"><h2>${esc(t('rappel.titre'))}</h2><p class="intro">${esc(t('rappel.texte'))}</p>
@@ -113,7 +116,7 @@ export function reglages() {
       <p>${esc(t('installerTexte'))}</p>
       <button class="bouton contour large" data-a="installer" id="bouton-installer" hidden>${ico('installer')}${esc(t('installer'))}</button>
       <p class="note">${esc(t('installerIos'))}</p>
-      ${'caches' in window ? `<button class="bouton contour large" data-a="toutTelecharger">${ico('sauvegarde')}<span id="telechargement">${esc(t('hors.bouton'))}</span></button><p class="note">${esc(t('hors.texte', { mo: 9 }))}</p>` : ''}</section>
+      ${'caches' in window ? `<button class="bouton contour large" data-a="toutTelecharger">${ico('sauvegarde')}<span id="telechargement">${esc(t('hors.bouton'))}</span></button><p class="note">${esc(t('hors.texte', { mo: 9 + POIDS_ETAPES_MO }))}</p>` : ''}</section>
     <section class="bloc"><h2>${esc(t('sauve.titre'))}</h2><p>${esc(t('sauve.texte'))}</p>
       <button class="bouton contour large" data-a="sauvegarder">${ico('sauvegarde')}${esc(t('sauve.exporter'))}</button>
       <label class="bouton contour large">${ico('relancer')}${esc(t('sauve.importer'))}<input type="file" accept="application/json,.json" data-c="restaurer" hidden></label></section>
@@ -194,7 +197,7 @@ export function carnetPrix() {
   return `<div class="page">
     ${entete(t('carnetPrix'))}
     <p class="intro">${esc(t(etat.devise === 'CAD' ? 'edition.prixCanada' : 'edition.paysDemo'))}</p>
-    ${segment('devise', ['DZD', 'EUR', 'CAD'], etat.devise, (v) => t(`devise.${v}`))}
+    ${segmentDevise()}
     ${RAYONS.map(
       (rayon) => `<section class="rayon"><h3>${esc(t(`rayon.${rayon}`))}</h3><ul class="prix-liste">${Object.values(INGREDIENTS)
         .filter((i) => i.rayon === rayon && i.id !== 'eau')
@@ -250,6 +253,7 @@ export const actions = {
   regionBouton(el, e, app) {
     appliquerRegion(el.dataset.v);
     apresReglage(app);
+    app.nav();
   },
   mesure(el, e, app) {
     etat.mesure = el.dataset.v || el.dataset.m;
@@ -266,7 +270,7 @@ export const actions = {
   async toutTelecharger(el) {
     const libelle = document.getElementById('telechargement');
     el.disabled = true;
-    const adresses = [...new Set(RECETTES.flatMap((r) => [r.photo ? '' : `img/v/${r.id}.webp`, photoRecette(r)]).filter(Boolean))];
+    const adresses = [...new Set(RECETTES.flatMap((r) => [r.photo ? '' : `img/v/${r.id}.webp`, photoRecette(r), ...r.steps.map((s) => photoEtape(r, s))]).filter(Boolean))];
     try {
       const cache = await caches.open('benna-photos');
       let faits = 0;
@@ -293,6 +297,8 @@ export const actions = {
   devise(el, e, app) {
     etat.devise = el.dataset.v;
     apresReglage(app);
+    app.nav();
+    toast(t(`devise.fait.${etat.devise}`));
   },
   async essai(el, e, app) {
     if (!etat.essai) {
