@@ -29,6 +29,14 @@ const LIGNES = [
   ['coriandre', 'Coriandre fraîche', 'قصبر (كزبرة خضراء)', 'Fresh coriander', 'legumes', 0, 60, 30, 0.9, 'pc'],
   ['basilic', 'Basilic', 'حبق (ريحان)', 'Basil', 'legumes', 0, 30, 80, 1.5, 'pc'],
   ['celeri-branche', 'Céleri branche', 'كرافس', 'Celery', 'legumes', 0, 40, 200, 2.5, 'kg'],
+  ['aubergine', 'Aubergine', 'باذنجان', 'Aubergine', 'legumes', 0, 250, 140, 3, 'kg'],
+  ['haricot-vert', 'Haricots verts', 'لوبيا خضراء', 'Green beans', 'legumes', 0, 0, 250, 4, 'kg'],
+  ['petit-pois', 'Petits pois', 'جلبانة (بازلاء)', 'Peas', 'legumes', 0, 0, 250, 3.5, 'kg'],
+  ['piment-vert', 'Piment vert', 'فلفل حار أخضر', 'Green chilli', 'legumes', 0, 15, 250, 6, 'kg'],
+  ['menthe', 'Menthe fraîche', 'نعناع طازج', 'Fresh mint', 'legumes', 0, 50, 30, 1, 'pc'],
+  ['banane', 'Banane', 'موز', 'Banana', 'legumes', 0, 120, 450, 2, 'kg'],
+  ['orange', 'Orange', 'برتقال', 'Orange', 'legumes', 0, 200, 200, 2.2, 'kg'],
+  ['datte', 'Datte', 'تمر (دقلة نور)', 'Date', 'legumes', 0, 9, 600, 8, 'kg'],
 
   // Viandes, volaille, poisson
   ['agneau', 'Agneau (épaule ou collier)', 'لحم غنمي', 'Lamb (shoulder or neck)', 'boucherie', 0, 0, 2800, 18, 'kg'],
@@ -37,6 +45,8 @@ const LIGNES = [
   ['poulet-blanc', 'Blanc de poulet', 'صدر دجاج', 'Chicken breast', 'boucherie', 0, 0, 950, 11, 'kg'],
   ['thon', 'Thon en boîte', 'تونة معلبة', 'Canned tuna', 'boucherie', 0, 140, 280, 1.6, 'pc'],
   ['surimi', 'Surimi', 'سوريمي', 'Surimi sticks', 'boucherie', 0, 15, 1500, 9, 'kg'],
+  ['sardine', 'Sardines fraîches', 'سردين طازج', 'Fresh sardines', 'boucherie', 0, 35, 700, 7, 'kg'],
+  ['crevette', 'Crevettes', 'جمبري (قمرون)', 'Prawns', 'boucherie', 0, 12, 2500, 15, 'kg'],
 
   // Œufs et produits laitiers
   ['oeuf', 'Œuf', 'بيض', 'Egg', 'cremerie', 0, 55, 18, 0.3, 'pc'],
@@ -49,6 +59,10 @@ const LIGNES = [
   ['mascarpone', 'Mascarpone', 'ماسكاربوني', 'Mascarpone', 'cremerie', 0, 0, 3500, 9, 'kg'],
   ['mozzarella', 'Mozzarella', 'موزاريلا', 'Mozzarella', 'cremerie', 0, 0, 1800, 8, 'kg'],
   ['fromage-tranche', 'Cheddar', 'جبن شيدر', 'Cheddar', 'cremerie', 0, 20, 35, 0.2, 'pc'],
+  ['fromage-rape', 'Fromage râpé', 'جبن مبشور', 'Grated cheese', 'cremerie', 0.4, 0, 1800, 8, 'kg'],
+  ['parmesan', 'Parmesan', 'جبن بارميزان', 'Parmesan', 'cremerie', 0.45, 0, 4500, 18, 'kg'],
+  ['smen', 'Smen', 'سمن', 'Clarified butter (smen)', 'cremerie', 0.92, 0, 1600, 12, 'kg'],
+  ['lait-concentre', 'Lait concentré sucré', 'حليب مركز محلى', 'Sweetened condensed milk', 'cremerie', 1.3, 397, 350, 2.5, 'pc'],
 
   // Épicerie
   ['farine', 'Farine', 'فرينة (دقيق)', 'Flour', 'epicerie', 0.55, 0, 70, 1, 'kg'],
@@ -65,6 +79,13 @@ const LIGNES = [
   ['lentille', 'Lentilles', 'عدس', 'Lentils', 'epicerie', 0.85, 0, 280, 3, 'kg'],
   ['pois-chiche-sec', 'Pois chiches secs', 'حمص جاف', 'Dried chickpeas', 'epicerie', 0.8, 0, 350, 3.5, 'kg'],
   ['pois-chiches-cuits', 'Pois chiches cuits', 'حمص مسلوق', 'Cooked chickpeas', 'epicerie', 0, 0, 375, 2.5, 'kg'],
+  ['haricot-blanc', 'Haricots blancs secs', 'لوبيا بيضاء جافة', 'Dried white beans', 'epicerie', 0.8, 0, 380, 3.5, 'kg'],
+  ['berkoukes', 'Berkoukes (gros plombs)', 'بركوكس (عيش)', 'Berkoukes (large couscous)', 'epicerie', 0.75, 0, 220, 4, 'kg'],
+  ['rougag', 'Galettes à chakhchoukha', 'رقاق الشخشوخة', 'Chakhchoukha flatbread', 'epicerie', 0, 0, 500, 8, 'kg'],
+  ['boulgour', 'Boulgour fin', 'برغل ناعم', 'Fine bulgur', 'epicerie', 0.8, 0, 350, 3.5, 'kg'],
+  ['lasagne', 'Feuilles de lasagnes', 'رقائق اللازانيا', 'Lasagne sheets', 'epicerie', 0, 18, 500, 3.5, 'kg'],
+  ['nouille-riz', 'Nouilles de riz', 'نودلز الأرز', 'Rice noodles', 'epicerie', 0, 0, 900, 5, 'kg'],
+  ['the-vert', 'Thé vert', 'شاي أخضر', 'Green tea', 'epicerie', 0.35, 0, 1200, 15, 'kg'],
   ['vermicelle', 'Vermicelles', 'شعيرية', 'Vermicelli', 'epicerie', 0, 0, 150, 2, 'kg'],
   ['nouille', 'Nouilles de blé', 'نودلز القمح', 'Wheat noodles', 'epicerie', 0, 0, 300, 3, 'kg'],
   ['rechta', 'Rechta fraîche', 'رشتة طازجة', 'Fresh rechta noodles', 'epicerie', 0, 0, 350, 6, 'kg'],
@@ -93,6 +114,7 @@ const LIGNES = [
   ['feuille-brick', 'Feuille de brick (dioul)', 'ورق الديول', 'Brick pastry sheet', 'pain', 0, 15, 12, 0.25, 'pc'],
   ['baguette', 'Baguette', 'خبز باغيت', 'Baguette', 'pain', 0, 250, 15, 1.1, 'pc'],
   ['tortilla', 'Tortilla de blé', 'خبز التورتيلا', 'Wheat tortilla', 'pain', 0, 40, 40, 0.35, 'pc'],
+  ['pain-pita', 'Pain pita', 'خبز البيتا', 'Pita bread', 'pain', 0, 70, 40, 0.4, 'pc'],
   ['pain-burger', 'Pain à burger', 'خبز البرغر', 'Burger bun', 'pain', 0, 60, 30, 0.4, 'pc'],
   ['nori', "Feuille d'algue nori", 'ورق النوري', 'Nori sheet', 'pain', 0, 3, 60, 0.3, 'pc'],
   ['biscuit-cuillere', 'Biscuits à la cuillère', 'بسكويت بودوار', 'Ladyfingers', 'pain', 0, 8, 1200, 6, 'kg'],
@@ -114,6 +136,11 @@ const LIGNES = [
   ['pate-dattes', 'Pâte de dattes', 'عجينة التمر (الغرس)', 'Date paste', 'patisserie', 0, 0, 300, 6, 'kg'],
   ['eau-fleur-oranger', "Eau de fleur d'oranger", 'ماء الزهر', 'Orange blossom water', 'patisserie', 1, 0, 400, 6, 'l'],
   ['sesame', 'Graines de sésame', 'سمسم (جلجلان)', 'Sesame seeds', 'patisserie', 0.6, 0, 800, 8, 'kg'],
+  ['pruneau', 'Pruneaux', 'برقوق مجفف (عين)', 'Prunes', 'patisserie', 0, 8, 900, 8, 'kg'],
+  ['abricot-sec', 'Abricots secs', 'مشمش مجفف', 'Dried apricots', 'patisserie', 0, 7, 1100, 10, 'kg'],
+  ['noix', 'Cerneaux de noix', 'جوز', 'Walnuts', 'patisserie', 0.45, 0, 2800, 14, 'kg'],
+  ['cacahuete', 'Cacahuètes', 'فول سوداني (كاوكاو)', 'Peanuts', 'patisserie', 0.6, 0, 500, 5, 'kg'],
+  ['vermicelle-chocolat', 'Vermicelles au chocolat', 'حبيبات الشوكولاتة', 'Chocolate sprinkles', 'patisserie', 0.7, 0, 1200, 9, 'kg'],
 
   // Épices et aromates
   ['paprika', 'Paprika', 'فلفل أحمر حلو (بابريكا)', 'Paprika', 'epices', 0.45, 0, 800, 15, 'kg'],
@@ -129,6 +156,9 @@ const LIGNES = [
   ['muscade', 'Noix de muscade', 'جوزة الطيب', 'Nutmeg', 'epices', 0.5, 0, 5000, 50, 'kg'],
   ['origan', 'Origan séché', 'زعتر مجفف (أوريغانو)', 'Dried oregano', 'epices', 0.2, 0, 2000, 30, 'kg'],
   ['menthe-seche', 'Menthe séchée', 'نعناع مجفف', 'Dried mint', 'epices', 0.15, 0, 1500, 30, 'kg'],
+  ['nigelle', 'Graines de nigelle (sanoudj)', 'سانوج (حبة البركة)', 'Nigella seeds', 'epices', 0.6, 0, 1200, 15, 'kg'],
+  ['safran', 'Safran', 'زعفران', 'Saffron', 'epices', 0.2, 0, 900000, 6000, 'kg'],
+  ['thym', 'Thym séché', 'زعيترة', 'Dried thyme', 'epices', 0.2, 0, 1500, 25, 'kg'],
   ['laurier', 'Feuille de laurier', 'ورق الغار (الرند)', 'Bay leaf|Bay leaves', 'epices', 0, 0.3, 2000, 40, 'kg'],
 ];
 
