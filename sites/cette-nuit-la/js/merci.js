@@ -1,6 +1,6 @@
 // Livraison : la clé remise par Stripe ouvre le coffre, puis chaque fichier est fabriqué sur l'appareil.
 import { charger, instant, calculer, astres } from './ciel.js';
-import { partition, enWav } from './musique.js';
+import { reperes, fichierMer } from './son.js';
 import { polices, affiche, toile, enBlob, enPDF, carteExterieur, carteInterieur } from './affiche.js';
 import { encoder, decoder, signer, ouvrirCoffre } from './cadeau.js';
 import { $, lang, racine, memoire, REGLAGES, mesure, consentement, prix, appIntegree } from './commun.js';
@@ -23,7 +23,7 @@ const seul = (titre, texte, bouton, href) => { const s = el('section', 'seul'), 
   let d = memoire.lis('d'); if (ciel64) try { d = decoder(ciel64); memoire.ecris('d', { ...d, fuseau: (memoire.lis('d') || {}).fuseau }); } catch (e) { console.error(e); }
   if (!d || !d.date || d.lat == null) return seul(T.refaireH, T.refaireP, T.refaireB, racine + 'creer/');
   await Promise.all([charger(racine + 'data/ciel.json'), polices()]);
-  const t = d.min ? new Date(d.min * 6e4) : instant(d.date, d.heure, d.fuseau || 'Europe/Paris'); d.min = Math.round(+t / 6e4); const ciel = astres(calculer(t, d.lat, d.lon)), pa = partition(ciel), complet = droit.offre === 'complet';
+  const t = d.min ? new Date(d.min * 6e4) : instant(d.date, d.heure, d.fuseau || 'Europe/Paris'); d.min = Math.round(+t / 6e4); const ciel = astres(calculer(t, d.lat, d.lon)), pa = reperes(ciel), complet = droit.offre === 'complet';
   const base = location.origin + new URL(racine, location.href).pathname, lien = complet ? base + 'c/#' + await signer(d, droit.signature) : '', acces = `${base}merci/#k=${cle}&d=${encoder(d)}`;
   const nom = (d.lang === 'en' ? 'that-night' : 'cette-nuit-la') + '-' + d.date, rendu = (W, H) => { const k = toile(W, H); affiche(k.getContext('2d'), W, H, d, ciel, pa); return k; };
 
@@ -47,7 +47,7 @@ const seul = (titre, texte, bouton, href) => { const s = el('section', 'seul'), 
     paquet.append(el('h2', '', T.mCad)); const r = el('div', 'piece'), x = el('div'), l = el('div', 'trois'), ouvre = el('a', 'btn', T.ouvrir); x.append(el('b', '', T.lien), el('small', '', T.lienn)); ouvre.href = lien; ouvre.target = '_blank'; ouvre.rel = 'noopener';
     l.append(petit(T.envoyer, async () => { if (navigator.share) { try { await navigator.share({ text: T.partage, url: lien }); return; } catch (e) { if (e.name === 'AbortError') return; } } location.href = 'https://wa.me/?text=' + encodeURIComponent(T.partage + ' ' + lien); }, true), petit(T.copier, () => ecrire(lien, T.copie)), ouvre); r.append(x, l); r.id = 'lien'; r.dataset.lien = lien; paquet.append(r);
     piece(T.carte, T.carten, nom + '-carte.pdf', 'application/pdf', async () => { const a = toile(3508, 2480), b = toile(3508, 2480); carteExterieur(a.getContext('2d'), 3508, 2480, d, ciel, pa); carteInterieur(b.getContext('2d'), 3508, 2480, d, lien); return enPDF([{ toile: a, mm: [297, 210] }, { toile: b, mm: [297, 210] }]); });
-    piece(T.son, T.sonn, nom + '.wav', 'audio/wav', () => enWav(pa, 2));
+    piece(T.son, T.sonn, nom + '-mer.mp3', 'audio/mpeg', fichierMer);
   }
   paquet.append(el('h2', '', T.mAff)); const A = mm => async () => enPDF([{ toile: rendu(3400, 4809), mm }]);
   piece(T.a4, T.a4n, nom + '-A4.pdf', 'application/pdf', A([210, 297])); piece(T.a3, T.a3n, nom + '-A3.pdf', 'application/pdf', A([297, 420]));

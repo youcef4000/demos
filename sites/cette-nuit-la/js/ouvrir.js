@@ -1,6 +1,6 @@
-// Le cadeau : tout vient du lien. On ouvre, le ciel remonte le temps, les étoiles jouent, puis viennent les mots.
+// Le cadeau : tout vient du lien. On ouvre, la mer commence, le ciel remonte le temps, les étoiles s'allument, puis viennent les mots.
 import { charger, calculer, astres, faits, THEMES } from './ciel.js';
-import { partition, DUREE } from './musique.js';
+import { reperes, precharger, DUREE } from './son.js';
 import { Vivant } from './vivant.js';
 import { polices, affiche, toile, enBlob, dateLongue, heureLongue } from './affiche.js';
 import { lire } from './cadeau.js';
@@ -14,17 +14,17 @@ const suivre = async (ms, p) => { const t0 = performance.now(); while (performan
 
 async function jouer() {
   const p = ++partie, t1 = new Date(d.min * 6e4), now = new Date(); window.scrollTo(0, 0); etape('voyage'); $('.temps span').textContent = +t1 > +now ? L.nousF : L.nous; $('.temps b').textContent = now.getFullYear();
-  v.arreter(); v.preparer().catch(() => 0); // débloqué pendant l'appui : obligatoire sur iPhone
+  v.preparer().catch(e => console.error(e)); $('.son').hidden = false; dessinSon(); // pendant l'appui : obligatoire sur iPhone
   if (doux) { v.poser(c); $('.temps b').textContent = t1.getFullYear(); await suivre(900, p); }
   else { await attends(500); await v.voyage(now, t1, d.lat, d.lon, 4600, x => { $('.temps b').textContent = x.getFullYear(); }); if (!await suivre(900, p)) return; }
-  if (p !== partie) return; etape('ecoute'); $('.son').hidden = false; dessinSon(); await v.jouer(); if (muet) v.muet(true);
+  if (p !== partie) return; etape('ecoute'); await v.jouer();
   const F = faits(c, d.langue).slice(0, 4), z = $('.faits p'), part = Math.max(3100, DUREE * 1000 / F.length);
   for (const x of F) { z.style.opacity = 0; if (!await suivre(420, p)) return; z.textContent = x.x.replace(/-/g, '-\u2060'); z.style.opacity = 1; if (!await suivre(part - 420, p)) return; }
   etape('mots');
 }
 async function garder(b) {
   const t = b.textContent; b.disabled = true; b.textContent = L.prep; await attends(40);
-  try { const k = toile(1800, 2546); affiche(k.getContext('2d'), 1800, 2546, d, c, partition(c), {}); const f = new File([await enBlob(k, 'image/jpeg', .92)], 'cette-nuit-la.jpg', { type: 'image/jpeg' });
+  try { const k = toile(1800, 2546); affiche(k.getContext('2d'), 1800, 2546, d, c, reperes(c), {}); const f = new File([await enBlob(k, 'image/jpeg', .92)], 'cette-nuit-la.jpg', { type: 'image/jpeg' });
     if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }).catch(e => { if (e.name !== 'AbortError') throw e; }); else { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); }
   } catch (e) { console.error(e); } b.disabled = false; b.textContent = t;
 }
@@ -35,7 +35,7 @@ async function garder(b) {
   couv(d.de ? L.de(d.de) : L.q, L.son, L.o); if (!valide) { $('.ruban').hidden = false; $('.ruban').textContent = L.ruban; }
   $('.mots h2').textContent = d.titre; $('.noms').textContent = d.prenoms; $('.quand').textContent = `${d.lieu}, ${dateLongue(d, d.langue)}, ${heureLongue(d, d.langue)}`; $('.message').textContent = d.message; $('.de').textContent = d.de; $('#ciel').setAttribute('aria-label', `${L.ciel} : ${d.lieu}, ${dateLongue(d, d.langue)}`);
   await Promise.all([charger(racine + 'data/ciel.json'), polices()]);
-  c = astres(calculer(new Date(d.min * 6e4), d.lat, d.lon)); v = new Vivant($('#ciel'), { theme: d.theme, langue: d.langue, accent: th.accent, balayage: true, noms: d.noms, marge: 1.23 });
+  precharger().catch(() => 0); c = astres(calculer(new Date(d.min * 6e4), d.lat, d.lon)); v = new Vivant($('#ciel'), { theme: d.theme, langue: d.langue, accent: th.accent, balayage: true, noms: d.noms, marge: 1.23 });
   const g = $('.gestes'), bt = (t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', () => f(b)); g.append(b); }; bt(L.re, () => jouer()); if (valide) bt(L.garder, garder);
   const f = $('.fin'); f.textContent = L.fin; f.href = racine + (d.langue === 'en' ? 'en/' : ''); f.hidden = window.top !== window;
   $('.son').addEventListener('click', () => { muet = !muet; v.muet(muet); dessinSon(); }); $('#ouvrir').disabled = false; $('#ouvrir').addEventListener('click', jouer);
