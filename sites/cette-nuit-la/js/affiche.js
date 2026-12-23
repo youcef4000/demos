@@ -16,14 +16,14 @@ export function dateLongue(d, lang) { const [a, m, j] = d.date.split('-').map(Nu
 export function heureLongue(d, lang) { const [h, m] = d.heure.split(':'); return lang === 'en' ? `${h}:${m}` : `${+h} h ${m === '00' ? '' : m}`.trim(); }
 export function coordonnees(d) { const f = (v, p, n) => `${Math.floor(Math.abs(v))}° ${String(Math.round(Math.abs(v) % 1 * 60) % 60).padStart(2, '0')}′ ${v >= 0 ? p : n}`; const o = d.langue === 'en' ? 'W' : 'O'; return `${f(d.lat, 'N', 'S')}   ${f(d.lon, 'E', o)}`; }
 
-// Couronne : graduations des azimuts, points cardinaux et crans de la mélodie.
+// Couronne : graduations des azimuts, points cardinaux et repères des étoiles les plus brillantes.
 export function couronne(g, cx, cy, r, th, pa, lang, o = {}) {
   const e = th.encre; g.save(); g.lineCap = 'butt';
   g.beginPath(); g.arc(cx, cy, r * 1.022, 0, 6.2832); g.lineWidth = r * .003; g.strokeStyle = rgba(e, .85); g.stroke();
   g.lineWidth = r * .0022; g.strokeStyle = rgba(e, .5); g.beginPath();
   for (let i = 0; i < 72; i++) { const a = i * 5 * Math.PI / 180, l = i % 18 === 0 ? .03 : i % 2 ? .008 : .014; g.moveTo(cx + Math.sin(a) * r * 1.03, cy - Math.cos(a) * r * 1.03); g.lineTo(cx + Math.sin(a) * r * (1.03 + l), cy - Math.cos(a) * r * (1.03 + l)); }
   g.stroke();
-  if (pa) for (const n of pa.notes) { // la mélodie, gravée
+  if (pa) for (const n of pa.traits) { // plus l'étoile brille, plus le trait est long
     const a = -n.a * Math.PI * 2, k = r * 1.052, L = r * (.022 + .062 * n.v), vif = o.actif && o.actif(n);
     g.lineWidth = r * (n.planete ? .0125 : .0085); g.strokeStyle = vif ? (o.accent || e) : rgba(e, .92); g.beginPath(); g.moveTo(cx + Math.sin(a) * k, cy - Math.cos(a) * k); g.lineTo(cx + Math.sin(a) * (k + L), cy - Math.cos(a) * (k + L)); g.stroke();
   }
@@ -104,7 +104,7 @@ export function carteInterieur(g, W, H, d, lien) {
   if (d.de) { g.font = `italic 400 ${m * .05}px "Fell Canon", Georgia, serif`; g.fillText(d.de, m * .13, y + ih * 1.6); }
   const q = m * .56, x0 = m + (m - q) / 2; dessinerQR(g, lien, x0, H * .22, q, encre, '#fff');
   g.textAlign = 'center'; g.fillStyle = encre; g.font = `400 ${m * .058}px "Fell Canon", Georgia, serif`; g.fillText(en ? 'Scan, then turn the sound on' : 'Scannez, puis montez le son', m * 1.5, H * .22 + q + m * .1);
-  g.font = `italic 400 ${m * .032}px "Fell Pica", Georgia, serif`; g.fillStyle = '#4b5c6b'; g.fillText(en ? 'Your sky opens on the phone, and it plays.' : 'Le ciel s’ouvre sur le téléphone, et il joue.', m * 1.5, H * .22 + q + m * .16);
+  g.font = `italic 400 ${m * .032}px "Fell Pica", Georgia, serif`; g.fillStyle = '#4b5c6b'; g.fillText(en ? 'Your sky opens on the phone, with the sound of the sea.' : 'Le ciel s’ouvre sur le téléphone, avec le bruit de la mer.', m * 1.5, H * .22 + q + m * .16);
   g.setLineDash([m * .01, m * .012]); g.strokeStyle = '#c9d2d6'; g.lineWidth = 1; g.beginPath(); g.moveTo(m, 0); g.lineTo(m, H * .03); g.moveTo(m, H * .97); g.lineTo(m, H); g.stroke(); g.setLineDash([]);
 }
 

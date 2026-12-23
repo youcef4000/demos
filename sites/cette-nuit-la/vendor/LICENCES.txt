@@ -8,6 +8,8 @@ d3-celestial (données) Olaf Frohn                            BSD-3-Clause https
 GeoNames (villes)      GeoNames                              CC BY 4.0    https://www.geonames.org/  (données réduites et reformatées)
 IM Fell                Igino Marini, The Fell Types          SIL OFL 1.1  https://iginomarini.com/fell/
 Familjen Grotesk       Familjen STHLM AB                     SIL OFL 1.1  https://github.com/Familjen/Familjen-Grotesk
+Vagues (sons/)         Felix Blume, plage de Klong Muang     domaine public https://archive.org/details/aporee_47896_54429
+                       (Thaïlande), nuit du 19/10/2018                      https://archive.org/details/aporee_47950_54511
 
 « QR Code » est une marque déposée de DENSO WAVE INCORPORATED.
 
