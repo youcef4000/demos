@@ -40,6 +40,8 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`, `sites/cette-nuit-la/`).
   `sites/cette-nuit-la/` : les clés de déblocage ne sont que dans Stripe ; `index.html` et `en/index.html` sont générés par
   `projets/produits-digitaux/outils/cette-nuit-la/pages.py`.
+  `sites/septain/` : pages, extraits et fichiers chiffrés générés par `projets/produits-digitaux/outils/septain/fabrique.py` ; les textes
+  payants et les clés restent dans le Drive du propriétaire, jamais dans le dépôt (voir `projets/produits-digitaux/septain.md`).
 
 ## Hooked Academy (à part)
 

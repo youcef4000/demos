@@ -180,6 +180,14 @@
       "city": "Algérie / francophonie",
       "color": "#2450ff",
       "public": false
+    },
+    {
+      "slug": "septain",
+      "title": "Septain",
+      "sector": "Plateforme · kits numériques en français",
+      "city": "Europe / Algérie",
+      "color": "#ffb800",
+      "public": false
     }
   ]
 }
