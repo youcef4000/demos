@@ -17,7 +17,7 @@ async function acces(code, coffre) {
 }
 function ligne(slug) {
   const li = document.createElement('li');
-  li.innerHTML = `<img src="../img/livre-${slug}.webp" alt="" width="900" height="1040"><div><h2></h2><p class="boutons"><a class="btn" target="_blank" rel="noopener">Lire maintenant</a><a class="btn vide">Télécharger le PDF</a></p><a class="epub">Version pour liseuse (EPUB)</a></div>`;
+  li.innerHTML = `<img class="couv" src="../img/couv-${slug}-p.webp" alt="" width="520" height="738"><div><h2></h2><p class="boutons"><a class="btn" target="_blank" rel="noopener">Lire maintenant</a><a class="btn vide">Télécharger le PDF</a></p><a class="epub">Version pour liseuse (EPUB)</a></div>`;
   li.querySelector('h2').textContent = NOMS[slug]; $('liste').append(li); return li;
 }
 async function remplir(li, slug, cle) {

@@ -51,7 +51,7 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   `sites/cette-nuit-la/` : les clés de déblocage ne sont que dans Stripe ; `index.html` et `en/index.html` sont générés par
   `projets/produits-digitaux/outils/cette-nuit-la/pages.py`.
   `sites/kitabor/` : boutique de livres numériques ; pages, images et fichiers chiffrés générés par
-  `projets/produits-digitaux/outils/kitabor/` (`fabrique.py`, `images.js`, `assembler.sh`) ; les textes payants et les clés restent
+  `projets/produits-digitaux/outils/kitabor/` (`couvertures.py`, `fabrique.py`, `images.js`) ; les textes payants et les clés restent
   dans le Drive du propriétaire, jamais dans le dépôt (voir `projets/produits-digitaux/kitabor.md`).
 
 ## Hooked Academy (à part)

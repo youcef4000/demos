@@ -7,9 +7,9 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 SITE = pathlib.Path(__file__).resolve().parents[4] / "sites/kitabor"
-# Une dominante, un soutien, un accent (60 / 30 / 10). BRUME et ENCRE sont les neutres de la dominante et du soutien.
-EAU, BLEU, FEU = "#8fd8da", "#1d2ad6", "#ff6a2b"      # « Aqua Splash » (Pantone 2027), « Luminous Blue » et « Energy Orange » (WGSN 2027)
-BRUME, ENCRE = "#ebf8f8", "#0b1147"
+# Trois couleurs, pas une de plus. GIVRE et ENCRE sont la version claire de la glace et la version sombre du bleu.
+GLACE, BLEU, FEU = "#e0edf7", "#163fb8", "#ff6a1f"
+GIVRE, ENCRE = "#f3f9fd", "#0c1e4f"
 
 def symbole(large=True):
     """Hauteur 100, centré en y. large : seul dans une icône ; sinon, première lettre du nom."""
@@ -38,8 +38,8 @@ def main():
     I = SITE / "img"; d, l = logo()
     def ecrire(n, vb, corps): (I / n).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">{corps}</svg>', encoding="utf-8")
     vb = f"0 -50 {l:.0f} 100"
-    for n, c in (("logo", BLEU), ("logo-eau", EAU), ("logo-encre", ENCRE), ("logo-blanc", "#fff")): ecrire(f"{n}.svg", vb, f'<path fill="{c}" d="{d}"/>')
-    for n, c in (("symbole", BLEU), ("symbole-eau", EAU)): ecrire(f"{n}.svg", f"0 -50 {LARGE} 100", f'<path fill="{c}" d="{symbole()}"/>')
-    ecrire("icone.svg", "0 0 200 200", f'<rect width="200" height="200" rx="44" fill="{BLEU}"/><path fill="{EAU}" transform="translate(48.8 100) scale(1.08)" d="{symbole()}"/>')
-    ecrire("icone-pleine.svg", "0 0 200 200", f'<rect width="200" height="200" fill="{BLEU}"/><path fill="{EAU}" transform="translate(55 100) scale(.95)" d="{symbole()}"/>')
+    for n, c in (("logo", BLEU), ("logo-glace", GLACE)): ecrire(f"{n}.svg", vb, f'<path fill="{c}" d="{d}"/>')
+    for n, c in (("symbole", BLEU),): ecrire(f"{n}.svg", f"0 -50 {LARGE} 100", f'<path fill="{c}" d="{symbole()}"/>')
+    ecrire("icone.svg", "0 0 200 200", f'<rect width="200" height="200" rx="44" fill="{BLEU}"/><path fill="{GLACE}" transform="translate(48.8 100) scale(1.08)" d="{symbole()}"/>')
+    ecrire("icone-pleine.svg", "0 0 200 200", f'<rect width="200" height="200" fill="{BLEU}"/><path fill="{GLACE}" transform="translate(55 100) scale(.95)" d="{symbole()}"/>')
 if __name__ == "__main__": main()

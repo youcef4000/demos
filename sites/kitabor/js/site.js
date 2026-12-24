@@ -1,6 +1,5 @@
-// Kitabor : prix, commande, étagère en 3D. Sans JavaScript, le site reste lisible et les images fixes restent en place.
+// Kitabor : prix, commande, copie des modèles. Sans JavaScript, le site reste lisible.
 const $$ = (s, e = document) => [...e.querySelectorAll(s)], nb = t => t.replace(/ /g, '\u00a0');
-const racine = new URL('..', import.meta.url).href;
 
 // Dinars en Algérie, euros ailleurs, et le choix du visiteur est gardé. Un lien Stripe vide = commande sur WhatsApp.
 const B = JSON.parse(document.getElementById('boutique').textContent);
@@ -30,18 +29,3 @@ $$('.prompt').forEach(p => {
 // Téléphone : le bouton d'achat reste sous le pouce une fois le haut de page passé
 const barre = document.querySelector('.barre'), haut = document.querySelector('.fiche'), bas = document.querySelector('.pied');
 if (barre) { const vus = new Set([haut]); const o = new IntersectionObserver(l => { l.forEach(e => vus[e.isIntersecting ? 'add' : 'delete'](e.target)); barre.hidden = vus.size > 0; }); o.observe(haut); o.observe(bas); }
-
-// La 3D arrive après la page, jamais à sa place : pas de WebGL, économie de données ou mouvements réduits = images fixes
-const etagere = document.getElementById('etagere'), objet = document.getElementById('objet'), cible = etagere || objet;
-const permis = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return false; try { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; } catch { return false; } };
-async function animer() {
-  if (!cible || !permis()) return;
-  try {
-    const s = await import('./scene.js');
-    if (etagere) { const livres = $$('.grille a').map(a => ({ slug: a.getAttribute('href').split('/').at(-2), url: a.href })); await s.etagere(etagere, livres, { base: racine, ouvrir: l => { location.href = l.url; } }); }
-    else await s.vedette(objet, { slug: objet.dataset.slug, titre: B.noms[objet.dataset.slug] }, { base: racine });
-    requestAnimationFrame(() => requestAnimationFrame(() => cible.classList.add('vit')));
-  } catch (e) { cible.querySelector('canvas')?.remove(); console.info('Livres en image fixe :', e.message); }
-}
-const plusTard = window.requestIdleCallback || (f => setTimeout(f, 200));
-if (document.readyState === 'complete') plusTard(animer); else addEventListener('load', () => plusTard(animer));

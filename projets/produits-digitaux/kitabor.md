@@ -6,15 +6,15 @@ Site : https://demos.bornzstudio.com/kitabor/ (`sites/kitabor/`, hors galerie). 
 Des livres courts, en français, pour vendre et gagner du temps. **On voit un livre, on le paie, on le lit.** Rien d'autre à comprendre.
 
 - Kitabor = « kitab » (livre, en arabe) + « or ». Le K du logo est un livre ouvert : le dos, puis les pages qui tournent.
-- **Palette : une dominante, un soutien, un accent** (environ 60 / 30 / 10), choisie sur les tendances 2027, jamais à parts égales :
-  - aqua `#8fd8da` (d'après « Aqua Splash », couleur Pantone 2027) et sa version claire `#ebf8f8` : les fonds ;
-  - bleu lumineux `#1d2ad6` (d'après « Luminous Blue », couleur WGSN × Coloro 2027) et son encre `#0b1147` : livres, titres, logo, textes ;
-  - orange `#ff6a2b` (d'après « Energy Orange », même palette WGSN, opposé du bleu) : seulement le bouton principal, les cases à cocher et la
-    tranche des livres. Ce qui est orange se touche ou s'ouvre.
-  Les codes sont des équivalents choisis à l'œil, pas les valeurs officielles. Ne pas ajouter de quatrième couleur. Une première palette
-  noir, bleu et or a été refusée par le propriétaire (« ne mélange pas »). Les couleurs sont définies dans `identite.py` et en tête de `css/site.css`.
-- Une collection : toutes les couvertures sont bleues. Chacune porte une seule image gravée en lignes claires, qui dit le sujet
-  (un sac, un sceau, une bulle…).
+- **Des photos, pas de 3D.** Chaque couverture est une image photoréaliste qui montre ce que le livre apporte, sous une bande de verre givré qui
+  porte le titre. Le propriétaire a refusé la 3D et les dessins : ne remettre ni livre en volume, ni gravure, ni rendu de synthèse.
+  Scènes et consignes : `outils/kitabor/photos/LISEZ-MOI.md`.
+- **Thème : verre glacé.** Des plaques de verre dépoli (`.verre` dans `css/site.css`) posées sur de vraies photos. Dans les PDF, la photo du livre est
+  givrée au chapitre 1 et devient nette au chapitre 7.
+- **Trois couleurs, pas une de plus** : glace `#e0edf7` (fonds, verre), bleu `#163fb8` (titres, logo ; encre `#0c1e4f` pour le texte) et orange
+  `#ff6a1f` (le bouton à toucher, et l'objet de chaque photo). Bleu lumineux et orange viennent de la palette WGSN × Coloro 2027 ; codes choisis à l'œil,
+  accordés aux photos. Refusés par le propriétaire : noir, bleu et or à parts égales, puis l'aqua avec les livres en 3D.
+  Les couleurs sont définies dans `identite.py` et en tête de `css/site.css`.
 - Titres à l'infinitif et sans jeu de mots : le titre dit ce qu'on apprend. La phrase dessous aussi.
 - Première version (Septain, kits de sept jours, animaux) abandonnée : le propriétaire l'a trouvée trop compliquée. Ne pas y revenir.
   Avant d'ajouter une fonction, se demander si un visiteur pressé comprend encore la page en cinq secondes.
@@ -38,13 +38,11 @@ La traduction n'est pas nommée dans la licence. La modification est permise, ma
 1. Copier le dossier privé du Drive « Kitabor — livres et accès (privé) » dans un dossier **hors du dépôt**.
 2. Écrire `<livre>.md` sur le modèle des autres : sept chapitres, 3 000 à 4 000 mots, un exemple suivi, des chiffres recalculés. Adapter à la
    France et à l'Algérie, enlever ce qui dépend d'un menu ou d'un tarif de logiciel.
-3. Ajouter le livre dans `catalogue.json` (`slug`, `annonce`, `gravure`, `lignes` de la couverture) et son slug dans `stripe`.
-   Dessiner la gravure dans `couvertures.py`. Le nombre de livres écrit sur le site suit tout seul ; le prix du lot (`tout`, `separes`) est à revoir.
-4. `python3 -m http.server 8123 -d sites` à la racine, puis dans `outils/kitabor/` : `python3 couvertures.py`, `node images.js couvertures livres`,
-   `python3 fabrique.py <dossier des livres>`, `node images.js etagere og`. Relire le PDF en entier.
+3. Ajouter le livre dans `catalogue.json` (`slug`, `haut` : pixels coupés en haut de la photo, `annonce`, `lignes` de la couverture) et son slug dans `stripe`.
+   Mettre sa photo (1664 × 2496) dans `outils/kitabor/photos/<slug>.webp`. Le nombre de livres écrit sur le site suit tout seul ; le prix du lot (`tout`, `separes`) est à revoir.
+4. `python3 -m http.server 8123 -d sites` à la racine, puis dans `outils/kitabor/` : `python3 couvertures.py`,
+   `python3 fabrique.py <dossier des livres>`, `node images.js og`. Relire le PDF en entier.
 5. Remettre `<livre>.md`, `cles.json` et le PDF dans le Drive.
-
-`scene.js` (étagère et livres en 3D) : après une modification, `./assembler.sh <dossier avec three et esbuild>`.
 
 ## Vendre et livrer
 - Tant que `stripe` est vide dans `catalogue.json`, « Acheter » ouvre WhatsApp avec un message prêt. Les réponses à envoyer, avec le lien de
