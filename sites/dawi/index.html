@@ -9,8 +9,8 @@
 <link rel="canonical" href="https://demos.bornzstudio.com/dawi/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://demos.bornzstudio.com/dawi/">
 <meta property="og:title" content="La photo entre. Le film sort."><meta property="og:description" content="Images et vidéos de ton produit, à partir d’une photo et d’une phrase. Sans avatar, payé en dinars."><meta property="og:image" content="https://demos.bornzstudio.com/dawi/img/partage.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff"><link rel="icon" href="img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="manifest" href="app.webmanifest">
-<link rel="preload" href="fonts/host.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#000000"><link rel="icon" href="img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="manifest" href="app.webmanifest">
+<link rel="preload" href="fonts/large.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/vitrine.css">
 <script src="js/lib/gsap.min.js" defer></script><script src="js/lib/ScrollTrigger.min.js" defer></script><script src="js/vitrine.js" type="module"></script>
 </head>
@@ -19,26 +19,28 @@
 <header class="tete"><a class="marque" href="./" aria-label="Dawi, accueil"><img src="img/logo.svg" alt="" width="34" height="34">Dawi</a><nav aria-label="Principal"><a href="#videos">Vidéos</a><a href="#images">Images</a><a href="prompts/">Prompts</a><a href="#tarifs">Tarifs</a></nav><a class="bouton petit" href="studio/">Ouvrir le studio</a></header>
 <main>
 <section class="ouverture" id="haut">
-  <h1 aria-label="La photo entre. Le film sort."><span class="l" aria-hidden="true"><span>La photo</span><label class="jeton photo" for="fichier" id="jeton"></label><span>entre.</span></span><span class="l" aria-hidden="true"><span>Le film</span><span class="jeton film" id="film"><span class="bande"></span></span><span>sort.</span></span></h1>
-  <p>Envoie ton produit, dis ce que tu veux voir. Tu reçois des images de catalogue et des vidéos de 5 à 30 secondes. Sans avatar.</p>
+  <canvas id="rayon" aria-hidden="true"></canvas>
+  <h1 aria-label="La photo entre. Le film sort."><span class="entre" aria-hidden="true">La photo <br>entre.</span><span class="sort" aria-hidden="true">Le film <br>sort.</span></h1>
+  <div class="lieu" id="lieu"></div>
+  <p class="dire">Envoie ton produit, dis ce que tu veux voir. Tu reçois des images de catalogue et des vidéos de 5 à 30 secondes. Sans avatar.</p>
   <form class="demande" id="demande" action="studio/">
     <input class="vh" type="file" id="fichier" accept="image/*" aria-label="Photo de ton produit">
     <textarea class="champ" id="idee" rows="2" maxlength="1500" aria-label="Ce que tu veux voir" placeholder="Deux mains ouvrent le colis sur une table en bois…"></textarea>
     <div class="gammes" id="gammes" role="group" aria-label="Type de création"></div>
     <div class="bas"><label class="joindre" for="fichier" id="joindre"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Photo du produit</span></label><button class="bouton">Continuer dans le studio</button></div>
   </form>
-  <div class="tableau" id="tableau"><div class="cadre-v" id="cadre" aria-hidden="true"><b>9:16</b><i></i></div><p class="dit-t">Illustration. Les premières créations de Dawi prendront cette place.</p></div>
+  <p class="dit-t" id="dit-t">Ceci est un dessin de lumière, pas une création de l’IA. Ajoute ta photo : elle prend la place du flacon.</p>
 </section>
 
-<section class="decoupage sombre" id="methode"><div class="scene">
+<section class="decoupage" id="methode"><div class="scene">
   <h2>Une phrase devient un tournage</h2>
   <div class="table">
     <ol class="etapes"><li class="ici"><b>Tu écris une phrase</b><span><i>En français, en darija ou en arabe, comme tu la dirais à un vidéaste.</i></span></li><li><b>Dawi regarde ton produit</b><span><i>Forme, matière, bouchon, chaque lettre de l’étiquette. Tu relis et tu corriges.</i></span></li><li><b>Il découpe le film</b><span><i>Des plans minutés, avec la caméra et la lumière. C’est ce qui évite le produit qui fond.</i></span></li><li><b>Il compare avant de livrer</b><span><i>Le résultat est mis à côté de ta photo. S’il ne ressemble pas assez, tes crédits reviennent.</i></span></li></ol>
     <div class="moniteur" id="moniteur" aria-hidden="true">
       <div class="vue ici"><p class="phrase">« Deux mains ouvrent le colis, sortent <mark>le sérum</mark> et le tournent vers la caméra. <mark>Lumière du matin.</mark> »</p></div>
-      <div class="vue"><div class="deux-v"><div class="image" data-scene="image-blanc"></div><dl class="fiche"><div><dt>Objet</dt><dd>Flacon compte-gouttes</dd></div><div><dt>Matière</dt><dd>Verre rose, pipette noire mate</dd></div><div><dt>Étiquette</dt><dd>Blanche, « Nouara » en bordeaux</dd></div><div><dt>À ne pas changer</dt><dd>Hauteur, bouchon, nom</dd></div></dl></div></div>
-      <div class="vue"><div class="bobine"><div class="plan"><b>0 à 2 s</b><div style="--c:#8A1F3B"><span>Le colis fermé, les mains coupent le ruban</span></div></div><div class="plan"><b>2 à 5 s</b><div style="--c:#A02C4B"><span>Le papier de soie s’écarte</span></div></div><div class="plan"><b>5 à 8 s</b><div style="--c:#B73B5B"><span>Le flacon sort et se tourne, étiquette nette</span></div></div><div class="plan"><b>8 à 10 s</b><div style="--c:#C24A63"><span>Il reste seul devant la boîte, la caméra s’arrête</span></div></div></div></div>
-      <div class="vue"><div class="verdict"><div class="vignettes"><div><div class="image" data-scene="image-blanc"></div><span>Ta photo</span></div><div><div class="image" data-scene="video-studio"></div><span>Le film</span></div></div><div><div class="note">9<small style="font-size:.3em;letter-spacing:0">/10</small></div><ul><li>Même flacon, même bouchon</li><li>Étiquette lisible</li><li>Aucun visage à l’image</li></ul></div></div></div>
+      <div class="vue"><div class="deux-v"><div class="image" data-scene="image-blanc"></div><dl class="fiche"><div><dt>Objet</dt><dd>Flacon compte-gouttes</dd></div><div><dt>Matière</dt><dd>Verre fumé, pipette noire mate</dd></div><div><dt>Étiquette</dt><dd>Blanche, « Nouara » en noir</dd></div><div><dt>À ne pas changer</dt><dd>Hauteur, bouchon, nom</dd></div></dl></div></div>
+      <div class="vue"><div class="bobine"><div class="plan"><b>0 à 2 s</b><div style="--c:var(--s1)"><span>Le colis fermé, les mains coupent le ruban</span></div></div><div class="plan"><b>2 à 5 s</b><div style="--c:var(--s2)"><span>Le papier de soie s’écarte</span></div></div><div class="plan"><b>5 à 8 s</b><div style="--c:var(--s4)"><span>Le flacon sort et se tourne, étiquette nette</span></div></div><div class="plan"><b>8 à 10 s</b><div style="--c:var(--s5)"><span>Il reste seul devant la boîte, la caméra s’arrête</span></div></div></div></div>
+      <div class="vue"><div class="verdict"><div class="vignettes"><div><div class="image" data-scene="image-blanc"></div><span>Ta photo</span></div><div><div class="image" data-scene="video-studio" data-teinte=".72"></div><span>Le film</span></div></div><div><div class="note">9<small style="font-size:.3em;letter-spacing:0">/10</small></div><ul><li>Même flacon, même bouchon</li><li>Étiquette lisible</li><li>Aucun visage à l’image</li></ul></div></div></div>
       <div class="tetelecture"><i></i></div>
     </div>
   </div>
@@ -46,9 +48,9 @@
 
 <section class="recettes" id="videos"><div class="haut"><div><h2>Douze façons de filmer ton produit</h2><p class="entree">Chaque recette est un découpage déjà réglé. Tu changes le décor, les mains, la durée, le son.</p></div></div><div class="rail" id="rail"></div></section>
 
-<section id="images"><h2>Et les photos de ta boutique, sans studio</h2><p class="entree">Fond blanc, mise en situation, vue de dessus, affiche avec ton prix. Le pack en sort cinq d’un coup, prêtes pour la fiche produit.</p><div id="comparer"></div><div class="planche" id="planche"></div></section>
+<section id="images"><h2>Et les photos de ta boutique, <br>sans studio</h2><p class="entree">Fond blanc, mise en situation, vue de dessus, affiche avec ton prix. Le pack en sort cinq d’un coup, prêtes pour la fiche produit.</p><div id="comparer"></div><div class="planche" id="planche"></div></section>
 
-<section class="regle" id="regle"><h2>Ni avatar, <br>ni <span class="barre">visage.</span></h2><div class="trois"><p><b>Le produit joue seul</b>Des mains si tu en veux, jamais une personne. Demander un avatar est refusé avant même de payer.</p><p><b>Un contrôle à chaque fois</b>Si quelqu’un apparaît, on ne te montre pas le résultat. Si l’étiquette a changé, on te le dit.</p><p><b>Tes crédits reviennent seuls</b>Produit pas assez ressemblant, panne, refus du modèle : tu n’as rien à réclamer.</p></div></section>
+<section class="regle clair" id="regle"><h2>Ni avatar, <br>ni <span class="barre">visage.</span></h2><div class="trois"><p><b>Le produit joue seul</b>Des mains si tu en veux, jamais une personne. Demander un avatar est refusé avant même de payer.</p><p><b>Un contrôle à chaque fois</b>Si quelqu’un apparaît, on ne te montre pas le résultat. Si l’étiquette a changé, on te le dit.</p><p><b>Tes crédits reviennent seuls</b>Produit pas assez ressemblant, panne, refus du modèle : tu n’as rien à réclamer.</p></div></section>
 
 <section id="prompts"><div class="carnet"><div class="cote"><h2>Le carnet de prompts</h2><p class="entree" id="combien"></p><a class="bouton fil" href="prompts/">Ouvrir le carnet</a></div><div class="pages" id="pages"></div></div></section>
 
@@ -63,7 +65,7 @@
   <details><summary>À qui sont les images ?</summary><p>À toi, pour ta boutique et tes publicités. N’envoie que des produits que tu as le droit de vendre, et relis ce que la vidéo laisse entendre.</p></details>
   <details><summary>Comment payer sans carte ?</summary><p>Avec un code de recharge, acheté auprès de l’équipe par BaridiMob ou CCP. Sinon, la carte Edahabia ou CIB marche directement.</p></details></div></section>
 
-<section class="fin" id="fin"><h2>Il est où, <br>ton produit&nbsp;?</h2><a class="bouton" href="studio/">Ajouter sa photo</a></section>
+<section class="fin" id="fin"><h2>Il est où, <br>ton produit&nbsp;?</h2><div class="attente" id="attente"><a class="bouton" href="studio/">Ajouter sa photo</a></div></section>
 </main>
-<footer class="pied"><a class="marque" href="./"><img src="img/logo.svg" alt="" width="34" height="34">Dawi <span lang="ar" dir="rtl" style="font-weight:600;color:var(--prune)">ضاوي</span></a><nav aria-label="Pied de page"><a href="studio/">Studio</a><a href="prompts/">Carnet de prompts</a><a href="mentions/">Conditions et vie privée</a></nav><p>Dawi veut dire « lumineux » en darija.</p></footer>
+<footer class="pied"><a class="marque" href="./"><img src="img/logo.svg" alt="" width="34" height="34">Dawi <span lang="ar" dir="rtl" >ضاوي</span></a><nav aria-label="Pied de page"><a href="studio/">Studio</a><a href="prompts/">Carnet de prompts</a><a href="mentions/">Conditions et vie privée</a></nav><p>Dawi veut dire « lumineux » en darija.</p></footer>
 </body></html>

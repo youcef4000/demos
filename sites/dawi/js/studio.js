@@ -4,9 +4,10 @@ import { CAMERAS, HUMEURS, LIEUX, LUMIERES, phrase } from './choix.js';
 import { MARQUE, PACKS } from './marque.js';
 import { enDonnees, reduire, reprendre } from './photo.js';
 import { aScene, scene } from './scenes.js';
+import { balayer } from './lumiere.js';
 import { DUREES, FORMATS, IMAGES, LANGUES, NIVEAUX, PACK, SONS, VIDEOS, compose, demandeUnePersonne, prix, recette } from './recettes.js';
 
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], TONS = ['#F5D5DA', '#EBB3BE', '#F8E78F', '#DB93A3'];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], TONS = ['var(--s1)', 'var(--s2)', 'var(--s4)', 'var(--s5)'];
 const E = { type: 'video', recette: { video: 'deballage', image: 'blanc' }, format: { video: '9:16', image: '1:1' }, niveau: { video: 'pro', image: 'pro' }, duree: 10, son: 'ambiance', langue: 'fr', nombre: 1, reglettes: {} };
 let photos = [], moi = null, config = { moyens: {} }, creations = [], suivi = null;
 const estPack = () => E.type === 'image' && E.recette.image === 'pack', estLibre = () => E.recette[E.type] === 'libre', r = () => recette(E.type, E.recette[E.type]);
@@ -36,10 +37,16 @@ $('.bascule').onclick = (e) => { const t = e.target.dataset?.type; if (t) { E.ty
 $('#surprise').onclick = () => { const au = (l) => l[Math.floor(Math.random() * l.length)].id; E.reglettes = { lieu: au(LIEUX), lumiere: au(LUMIERES), camera: au(CAMERAS[E.type]), humeur: au(HUMEURS) }; $('#reglettes').parentElement.open = true; peindre(); dire('Un décor, une lumière, une caméra : change ce qui ne va pas.'); };
 
 /* ── Ce qui va être tourné, visible avant de payer ── */
+// l'aperçu n'est redessiné que si la recette change
+let ecran = {};
+function eclairer(x) {
+  const z = $('#apercu .scene'), cle = `${E.type}-${x.id}`; if (ecran.cle === cle) { z.replaceWith(ecran.hote); return; } ecran.main?.then((l) => l?.oter());
+  const l = E.type === 'video' ? VIDEOS : null; ecran = { cle, hote: z, main: balayer(z, scene(E.type, x.id), { teinte: l ? l.findIndex((v) => v.id === x.id) / (l.length - 1) : -1, pas: 5, calme: matchMedia('(prefers-reduced-motion: reduce)').matches }) };
+}
 function apercu() {
   const b = $('#apercu'), x = r(); b.hidden = creations.length > 0; if (b.hidden) return;
   if (!x) { b.innerHTML = estPack() ? `<h2>Pack de 5</h2><p>Cinq images cohérentes, d’un seul geste.</p><ol class="suite">${PACK.map((id, i) => `<li><b>Image ${i + 1}</b><div style="--a:0%;--w:100%;--c:${TONS[i % 4]}"><span>${recette('image', id).nom}. ${recette('image', id).dit}</span></div></li>`).join('')}</ol>` : `<h2>Ton prompt</h2><p>Il part tel quel. On ajoute la règle qui garde ton produit identique, et celle qui interdit les personnes.</p>`; return; }
-  let t = 0; b.innerHTML = `<div class="scene">${scene(E.type, x.id)}</div><div class="mots"><h2>${x.nom}</h2><p>${x.dit}. ${x.pour}.</p>` + (E.type === 'video' ? `<ol class="suite">${x.plans.map(([k], i) => { const a = t; t += k; return `<li><b>${Math.round(a * E.duree)} à ${Math.round(t * E.duree)} s</b><div style="--a:${a * 100}%;--w:${k * 100}%;--c:${TONS[i % 4]}"><span>${x.fr[i]}</span></div></li>`; }).join('')}</ol>` : '') + '</div>';
+  let t = 0; b.innerHTML = `<div class="scene"></div><div class="mots"><h2>${x.nom}</h2><p>${x.dit}. ${x.pour}.</p>` + (E.type === 'video' ? `<ol class="suite">${x.plans.map(([k], i) => { const a = t; t += k; return `<li><b>${Math.round(a * E.duree)} à ${Math.round(t * E.duree)} s</b><div style="--a:${a * 100}%;--w:${k * 100}%;--c:${TONS[i % 4]}"><span>${x.fr[i]}</span></div></li>`; }).join('')}</ol>` : '') + '</div>'; eclairer(x);
 }
 
 /* ── Photos ── */
