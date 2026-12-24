@@ -1,0 +1,8 @@
+{
+  "name": "ca-tourne-tests",
+  "private": true,
+  "type": "module",
+  "description": "Tests de la logique de « Ça tourne » (sites/ca-tourne/) : idée, scénario, musique, couleurs.",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=22.7" }
+}

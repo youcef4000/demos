@@ -1,11 +1,11 @@
 // Photo et bon repère de chaque étape du pas à pas.
 // PLAN : une clé d'image par étape (img/etapes/<clé>.webp) ; « = » reprend la photo du plat fini, « * » garde l'image déjà posée
-// dans la recette, « autre@clé » montre une photo de la même action en attendant celle de l'étape.
+// dans la recette.
 // VUS : ce qu'on doit voir quand l'étape est réussie, en français, arabe et anglais.
 
 const PLAN = {
   'couscous-sept-legumes': '* * couscous-sept-legumes-2 * couscous-sept-legumes-4 *',
-  'chorba-frik': 'chorba-frik-0 chorba-frik-1 chorba-frik-2 chorba-frik-3 harira-1@chorba-frik-4 =',
+  'chorba-frik': 'chorba-frik-0 chorba-frik-1 chorba-frik-2 chorba-frik-3 chorba-frik-4 =',
   'bourek-viande': 'bourek-viande-0 bourek-viande-1 bourek-viande-2 bourek-viande-3 bourek-viande-4 =',
   'couscous-poulet': 'couscous-poulet-0 couscous-poulet-1 couscous-poulet-2 couscous-poulet-3 couscous-poulet-4 couscous-poulet-5 =',
   'rechta': 'rechta-0 rechta-1 rechta-2 rechta-3 rechta-4 =',
@@ -14,7 +14,7 @@ const PLAN = {
   'mhadjeb': 'mhadjeb-0 c-petrie mhadjeb-2 mhadjeb-3 mhadjeb-4 mhadjeb-5',
   'kesra': 'kesra-0 kesra-1 kesra-2 kesra-3 kesra-4 =',
   'chakchouka': 'chakchouka-0 chakchouka-1 chakchouka-2 chakchouka-3 =',
-  'makrout': 'makrout-0 c-dattes makrout-2 kesra-2@makrout-3 makrout-4 c-sirop-fleur@makrout-5',
+  'makrout': 'makrout-0 c-dattes makrout-2 makrout-3 makrout-4 makrout-5',
   'kalb-el-louz': 'kalb-el-louz-0 c-farce-amandes kalb-el-louz-2 kalb-el-louz-3 c-sirop-citron kalb-el-louz-5 kalb-el-louz-6',
   'mchewek': 'mchewek-0 mchewek-1 mchewek-2 mchewek-3 =',
   'sables-confiture': 'c-beurre-sucre c-pate-film sables-confiture-2 sables-confiture-3 =',
@@ -73,7 +73,7 @@ const PLAN = {
   'pad-thai': 'pad-thai-0 pad-thai-1 pad-thai-2 pad-thai-3 pad-thai-4 =',
   'jollof': 'jollof-0 jollof-1 jollof-2 jollof-3 =',
   'riz-cantonais': 'riz-cantonais-0 riz-cantonais-1 riz-cantonais-2 =',
-  'veloute-potiron': 'veloute-potiron-0 veloute-potiron-1 harira-1@veloute-potiron-2 =',
+  'veloute-potiron': 'veloute-potiron-0 veloute-potiron-1 veloute-potiron-2 =',
   'pancakes': 'pancakes-0 pancakes-1 pancakes-2 =',
   'brownie': 'c-choco-fondu c-oeufs-mousseux brownie-2 brownie-3 =',
   'scones': 'c-pate-sablee scones-1 scones-2 scones-3 =',
@@ -156,7 +156,7 @@ const PLAN = {
   'gyoza': 'c-repos-boule gyoza-1 gyoza-2 gyoza-3 =',
   'bibimbap': 'bibimbap-0 c-riz-cuit bibimbap-2 bibimbap-3 =',
   'biryani': 'biryani-0 c-oignons-bruns biryani-2 c-riz-cuit =',
-  'samoussas': 'c-petrie samoussas-1 samoussas-2 ../g/rouler-bourek@samoussas-3 =',
+  'samoussas': 'c-petrie samoussas-1 samoussas-2 samoussas-3 =',
   'naan': 'c-levee naan-1 naan-2 =',
   'pho': 'pho-0 pho-1 pho-2 pho-3 =',
   'nems': 'nems-0 nems-1 nems-2 nems-3 =',
@@ -167,7 +167,7 @@ const PLAN = {
   'manakish': 'c-levee manakish-1 manakish-2 =',
   'kebbe': 'kebbe-0 kebbe-1 kebbe-2 =',
   'chich-taouk': 'chich-taouk-0 chich-taouk-1 chich-taouk-2 =',
-  'koshari': 'chakchouka-1@koshari-0 koshari-1 koshari-2 c-macaroni =',
+  'koshari': 'koshari-0 koshari-1 koshari-2 c-macaroni =',
   'borek-epinards': 'borek-epinards-0 borek-epinards-1 borek-epinards-2 borek-epinards-3 =',
   'salade-grecque': 'salade-grecque-0 salade-grecque-1 salade-grecque-2 =',
   'goulash': 'goulash-0 goulash-1 goulash-2 goulash-3 =',
@@ -804,10 +804,8 @@ export function avecPhotos(recettes) {
     (PLAN[r.id] || '').split(' ').forEach((cle, i) => {
       const etape = r.steps[i];
       if (!etape || !cle || cle === '=') return;
-      const [img, propre] = cle.split('@');
-      const nom = (propre || img).replace(/^-/, '');
-      if (cle[0] !== '*' && cle[0] !== '-' && !etape.photo) etape.img = img;
-      const vu = VUS[cle === '*' ? `${r.id}-${i}` : nom];
+      if (cle !== '*' && !etape.photo) etape.img = cle;
+      const vu = VUS[cle === '*' ? `${r.id}-${i}` : cle];
       if (vu && !etape.vu) etape.vu = { fr: vu[0], ar: vu[1], en: vu[2] };
     });
   }

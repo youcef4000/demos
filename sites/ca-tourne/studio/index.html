@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob: data: https://cdn.jsdelivr.net; base-uri 'self'; form-action 'self'; object-src 'none'">
+<title>Studio Ça tourne : faites la vidéo de votre produit</title>
+<meta name="description" content="Une photo, une idée ou une vidéo modèle : le studio met votre produit en scène et fabrique une vidéo de 15 à 30 secondes, musique comprise.">
+<meta name="theme-color" content="#e9edf0">
+<link rel="canonical" href="https://demos.bornzstudio.com/ca-tourne/studio/">
+<meta property="og:type" content="website"><meta property="og:title" content="Studio Ça tourne"><meta property="og:description" content="Une photo, une idée ou une vidéo modèle : votre produit devient un film de 15 à 30 secondes."><meta property="og:url" content="https://demos.bornzstudio.com/ca-tourne/studio/"><meta property="og:image" content="https://demos.bornzstudio.com/ca-tourne/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icone-180.png"><link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../fonts/archivo-large.v.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/polices.css"><link rel="stylesheet" href="../css/studio.css">
+<script type="module" src="../js/studio.js"></script>
+</head>
+<body data-etat="depart">
+<header class="tete">
+  <a class="marque" href="../" aria-label="Ça tourne, accueil"><svg viewBox="0 0 64 66" aria-hidden="true"><use href="../img/marque.svg#m"/></svg><span>a tourne</span></a>
+  <button class="lien" id="nouveau" type="button">Nouvelle vidéo</button>
+</header>
+
+<main>
+<section class="depart" id="depart" aria-labelledby="t-depart">
+  <h1 id="t-depart">Qu’est-ce qu’on filme&nbsp;?</h1>
+  <p class="intro">Une photo, une idée ou une vidéo qui vous plaît. Une seule suffit, les trois ensemble c’est encore mieux.</p>
+  <form id="brief">
+    <div class="sources">
+      <div class="depot" id="depot-photo">
+        <input type="file" id="f-photo" accept="image/*" multiple>
+        <label for="f-photo"><b>Photo du produit</b><span>Prise au téléphone, ça marche. Jusqu’à 6 photos.</span></label>
+        <ul class="vignettes" id="vignettes" aria-label="Photos ajoutées"></ul>
+      </div>
+      <div class="depot" id="depot-video">
+        <input type="file" id="f-video" accept="video/*">
+        <label for="f-video"><b>Vidéo modèle</b><span>On reprend son rythme, ses mouvements et ses couleurs, avec votre produit.</span></label>
+        <div class="modele" id="modele" hidden></div>
+      </div>
+    </div>
+    <div class="idee">
+      <label for="idee"><b>Votre idée</b></label>
+      <textarea id="idee" rows="4" maxlength="1200" placeholder="Une story de 20 secondes pour mon huile d’olive «&nbsp;Tala&nbsp;», ambiance soleil du matin, 1&nbsp;200&nbsp;DA, livraison 58&nbsp;wilayas."></textarea>
+    </div>
+    <div class="lancer"><button class="btn" id="lancer" type="submit"><i aria-hidden="true"></i>Moteur&nbsp;!</button><p id="etat" role="status" aria-live="polite"></p></div>
+    <p class="avec-claude" id="avec-claude" hidden>Claude regardera votre photo et écrira sa version du film.</p>
+  </form>
+  <div class="essais"><p>Pas de photo sous la main&nbsp;? Prenez un de nos produits d’exemple.</p><ul id="essais"></ul></div>
+</section>
+
+<section class="plateau" id="plateau" aria-label="Votre film" hidden>
+  <div class="scene">
+    <div class="ecran" id="ecran"><canvas id="film" aria-label="Aperçu du film"></canvas><button class="grand-jouer" id="grand-jouer" type="button" aria-label="Lire le film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><p class="attente" id="attente" hidden></p></div>
+    <div class="transport">
+      <button type="button" id="jouer" aria-label="Lire"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-lire" d="M7 4.5v15l13-7.5z"/><path class="ic-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+      <div class="ligne" id="ligne" role="slider" tabindex="0" aria-label="Position dans le film" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div id="segments"></div><i id="tete-lecture"></i></div>
+      <output id="temps">0:00</output>
+      <button type="button" id="muet" aria-label="Couper le son" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 19V5L7.4 9.5z"/><path class="ondes" d="M15 8.6a4.8 4.8 0 0 1 0 6.8M17.4 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="croix" d="m15.4 9.4 5.2 5.2m0-5.2-5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <ol class="planches" id="planches" aria-label="Découpage plan par plan"></ol>
+  </div>
+
+  <div class="reglages">
+    <div class="onglets" role="tablist" aria-label="Réglages">
+      <button role="tab" id="o-style" aria-controls="p-style" aria-selected="true" type="button">Ambiance</button>
+      <button role="tab" id="o-textes" aria-controls="p-textes" aria-selected="false" tabindex="-1" type="button">Textes</button>
+      <button role="tab" id="o-montage" aria-controls="p-montage" aria-selected="false" tabindex="-1" type="button">Montage</button>
+      <button role="tab" id="o-son" aria-controls="p-son" aria-selected="false" tabindex="-1" type="button">Son</button>
+      <button role="tab" id="o-produit" aria-controls="p-produit" aria-selected="false" tabindex="-1" type="button">Produit</button>
+    </div>
+    <div class="panneaux">
+      <div role="tabpanel" id="p-style" aria-labelledby="o-style">
+        <div class="claude" id="claude" role="status" aria-live="polite" hidden></div>
+        <div class="nuancier" id="nuancier" role="radiogroup" aria-label="Ambiance"></div>
+        <p class="note" id="note-style"></p>
+        <div class="rang"><fieldset><legend>Format</legend><div class="choix" id="formats"></div></fieldset><fieldset><legend>Durée</legend><div class="choix" id="durees"></div></fieldset></div>
+        <fieldset class="teintes"><legend>Couleurs du décor</legend><label>Fond <input type="color" id="c-fond"></label><label>Accent <input type="color" id="c-accent"></label><button type="button" class="lien" id="c-auto">Accorder au produit</button></fieldset>
+        <div class="modele" id="modele2" hidden></div>
+      </div>
+      <div role="tabpanel" id="p-textes" aria-labelledby="o-textes" hidden>
+        <label class="ch">Nom du produit ou de la marque<input id="t-nom" maxlength="40" autocomplete="off"></label>
+        <label class="ch">Phrase d’ouverture<input id="t-accroche" maxlength="60" autocomplete="off"></label>
+        <label class="ch">Vos arguments, un par ligne<textarea id="t-arguments" rows="4" maxlength="320" placeholder="Fait main&#10;Livraison en 48 h"></textarea><small>Écrivez seulement ce qui est vrai. Le studio n’invente jamais une qualité, un prix ou un avis.</small></label>
+        <div class="deux"><label class="ch">Prix<input id="t-prix" maxlength="20" autocomplete="off" placeholder="1 200 DA"></label><label class="ch">Ancien prix<input id="t-avant" maxlength="20" autocomplete="off"></label></div>
+        <label class="ch">Slogan<input id="t-slogan" maxlength="60" autocomplete="off"></label>
+        <div class="deux"><label class="ch">Bouton de fin<input id="t-cta" maxlength="32" autocomplete="off"></label><label class="ch">Contact<input id="t-contact" maxlength="40" autocomplete="off" placeholder="Téléphone, site ou @compte"></label></div>
+      </div>
+      <div role="tabpanel" id="p-montage" aria-labelledby="o-montage" hidden><ol class="montage" id="montage"></ol><button type="button" class="btn creux" id="ajoute">Ajouter un plan</button></div>
+      <div role="tabpanel" id="p-son" aria-labelledby="o-son" hidden>
+        <fieldset><legend>Musique</legend><div class="choix" id="sons"><button type="button" role="radio" data-s="musique" aria-checked="true">Composée pour ce film</button><button type="button" role="radio" data-s="fichier" aria-checked="false">Mon fichier</button><button type="button" role="radio" data-s="aucun" aria-checked="false">Aucune</button></div></fieldset>
+        <p class="note" id="note-son">Écrite et jouée par l’application, calée sur les coupes. Elle est à vous : aucun droit à payer.</p>
+        <input type="file" id="f-son" accept="audio/*" hidden>
+        <label class="ch glisse">Volume de la musique<input type="range" id="volume" min="0" max="1.2" step=".05" value="1"></label>
+        <fieldset><legend>Votre voix</legend><p class="note">Le film se lance et vous parlez par-dessus. La musique baisse toute seule quand vous parlez.</p><div class="voix"><button type="button" class="btn creux" id="voix"><i aria-hidden="true"></i><span>Enregistrer ma voix</span></button><button type="button" class="lien" id="voix-x" hidden>Retirer la voix</button></div></fieldset>
+      </div>
+      <div role="tabpanel" id="p-produit" aria-labelledby="o-produit" hidden>
+        <div class="fiche"><canvas id="decoupe" width="260" height="260" aria-label="Produit détouré"></canvas><div id="fiche-actions"><button type="button" class="btn creux" id="retouche">Retoucher la découpe</button><button type="button" class="btn creux" id="entiere">Garder la photo entière</button><button type="button" class="btn creux" id="redecoupe">Découpe intelligente</button><button type="button" class="btn creux" id="change-photo">Changer de photo</button></div></div>
+        <fieldset id="formes-f"><legend>Forme du produit</legend><div class="choix" id="formes"></div><p class="note">Elle sert au relief et aux reflets. Si un reflet paraît faux, changez de forme.</p></fieldset>
+        <fieldset id="maquettes-f" hidden><legend>Maquette</legend><p class="note">Vous n’avez pas donné de photo : le film montre une maquette 3D, pas votre vrai produit.</p><div class="choix" id="maquettes"></div><label class="couleur">Couleur <input type="color" id="m-couleur"></label></fieldset>
+      </div>
+    </div>
+  </div>
+  <div class="barre"><button type="button" class="btn creux" id="reprise">Refaire une prise</button><button type="button" class="btn" id="exporter"><i aria-hidden="true"></i>Exporter la vidéo</button></div>
+</section>
+</main>
+
+<dialog id="d-export" aria-labelledby="t-export"><form method="dialog"><button class="ferme" aria-label="Fermer">×</button></form>
+  <h2 id="t-export">Exporter la vidéo</h2>
+  <div id="ex-choix"><fieldset><legend>Format</legend><div class="choix" id="ex-formats"></div></fieldset><fieldset><legend>Qualité</legend><div class="choix" id="ex-qualites"><button type="button" role="radio" data-q="1080" aria-checked="true">1080p</button><button type="button" role="radio" data-q="720" aria-checked="false">720p, plus rapide</button></div></fieldset><p class="note" id="ex-note">La vidéo est fabriquée sur votre appareil. Gardez cette page ouverte pendant le rendu.</p><button type="button" class="btn" id="ex-go"><i aria-hidden="true"></i>Lancer le rendu</button></div>
+  <div id="ex-cours" hidden><div class="jauge"><i id="ex-jauge"></i></div><p id="ex-etat" role="status" aria-live="polite"></p><button type="button" class="btn creux" id="ex-stop">Arrêter</button></div>
+  <div id="ex-fini" hidden><video id="ex-video" controls playsinline loop></video><div class="ex-actions"><a class="btn" id="ex-lien" download>Enregistrer la vidéo</a><button type="button" class="btn creux" id="ex-partage" hidden>Partager</button><button type="button" class="lien" id="ex-autre">Exporter dans un autre format</button></div><p class="note" id="ex-poids"></p></div>
+</dialog>
+<dialog id="d-retouche" aria-labelledby="t-retouche"><h2 id="t-retouche">Retoucher la découpe</h2><p class="note">Passez le doigt sur ce qu’il faut garder ou effacer.</p><div class="zone"><canvas id="r-toile"></canvas></div><div class="outils"><div class="choix" id="r-modes"><button type="button" role="radio" data-m="garde" aria-checked="true">Garder</button><button type="button" role="radio" data-m="efface" aria-checked="false">Effacer</button></div><label class="glisse">Taille <input type="range" id="r-taille" min="8" max="90" value="34"></label></div><div class="ex-actions"><button type="button" class="btn" id="r-ok">Valider</button><button type="button" class="btn creux" id="r-annule">Annuler le dernier trait</button><button type="button" class="lien" id="r-ferme">Fermer sans changer</button></div></dialog>
+</body>
+</html>

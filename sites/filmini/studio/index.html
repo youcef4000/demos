@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le studio Filmini</title><meta name="description" content="Ajoute la photo de ton produit, choisis une recette, écris ton idée : Filmini en fait une image ou une vidéo."><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' data: blob:; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#FFB184"><link rel="icon" href="../img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icone-180.png"><link rel="manifest" href="../app.webmanifest">
+<link rel="stylesheet" href="../css/theme.css"><link rel="stylesheet" href="../css/studio.css"><script src="../js/studio.js" type="module"></script>
+</head>
+<body class="app">
+<header class="tete"><a class="marque" href="../" aria-label="Filmini, accueil"><img src="../img/logo.svg" alt="" width="118" height="31"></a>
+  <div class="bascule" role="tablist" aria-label="Que veux-tu créer ?"><button role="tab" data-type="video">Vidéo</button><button role="tab" data-type="image">Image</button></div>
+  <a class="carnet-lien" href="../prompts/">Carnet de prompts</a><button class="puce" id="solde" hidden></button><button class="bouton petit fil" id="qui">Se connecter</button></header>
+<main class="plateau">
+<form class="reglages" id="reglages" autocomplete="off">
+  <h1 class="vh">Studio</h1>
+  <fieldset><legend>Ton produit</legend>
+    <div class="photos" id="photos"></div><input class="vh" type="file" id="fichier" accept="image/*" multiple aria-label="Ajouter des photos du produit">
+    <p class="aide" id="aide-photo">De face, puis le dos et un détail. Six photos au plus.</p>
+    <details class="fiche-p" id="fiche-p"><summary>Fiche produit <span id="etat-fiche"></span></summary><div class="pile">
+      <label>Nom<input class="champ" id="nom" maxlength="80" placeholder="Sérum Nouara, 30 ml"></label>
+      <label>Ce qu’on ne doit pas changer<textarea class="champ" id="fiche" maxlength="900" rows="3" placeholder="Flacon en verre ambré, pipette noire, étiquette crème avec le nom en brun"></textarea></label>
+      <label>À quoi il sert<input class="champ" id="avantages" maxlength="400" placeholder="Hydrate la peau, s’applique le soir"></label><button type="button" class="puce" id="lire">Remplir depuis les photos</button></div></details>
+  </fieldset>
+  <fieldset><legend id="l-recette">Recette</legend><div class="choix-r" id="recettes" role="group" aria-labelledby="l-recette"></div></fieldset>
+  <fieldset><legend id="l-idee">Ton idée</legend>
+    <textarea class="champ" id="idee" rows="4" maxlength="6000" aria-labelledby="l-idee"></textarea>
+    <div class="outils"><button type="button" class="puce" id="ameliorer">Améliorer</button><button type="button" class="puce" id="surprise">Surprends-moi</button><label class="puce" id="modele-l" for="modele">S’inspirer d’une vidéo</label><input class="vh" type="file" id="modele" accept="video/mp4,video/quicktime"></div>
+    <details><summary>Décor, lumière, caméra</summary><div class="pile" id="reglettes"></div></details>
+  </fieldset>
+  <fieldset id="bloc-affiche" hidden><legend>Texte de l’affiche</legend><div class="pile"><label>Titre<input class="champ" id="titre" maxlength="70" placeholder="La lampe qui te suit partout"></label><div class="deux"><label>Prix<input class="champ" id="prix" maxlength="24" placeholder="4 000 DA"></label><label>Bouton<input class="champ" id="cta" maxlength="30" placeholder="Commander"></label></div></div></fieldset>
+  <fieldset><legend>Réglages</legend><div class="pile">
+    <div><span class="nomme" id="l-format">Format</span><div class="rang" id="format" role="group" aria-labelledby="l-format"></div></div>
+    <div data-video><span class="nomme" id="l-duree">Durée</span><div class="rang" id="duree" role="group" aria-labelledby="l-duree"></div></div>
+    <div data-video><span class="nomme" id="l-son">Son</span><div class="rang" id="son" role="group" aria-labelledby="l-son"></div>
+      <div class="pile voix" id="bloc-voix" hidden><div class="rang" id="langue" role="group" aria-label="Langue de la voix"></div><textarea class="champ" id="voix" rows="3" maxlength="700" dir="auto" aria-label="Texte de la voix" placeholder="Ce que dit la voix. Vide : elle décrit ce qu’on voit."></textarea><button type="button" class="puce" id="ecrire">Écrire la voix pour moi</button></div></div>
+    <label class="inter" id="bloc-mains"><input type="checkbox" id="mains" checked><span>Montrer des mains<small>Jamais de visage, avec ou sans.</small></span></label>
+    <div><span class="nomme" id="l-niveau">Niveau</span><div class="niveaux" id="niveau" role="group" aria-labelledby="l-niveau"></div></div>
+    <div id="bloc-nombre"><span class="nomme" id="l-nombre">Combien</span><div class="rang" id="nombre" role="group" aria-labelledby="l-nombre"></div></div>
+  </div></fieldset>
+  <div class="lancer"><button type="button" class="lien" id="voir">Voir le prompt</button><button class="bouton" id="creer"><span>Créer</span><b id="cout"></b></button></div>
+</form>
+<section class="creations" aria-label="Mes créations"><div class="apercu" id="apercu"></div><div class="galerie" id="galerie"></div><button class="bouton fil" id="plus" hidden>Voir les plus anciennes</button></section>
+</main>
+<dialog id="d-entrer"><form class="pile" method="dialog"><h2>Ton adresse suffit</h2><p class="doux" id="t-entrer">On t’envoie un code à six chiffres. Pas de mot de passe.</p><label>Adresse e-mail<input class="champ" id="mail" type="email" autocomplete="email" inputmode="email"></label><label id="l-code" hidden>Code reçu<input class="champ" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label><p class="souci" role="alert"></p><button class="bouton">Recevoir le code</button><button type="button" class="lien fermer">Plus tard</button></form></dialog>
+<dialog id="d-credits"><div class="pile"><h2>Tes crédits</h2><p class="doux" id="t-credits"></p><div class="packs-s" id="packs"></div><div class="rang" id="moyens" role="group" aria-label="Moyen de paiement"></div><form class="deux" id="f-bon"><label>Code de recharge<input class="champ" id="bon" maxlength="16" placeholder="ABCD-EFGH-JKLM" autocapitalize="characters" autocomplete="off"></label><button class="bouton fil">Ajouter</button></form><p class="doux" id="contact"></p><p class="souci" role="alert"></p><details id="histoire"><summary>Historique</summary><dl></dl></details><div class="compte-bas"><button type="button" class="lien" id="sortir">Se déconnecter</button><button type="button" class="lien" id="oublier">Effacer mon compte</button><button type="button" class="lien fermer">Fermer</button></div></div></dialog>
+<dialog id="d-vue"><div class="vue-c"></div></dialog>
+<dialog id="d-prompt"><div class="pile"><h2>Le prompt complet</h2><p class="doux" id="t-prompt"></p><textarea class="champ" id="prompt" rows="14" readonly aria-label="Prompt complet"></textarea><div class="outils"><button class="bouton" id="copier">Copier</button><button type="button" class="bouton fil fermer">Fermer</button></div></div></dialog>
+</body></html>

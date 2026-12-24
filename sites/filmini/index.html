@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Filmini, la photo de ton produit devient une vidéo</title>
+<meta name="description" content="Envoie une photo de ton produit, écris ce que tu veux voir. Filmini en fait des images professionnelles et des vidéos de 5 à 30 secondes : unboxing, démonstration, gros plans. Sans avatar, payé en dinars.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<link rel="canonical" href="https://demos.bornzstudio.com/filmini/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://demos.bornzstudio.com/filmini/">
+<meta property="og:title" content="Filme-moi ça."><meta property="og:description" content="Images et vidéos de ton produit, à partir d’une photo et d’une phrase. Sans avatar, payé en dinars."><meta property="og:image" content="https://demos.bornzstudio.com/filmini/img/partage.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFB184"><link rel="icon" href="img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="manifest" href="app.webmanifest">
+<link rel="preload" href="fonts/titre.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/vitrine.css">
+<script src="js/lib/gsap.min.js" defer></script><script src="js/lib/ScrollTrigger.min.js" defer></script><script src="js/vitrine.js" type="module"></script>
+</head>
+<body>
+<!--demo--><p class="annonce">Démonstration : le générateur de prompts marche ici. Les images et les vidéos se créent sur le site installé.</p><!--/demo-->
+<header class="tete"><a class="marque" href="./" aria-label="Filmini, accueil"><img src="img/logo.svg" alt="" width="118" height="31"></a><nav aria-label="Principal"><a href="#videos">Vidéos</a><a href="#images">Images</a><a href="prompts/">Prompts</a><a href="#tarifs">Tarifs</a></nav><a class="bouton petit" href="studio/">Ouvrir le studio</a></header>
+<main>
+<section class="ouverture" id="haut" data-ton="52,8,92,188,236">
+  <div class="titre"><h1>Filme-moi ça.</h1><p>Envoie la photo de ton produit et dis ce que tu veux voir. Filmini en fait des images de catalogue et des vidéos de 5 à 30 secondes. Sans avatar.</p></div>
+  <div class="bord verre flou" id="bord">
+    <form class="demande" id="demande" action="studio/">
+      <input class="vh" type="file" id="fichier" accept="image/*" aria-label="Photo de ton produit">
+      <label class="joindre" for="fichier" id="joindre"><img src="img/photos/mini/latte.webp" alt="" width="92" height="92" id="depart"><span><b id="dit-photo">Ta photo</b><small id="dit-geste">Ajoute celle de ton produit</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></label>
+      <div class="gammes" id="gammes" role="group" aria-label="Type de création"></div>
+      <textarea class="champ" id="idee" rows="3" maxlength="1500" aria-label="Ce que tu veux voir"></textarea>
+      <button class="bouton">Continuer dans le studio</button>
+    </form>
+    <div class="ecran-h"><div class="cadre" id="ecran-h"></div><div class="sous-h fume flou"><b id="nom-h"></b><span id="bande-h"></span></div></div>
+    <div class="cote-h"><div class="tuile"><h2>Le prix, avant de créer</h2><p class="prix-h"><b id="prix-h"></b><span id="detail-h"></span></p></div><div class="tuile formats"><h2>Trois formats</h2><div id="formats"></div></div></div>
+  </div>
+  <p class="dit-t" id="dit-t">Exemple monté avec de vraies photos et vidéos libres de droits, pas une création de l’IA. Ajoute ta photo : le site prend ses couleurs.</p>
+</section>
+
+<section class="decoupage" id="methode" data-ton="60,30,95,48,205"><div class="scene">
+  <div class="fond-m" id="fond-m" aria-hidden="true"></div>
+  <h2>Une phrase devient un tournage</h2>
+  <div class="table">
+    <ol class="etapes fume flou"><li class="ici"><b>Tu écris une phrase</b><span><i>En français, en darija ou en arabe, comme tu la dirais à un vidéaste.</i></span></li><li><b>Filmini regarde ton produit</b><span><i>Forme, matière, bouchon, chaque lettre de l’étiquette. Tu relis et tu corriges.</i></span></li><li><b>Il découpe le film</b><span><i>Des plans minutés, avec la caméra et la lumière. C’est ce qui évite le produit qui fond.</i></span></li><li><b>Il compare avant de livrer</b><span><i>Le résultat est mis à côté de ta photo. S’il ne ressemble pas assez, tes crédits reviennent.</i></span></li></ol>
+    <div class="moniteur fume flou" id="moniteur" aria-hidden="true">
+      <div class="vue ici"><p class="phrase">« Le café coule dans <mark>la tasse blanche</mark>, on verse la crème, puis elle reste seule <mark>sur le bois.</mark> »</p></div>
+      <div class="vue"><div class="deux-v"><img src="img/photos/latte.webp" alt="" loading="lazy"><dl class="fiche"><div><dt>Objet</dt><dd>Tasse à cappuccino</dd></div><div><dt>Matière</dt><dd>Céramique blanche, brillante</dd></div><div><dt>À ne pas changer</dt><dd>L’anse, le bord fin, le blanc pur</dd></div></dl></div></div>
+      <div class="vue"><div class="bobine"><div class="plan-b"><img src="films/cafe-1.webp" alt="" loading="lazy"><b>0 à 2,5 s</b><span>L’expresso coule dans la tasse</span><i></i></div><div class="plan-b"><img src="films/cafe-2.webp" alt="" loading="lazy"><b>2,5 à 4,3 s</b><span>On verse la crème</span><i></i></div><div class="plan-b"><img src="films/cafe-3.webp" alt="" loading="lazy"><b>4,3 à 6,8 s</b><span>Le café tourne, de tout près</span><i></i></div><div class="plan-b"><img src="films/cafe-4.webp" alt="" loading="lazy"><b>6,8 à 9 s</b><span>La tasse reste seule sur le bois</span><i></i></div></div></div>
+      <div class="vue"><div class="verdict"><figure><img src="img/photos/latte.webp" alt="" loading="lazy"><figcaption>Ta photo</figcaption></figure><figure><img src="films/cafe-4.webp" alt="" loading="lazy"><figcaption>Le film</figcaption></figure><ul><li>Même forme, même anse</li><li>Même blanc</li><li>Aucun visage à l’image</li></ul></div></div>
+    </div>
+  </div>
+  <p class="credit">Exemple d’écran, avec des images libres de droits.</p>
+</div></section>
+
+<section class="recettes" id="videos" data-ton="8,350,40,96,236"><div class="haut"><h2>Douze façons de filmer ton produit</h2><p class="entree">Chaque recette est un découpage déjà réglé. Tu changes le décor, les mains, la durée, le son.</p></div><div class="rail" id="rail"></div></section>
+
+<section class="photos-b" id="images" data-ton="188,150,110,220,60"><div class="haut"><h2>Les photos de ta boutique, sans studio</h2><p class="entree">Fond blanc, mise en situation, vue de dessus, affiche avec ton prix. Le pack en sort cinq d’un coup, prêtes pour la fiche produit.</p></div><div id="comparer"></div><div class="planche" id="planche"></div></section>
+
+<section class="regle" id="regle" data-ton="195,215,60,170,20"><div class="panneau fume"><div class="mots-r"><h2>Ni avatar, <br>ni <span class="barre">visage.</span></h2><div class="trois"><p><b>Le produit joue seul</b>Des mains si tu en veux, jamais une personne. Demander un avatar est refusé avant même de payer.</p><p><b>Un contrôle à chaque fois</b>Si quelqu’un apparaît, on ne te montre pas le résultat. Si l’étiquette a changé, on te le dit.</p><p><b>Tes crédits reviennent seuls</b>Produit pas assez ressemblant, panne, refus du modèle : tu n’as rien à réclamer.</p></div></div><img src="img/photos/plante.webp" alt="Une main porte une plante en pot, personne d’autre à l’image" loading="lazy" width="1400" height="1058"></div></section>
+
+<section id="prompts" data-ton="236,200,188,150,92"><div class="carnet"><div class="cote"><h2>Le carnet de prompts</h2><p class="entree" id="combien"></p><a class="bouton" href="prompts/">Ouvrir le carnet</a></div><div class="pages" id="pages"></div></div></section>
+
+<section id="tarifs" data-ton="92,60,45,120,188"><div class="haut"><h2>Tu paies en dinars, à la création</h2><p class="entree">Pas d’abonnement, pas de carte étrangère. Le prix s’affiche avant chaque création et les crédits n’expirent pas.</p></div>
+  <div class="calcul verre"><div><p class="somme"><output id="da" for="budget"></output> <small>DA</small></p><input class="glisse" type="range" id="budget" min="0" max="2" step="1" value="1" aria-label="Choisir un budget"><p id="credits"></p></div><dl class="donne" id="donne"></dl></div>
+  <div class="packs" id="packs"></div></section>
+
+<section class="questions" id="questions" data-ton="350,20,45,236,92"><h2>Avant de commencer</h2><div>
+  <details><summary>Est-ce que mon produit va être déformé ?</summary><p>Ça peut arriver, surtout avec un petit texte ou un objet articulé. C’est pour ça que Filmini compare chaque résultat à ta photo et rend les crédits quand la ressemblance n’y est pas. Envoie trois photos nettes (devant, dos, détail) : le modèle a moins à deviner.</p></details>
+  <details><summary>Il faut un appareil photo ?</summary><p>Un téléphone suffit. Pose le produit près d’une fenêtre, sur un fond simple, et prends-le de face sans zoom.</p></details>
+  <details><summary>Je peux avoir une voix en darija ?</summary><p>Oui. Filmini t’écrit le texte, tu le corriges, et une voix hors champ le dit. Écoute toujours avant de publier : la prononciation d’un nom de marque peut surprendre.</p></details>
+  <details><summary>À qui sont les images ?</summary><p>À toi, pour ta boutique et tes publicités. N’envoie que des produits que tu as le droit de vendre, et relis ce que la vidéo laisse entendre.</p></details>
+  <details><summary>Comment payer sans carte ?</summary><p>Avec un code de recharge, acheté auprès de l’équipe par BaridiMob ou CCP. Sinon, la carte Edahabia ou CIB marche directement.</p></details></div></section>
+
+<section class="fin" id="fin" data-ton="52,8,92,188,236"><div class="defile" id="defile" aria-hidden="true"></div><div class="attente verre flou" id="attente"><h2>Il est où, ton produit&nbsp;?</h2><a class="bouton" href="studio/">Ajouter sa photo</a></div></section>
+</main>
+<footer class="pied"><a class="marque" href="./"><img src="img/logo.svg" alt="" width="118" height="31"><span lang="ar" dir="rtl" >فيلميني</span></a><nav aria-label="Pied de page"><a href="studio/">Studio</a><a href="prompts/">Carnet de prompts</a><a href="mentions/">Conditions et vie privée</a></nav><!--nom--><p>Filmini, c’est « filme-moi » en darija, et un mini-film partout ailleurs.</p><!--/nom--></footer>
+</body></html>

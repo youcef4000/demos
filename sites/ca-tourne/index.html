@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<title>Ça tourne : une photo de votre produit, un film de 15 à 30 secondes</title>
+<meta name="description" content="Donnez une photo, une idée ou une vidéo qui vous plaît. Ça tourne met votre produit en scène et fabrique une vidéo de 15 à 30 secondes, musique et textes compris, prête pour Instagram, TikTok ou WhatsApp.">
+<meta name="theme-color" content="#ffb000">
+<link rel="canonical" href="https://demos.bornzstudio.com/ca-tourne/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Ça tourne"><meta property="og:title" content="Donnez une photo, repartez avec un film."><meta property="og:description" content="Votre produit mis en scène dans une vidéo de 15 à 30 secondes, musique et textes compris."><meta property="og:url" content="https://demos.bornzstudio.com/ca-tourne/"><meta property="og:image" content="https://demos.bornzstudio.com/ca-tourne/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Une photo de bouteille prise au téléphone, et le film qui en sort"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./img/icone-180.png"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="preload" href="./fonts/archivo-large.v.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/polices.css"><link rel="stylesheet" href="./css/site.css">
+<script type="module" src="./js/accueil.js"></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="une">
+  <div class="gel g1"></div><div class="gel g2"></div><div class="gel g3"></div>
+  <div class="tete"><a class="marque" href="./" aria-label="Ça tourne, accueil"><svg viewBox="0 0 64 66" aria-hidden="true"><use href="./img/marque-noire.svg#c"/></svg><span>a tourne</span></a><nav aria-label="Principale"><a href="#exemples">Exemples</a><a href="#ambiances">Ambiances</a><a href="#questions">Questions</a></nav></div>
+  <div class="une-in" id="contenu">
+    <div class="une-t"><h1>Donnez une photo, repartez avec un film.</h1><p>Ça tourne met votre produit en scène et fabrique une vidéo de 15 à 30&nbsp;secondes, avec la musique et vos textes. Tout se passe dans votre navigateur, sans compte.</p><a class="btn" href="studio/"><i aria-hidden="true"></i>Faire ma vidéo</a></div>
+    <div class="une-v"><figure class="avant"><img src="./img/exemples/huile-photo.jpg" alt="Une bouteille d’huile d’olive photographiée sur une table de cuisine" width="1200" height="1600" fetchpriority="high"><figcaption>La photo</figcaption></figure><figure class="apres"><div class="film"><video id="film-une" src="./films/huile.mp4" poster="./films/huile.jpg" playsinline muted loop preload="metadata" width="540" height="960" aria-label="Le film : la même bouteille sur un socle de pierre, sous des ombres de feuillage"></video><button type="button" class="son" aria-pressed="false">Écouter</button></div><figcaption>Le film</figcaption></figure></div>
+  </div>
+</header>
+<main>
+<section class="exemples" id="exemples">
+  <div class="large"><h2>Ce qu’on lui a donné, ce qui en est sorti</h2><p>Une photo, une phrase, et rien d’autre. Aucun film n’a été retouché après le rendu.</p></div>
+  <ul class="bande" tabindex="0" aria-label="Films d’exemple">
+    <li><div class="film"><video src="./films/canette.mp4" poster="./films/canette.jpg" playsinline muted loop preload="none" width="360" height="640" aria-label="Film d’exemple : boisson"></video><button type="button" class="son" aria-pressed="false">Écouter</button></div><div class="recu"><img src="./img/exemples/canette.webp" alt="Photo donnée au studio : boisson" loading="lazy" width="66" height="88" class="webp"><p>Reel de 15 secondes, très rythmé et pop pour la canette « Zest ». Sans sucres ajoutés.</p></div></li>
+    <li><div class="film"><video src="./films/casque.mp4" poster="./films/casque.jpg" playsinline muted loop preload="none" width="360" height="640" aria-label="Film d’exemple : casque audio"></video><button type="button" class="son" aria-pressed="false">Écouter</button></div><div class="recu"><img src="./img/exemples/casque-photo.jpg" alt="Photo donnée au studio : casque audio" loading="lazy" width="66" height="88" class="photo"><p>Ambiance néon, 15 secondes, pour le casque « Volt ». 30 h d’autonomie, réduction de bruit.</p></div></li>
+    <li><div class="film"><video src="./films/cafe.mp4" poster="./films/cafe.jpg" playsinline muted loop preload="none" width="360" height="640" aria-label="Film d’exemple : café"></video><button type="button" class="son" aria-pressed="false">Écouter</button></div><div class="recu"><img src="./img/exemples/cafe-photo.jpg" alt="Photo donnée au studio : café" loading="lazy" width="66" height="88" class="photo"><p>Vidéo de 15 secondes ambiance orientale, zellige, pour « Café du matin ». Avantages : grains entiers, sachet de 250 g.</p></div></li>
+    <li><div class="film"><video src="./films/parfum.mp4" poster="./films/parfum.jpg" playsinline muted loop preload="none" width="360" height="640" aria-label="Film d’exemple : parfum"></video><button type="button" class="son" aria-pressed="false">Écouter</button></div><div class="recu"><img src="./img/exemples/parfum-photo.jpg" alt="Photo donnée au studio : parfum" loading="lazy" width="66" height="88" class="photo"><p>Un film luxe de 15 secondes pour le parfum « Ambre N° 19 ». Slogan : La nuit vous va bien.</p></div></li>
+    <li><div class="film"><video src="./films/creme.mp4" poster="./films/creme.jpg" playsinline muted loop preload="none" width="360" height="640" aria-label="Film d’exemple : crème"></video><button type="button" class="son" aria-pressed="false">Écouter</button></div><div class="recu"><img src="./img/exemples/creme.webp" alt="Photo donnée au studio : crème" loading="lazy" width="66" height="88" class="webp"><p>Crème de jour « Fleur d’oranger », ambiance désert au coucher du soleil, 15 secondes. Fait main.</p></div></li>
+  </ul>
+  <p class="large fin">Produits et marques inventés, modélisés en 3D pour la démonstration.</p>
+</section>
+
+<section class="entrees" aria-label="Trois façons de commencer">
+  <article class="e1"><div><h2>Partez d’une photo</h2><p>Le studio détoure votre produit, retrouve son relief et l’éclaire à nouveau. La caméra tourne autour, plonge, s’approche de l’étiquette. C’est votre vrai produit à l’image, jamais une copie redessinée.</p></div>
+    <div class="vis v1" role="img" aria-label="La même bouteille : sur la table, puis détourée"><img src="./img/exemples/parfum-photo.jpg" alt="" loading="lazy" width="1200" height="1600"><img class="dec" src="./img/exemples/parfum-decoupe.webp" alt="" loading="lazy"></div></article>
+  <article class="e2"><div><h2>Ou d’une phrase</h2><p>Écrivez comme vous parlez. La durée, le nom, le prix, l’ambiance et les arguments sont lus dans votre texte. Sans photo, le film utilise une maquette 3D à votre couleur et à votre nom.</p></div>
+    <p class="vis v2">«&nbsp;Une <mark>story<small>format 9:16</small></mark> de <mark>20 secondes<small>durée</small></mark> pour mon huile d’olive <mark>Tala<small>nom</small></mark>, ambiance <mark>soleil du matin<small>décor</small></mark>, <mark>1&nbsp;200&nbsp;DA<small>prix</small></mark>, <mark>livraison 58&nbsp;wilayas<small>argument</small></mark>.&nbsp;»</p></article>
+  <article class="e3"><div><h2>Ou d’une vidéo qui vous plaît</h2><p>Le studio repère ses coupes, ses mouvements de caméra, ses couleurs et son tempo, puis tourne la vôtre sur le même rythme. Il ne reprend ni ses images, ni ses visages, ni sa musique.</p></div>
+    <div class="vis v3" role="img" aria-label="Deux lignes de montage identiques : la vidéo modèle, puis votre film"><span>La vidéo modèle</span><div class="mont"></div><span>Votre film</span><div class="mont vous"></div></div></article>
+</section>
+
+<section class="amb" id="ambiances">
+  <div class="amb-v"><img id="amb-img" src="./img/ambiances/neon.webp" alt="Le casque d’exemple dans l’ambiance Néon" width="540" height="960"></div>
+  <div class="amb-t"><h2>Neuf ambiances, un seul casque</h2><p>Les couleurs du décor s’accordent toutes seules à votre produit. Chaque ambiance a ses lumières, ses lettres, ses gestes de caméra et sa musique.</p>
+    <div class="nuancier" role="radiogroup" aria-label="Ambiance"><button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="studio" data-dit="Fond de studio sans couture, lumière douce, reflet au sol." style="--gel:#9fb7c9">Studio</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="luxe" data-dit="Pierre noire, filets d’or, contre-jour et mouvements lents." style="--gel:#c79a4a">Luxe</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="pop" data-dit="Couleurs franches, formes géantes, coupes sur les temps forts." style="--gel:#ff7d9c">Pop</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="nature" data-dit="Mur clair, ombres de feuillage, pierre et soleil du matin." style="--gel:#9db36a">Nature</button><button type="button" role="radio" aria-checked="true" tabindex="0" data-k="neon" data-dit="Nuit, tubes lumineux, sol mouillé et synthés." style="--gel:#ff2e88">Néon</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="zellige" data-dit="Arche, mosaïque émaillée, lumière dorée, derbouka et cordes." style="--gel:#2fa5a3">Zellige</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="dunes" data-dit="Sable ondulé, soleil bas, grands espaces." style="--gel:#e59a55">Dunes</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="fraicheur" data-dit="Eau, ondes et gouttelettes sur le produit." style="--gel:#58b9d6">Fraîcheur</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-k="promo" data-dit="Grand format, prix en vedette, énergie maximale." style="--gel:#ff5a1f">Promo</button></div>
+    <p class="dit" id="amb-dit" aria-live="polite">Nuit, tubes lumineux, sol mouillé et synthés.</p>
+    <button type="button" class="btn creux" id="amb-son">Écouter sa musique</button>
+    <p class="note">Aucun morceau enregistré : l’application écrit la musique à l’instant, note par note, et cale les temps forts sur les coupes du film. Vous n’avez aucun droit à payer.</p></div>
+</section>
+
+<section class="questions" id="questions"><h2>Avant de vous lancer</h2>
+  <div>
+  <details open><summary>Mes photos partent-elles quelque part&nbsp;?</summary><p>Non. La découpe, le film et la musique sont calculés sur votre téléphone ou votre ordinateur. Rien n’est envoyé, il n’y a ni compte ni serveur.</p></details>
+  <details><summary>Quelle photo donne le meilleur film&nbsp;?</summary><p>Le produit seul, de face, bien éclairé et entier dans le cadre. Un fond simple aide la découpe, mais une table de cuisine convient. Vous pouvez corriger la découpe au doigt.</p></details>
+  <details><summary>Que ne sait-il pas faire&nbsp;?</summary><p>Il ne montre pas l’arrière du produit, puisque la photo ne le montre pas. Il n’invente pas d’acteurs ni de scènes de vie. Et il n’écrit jamais une qualité, un prix ou un avis que vous n’avez pas donné.</p></details>
+  <details><summary>Où publier la vidéo&nbsp;?</summary><p>Vous choisissez le format&nbsp;: 9:16 pour les stories, Reels, TikTok et statuts WhatsApp, 4:5 ou 1:1 pour une publication, 16:9 pour YouTube ou votre site. Le fichier est un MP4 en 1080p.</p></details>
+  <details><summary>Ça marche sur téléphone&nbsp;?</summary><p>Oui, avec un navigateur à jour. Le rendu est plus rapide sur un ordinateur ou un téléphone récent. Vous pouvez installer Ça tourne sur l’écran d’accueil comme une application.</p></details>
+  </div>
+</section>
+
+<section class="final"><div class="gel f1"></div><div class="gel f2"></div><div class="gel f3"></div><h2>Moteur&nbsp;?</h2><a class="btn" href="studio/"><i aria-hidden="true"></i>Faire ma vidéo</a></section>
+</main>
+<footer class="pied"><a class="marque" href="./" aria-label="Ça tourne"><svg viewBox="0 0 64 66" aria-hidden="true"><use href="./img/marque.svg#n"/></svg><span>a tourne</span></a><p>Ça tourne est édité par BORNZ LTD, Office 1410, Tottenham Court Road, Londres W1T 2EW, Royaume-Uni.</p><p><a href="mentions/">Mentions et données</a> <a href="https://wa.me/213558678038" rel="noopener">Une question&nbsp;? WhatsApp</a></p></footer>
+</body>
+</html>

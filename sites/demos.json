@@ -180,6 +180,30 @@
       "city": "Algérie / francophonie",
       "color": "#2450ff",
       "public": false
+    },
+    {
+      "slug": "septain",
+      "title": "Septain",
+      "sector": "Plateforme · kits numériques en français",
+      "city": "Europe / Algérie",
+      "color": "#ffb800",
+      "public": false
+    },
+    {
+      "slug": "ca-tourne",
+      "title": "Ça tourne",
+      "sector": "Application · vidéos de produits",
+      "city": "Algérie / Europe",
+      "color": "#ffb000",
+      "public": false
+    },
+    {
+      "slug": "filmini",
+      "title": "Filmini",
+      "sector": "Application · images et vidéos de produits",
+      "city": "Algérie",
+      "color": "#FF6A8A",
+      "public": false
     }
   ]
 }

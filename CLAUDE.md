@@ -36,10 +36,18 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   Ex. `projets/maxi-gastro/` : moteur Node de synchro fournisseurs → Shopify, tests avec `npm test`.
   Ex. `projets/referini/` : serveur de l'application Référini (contacts en commun), étude de marché et stratégie, tests avec `npm test`.
   Ex. `projets/batima/` : serveur de la plateforme Batima (`sites/batima/`) : comptes, paiement Chargily et Stripe, paie des formateurs, tests avec `npm test`.
+  Ex. `projets/filmini/` : serveur de Filmini (`sites/filmini/`, ancien nom Dawi : `sites/dawi/` ne fait que rediriger), images et vidéos de produits par IA (fal.ai) :
+  comptes, crédits, contrôle produit, Chargily et Stripe, codes de recharge, installation (`deploiement/installer.sh`), tests avec `npm test`.
+  Jamais d'avatar, de visage, de 3D ni de produit dessiné : seulement de vraies photos et vidéos libres de droits (licences dans `projets/filmini/PHOTOS.md`,
+  recettes dans `js/medias.js`), dites comme telles. `js/exemples.js` ne contient que de vraies générations, qui prennent leur place.
+  Design : panneaux de verre (`.verre`, `.fume` dans `css/theme.css`) sur un fond de couleurs vivant (`js/ambiance.js`), qui prend les teintes de la photo du produit.
+  Ex. `projets/ca-tourne/` : documentation et tests (`npm test`) de l'application vidéo `sites/ca-tourne/`, qui n'a pas de serveur.
   Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
   numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`, `sites/cette-nuit-la/`).
   `sites/cette-nuit-la/` : les clés de déblocage ne sont que dans Stripe ; `index.html` et `en/index.html` sont générés par
   `projets/produits-digitaux/outils/cette-nuit-la/pages.py`.
+  `sites/septain/` : pages, extraits et fichiers chiffrés générés par `projets/produits-digitaux/outils/septain/fabrique.py` ; les textes
+  payants et les clés restent dans le Drive du propriétaire, jamais dans le dépôt (voir `projets/produits-digitaux/septain.md`).
 
 ## Hooked Academy (à part)
 
