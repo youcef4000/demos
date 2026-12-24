@@ -1,6 +1,7 @@
 // Rendu des supports : affiche (A3/A4, 30×40), fond d'écran, carte à plier avec QR code, et PDF d'une page.
 /* global qrcode */
 import { THEMES, rgba, dessiner, cheminCoeur } from './ciel.js';
+import { nomSons } from './sons.js';
 
 export async function polices() {
   if (!document.fonts) return;
@@ -104,7 +105,7 @@ export function carteInterieur(g, W, H, d, lien) {
   if (d.de) { g.font = `italic 400 ${m * .05}px "Fell Canon", Georgia, serif`; g.fillText(d.de, m * .13, y + ih * 1.6); }
   const q = m * .56, x0 = m + (m - q) / 2; dessinerQR(g, lien, x0, H * .22, q, encre, '#fff');
   g.textAlign = 'center'; g.fillStyle = encre; g.font = `400 ${m * .058}px "Fell Canon", Georgia, serif`; g.fillText(en ? 'Scan, then turn the sound on' : 'Scannez, puis montez le son', m * 1.5, H * .22 + q + m * .1);
-  g.font = `italic 400 ${m * .032}px "Fell Pica", Georgia, serif`; g.fillStyle = '#4b5c6b'; g.fillText(en ? 'Your sky opens on the phone, with the sound of the sea.' : 'Le ciel s’ouvre sur le téléphone, avec le bruit de la mer.', m * 1.5, H * .22 + q + m * .16);
+  g.font = `italic 400 ${m * .032}px "Fell Pica", Georgia, serif`; g.fillStyle = '#4b5c6b'; const son = (en ? ['Your sky opens on the phone.', `You will hear ${nomSons(d, 'en')}.`] : ['Le ciel s’ouvre sur le téléphone.', `On y entend ${nomSons(d, 'fr')}.`]).flatMap(x => lignesTexte(g, x, m * .86)); son.forEach((x, i) => g.fillText(x, m * 1.5, H * .22 + q + m * (.16 + i * .043)));
   g.setLineDash([m * .01, m * .012]); g.strokeStyle = '#c9d2d6'; g.lineWidth = 1; g.beginPath(); g.moveTo(m, 0); g.lineTo(m, H * .03); g.moveTo(m, H * .97); g.lineTo(m, H); g.stroke(); g.setLineDash([]);
 }
 

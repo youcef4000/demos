@@ -2,8 +2,9 @@
 // Format : v1.<données compressées>.<signature>. La clé de signature est chiffrée dans data/coffre.json ;
 // elle ne s'ouvre qu'avec la clé remise par Stripe après paiement.
 import { deflateSync, inflateSync } from '../vendor/fflate.js';
+import { normaliser } from './sons.js';
 const PUB = { kty: 'EC', crv: 'P-256', x: 'K1YayCDgx8b4tnosMYEZsUG8eaDgVe9PlsA3GJm2amQ', y: 'x4tiV5srMzuae1gR4w8ztWAgPgdFDD47xlvIq9o4tzY', ext: true };
-const CHAMPS = ['titre', 'prenoms', 'message', 'de', 'date', 'heure', 'lieu', 'pays', 'lat', 'lon', 'min', 'theme', 'forme', 'lignes', 'noms', 'langue', 'occasion'];
+const CHAMPS = ['titre', 'prenoms', 'message', 'de', 'date', 'heure', 'lieu', 'pays', 'lat', 'lon', 'min', 'theme', 'forme', 'lignes', 'noms', 'langue', 'occasion', 'son', 'son2', 'dose']; // toujours ajouter à la fin : les anciens liens doivent s'ouvrir
 const b64 = u => { let s = ''; for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const deb64 = s => { const t = atob(s.replace(/-/g, '+').replace(/_/g, '/')), u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; };
 
@@ -14,7 +15,7 @@ export function decoder(s) {
   d.titre = txt(d.titre, 60); d.prenoms = txt(d.prenoms, 60); d.message = txt(d.message, 600); d.de = txt(d.de, 40); d.lieu = txt(d.lieu, 80);
   if (!/^\d{4}-\d\d-\d\d$/.test(d.date) || !/^\d\d:\d\d$/.test(d.heure)) throw new Error('date');
   d.lat = +d.lat; d.lon = +d.lon; d.min = +d.min; if (!isFinite(d.lat + d.lon + d.min) || Math.abs(d.lat) > 90 || Math.abs(d.lon) > 180) throw new Error('lieu');
-  d.lignes = !!d.lignes; d.noms = !!d.noms; d.langue = d.langue === 'en' ? 'en' : 'fr'; return d;
+  d.lignes = !!d.lignes; d.noms = !!d.noms; d.langue = d.langue === 'en' ? 'en' : 'fr'; return Object.assign(d, normaliser(d));
 }
 export async function signer(d, jwk) {
   const p = encoder(d), k = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);

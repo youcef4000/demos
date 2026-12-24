@@ -1,6 +1,7 @@
 // Livraison : la clé remise par Stripe ouvre le coffre, puis chaque fichier est fabriqué sur l'appareil.
 import { charger, instant, calculer, astres } from './ciel.js';
-import { reperes, fichierMer } from './son.js';
+import { reperes, fichierSon } from './son.js';
+import { nomSons, maj } from './sons.js';
 import { polices, affiche, toile, enBlob, enPDF, carteExterieur, carteInterieur } from './affiche.js';
 import { encoder, decoder, signer, ouvrirCoffre } from './cadeau.js';
 import { $, lang, racine, memoire, REGLAGES, mesure, consentement, prix, appIntegree } from './commun.js';
@@ -25,7 +26,7 @@ const seul = (titre, texte, bouton, href) => { const s = el('section', 'seul'), 
   await Promise.all([charger(racine + 'data/ciel.json'), polices()]);
   const t = d.min ? new Date(d.min * 6e4) : instant(d.date, d.heure, d.fuseau || 'Europe/Paris'); d.min = Math.round(+t / 6e4); const ciel = astres(calculer(t, d.lat, d.lon)), pa = reperes(ciel), complet = droit.offre === 'complet';
   const base = location.origin + new URL(racine, location.href).pathname, lien = complet ? base + 'c/#' + await signer(d, droit.signature) : '', acces = `${base}merci/#k=${cle}&d=${encoder(d)}`;
-  const nom = (d.lang === 'en' ? 'that-night' : 'cette-nuit-la') + '-' + d.date, rendu = (W, H) => { const k = toile(W, H); affiche(k.getContext('2d'), W, H, d, ciel, pa); return k; };
+  const nom = (d.langue === 'en' ? 'that-night' : 'cette-nuit-la') + '-' + d.date, rendu = (W, H) => { const k = toile(W, H); affiche(k.getContext('2d'), W, H, d, ciel, pa); return k; };
 
   // Page
   const z = el('div', 'livre'), g = el('div'), cadre = el('div', 'cadre'), apercu = rendu(900, 1273); apercu.setAttribute('role', 'img'); apercu.setAttribute('aria-label', `${d.titre} ${d.prenoms || ''}`); cadre.append(apercu);
@@ -39,7 +40,7 @@ const seul = (titre, texte, bouton, href) => { const s = el('section', 'seul'), 
   };
   const piece = (titre, note, nomF, type, fabrique) => {
     const r = el('div', 'piece'), x = el('div'), b = el('button', 'btn', T.faire); b.type = 'button'; b.setAttribute('aria-label', `${T.faire} : ${titre}`); x.append(el('b', '', titre), el('small', '', note)); r.append(x, b); paquet.append(r); let f = null;
-    b.addEventListener('click', async () => { if (f) return remettre(f, b); b.disabled = true; b.textContent = T.prep; await new Promise(ok => setTimeout(ok, 60)); try { f = new File([await fabrique()], nomF, { type }); b.disabled = false; b.textContent = T.pret; if (!(coarse && type.startsWith('image/'))) await remettre(f, b); } catch (e) { console.error(e); b.disabled = false; b.textContent = T.faire; toast(T.echec); } });
+    b.addEventListener('click', async () => { if (f) return remettre(f, b); b.disabled = true; b.textContent = T.prep; await new Promise(ok => setTimeout(ok, 60)); try { f = new File([await fabrique(x => { b.textContent = `${Math.round(x * 100)} %`; })], nomF, { type }); b.disabled = false; b.textContent = T.pret; if (!(coarse && type.startsWith('image/'))) await remettre(f, b); } catch (e) { console.error(e); b.disabled = false; b.textContent = T.faire; toast(T.echec); } });
   };
   const ecrire = async (x, ok) => { try { await navigator.clipboard.writeText(x); toast(ok); } catch (e) { const i = el('textarea'); i.value = x; document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); toast(ok); } };
   const petit = (t, fn, or) => { const b = el('button', 'btn' + (or ? ' or' : ''), t); b.type = 'button'; b.addEventListener('click', fn); return b; };
@@ -47,7 +48,7 @@ const seul = (titre, texte, bouton, href) => { const s = el('section', 'seul'), 
     paquet.append(el('h2', '', T.mCad)); const r = el('div', 'piece'), x = el('div'), l = el('div', 'trois'), ouvre = el('a', 'btn', T.ouvrir); x.append(el('b', '', T.lien), el('small', '', T.lienn)); ouvre.href = lien; ouvre.target = '_blank'; ouvre.rel = 'noopener';
     l.append(petit(T.envoyer, async () => { if (navigator.share) { try { await navigator.share({ text: T.partage, url: lien }); return; } catch (e) { if (e.name === 'AbortError') return; } } location.href = 'https://wa.me/?text=' + encodeURIComponent(T.partage + ' ' + lien); }, true), petit(T.copier, () => ecrire(lien, T.copie)), ouvre); r.append(x, l); r.id = 'lien'; r.dataset.lien = lien; paquet.append(r);
     piece(T.carte, T.carten, nom + '-carte.pdf', 'application/pdf', async () => { const a = toile(3508, 2480), b = toile(3508, 2480); carteExterieur(a.getContext('2d'), 3508, 2480, d, ciel, pa); carteInterieur(b.getContext('2d'), 3508, 2480, d, lien); return enPDF([{ toile: a, mm: [297, 210] }, { toile: b, mm: [297, 210] }]); });
-    piece(T.son, T.sonn, nom + '-mer.mp3', 'audio/mpeg', fichierMer);
+    piece(T.son, T.sonn(maj(nomSons(d, lang))), nom + '-son.mp3', 'audio/mpeg', suivi => fichierSon(d, suivi));
   }
   paquet.append(el('h2', '', T.mAff)); const A = mm => async () => enPDF([{ toile: rendu(3400, 4809), mm }]);
   piece(T.a4, T.a4n, nom + '-A4.pdf', 'application/pdf', A([210, 297])); piece(T.a3, T.a3n, nom + '-A3.pdf', 'application/pdf', A([297, 420]));
