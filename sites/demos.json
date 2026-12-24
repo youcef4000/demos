@@ -180,6 +180,14 @@
       "city": "Algérie / francophonie",
       "color": "#2450ff",
       "public": false
+    },
+    {
+      "slug": "ca-tourne",
+      "title": "Ça tourne",
+      "sector": "Application · vidéos de produits",
+      "city": "Algérie / Europe",
+      "color": "#ffb000",
+      "public": false
     }
   ]
 }
