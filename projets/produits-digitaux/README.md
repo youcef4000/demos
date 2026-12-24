@@ -106,7 +106,7 @@ Tous s'exécutent avec le Playwright préinstallé (`node <script>`), depuis ce 
   prix + CTA), images dans `frames-<p>/`, puis :
   `ffmpeg -y -framerate 25 -i frames-<p>/f%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 23 -movflags +faststart video-9x16.mp4`.
 - `shot.js` : captures d'écran des pages.
-- `septain/` : atelier de la plateforme Septain (`fabrique.py`, `pages.py`, `bestiaire.py`, `identite.py`, `images.js`). Mode d'emploi : `septain.md`.
+- `kitabor/` : atelier de la librairie Kitabor (`fabrique.py`, `pages.py`, `couvertures.py`, `identite.py`, `scene.js`, `images.js`). Mode d'emploi : `kitabor.md`.
 
 ## Sources de l'analyse initiale (décembre 2026)
 
