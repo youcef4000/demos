@@ -30,7 +30,7 @@ const mailDe = (v) => { const m = texte(v, 120).toLowerCase(); if (!/^[^\s@,;<>"
 const memeBoite = (m) => { let [a, d] = m.split('@'); a = a.split('+')[0]; if (d === 'gmail.com' || d === 'googlemail.com') { a = a.replaceAll('.', ''); d = 'gmail.com'; } return `${a}@${d}`; };
 const SIGNES = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // sans 0, O, 1, I : on recopie ces codes à la main
 
-export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal(), courriel = courrier(), paiement = new Paiement(), admins = [], adresse = 'http://127.0.0.1:8795', proxy = false, bienvenue = MARQUE.bienvenue, extraire, maintenant = Date.now }) {
+export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal(), courriel = courrier(), paiement = new Paiement(), admins = [], adresse = 'http://127.0.0.1:8795', proxy = false, prive = false, bienvenue = MARQUE.bienvenue, extraire, maintenant = Date.now }) {
   if (!secret || secret.length < 32) throw new Error('DAWI_SECRET doit faire au moins 32 caractères.');
   mkdirSync(dossier, { recursive: true });
   const $ = base, sceau = (usage, x) => createHmac('sha256', secret).update(`${usage}|${x}`).digest('hex'), sur = adresse.startsWith('https:'), hoteAttendu = new URL(adresse).host, LES_ADMINS = new Set(admins.map((m) => m.toLowerCase()));
@@ -107,9 +107,9 @@ export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal
   // ── Routes ────────────────────────────────────────────────────────────────────────────
   const ROUTES = {
     'GET /sante': () => ({ ok: true, moteur: fal.pret && !atelier.panne }),
-    'GET /config': () => ({ pret: fal.pret, moyens: { da: paiement.pret('da'), eur: paiement.pret('eur') }, bienvenue }),
+    'GET /config': () => ({ pret: fal.pret, moyens: { da: paiement.pret('da'), eur: paiement.pret('eur') }, bienvenue, prive }),
     'POST /code': async ({ d, ip }) => {
-      const mail = mailDe(d.mail); limiter(`code-ip ${ip}`, 20, H); limiter(`code ${mail}`, 4, H); const code = String(randomInt(0, 1e6)).padStart(6, '0');
+      const mail = mailDe(d.mail); limiter(`code-ip ${ip}`, 20, H); if (prive && !LES_ADMINS.has(mail)) refuser(403, `${MARQUE.nom} est en essai privé : seule l’équipe peut entrer pour l’instant.`); limiter(`code ${mail}`, 4, H); const code = String(randomInt(0, 1e6)).padStart(6, '0');
       $.faire('INSERT INTO codes VALUES (?, ?, 0, ?) ON CONFLICT DO UPDATE SET code = excluded.code, essais = 0, expire = excluded.expire', mail, sceau('code', `${mail}|${code}`), maintenant() + 10 * MIN);
       try { await ecrire(mail, `${code.slice(0, 3)} ${code.slice(3)}, ton code ${MARQUE.nom}`, `Ton code : ${code.slice(0, 3)} ${code.slice(3)}\nIl marche dix minutes. Si tu n’as rien demandé, ignore ce message.`); } catch (e) { console.error(e.message); refuser(502, 'L’e-mail n’est pas parti. Vérifie l’adresse et réessaie.'); } return { ok: true };
     },
@@ -237,9 +237,11 @@ export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal
 // ── Lancement ─────────────────────────────────────────────────────────────────────────────
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const v = process.env, prod = v.NODE_ENV === 'production', port = Number(v.PORT || 8795), donnees = resolve(v.DAWI_DONNEES || 'donnees'); mkdirSync(donnees, { recursive: true });
-  if (prod && !(v.DAWI_ADRESSE || '').startsWith('https://')) throw new Error('En production, DAWI_ADRESSE doit commencer par https://'); if (prod && !v.RESEND_CLE) throw new Error('En production, RESEND_CLE est obligatoire : sans elle, personne ne reçoit son code.');
+  if (prod && !(v.DAWI_ADRESSE || '').startsWith('https://')) throw new Error('En production, DAWI_ADRESSE doit commencer par https://');
+  // Sans clé Resend, aucun e-mail ne part. En production, le site s'ouvre alors en essai privé : seules les adresses de DAWI_ADMINS entrent, avec un code lu dans le journal du serveur.
+  const prive = prod && !v.RESEND_CLE; if (prive && !(v.DAWI_ADMINS || '').trim()) throw new Error('Sans RESEND_CLE, DAWI_ADMINS est obligatoire : ce sont les seules adresses qui peuvent entrer.'); if (prive) console.warn('Essai privé : pas de clé Resend. Seules les adresses de DAWI_ADMINS peuvent entrer ; leur code s’affiche dans ce journal.');
   const cleFal = (v.FAL_CLE || '').trim().replace(/^Key\s+/i, ''); if (cleFal && !/^[^:\s]+:[^:\s]+$/.test(cleFal)) console.warn('FAL_CLE est incomplète : fal.ai attend identifiant:secret, en un seul morceau. Aucune création ne marchera.');
-  const base = new Base(join(donnees, 'dawi.db')), s = creerServeur({ base, secret: v.DAWI_SECRET, dossier: join(donnees, 'fichiers'), fal: new Fal({ cle: cleFal }), adresse: (v.DAWI_ADRESSE || `http://127.0.0.1:${port}`).replace(/\/$/, ''), proxy: v.PROXY === '1', admins: (v.DAWI_ADMINS || '').split(',').map((x) => x.trim()).filter(Boolean), ...(v.DAWI_BIENVENUE ? { bienvenue: Number(v.DAWI_BIENVENUE) } : {}),
+  const base = new Base(join(donnees, 'dawi.db')), s = creerServeur({ base, secret: v.DAWI_SECRET, dossier: join(donnees, 'fichiers'), fal: new Fal({ cle: cleFal }), adresse: (v.DAWI_ADRESSE || `http://127.0.0.1:${port}`).replace(/\/$/, ''), proxy: v.PROXY === '1', admins: (v.DAWI_ADMINS || '').split(',').map((x) => x.trim()).filter(Boolean), prive, ...(prive ? { bienvenue: 2000 } : v.DAWI_BIENVENUE ? { bienvenue: Number(v.DAWI_BIENVENUE) } : {}), // 2 000 crédits coûtent environ 10 $ de fournisseur
     courriel: courrier({ cle: v.RESEND_CLE, ...(v.COURRIEL_DE ? { de: v.COURRIEL_DE } : {}) }), paiement: new Paiement({ chargily: v.CHARGILY_CLE, stripe: v.STRIPE_CLE, stripeSignature: v.STRIPE_SIGNATURE }) });
   const menage = async () => { try { await s.menage(); base.sauver(new Date().getDay()); } catch (e) { console.error(e); } }; menage(); setInterval(menage, H).unref(); setInterval(() => s.atelier.tour().catch((e) => console.error(e)), 1000).unref();
   s.listen(port, v.HOTE || '127.0.0.1', () => console.log(`${MARQUE.nom} est ouvert : http://${v.HOTE || '127.0.0.1'}:${port}/`));

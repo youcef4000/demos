@@ -125,7 +125,7 @@ function solde() { const c = !!moi?.mail; $('#solde').hidden = !c; $('#solde').t
 $('#solde').onclick = () => ouvrirCredits(); $('#qui').onclick = () => (branche ? demanderAdresse() : dire('Ici, c’est la démonstration : le compte s’ouvre sur le site installé.'));
 function demanderAdresse() { $('#l-code').hidden = true; $('#d-entrer .bouton').textContent = 'Recevoir le code'; $('#d-entrer .souci').textContent = ''; $('#t-entrer').textContent = `On t’envoie un code à six chiffres. Pas de mot de passe.${config.bienvenue ? ` ${config.bienvenue} crédits offerts pour essayer.` : ''}`; $('#d-entrer').showModal(); $('#mail').focus(); }
 $('#d-entrer form').onsubmit = async (e) => { e.preventDefault(); const s = $('#d-entrer .souci'), b = $('#d-entrer .bouton'), code = v('#code'); s.textContent = ''; b.disabled = true; try {
-  if ($('#l-code').hidden) { await api('/code', { mail: v('#mail') }); $('#l-code').hidden = false; b.textContent = 'Entrer'; $('#t-entrer').textContent = 'Regarde aussi dans les indésirables. Le code marche dix minutes.'; $('#code').value = ''; $('#code').focus(); }
+  if ($('#l-code').hidden) { await api('/code', { mail: v('#mail') }); $('#l-code').hidden = false; b.textContent = 'Entrer'; $('#t-entrer').textContent = config.prive ? 'Essai privé : ton code s’affiche sur ton serveur. Lance là-bas la commande « dawi-code ».' : 'Regarde aussi dans les indésirables. Le code marche dix minutes.'; $('#code').value = ''; $('#code').focus(); }
   else { const d = await api('/entrer', { mail: v('#mail'), code }); $('#d-entrer').close(); await charger(d); dire(d.offert ? `Bienvenue : ${d.offert} crédits offerts.` : 'Te revoilà.'); }
 } catch (x) { s.textContent = x.message; } finally { b.disabled = false; } };
 let moyen = 'edahabia';

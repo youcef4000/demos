@@ -16,7 +16,11 @@ http://127.0.0.1:8795/ : sans clé Resend, le code de connexion s'affiche dans l
 ## Installer
 
 `bash projets/dawi/deploiement/installer.sh mon-domaine.com` sur un VPS Ubuntu ou Debian. Le script demande les clés et les range dans `/opt/dawi/dawi.env`.
-Il faut un compte fal.ai avec du solde, un compte Resend avec un domaine vérifié, et un compte Chargily pour encaisser en dinars. Stripe est facultatif.
+Il faut un compte fal.ai avec du solde. Pour vendre : un compte Resend avec un domaine vérifié et un compte Chargily pour encaisser en dinars. Stripe est facultatif.
+
+**Essai privé.** Sans clé Resend, seules les adresses d'administration peuvent entrer, avec 2 000 crédits (environ 10 $ de fournisseur). Le code de connexion se lit sur le serveur avec la commande `dawi-code`. Ajouter la clé dans `dawi.env` ouvre le site à tout le monde.
+
+**Sur le VPS de Hooked Academy**, le dépôt est déjà là : `bash /opt/hooked/demos/projets/dawi/deploiement/installer.sh dawi.mon-domaine.com`. Le script ajoute Dawi au Caddy existant, vérifie le réglage avant de l'appliquer et remet l'ancien si Caddy le refuse. La même commande met Dawi à jour.
 
 ## Les modèles (`modeles.mjs`)
 

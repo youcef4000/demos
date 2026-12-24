@@ -91,3 +91,12 @@ avec('le site est servi, pas les dossiers voisins', async (m) => { assert.equal(
 test('les instants d’une vraie vidéo, même plus courte que prévu', { skip: spawnSync('ffmpeg', ['-version']).error ? 'ffmpeg absent' : false }, async () => {
   const d = mkdtempSync(join(tmpdir(), 'dawi-v-')), f = join(d, 'v.mp4'); try { execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=180x320:d=2:r=10', '-pix_fmt', 'yuv420p', f]); const v = readFileSync(f); assert.equal((await instants(v, 2)).length, 4); const court = await instants(v, 8); assert.ok(court.length >= 1 && court.every((x) => x[0] === 0xff)); } finally { rmSync(d, { recursive: true, force: true }); }
 });
+
+test('en essai privé, seule l’équipe reçoit un code', async () => {
+  const m = await ouvrir({ prive: true });
+  try {
+    const non = await m.appel('/code', { mail: 'curieux@exemple.dz' }); assert.equal(non.s, 403); assert.equal(m.lettres.length, 0);
+    assert.equal((await m.appel('/entrer', { mail: 'curieux@exemple.dz', code: '123456' })).s, 400);
+    assert.equal((await m.appel('/config')).d.prive, true); assert.equal((await m.appel('/code', { mail: 'Equipe@Exemple.dz' })).s, 200); assert.ok((await m.entre('equipe@exemple.dz')).cookie);
+  } finally { await m.fermer(); }
+});
