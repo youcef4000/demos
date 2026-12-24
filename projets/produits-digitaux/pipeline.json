@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-23",
+  "maj": "2026-12-24",
   "taux": {
     "eur_dza": 285,
     "usd_dza": 270
@@ -8,21 +8,21 @@
   "budget_test_jour_eur": 55,
   "produits": [
     {
-      "slug": "septain",
-      "nom": "Septain : kits de sept jours en français (adaptés de la licence Entrepedia)",
+      "slug": "kitabor",
+      "nom": "Kitabor : livres numériques pratiques en français (adaptés de la licence Entrepedia)",
       "marche": [
         "eu",
         "dz"
       ],
       "prix": {
-        "eu": "19 € le kit, 39 € les trois (à valider)",
-        "dz": "2 900 DA le kit, 5 900 DA les trois (à valider)"
+        "eu": "12 € le livre, 39 € les six (à valider)",
+        "dz": "1 500 DA le livre, 4 900 DA les six (à valider)"
       },
       "score": null,
-      "statut": "en ligne le 23/12, lien privé, commande par WhatsApp (attend la relecture et l'accord du propriétaire pour Stripe)",
+      "statut": "en ligne le 24/12, lien privé, commande par WhatsApp (attend la relecture et l'accord du propriétaire pour Stripe)",
       "campagne": null,
       "echeance": "Aucune : produit permanent",
-      "notes": "Concept, licence, ajout d'un kit et livraison : projets/produits-digitaux/septain.md. Sources et clés dans le Drive, jamais dans le dépôt."
+      "notes": "Remplace Septain, jugé trop compliqué. Concept, licence, ajout d'un livre et livraison : projets/produits-digitaux/kitabor.md. Textes et clés dans le Drive, jamais dans le dépôt."
     },
     {
       "slug": "cette-nuit-la",
