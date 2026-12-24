@@ -23,3 +23,5 @@ export function ilYA(t, l = courante, m = Date.now()) { const j = Math.round((t 
 // la langue de départ : ?l=, puis le choix gardé, puis celle du téléphone
 export function deviner(defaut = 'fr') { const p = new URLSearchParams(location.search).get('l'); if (ORDRE.includes(p)) return p; try { const g = localStorage.getItem('zidli-langue'); if (ORDRE.includes(g)) return g; } catch { /* navigation privée */ } const n = (navigator.language || '').slice(0, 2); return ORDRE.includes(n) ? n : defaut; }
 export const retenir = (l) => { try { localStorage.setItem('zidli-langue', l); } catch { /* navigation privée */ } };
+// la virgule de la langue
+export const vir = () => (langue() === 'ar' ? '، ' : ', ');

@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS sessions (jeton TEXT PRIMARY KEY, compte TEXT NOT NUL
 -- achats : un paiement en ligne ; cartes : un code vendu de la main à la main, qui ouvre Zidli Plus
 CREATE TABLE IF NOT EXISTS achats (id TEXT PRIMARY KEY, compte TEXT NOT NULL, boutique TEXT NOT NULL, duree TEXT NOT NULL, montant INTEGER NOT NULL, monnaie TEXT NOT NULL, ref TEXT UNIQUE, statut TEXT NOT NULL, cree_le INTEGER NOT NULL, paye_le INTEGER) STRICT;
 CREATE TABLE IF NOT EXISTS cartes (empreinte TEXT PRIMARY KEY, jours INTEGER NOT NULL, note TEXT NOT NULL DEFAULT '', boutique TEXT, cree_le INTEGER NOT NULL, utilise_le INTEGER) STRICT;
-CREATE TABLE IF NOT EXISTS icones (boutique TEXT PRIMARY KEY, png BLOB NOT NULL) STRICT;
+CREATE TABLE IF NOT EXISTS abonnements (boutique TEXT PRIMARY KEY, stripe TEXT NOT NULL UNIQUE, cree_le INTEGER NOT NULL) STRICT;
+CREATE TABLE IF NOT EXISTS factures (id TEXT PRIMARY KEY, le INTEGER NOT NULL) STRICT;
 `;
 export class Base {
   #req = new Map();

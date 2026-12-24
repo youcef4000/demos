@@ -1,5 +1,6 @@
 // La page d'accueil : la rue, les trois langues, les recettes par métier, le calcul du prix.
 import { apercu } from './app/apercu.js';
+import { API } from './config.js';
 import { ico } from './icones.js';
 import { deviner, dico, langue, LANGUES, mot, nombre, parler, retenir, somme } from './langues.js';
 import { METIERS, preparer } from './metiers.js';
@@ -32,7 +33,7 @@ function metiers() {
 }
 function recette() {
   const b = boutique(choisi, mot(METIERS[choisi].noms).split(/[,،]/)[0]), r = b.regles, l = (h, x, p = '') => `<div><dt>${h}</dt><dd>${html(x)}</dd>${p ? `<p>${p}</p>` : ''}</div>`;
-  $('#recette').innerHTML = `<dl>${l(t('rec.carte'), r.cadeau, t(`rec.${r.mode}`, { n: r.objectif, a: r.avance }))}${l(t('rec.retour'), r.retour.cadeau, t('rec.jours', { n: r.retour.jours }))}${l(t('rec.ami'), r.ami.cadeau, t('rec.merci', { x: html(r.ami.merci) }))}${l(t('rec.voisin'), r.voisin.cadeau)}</dl><a class="bouton" href="app/?${new URLSearchParams({ nom: b.nom, metier: choisi, pays: PAYS_DE[zone], l: langue() })}">${t('rec.essayer')}</a>`;
+  $('#recette').innerHTML = `<dl>${l(t('rec.carte'), r.cadeau, t(`rec.${r.mode}`, { n: r.objectif, a: r.avance }))}${l(t('rec.retour'), r.retour.cadeau, t('rec.jours', { n: r.retour.jours }))}${l(t('rec.ami'), r.ami.cadeau, t('rec.merci', { x: html(r.ami.merci) }))}${l(t('rec.voisin'), r.voisin.cadeau)}</dl><a class="bouton" href="app/?${new URLSearchParams({ ...(API ? {} : { nom: b.nom }), metier: choisi, pays: PAYS_DE[zone], l: langue() })}">${t(API ? 'rec.creer' : 'rec.essayer')}</a>`;
 }
 const BORNES = { dz: [200, 12000, 100, 800], eu: [2, 150, 1, 14], us: [2, 150, 1, 16] };
 function prix(neuf = false) {

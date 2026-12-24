@@ -1,14 +1,14 @@
 // La carte du client. Trois écrans : prendre sa carte, sa carte, et la liste de ses cartes sur ce téléphone.
 import { DEMO, appeler } from './api.js';
 import { ico } from './icones.js';
-import { dansPhrase, deviner, dico, heure, jourMois, langue, LANGUES, monnaieDe, mot, nombre, nomJour, parler, retenir, somme } from './langues.js';
+import { dansPhrase, deviner, dico, heure, jourMois, langue, LANGUES, monnaieDe, mot, nombre, nomJour, parler, retenir, somme, vir } from './langues.js';
 import { METIERS } from './metiers.js';
 import { CARTE } from './mots-carte.js';
 import { $, $$, bulle, copier, feuille, html, lienCarte, lienMessage, qr } from './outils.js';
 import { PAYS } from './pays.js';
 import { embleme, habiller, styleDe } from './theme.js';
 
-const t = dico(CARTE), zone = $('#carte'), q = new URLSearchParams(location.search), GARDE = 'zidli-cartes';
+const t = dico(CARTE), zone = $('#carte'), q = new URLSearchParams(location.search), GARDE = DEMO ? 'zidli-cartes-demo' : 'zidli-cartes';
 const gardees = () => { try { return JSON.parse(localStorage.getItem(GARDE) || '{}'); } catch { return {}; } }, garder = (o) => { try { localStorage.setItem(GARDE, JSON.stringify(o)); } catch { /* navigation privée */ } };
 const dire = (e) => bulle(t(`refus.${e.code || 'serveur'}`, e.infos), 'non');
 let jeton = q.get('j') || '', vue = null, boutique = null;
@@ -42,7 +42,7 @@ const resteDe = (c) => c.boutique.objectif - c.points;
 function dessinerCarte(avant) {
   const c = vue, b = c.boutique, nouveau = avant && c.passages > avant.passages, ids = new Set((avant?.cadeaux || []).map((g) => g.id)), dessin = METIERS[b.metier]?.icone || 'star', pays = PAYS[b.pays] || PAYS.DZ; avantDessin(b); document.title = t('titre.carte', { nom: b.nom });
   const cases = Array.from({ length: b.objectif }, (_, i) => { const plein = i < c.points, but = i === b.objectif - 1; return `<span class="case${plein ? ' pleine' : ''}${but ? ' but' : ''}${nouveau && plein && i >= (avant.points < c.points ? avant.points : 0) ? ' neuve' : ''}">${but ? ico('gift') : plein ? ico(dessin) : i + 1}</span>`; }).join('');
-  const jours = b.calme ? b.calme.jours.map((j) => nomJour(j)).join(', ') : '';
+  const jours = b.calme ? b.calme.jours.map((j) => nomJour(j)).join(vir()) : '';
   zone.innerHTML = `${devanture(b, t('bonjour', { prenom: html(c.prenom) }))}<div class="corps">
     <section class="suite"><p>${b.mode === 'montant' ? t('encore.montant', { n: somme(resteDe(c) * b.pas, monnaieDe(b.pays)) }) : t('encore.passages', { n: resteDe(c) })}</p><strong>${html(b.cadeau)}</strong>
       ${b.mode === 'montant' ? `<div class="jauge" role="img" aria-label="${t('points', { n: c.points, total: b.objectif })}"><i style="width:${Math.max(4, (c.points / b.objectif) * 100)}%"></i></div><p class="compte">${t('points', { n: nombre(c.points), total: nombre(b.objectif) })}</p>` : `<div class="cases" style="--col:${b.objectif > 12 ? 6 : b.objectif === 8 || b.objectif === 12 ? 4 : b.objectif === 6 || b.objectif === 9 || b.objectif === 3 ? 3 : 5}" role="img" aria-label="${t('points', { n: c.points, total: b.objectif })}">${cases}</div>`}</section>
@@ -54,7 +54,7 @@ function dessinerCarte(avant) {
     ${b.calme && !c.calme ? `<p class="encemoment">${ico('clock')}<span>${t('calme.quand', { n: b.calme.fois, jours, de: b.calme.de, a: b.calme.a })}</span></p>` : ''}
     ${b.infos.adresse || b.infos.horaires || b.infos.tel ? `<section><h2>${t('infos')}</h2><ul class="magasin-infos">${b.infos.adresse ? `<li>${ico('map-pin')}<span><bdi>${html(b.infos.adresse)}</bdi></span></li>` : ''}${b.infos.horaires ? `<li>${ico('clock')}<span><bdi>${html(b.infos.horaires)}</bdi></span></li>` : ''}${b.infos.tel ? `<li>${ico('phone')}<a href="tel:${html(b.infos.tel.replace(/[^\d+]/g, ''))}" dir="ltr">${html(b.infos.tel)}</a></li>` : ''}</ul></section>` : ''}
     ${b.infos.avis && c.passages >= 3 ? `<section><a class="bouton creux large" href="${html(b.infos.avis)}" target="_blank" rel="noopener">${ico('star')}${t('avis')}</a><p class="doux" style="text-align:center;font-size:.88rem;margin-top:.5rem">${t('avis.aide')}</p></section>` : ''}
-    ${c.derniers.length ? `<section><h2>${t('derniers')}</h2><ul class="passes">${c.derniers.map((p) => `<li><span>${jourMois(p.le)}, ${heure(p.le)}</span><b dir="ltr">+${p.points}</b></li>`).join('')}</ul></section>` : ''}
+    ${c.derniers.length ? `<section><h2>${t('derniers')}</h2><ul class="passes">${c.derniers.map((p) => `<li><span>${jourMois(p.le)}${vir()}${heure(p.le)}</span><b dir="ltr">+${p.points}</b></li>`).join('')}</ul></section>` : ''}
     <footer class="bas"><label class="inter"><span>${t('accord', { nom: html(b.nom) })}</span><input type="checkbox" role="switch" id="accord"${c.accord ? ' checked' : ''}></label><button class="lien" type="button" id="accueil">${t('accueil')}</button><button class="lien" type="button" id="effacer">${t('effacer')}</button>${pied()}</footer></div>`;
   const lien = lienCarte({ b: b.slug, a: c.invite }), texte = t('ami.message', { nom: b.nom, cadeau: dansPhrase(b.ami?.cadeau || ''), lien }); if ($('#inviter')) { $('#inviter').href = lienMessage(pays.canal, '', texte); $('#partager').onclick = async () => { if (navigator.share) { try { await navigator.share({ text: texte }); } catch { /* fermé */ } } else if (await copier(texte)) bulle(t('copie')); }; }
   $('.montre', zone).onclick = () => { const d = feuille(`${qr(`ZIDLI:${c.code}`)}<b>${html(c.code)}</b><p style="text-align:center">${t('montrer')}</p>`, { classe: 'grand', fermer: t('fermer') }); navigator.wakeLock?.request('screen').then((v) => d.addEventListener('close', () => v.release())).catch(() => {}); };

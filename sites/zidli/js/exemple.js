@@ -54,7 +54,7 @@ export function semer({ nom, metier = 'cafe', pays = 'DZ', langue = 'fr', fuseau
     const x = m.passer(b, p.id, { montant: Math.round(entre(bas, haut) / (zone === 'dz' ? 1000 : 50)) * (zone === 'dz' ? 1000 : 50), confirme: true });
     for (const g of m.cadeaux(x.client, t)) if (g.des_le <= t && g.sorte !== 'palier' ? r() < 0.8 : r() < 0.35) if (g.des_le <= t) m.remettre(b, g.id);
     // certains prennent le cadeau d'à côté
-    const env = depot.tous('envois', { client: p.id, arrive: null }).find((y) => y.expire > t + H); if (env && r() < 0.13) { t += 2 * H; if (t < maintenant) { const w = depot.un('boutiques', { id: env.vers }), c = m.inscrire(w, { prenom: p.prenom, tel: `+${numero(pays, p.i)}`, v: env.jeton }); m.passer(w, c.id, { montant: bas }); } }
+    const env = depot.tous('envois', { client: p.id, arrive: null }).find((y) => y.expire > t + H); if (env && r() < 0.05) { t += 2 * H; if (t < maintenant) { const w = depot.un('boutiques', { id: env.vers }), c = m.inscrire(w, { prenom: p.prenom, tel: `+${numero(pays, p.i)}`, v: env.jeton }); m.passer(w, c.id, { montant: bas }); } }
   }
   // quelques messages déjà partis, et ceux qui sont revenus
   t = maintenant - 16 * JOUR; let n = 0; for (const c of m.clients(b)) if (n < 7 && c.accord && c.passages && c.dernier_le < t - 8 * JOUR) { m.ecrire(b, c.id, 'reveil'); n++; if (n % 3 === 1) { t = maintenant - (12 - n) * JOUR; const x = m.passer(b, c.id, { montant: Math.round(haut / 2), confirme: true }); const g = m.cadeaux(x.client, t).find((y) => y.sorte === 'reveil'); if (g) m.remettre(b, g.id); t = maintenant - 16 * JOUR; } }

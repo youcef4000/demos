@@ -1,0 +1,7 @@
+*
+!sites/zidli
+!projets/zidli
+projets/zidli/donnees
+projets/zidli/docs
+**/*.db*
+**/.env*

@@ -2,7 +2,8 @@
 import { API } from './config.js';
 import { Refus } from './moteur.js';
 
-export const DEMO = !API; export const CLE = 'zidli-demo';
+// l'essai guidé reste une démonstration, même sur le site installé
+export const DEMO = !API || new URLSearchParams(location.search).has('essai'); export const CLE = 'zidli-demo';
 let local = null;
 async function enLocal() {
   if (local) return local; const [{ Depot }, { Moteur }, { traiter }] = await Promise.all([import('./depot.js'), import('./moteur.js'), import('./actions.js')]);

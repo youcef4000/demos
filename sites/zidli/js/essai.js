@@ -9,7 +9,7 @@ import { $, $$, html } from './outils.js';
 const t = dico(ESSAI), zone = $('#essai'); parler(deviner());
 const NOMS = { fr: ['Karima', 'Rafik'], ar: ['كريمة', 'رفيق'], en: ['Karima', 'Rafik'] }, noms = () => ({ karima: NOMS[langue()][0], ami: NOMS[langue()][1] });
 let etape = 1, invite = false, d, bq, karima = null, ami = null, ecran = 'client';
-const cadre = (n) => $(`#cadre-${n}`), ouvrirClient = (p) => { cadre('client').src = `../c/?${new URLSearchParams({ ...p, l: langue() })}`; };
+const cadre = (n) => $(`#cadre-${n}`), ouvrirClient = (p) => { cadre('client').src = `../c/?${new URLSearchParams({ ...p, l: langue(), essai: 1 })}`; };
 
 async function preparer() {
   const pays = { fr: 'DZ', ar: 'DZ', en: 'US' }[langue()], s = semer({ nom: pays === 'US' ? 'Moonrise Coffee' : langue() === 'ar' ? 'قهوة أطلس' : 'Café Atlas', metier: 'cafe', pays, langue: langue(), infos: { adresse: pays === 'US' ? '218 Maple St' : langue() === 'ar' ? '8 شارع ديدوش، الجزائر' : '8 rue Didouche, Alger' } }), texte = s.depot.ecrit();

@@ -67,3 +67,5 @@ details { border-top: 1px solid var(--trait); } summary { min-height: 52px; disp
   .moteurs { grid-template-columns: 1fr 1fr; } #g-voisin { grid-column: 2; grid-row: 1 / span 3; } .moments li { grid-template-columns: 190px 1fr; } .tete { grid-template-columns: 1fr auto; align-items: center; } .hero { padding: 30px 34px; } .chiffres { grid-template-columns: 1fr 1fr; column-gap: 46px; } .devanture-reglages { grid-template-columns: 380px 1fr; gap: 46px; align-items: start; }
   .entree { grid-template-columns: 1fr 420px; column-gap: 70px; padding-top: 30px; } .entree > header { grid-column: 1 / -1; margin-bottom: 20px; }
 }
+
+.membre[open] { padding-bottom: 14px; } .membre .qr-magasin { margin-block: 14px; } .membre .bouton { margin-inline-end: 16px; }

@@ -10,7 +10,7 @@ import { resultats } from './app/resultats.js';
 import { ico } from './icones.js';
 import { deviner, langue, parler } from './langues.js';
 import { MARQUE } from './offres.js';
-import { $, $$, html, lienMessage } from './outils.js';
+import { $, $$, bulle, html, lienMessage } from './outils.js';
 import { embleme, habiller } from './theme.js';
 
 const zone = $('#app'), q = new URLSearchParams(location.search);
@@ -40,7 +40,7 @@ S.vider = async () => { try { for (const k of [CLE, 'zidli-exemple', 'zidli-cart
 S.ouvrir = async (id = '') => {
   S.boutiques = (await appeler('boutiques')).boutiques; let garde = id; if (!garde) try { garde = localStorage.getItem('zidli-magasin') || ''; } catch { /* rien */ }
   S.boutique = S.boutiques.find((b) => b.id === garde) || S.boutiques[0]; if (!S.boutique) return false; if (id) try { localStorage.setItem('zidli-magasin', id); } catch { /* rien */ }
-  const o = location.hash.slice(1); S.onglet = ONGLETS[o] ? o : 'caisse'; cadre(); await montrer(); return true;
+  const o = location.hash.slice(1); S.onglet = ONGLETS[o] ? o : 'caisse'; cadre(); scrollTo({ top: 0, behavior: 'instant' }); await montrer(); if (q.has('merci')) { bulle(t('b.plus.merci')); history.replaceState(null, '', './#magasin'); setTimeout(() => S.redessiner(true), 6000); } return true;
 };
 async function demarrer() {
   try {

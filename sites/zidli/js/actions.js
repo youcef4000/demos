@@ -55,4 +55,5 @@ export const PATRON = {
   'voisin-repondre': (m, q, d) => ({ voisins: m.repondre(maBoutique(m, q, d.boutique), texte(d.id, 40), d.oui === true) }),
 };
 export const ACTIONS = { ...PUBLIQUES, ...CAISSE, ...PATRON };
-export function traiter(moteur, qui, action, d = {}) { const f = Object.hasOwn(ACTIONS, action) ? ACTIONS[action] : refuser('action', {}, 404); return f(moteur, qui || {}, d && typeof d === 'object' && !Array.isArray(d) ? d : {}); }
+// Un vendeur entre au comptoir, et nulle part ailleurs : la liste des clients et leurs numéros restent au patron.
+export function traiter(moteur, qui, action, d = {}) { const f = Object.hasOwn(ACTIONS, action) ? ACTIONS[action] : refuser('action', {}, 404); if (qui?.equipier && Object.hasOwn(PATRON, action)) refuser('entrer', {}, 403); return f(moteur, qui || {}, d && typeof d === 'object' && !Array.isArray(d) ? d : {}); }

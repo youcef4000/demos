@@ -35,7 +35,7 @@ export async function ouvrirExemple(x) {
 }
 // ── Trois étapes
 export function nouveauMagasin() {
-  const zone = $('#app'); let b = modele(METIERS[q.get('metier')] ? q.get('metier') : 'cafe', deviner(), langue()), etape = 1, theme = null;
+  const zone = $('#app'); let b = modele(METIERS[q.get('metier')] ? q.get('metier') : 'cafe', deviner(), langue()), etape = 1, theme = null; b.nom = (q.get('nom') || '').slice(0, 40);
   const revenir = S.boutique && !S.exemple ? () => S.redessiner(true) : null;
   const preparerModele = (d) => { const nom = b.nom; b = { ...modele(d.metier ?? b.metier, d.pays ?? b.pays, d.langue ?? b.langue), nom }; if (theme) b.theme = theme; };
   const voir = () => { const v = $('.vue', zone); if (v) v.innerHTML = apercu(b) + legendeApercu(); };

@@ -1,7 +1,7 @@
 // Le comptoir : trouver le client, valider son passage, lui remettre son cadeau. Tout doit tenir en dix secondes, une main occupée.
 import { DEMO } from '../api.js';
 import { ico } from '../icones.js';
-import { dansPhrase, heure, jourMois, langue, nomJour } from '../langues.js';
+import { dansPhrase, heure, jourMois, langue, nomJour, vir } from '../langues.js';
 import { lireQR } from '../lire-qr.js';
 import { $, $$, bulle, copier, feuille, html, lienCarte, qr } from '../outils.js';
 import { PAYS, joli } from '../pays.js';
@@ -33,7 +33,7 @@ export async function passage(c, { nouveau = false } = {}) {
   const cadeaux = (l, neufs = false) => l.map((g) => { const pret = g.des_le <= Date.now(); return `<li class="gain${pret ? '' : ' attend'}">${ico('gift')}<span><b>${html(g.texte)}</b><small>${pret ? (g.expire ? t('p.avant', { date: jourMois(g.expire) }) : '') : t('p.demain')}</small></span>${pret && !neufs ? `<button type="button" class="bouton petit nuit" data-remettre="${g.id}">${t('p.remettre')}</button>` : ''}</li>`; }).join('');
   const brancher = () => { for (const b of $$('[data-remettre]', d)) b.onclick = () => tenter(b, async () => { const x = await appel('remettre', { cadeau: b.dataset.remettre }); client = { ...client, ...x.client }; b.closest('.gain').classList.add('remis'); b.replaceWith(Object.assign(document.createElement('em'), { textContent: t('p.remis') })); }); };
   function avant() {
-    dedans.innerHTML = `<header class="quiest">${initiale(client)}<div><h2>${html(client.prenom)}</h2><p class="doux">${[client.passages ? t('p.nieme', { n: client.passages }) : t('p.premier'), client.par ? t(client.origine === 'ami' ? 'p.ami' : 'p.voisin', { nom: html(client.par) }) : ''].filter(Boolean).join(', ')}</p></div></header>
+    dedans.innerHTML = `<header class="quiest">${initiale(client)}<div><h2>${html(client.prenom)}</h2><p class="doux">${[client.passages ? t('p.nieme', { n: client.passages }) : t('p.premier'), client.par ? t(client.origine === 'ami' ? 'p.ami' : 'p.voisin', { nom: html(client.par) }) : ''].filter(Boolean).join(vir())}</p></div></header>
       ${progression(S.boutique, client.points)}
       ${client.cadeaux?.length ? `<section><h3>${t('p.cadeaux')}</h3><ul class="gains">${cadeaux(client.cadeaux)}</ul></section>` : ''}
       <form novalidate><label class="champ"><span>${t('p.montant')}${montant ? '' : ` <span class="doux">(${t('p.facultatif')})</span>`}</span><span class="somme"><input name="montant" inputmode="decimal" autocomplete="off" placeholder="0"><i>${symbole()}</i></span></label>${montant ? '<p class="points" aria-live="polite"></p>' : ''}<button class="bouton large grand">${t('p.valider')}</button></form>`;
