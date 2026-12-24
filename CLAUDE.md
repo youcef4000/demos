@@ -42,6 +42,10 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   recettes dans `js/medias.js`), dites comme telles. `js/exemples.js` ne contient que de vraies générations, qui prennent leur place.
   Design : panneaux de verre (`.verre`, `.fume` dans `css/theme.css`) sur un fond de couleurs vivant (`js/ambiance.js`), qui prend les teintes de la photo du produit.
   Ex. `projets/ca-tourne/` : documentation et tests (`npm test`) de l'application vidéo `sites/ca-tourne/`, qui n'a pas de serveur.
+  Ex. `projets/client-difficile/` : serveur de Client Difficile (`sites/client-difficile/`), 24 clients simulés qui contrôlent les agents IA des entreprises (OpenRouter, Stripe) :
+  comptes, contrôles, suivi de chaque semaine, étude de marché et plan de vente (`docs/`), installation (`deploiement/installer.sh`), tests avec `npm test`.
+  Les prix ne se changent que dans `js/offres.js` (la page d'accueil les répète, un test le vérifie). Un avis « raté » cite toujours l'agent mot pour mot ; les deux rapports
+  d'exemple (`data/`) sont de vraies conversations d'un agent d'essai : ne pas les retoucher.
   Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
   numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`, `sites/cette-nuit-la/`).
   `sites/cette-nuit-la/` : les clés de déblocage ne sont que dans Stripe ; `index.html` et `en/index.html` sont générés par

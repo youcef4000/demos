@@ -204,6 +204,14 @@
       "city": "Algérie",
       "color": "#FF6A8A",
       "public": false
+    },
+    {
+      "slug": "client-difficile",
+      "title": "Client Difficile",
+      "sector": "Application · contrôle des agents IA",
+      "city": "France / Europe",
+      "color": "#E4371F",
+      "public": false
     }
   ]
 }
