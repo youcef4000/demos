@@ -3,9 +3,10 @@ import { api, branche, copier, dire, esc, nombre as nb } from './api.js';
 import { CAMERAS, HUMEURS, LIEUX, LUMIERES, phrase } from './choix.js';
 import { MARQUE, PACKS } from './marque.js';
 import { enDonnees, reduire, reprendre } from './photo.js';
+import { aScene, scene } from './scenes.js';
 import { DUREES, FORMATS, IMAGES, LANGUES, NIVEAUX, PACK, SONS, VIDEOS, compose, demandeUnePersonne, prix, recette } from './recettes.js';
 
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], TONS = ['#6C7BF2', '#A79BD0', '#C9A7A6', '#F2B36B'];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], TONS = ['#F5D5DA', '#EBB3BE', '#F8E78F', '#DB93A3'];
 const E = { type: 'video', recette: { video: 'deballage', image: 'blanc' }, format: { video: '9:16', image: '1:1' }, niveau: { video: 'pro', image: 'pro' }, duree: 10, son: 'ambiance', langue: 'fr', nombre: 1, reglettes: {} };
 let photos = [], moi = null, config = { moyens: {} }, creations = [], suivi = null;
 const estPack = () => E.type === 'image' && E.recette.image === 'pack', estLibre = () => E.recette[E.type] === 'libre', r = () => recette(E.type, E.recette[E.type]);
@@ -18,7 +19,7 @@ function peindre() {
   if (v && E.duree > N[E.niveau.video].max) E.niveau.video = 'pro';
   $$('.bascule button').forEach((b) => b.setAttribute('aria-selected', b.dataset.type === E.type)); $$('[data-video]').forEach((x) => { x.hidden = !v; });
   const cases = [...(v ? VIDEOS : IMAGES).map((x) => [x.id, x.nom, x.dit]), ...(v ? [] : [['pack', 'Pack de 5', 'Tout ce qu’il faut à une fiche produit']]), ['libre', 'Mon prompt', 'Je colle ou j’écris le mien']];
-  $('#recettes').innerHTML = cases.map(([id, n, d]) => `<button type="button" data-v="${id}" aria-pressed="${id === k}"><b>${n}</b><small>${d}</small></button>`).join('');
+  $('#recettes').innerHTML = cases.map(([id, n, d]) => `<button type="button" data-v="${id}" aria-pressed="${id === k}"${aScene(E.type, id) ? '' : ' class="large"'}>${aScene(E.type, id) ? `<span class="mini">${scene(E.type, id)}</span>` : ''}<span><b>${n}</b><small>${d}</small></span></button>`).join('');
   $('#idee').placeholder = estLibre() ? 'Colle ton prompt ici. On ajoute seulement ce qui protège ton produit.' : v ? 'Facultatif. « Sur une table en bois, un petit mot de remerciement dans le colis »' : 'Facultatif. « Fond vert sauge, ombre de feuille, place libre en haut »';
   rang('#format', Object.entries(FORMATS[E.type]).map(([f, d]) => [f, f, d]), E.format[E.type]); rang('#duree', DUREES.map((d) => [d, `${d} s`]), E.duree); rang('#son', Object.entries(SONS).map(([i, s]) => [i, s.nom]), E.son); rang('#langue', Object.entries(LANGUES).map(([i, s]) => [i, s.nom]), E.langue); rang('#nombre', [1, 2, 3, 4].map((n) => [n, n]), E.nombre);
   $('#niveau').innerHTML = Object.entries(N).map(([i, n]) => `<button type="button" data-v="${i}" aria-pressed="${i === E.niveau[E.type]}"${v && E.duree > n.max ? ' disabled' : ''}><b>${n.nom}</b><small>${v && E.duree > n.max ? `${n.max} secondes au plus` : n.dit}</small><span>${nb(prix(E.type, i, { duree: E.duree }))} cr.</span></button>`).join('');
@@ -38,7 +39,7 @@ $('#surprise').onclick = () => { const au = (l) => l[Math.floor(Math.random() * 
 function apercu() {
   const b = $('#apercu'), x = r(); b.hidden = creations.length > 0; if (b.hidden) return;
   if (!x) { b.innerHTML = estPack() ? `<h2>Pack de 5</h2><p>Cinq images cohérentes, d’un seul geste.</p><ol class="suite">${PACK.map((id, i) => `<li><b>Image ${i + 1}</b><div style="--a:0%;--w:100%;--c:${TONS[i % 4]}"><span>${recette('image', id).nom}. ${recette('image', id).dit}</span></div></li>`).join('')}</ol>` : `<h2>Ton prompt</h2><p>Il part tel quel. On ajoute la règle qui garde ton produit identique, et celle qui interdit les personnes.</p>`; return; }
-  let t = 0; b.innerHTML = `<h2>${x.nom}</h2><p>${x.dit}. ${x.pour}.</p>` + (E.type === 'video' ? `<ol class="suite">${x.plans.map(([k], i) => { const a = t; t += k; return `<li><b>${Math.round(a * E.duree)} à ${Math.round(t * E.duree)} s</b><div style="--a:${a * 100}%;--w:${k * 100}%;--c:${TONS[i % 4]}"><span>${x.fr[i]}</span></div></li>`; }).join('')}</ol>` : '');
+  let t = 0; b.innerHTML = `<div class="scene">${scene(E.type, x.id)}</div><div class="mots"><h2>${x.nom}</h2><p>${x.dit}. ${x.pour}.</p>` + (E.type === 'video' ? `<ol class="suite">${x.plans.map(([k], i) => { const a = t; t += k; return `<li><b>${Math.round(a * E.duree)} à ${Math.round(t * E.duree)} s</b><div style="--a:${a * 100}%;--w:${k * 100}%;--c:${TONS[i % 4]}"><span>${x.fr[i]}</span></div></li>`; }).join('')}</ol>` : '') + '</div>';
 }
 
 /* ── Photos ── */
