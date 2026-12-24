@@ -11,7 +11,7 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ── Le rayon de l'ouverture ── */
 const rayon = new Rayon($('#rayon'), { calme }), haut = $('#haut'); let place;
-const mesurer = () => { const o = $('#lieu'), petit = innerWidth < 821; place = { cx: o.offsetLeft + o.offsetWidth / 2, cy: o.offsetTop + o.offsetHeight / 2, haut: o.offsetHeight, max: petit ? innerWidth * 0.62 : innerWidth * 0.3, large: petit ? 0.36 : 0.27, pas: petit ? 4 : 5 }; };
+const mesurer = () => { const o = $('#lieu'), petit = innerWidth < 821; place = { cx: o.offsetLeft + o.offsetWidth / 2, cy: o.offsetTop + o.offsetHeight / 2, haut: o.offsetHeight, max: petit ? innerWidth * 0.52 : innerWidth * 0.3, large: petit ? 0.36 : 0.27, pas: petit ? 4 : 5 }; };
 if (rayon.ok) {
   mesurer(); rayon.cadrer(() => place); new ResizeObserver(() => { mesurer(); if (calme) rayon.image(0); }).observe(haut);
   rayon.montre(produit()).then(() => { rayon.lancer(); eclairer(); }); haut.addEventListener('pointermove', (e) => { rayon.sy = e.clientY / innerHeight - 0.5; }, { passive: true });
