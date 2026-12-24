@@ -3,7 +3,7 @@
 // - Images, polices, vidéos : cache d'abord, rafraîchi en arrière-plan.
 // Changer VERSION à chaque modification de ce fichier : les anciens caches sont supprimés.
 
-const VERSION = 'benna-deux-mondes-10';
+const VERSION = 'benna-deux-mondes-14';
 // Photos gardées à la demande (réglages) : ce cache survit aux mises à jour.
 const PHOTOS = 'benna-photos';
 const COQUILLE = [

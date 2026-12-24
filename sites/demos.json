@@ -182,6 +182,14 @@
       "public": false
     },
     {
+      "slug": "septain",
+      "title": "Septain",
+      "sector": "Plateforme · kits numériques en français",
+      "city": "Europe / Algérie",
+      "color": "#ffb800",
+      "public": false
+    },
+    {
       "slug": "ca-tourne",
       "title": "Ça tourne",
       "sector": "Application · vidéos de produits",

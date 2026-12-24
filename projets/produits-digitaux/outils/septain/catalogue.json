@@ -1,0 +1,20 @@
+{
+  "prix": {
+    "eu": { "kit": "19 €", "trio": "39 €", "valeur_kit": 19, "valeur_trio": 39, "devise": "EUR" },
+    "dz": { "kit": "2 900 DA", "trio": "5 900 DA", "valeur_kit": 2900, "valeur_trio": 5900, "devise": "DZD" }
+  },
+  "problemes": [
+    { "animal": "cameleon", "nom": "le caméléon", "vers": "Mon image change à chaque publication,", "kit": "une-seule-image" },
+    { "animal": "poisson", "nom": "le poisson", "vers": "Mes produits sont en ligne et rien ne mord,", "kit": "ca-mord" },
+    { "animal": "perroquet", "nom": "le perroquet", "vers": "L’IA me répond à côté de la question,", "kit": "se-faire-comprendre" },
+    { "animal": "taupe", "nom": "la taupe", "vers": "Je vends bien, mais est-ce que je gagne encore ?", "titre": "Voir clair dans ses chiffres", "annonce": "Ce que vous gagnez vraiment sur chaque vente, une fois tout payé." },
+    { "animal": "souris", "nom": "la souris", "vers": "Les petites tâches grignotent mes journées,", "titre": "Une heure par jour rendue", "annonce": "Confier à une IA les réponses, les relances et les comptes rendus." },
+    { "animal": "elephant", "nom": "l’éléphant", "vers": "J’ai tout noté, je ne sais plus où chercher,", "titre": "La mémoire en ordre", "annonce": "Un seul endroit pour vos notes, et la réponse en une question." },
+    { "animal": "renard", "nom": "le renard", "vers": "Et chaque conseil dit que l’autre a tort.", "titre": "Vérifier un conseil", "annonce": "Chercher avec une IA, lire les sources, puis décider sans se faire avoir." }
+  ],
+  "couleurs": {
+    "cameleon": ["#ffb800", "#1d1330"], "poisson": ["#1f4fd8", "#fffaf2"], "perroquet": ["#ff9ebc", "#1d1330"], "taupe": ["#c6dc2e", "#1d1330"],
+    "souris": ["#f2452c", "#1d1330"], "elephant": ["#8fe0cb", "#1d1330"], "renard": ["#7a52e0", "#fffaf2"]
+  },
+  "stripe": { "une-seule-image": "", "ca-mord": "", "se-faire-comprendre": "", "trio": "" }
+}

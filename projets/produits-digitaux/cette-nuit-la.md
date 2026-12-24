@@ -4,13 +4,13 @@ Boutique et application : https://demos.bornzstudio.com/cette-nuit-la/ (anglais 
 
 ## Le produit
 
-L'acheteur donne une date et un lieu. Le site recalcule le vrai ciel de ce moment et transforme chaque étoile brillante en
-note de boîte à musique. Il reçoit tout de suite :
+L'acheteur donne une date et un lieu. Le site recalcule le vrai ciel de ce moment. Le cadeau animé s'ouvre avec le
+bruit de la mer, la nuit. L'acheteur reçoit tout de suite :
 
 | Offre | Prix | Contenu |
 |---|---|---|
 | L'affiche | 12,90 € | PDF A3 et A4, image 30 × 40 cm, fond d'écran |
-| Le cadeau complet | 19 € | L'affiche, le cadeau animé et sonore par lien, la carte à plier avec QR code, la mélodie en audio |
+| Le cadeau complet | 19 € | L'affiche, le cadeau animé avec le bruit de la mer, par lien, la carte à plier avec QR code, cinq minutes de vagues en audio |
 | Passer de l'une à l'autre | 6,10 € | Proposé seulement aux acheteurs de l'affiche, sur la page de livraison |
 
 ## Pourquoi ce produit (données relevées le 23/12/2026)
@@ -28,12 +28,22 @@ note de boîte à musique. Il reçoit tout de suite :
 Écartés : modèles de contrats de travail britanniques (risque juridique, pas un achat du 24 décembre), facturation électronique (échéance trop loin),
 chansons personnalisées (demande une IA musicale payante), CV et planners (saturés).
 
+## Le son
+
+Demande du propriétaire (23/12) : **ni musique, ni instrument**, un son naturel qui apaise. Choix : de vraies vagues calmes, enregistrées la nuit.
+
+- Une synthèse de 36 publications ([Buxton et al., PNAS 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8040792)) place les sons d'eau en tête pour le bien-être et
+  l'humeur ; les oiseaux font mieux contre le stress, mais ils évoquent le matin, pas la nuit. À ne pas transformer en promesse de santé dans les annonces.
+- Prise retenue : Felix Blume, plage de Klong Muang (Thaïlande), nuit du 19/10/2018, domaine public. Une vague toutes les 5 secondes environ, sans voix ni moteur.
+- Écarté : le grillon (un son presque pur à 2,7 kHz, répété chaque seconde ; il ressemble à un bip sur un téléphone).
+- Le son est le même pour tous les cadeaux. Ne jamais écrire qu'il vient du lieu ou de la date choisis.
+
 ## Ce qui est automatique
 
 1. Le visiteur crée son ciel : rien n'est envoyé à un serveur.
 2. Stripe encaisse, crée la facture et renvoie vers `/merci/` avec la clé de l'offre.
-3. La clé ouvre `data/coffre.json`, puis le navigateur fabrique les PDF, l'image, la carte, la mélodie et signe le lien du cadeau.
-4. Le destinataire ouvre le lien : `/c/` vérifie la signature et joue le ciel.
+3. La clé ouvre `data/coffre.json`, puis le navigateur fabrique les PDF, l'image, la carte, et signe le lien du cadeau.
+4. Le destinataire ouvre le lien : `/c/` vérifie la signature et ouvre le ciel.
 
 Ce qui reste à la main : un remboursement demandé (Stripe, 1 minute) et les questions WhatsApp.
 
@@ -72,6 +82,7 @@ Le panier moyen et les taux d'achat sont des hypothèses. Le seuil est simple : 
 ```bash
 python3 projets/produits-digitaux/outils/cette-nuit-la/pages.py          # accueils français et anglais
 python3 -m http.server 8123 -d sites &                                    # puis :
+bash projets/produits-digitaux/outils/cette-nuit-la/son.sh                # le son de la mer (sources téléchargées)
 node projets/produits-digitaux/outils/cette-nuit-la/images.js             # exemples, images de partage, icônes
 node projets/produits-digitaux/outils/cette-nuit-la/annonces.js images     # visuels 4:5 et 9:16, dans sites/cette-nuit-la/ads/
 node projets/produits-digitaux/outils/cette-nuit-la/annonces.js video fr-noel   # aussi : fr, en-noel
