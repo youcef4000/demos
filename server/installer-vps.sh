@@ -54,8 +54,8 @@ www.$DOMAIN {
 EOF
 # Hooked Lab installé sur ce VPS (installer-hooked-lab.sh) : son site reste servi
 [ -f "$DIR/Caddyfile.lab" ] && cat "$DIR/Caddyfile.lab" >> "$DIR/Caddyfile"
-# Dawi installé sur ce VPS (projets/dawi/deploiement/installer.sh) : même chose
-[ -f "$DIR/Caddyfile.dawi" ] && cat "$DIR/Caddyfile.dawi" >> "$DIR/Caddyfile"
+# Filmini installé sur ce VPS (projets/filmini/deploiement/installer.sh) : même chose
+[ -f "$DIR/Caddyfile.filmini" ] && cat "$DIR/Caddyfile.filmini" >> "$DIR/Caddyfile"
 
 cat > "$DIR/docker-compose.yml" <<'EOF'
 services:

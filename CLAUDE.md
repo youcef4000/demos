@@ -36,10 +36,11 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   Ex. `projets/maxi-gastro/` : moteur Node de synchro fournisseurs → Shopify, tests avec `npm test`.
   Ex. `projets/referini/` : serveur de l'application Référini (contacts en commun), étude de marché et stratégie, tests avec `npm test`.
   Ex. `projets/batima/` : serveur de la plateforme Batima (`sites/batima/`) : comptes, paiement Chargily et Stripe, paie des formateurs, tests avec `npm test`.
-  Ex. `projets/dawi/` : serveur de Dawi (`sites/dawi/`), images et vidéos de produits par IA (fal.ai) : comptes, crédits, contrôle produit, Chargily et Stripe,
-  codes de recharge, installation (`deploiement/installer.sh`), tests avec `npm test`. Jamais d'avatar, de visage ni de 3D ; `js/exemples.js` ne contient que de vraies générations.
-  Thème « lumière » (noir, blanc, et le spectre réservé au film ; variables dans `css/theme.css`) : `js/lumiere.js` redessine en lignes de lumière (WebGL) les dessins de
-  `js/scenes.js` ou la photo du visiteur. Ce sont des dessins, dits comme tels, jamais présentés comme des créations de l'IA.
+  Ex. `projets/filmini/` : serveur de Filmini (`sites/filmini/`, ancien nom Dawi : `sites/dawi/` ne fait que rediriger), images et vidéos de produits par IA (fal.ai) :
+  comptes, crédits, contrôle produit, Chargily et Stripe, codes de recharge, installation (`deploiement/installer.sh`), tests avec `npm test`.
+  Jamais d'avatar, de visage, de 3D ni de produit dessiné : seulement de vraies photos et vidéos libres de droits (licences dans `projets/filmini/PHOTOS.md`,
+  recettes dans `js/medias.js`), dites comme telles. `js/exemples.js` ne contient que de vraies générations, qui prennent leur place.
+  Design : panneaux de verre (`.verre`, `.fume` dans `css/theme.css`) sur un fond de couleurs vivant (`js/ambiance.js`), qui prend les teintes de la photo du produit.
   Ex. `projets/ca-tourne/` : documentation et tests (`npm test`) de l'application vidéo `sites/ca-tourne/`, qui n'a pas de serveur.
   Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
   numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`, `sites/cette-nuit-la/`).

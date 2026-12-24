@@ -1,0 +1,1 @@
+{ "name": "filmini", "private": true, "type": "module", "engines": { "node": ">=22.13" }, "scripts": { "start": "node serveur.mjs", "test": "node --test" } }
