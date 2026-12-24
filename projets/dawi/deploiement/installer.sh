@@ -15,7 +15,8 @@ mkdir -p "$DIR"
 if [ ! -f "$DIR/dawi.env" ]; then
   echo "==> Réglages (Entrée pour laisser vide ; les clés ne s'affichent pas)"
   ADMIN=$(demande "Ton adresse e-mail d'administration : ")
-  FAL=$(demande_cle "Clé fal.ai : ")
+  FAL=$(demande_cle "Clé fal.ai (les deux moitiés : identifiant:secret) : "); FAL="${FAL#Key }"
+  [ -z "$FAL" ] || [[ "$FAL" == ?*:?* ]] || { echo "Cette clé fal.ai est incomplète : il faut l'identifiant, deux points, puis le secret. Relance avec la clé entière."; exit 1; }
   RESEND=$(demande_cle "Clé Resend (e-mails de connexion, obligatoire) : ")
   DE=$(demande "Adresse d'envoi vérifiée chez Resend [bonjour@$DOMAINE] : ")
   CHARGILY=$(demande_cle "Clé secrète Chargily : ")
