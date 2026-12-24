@@ -1,0 +1,7 @@
+*
+!sites/filmini
+!projets/filmini
+projets/filmini/essais
+projets/filmini/donnees
+**/*.db*
+**/.env*

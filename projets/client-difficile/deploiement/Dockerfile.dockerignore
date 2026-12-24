@@ -1,0 +1,7 @@
+*
+!sites/client-difficile
+!projets/client-difficile
+projets/client-difficile/donnees
+projets/client-difficile/docs
+**/*.db*
+**/.env*

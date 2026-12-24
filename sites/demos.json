@@ -188,6 +188,30 @@
       "city": "Europe / Algérie",
       "color": "#1d2ad6",
       "public": false
+    },
+    {
+      "slug": "ca-tourne",
+      "title": "Ça tourne",
+      "sector": "Application · vidéos de produits",
+      "city": "Algérie / Europe",
+      "color": "#ffb000",
+      "public": false
+    },
+    {
+      "slug": "filmini",
+      "title": "Filmini",
+      "sector": "Application · images et vidéos de produits",
+      "city": "Algérie",
+      "color": "#FF6A8A",
+      "public": false
+    },
+    {
+      "slug": "client-difficile",
+      "title": "Client Difficile",
+      "sector": "Application · contrôle des agents IA",
+      "city": "France / Europe",
+      "color": "#E4371F",
+      "public": false
     }
   ]
 }

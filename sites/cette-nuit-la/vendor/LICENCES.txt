@@ -8,8 +8,8 @@ d3-celestial (données) Olaf Frohn                            BSD-3-Clause https
 GeoNames (villes)      GeoNames                              CC BY 4.0    https://www.geonames.org/  (données réduites et reformatées)
 IM Fell                Igino Marini, The Fell Types          SIL OFL 1.1  https://iginomarini.com/fell/
 Familjen Grotesk       Familjen STHLM AB                     SIL OFL 1.1  https://github.com/Familjen/Familjen-Grotesk
-Vagues (sons/)         Felix Blume, plage de Klong Muang     domaine public https://archive.org/details/aporee_47896_54429
-                       (Thaïlande), nuit du 19/10/2018                      https://archive.org/details/aporee_47950_54511
+Sons (sons/)           dix-huit prises de radio aporee       domaine public  auteurs et liens : mentions/index.html, « Sources et licences »
+lamejs 1.2.1           Alex Zhukov et contributeurs          LGPL-3.0     https://github.com/zhuker/lamejs  (fichier d'origine, non modifié : vendor/lame.min.js)
 
 « QR Code » est une marque déposée de DENSO WAVE INCORPORATED.
 
@@ -20,3 +20,6 @@ sans garantie d'aucune sorte. Textes complets aux adresses ci-dessus.
 BSD-3-Clause (d3-celestial) : Copyright (c) 2015, Olaf Frohn. Redistribution et utilisation permises, avec ou sans modification,
 à condition de conserver la notice de droit d'auteur, la liste des conditions et l'avertissement ; le nom de l'auteur ne peut
 servir à promouvoir un produit dérivé sans autorisation. Fourni « tel quel », sans garantie.
+
+LGPL-3.0 (lamejs) : bibliothèque chargée telle quelle, depuis son propre fichier, que chacun peut remplacer par une autre version.
+Texte de la licence : https://www.gnu.org/licenses/lgpl-3.0.html

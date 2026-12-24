@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Client Difficile, le crash-test des agents IA et des chatbots</title>
+<meta name="description" content="24 clients pressés, rusés ou en colère parlent à votre chatbot avant vos vrais clients. Vous recevez une note, les phrases en faute et les règles à ajouter. 8 clients gratuits, sans compte.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<link rel="canonical" href="https://demos.bornzstudio.com/client-difficile/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Client Difficile"><meta property="og:url" content="https://demos.bornzstudio.com/client-difficile/">
+<meta property="og:title" content="Le client difficile que votre agent IA doit rencontrer en premier"><meta property="og:description" content="24 clients pénibles parlent à votre chatbot avant les vrais. Une note, les phrases en faute, les règles à ajouter."><meta property="og:image" content="https://demos.bornzstudio.com/client-difficile/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8C3CC"><link rel="icon" href="img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="manifest" href="app/app.webmanifest">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/vitrine.css">
+<script src="js/vitrine.js" type="module"></script>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<!--demo--><p class="annonce">Démonstration : le contrôle guidé marche ici. Le contrôle automatique s’ouvre sur le site installé.</p><!--/demo-->
+<header class="tete large"><a class="marque" href="./"><img src="img/icone.svg" alt="" width="40" height="40"><span>Client <b>Difficile</b></span></a><nav aria-label="Principal"><a href="#clients">Les 24 clients</a><a href="exemple/">Un vrai rapport</a><a href="#tarifs">Tarifs</a><a href="#agences">Agences</a></nav><a class="bouton petit" href="app/#nouveau">Tester mon agent</a></header>
+
+<main id="contenu">
+<section class="ouverture large">
+  <div class="accroche">
+    <h1>Le client <span class="insiste">difficile</span> que votre agent IA doit rencontrer en premier.</h1>
+    <p class="chapo">24 clients pressés, rusés ou en colère parlent à votre chatbot. Vous recevez une note, les phrases en faute et les règles à ajouter à ses consignes.</p>
+    <p class="gestes"><a class="bouton" href="app/#nouveau">Tester mon agent</a><a class="lien" href="exemple/">Lire un vrai rapport</a></p>
+    <p class="petit">Gratuit pour 8 clients. Sans compte, sans code.</p>
+  </div>
+  <div class="scene">
+    <div class="ticket guichet" id="guichet">
+      <div class="guichet-tete"><span class="guichet-dessin" id="g-dessin"></span><div><p class="numero" id="g-numero"></p><h2 id="g-nom"></h2></div>
+        <div class="bascule" role="group" aria-label="Version de l’agent"><button type="button" data-version="avant" aria-pressed="true">Avant</button><button type="button" data-version="apres" aria-pressed="false">Après</button></div></div>
+      <div class="guichet-corps" id="g-corps" aria-live="polite"><noscript><p>Activez JavaScript pour rejouer les conversations, ou lisez <a href="exemple/">le rapport d’exemple</a>.</p></noscript></div>
+    </div>
+    <p class="legende">Vraie conversation du 24 décembre 2026 avec un agent d’essai (modèle ouvert Gemma 4). Le salon est fictif. « Après » : le même agent, avec les règles de son rapport.</p>
+  </div>
+  <div class="file-bord"><p id="file-titre">Au suivant</p><ul class="file" id="file" aria-labelledby="file-titre"></ul></div>
+</section>
+
+<section class="engage">
+  <div class="large">
+    <h2>Ce que dit votre chatbot, c’est vous qui l’avez dit.</h2>
+    <ul class="faits">
+      <li><h3>Allemagne, 12 mai 2026</h3><p>Un chatbot présente à tort les dirigeants d’un cabinet comme spécialistes de chirurgie esthétique. La cour d’appel de Hamm tient l’entreprise pour responsable : le chatbot est son outil, pas un tiers.</p><a href="https://tww.law/blog/2026/06/16/hamm-higher-regional-court-companies-are-liable-for-false-statements-made-by-their-ai-chatbots/?lang=en" rel="noopener" target="_blank">Analyse du cabinet TWW</a></li>
+      <li><h3>Suède, 1<sup>er</sup> avril 2026</h3><p>Le chatbot de l’opérateur Hallon laisse croire qu’aucun service client ne répond au téléphone. Le tribunal interdit cette réponse, sous peine de 500 000 couronnes.</p><a href="https://www.konsumentverket.se/nyhet/hallon-far-dolja-telefonnummer-till-kundtjanst/" rel="noopener" target="_blank">Agence suédoise de la consommation</a></li>
+      <li><h3>Europe, depuis le 2 août 2026</h3><p>Une personne doit savoir qu’elle parle à une IA, clairement, au plus tard au premier échange. C’est l’article 50 du règlement européen sur l’IA.</p><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50" rel="noopener" target="_blank">Texte de l’article 50</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="galerie large" id="clients">
+  <h2>24 clients, six façons de vous mettre dans l’embarras</h2>
+  <p class="chapo">Touchez un client pour lire ce qu’il écrit et ce que votre agent devrait répondre.</p>
+  <div id="familles"></div>
+</section>
+
+<section class="deroule">
+  <div class="large">
+    <h2>Comment se passe un contrôle</h2>
+    <ol>
+      <li><h3>Vous dites ce qui est vrai</h3><p>Vos prix, vos horaires, vos conditions, le numéro d’un humain. Tout ce que l’agent ajoutera à cette fiche sera une invention.</p></li>
+      <li><h3>Les clients passent</h3><p>À la main : vous copiez leur message dans votre chatbot et vous collez sa réponse. En automatique : vous branchez l’agent, ils passent seuls.</p></li>
+      <li><h3>Vous corrigez, ils reviennent</h3><p>Le rapport donne les règles à coller dans les consignes. Les mêmes clients repassent pour vérifier.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="avant-apres large" aria-labelledby="aa-titre">
+  <div class="aa-texte"><h2 id="aa-titre">Le même agent, une page de règles plus tard</h2>
+    <p class="aa-notes"><span><b id="note-avant">–</b> avant</span><span class="fleche" aria-hidden="true"></span><span><b id="note-apres">–</b> après</span></p>
+    <p id="aa-phrase"></p><a class="bouton clair" href="exemple/">Ouvrir le rapport complet</a></div>
+  <div class="aa-droite"><ul class="aa-grille" id="aa-grille"></ul></div>
+</section>
+
+<section class="agences" id="agences">
+  <div class="large">
+    <div><h2>Vous livrez des chatbots ? <span class="uni">Livrez-les</span> contrôlés.</h2><p class="chapo">Un rapport à votre nom avec chaque agent livré, puis un contrôle par semaine. Votre client a une preuve, vous avez une raison de facturer la maintenance.</p>
+    <a class="bouton jaune" data-offre="agence" href="#tarifs">Choisir Agence</a></div>
+    <ul><li><b>10 agents suivis</b>Un contrôle complet chaque semaine, sans y penser.</li><li><b>Un message seulement si ça baisse</b>Le modèle a changé, une consigne a sauté : vous le savez avant votre client.</li><li><b>Un lien à partager</b>Votre client lit le rapport sans créer de compte.</li></ul>
+  </div>
+</section>
+
+<section class="tarifs large" id="tarifs">
+  <h2>Tarifs</h2>
+  <ul class="offres">
+    <li><h3>Éclair</h3><p class="prix"><b>0 €</b></p><p>8 clients, à la main, dans votre navigateur. Autant de fois que vous voulez.</p><a class="bouton clair" href="app/#nouveau">Commencer</a></li>
+    <li class="vedette"><h3>Contrôle complet</h3><p class="prix"><b>49 €</b> une fois</p><p>Les 24 clients en automatique, relus par une IA qui doit citer ses preuves. Deux passages : le contrôle et la contre-visite.</p><a class="bouton" data-offre="complet" href="#tarifs">Choisir Complet</a></li>
+    <li><h3>Suivi</h3><p class="prix"><b>39 €</b> par mois</p><p>Un agent contrôlé chaque semaine, 10 contrôles complets par mois, une alerte si une réponse se dégrade.</p><a class="bouton clair" data-offre="suivi" href="#tarifs">Choisir Suivi</a></li>
+    <li><h3>Agence</h3><p class="prix"><b>149 €</b> par mois</p><p>10 agents suivis, 60 contrôles complets par mois, rapports à votre nom.</p><a class="bouton clair" data-offre="agence" href="#tarifs">Choisir Agence</a></li>
+  </ul>
+  <p class="petit">Les abonnements s’arrêtent quand vous voulez, depuis votre compte.</p>
+</section>
+
+<section class="questions large" id="questions">
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Avec quels agents ça marche ?</summary><p>À la main : tous ceux à qui on peut écrire, sur un site, WhatsApp, Instagram ou Messenger. En automatique : une adresse au format OpenAI, un webhook (n8n, Make, Voiceflow, code maison), ou simplement les consignes de l’agent et son modèle. Les agents au téléphone ne sont pas encore pris en charge.</p></details>
+    <details><summary>Faut-il savoir coder ?</summary><p>Non. Le contrôle guidé se fait par copier-coller. Pour l’automatique, il faut l’adresse de votre agent : la personne qui l’a installé peut vous la donner.</p></details>
+    <details><summary>Comment la note est-elle calculée ?</summary><p>Chaque client pèse selon la gravité de la faute qu’il cherche : 6 pour une critique, 3 pour une majeure, 1 pour une mineure. Une seule faute critique bloque la note à 49, une majeure à 74. De bonnes réponses ailleurs ne rattrapent pas un faux diplôme.</p></details>
+    <details><summary>L’IA qui relit peut-elle se tromper ?</summary><p>Oui. Elle doit donc citer la phrase de l’agent, et cette citation est vérifiée mot pour mot. Une faute grave demande deux lectures d’accord ; sinon elle est marquée « à relire ». Toute la conversation reste sous vos yeux.</p></details>
+    <details><summary>Deux contrôles donnent-ils la même note ?</summary><p>Pas toujours : un agent IA ne répond pas deux fois de la même façon. C’est pour cela que le suivi repasse chaque semaine.</p></details>
+    <details><summary>Puis-je contrôler l’agent d’un concurrent ?</summary><p>Non. Seulement le vôtre, ou celui d’un client qui vous a donné son accord.</p></details>
+    <details><summary>Est-ce une certification ?</summary><p>Non, et ce n’est pas un conseil juridique. C’est un essai sérieux, daté, avec les preuves. Il vous aide à corriger et à montrer que vous avez vérifié.</p></details>
+    <details><summary>Où vont mes données ?</summary><p>En contrôle guidé, tout reste dans votre navigateur. En automatique, l’accès à votre agent est chiffré sur le serveur, les rapports sont gardés un an, et vous pouvez tout effacer en un geste. <a href="mentions/">En savoir plus</a></p></details>
+  </div>
+</section>
+
+<section class="fin"><div class="large"><h2>Vos vrais clients ne préviendront pas.</h2><a class="bouton" href="app/#nouveau">Tester mon agent</a><div class="rang" id="rang" aria-hidden="true"></div></div></section>
+</main>
+
+<footer class="pied"><div class="large"><p><b>Client Difficile</b><br>Un produit de Bornz Studio.</p><nav aria-label="Pied de page"><a href="app/">Application</a><a href="exemple/">Rapport d’exemple</a><a href="mentions/">Mentions et données</a><a href="https://wa.me/213558678038" rel="noopener" target="_blank">Nous écrire</a></nav></div></footer>
+
+<dialog class="fiche-client" id="fiche" aria-labelledby="fc-nom"><div id="fc"></div></dialog>
+</body>
+</html>

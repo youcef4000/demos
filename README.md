@@ -161,6 +161,18 @@ Repères pour modifier :
 - Vérifier : `node tools/benna/test.mjs` (données, calculs, fichiers hors connexion) et `node tools/benna/cles.mjs` (textes).
 - Photos des plats, des étapes et boucles de gestes : illustrations générées par ordinateur, à remplacer par des prises de vue.
 
+## Client Difficile — le contrôle des agents IA (`sites/client-difficile/`, `projets/client-difficile/`)
+
+Site et application installable (PWA), en français : 24 clients simulés (pressés, rusés, en colère) parlent au chatbot d'une
+entreprise, qui reçoit une note, les phrases en faute citées mot pour mot et les règles à ajouter à ses consignes.
+Lien privé : https://demos.bornzstudio.com/client-difficile/
+
+- **Démo** : le contrôle guidé (8 clients, à la main) marche en entier dans le navigateur, avec rapport, PDF et contre-visite.
+- **Réel** : les deux rapports d'exemple (45 puis 93 sur 100), produits par un agent d'essai et relus un par un. **Fictif** : le salon Amarante.
+- **Version complète** : le serveur (contrôle automatique, comptes, suivi, Stripe) est écrit et testé, mais pas déployé. Mode d'emploi :
+  `projets/client-difficile/README.md` ; étude de marché et plan de vente dans `docs/`.
+- Après une modification de l'application, changer `VERSION` dans `app/sw.js`.
+
 ## Cabinet d'expertise comptable (`sites/cabinet-expert-comptable/`, `projets/cabinet-expert-comptable/`)
 
 Site public, application associé / collaborateur / client et agents IA (lecture des pièces, imputation SCF) pour un

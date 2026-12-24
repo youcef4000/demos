@@ -1,0 +1,67 @@
+/* Le thème de Filmini : du verre posé sur un fond de couleurs vivant. Les couleurs --t1 à --t5 viennent de js/ambiance.js (section, ou photo du produit). */
+@font-face{font-family:Titre;src:url(../fonts/titre.woff2) format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:Texte;src:url(../fonts/texte.woff2) format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:Alexandria;src:url(../fonts/alexandria.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+:root{
+  color-scheme:light;
+  --t1:#ff9b52;--t2:#ff7fa9;--t3:#f2d23c;--t4:#3fe0d6;--t5:#4ec1ff;
+  --encre:#0B0B14;--doux:rgba(11,11,20,.74);--accent:#0B0B14;--sur:#fff;--vert:#00573A;--rouge:#8E0F22;
+  --verre:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.34) 48%,rgba(255,255,255,.5));--verre2:rgba(255,255,255,.42);--plein:rgba(255,255,255,.86);--fume:rgba(13,11,24,.6);
+  --trait:rgba(11,11,20,.12);--trait2:rgba(11,11,20,.26);--filet:rgba(255,255,255,.82);
+  --ombre:0 1px 0 rgba(255,255,255,.9) inset,0 0 26px rgba(255,255,255,.3) inset,0 34px 70px -34px rgba(40,10,50,.42);
+  --spectre:linear-gradient(90deg,#FF8A3C,#FF2E7E 34%,#E93BFF 52%,#1E7BFF 76%,#12D6C5);
+  --titre:Titre,Alexandria,system-ui,sans-serif;--texte:Texte,Alexandria,system-ui,sans-serif;--bord:clamp(16px,4.2vw,68px);--sortie:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color:var(--encre);-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#ffb184}
+body{margin:0;font:400 17px/1.58 var(--texte);-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100dvh}
+/* sans WebGL, le même mélange en dégradés */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 70% at 12% 18%,var(--t1),transparent),radial-gradient(55% 60% at 88% 22%,var(--t2),transparent),radial-gradient(60% 60% at 72% 88%,var(--t5),transparent),radial-gradient(60% 60% at 18% 92%,var(--t4),transparent),var(--t3)}
+.ciel{position:fixed;inset:0;width:100%;height:100%;height:100lvh;z-index:-1;opacity:0;transition:opacity .6s}/* pas tout à fait opaque : sinon Chrome peut laisser du noir quand une vidéo passe devant */
+.ciel.la{opacity:.999}
+h1,h2,h3{font-family:var(--titre);margin:0;text-wrap:balance}
+h1{font-weight:660;letter-spacing:-.045em;line-height:1}
+h2{font-size:clamp(2.2rem,5.6vw,5rem);font-weight:640;line-height:1;letter-spacing:-.045em}
+h3{font-size:1.18rem;font-weight:640;line-height:1.24;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}img,video,canvas{display:block;max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+::selection{background:var(--encre);color:#fff}
+:focus-visible{outline:2.5px solid var(--encre);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.doux{color:var(--doux)}
+/* le verre clair, le verre fumé, et leur version floue quand une image passe derrière */
+.verre{background:var(--verre);border:1px solid var(--filet);box-shadow:var(--ombre);border-radius:28px}
+.fume{background:var(--fume);border:1px solid rgba(255,255,255,.24);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 34px 70px -34px rgba(20,5,40,.7);border-radius:28px;color:#fff;--doux:rgba(255,255,255,.8);--encre:#fff;--trait:rgba(255,255,255,.16);--trait2:rgba(255,255,255,.34);--accent:#fff;--sur:#0B0B14;--verre2:rgba(255,255,255,.12)}
+.flou{-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7)}
+.bouton{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:0 26px;border-radius:99px;background:var(--accent);color:var(--sur);font-weight:640;text-decoration:none;white-space:nowrap;isolation:isolate;overflow:hidden;transition:transform .25s var(--sortie),box-shadow .3s}
+/* au survol, la couleur traverse le bouton */
+.bouton::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#FF7A3D,#FF2E7E 50%,#1E7BFF);transform:translateX(-101%);transition:transform .55s var(--sortie)}
+@media(hover:hover){.bouton:not([disabled]):hover::before{transform:none}.bouton:not([disabled]):hover{color:#fff;text-shadow:0 1px 10px rgba(40,0,40,.4)}}
+.bouton:active{transform:scale(.97)}.bouton[disabled]{opacity:.45;cursor:not-allowed}
+.bouton.fil{background:var(--verre2);color:var(--encre);box-shadow:inset 0 0 0 1px var(--trait2)}
+.bouton.petit{min-height:44px;padding:0 19px;font-size:.97rem}
+.lien{color:var(--encre);text-decoration:underline;text-decoration-color:var(--trait2);text-underline-offset:4px;font-weight:600}.lien:hover{text-decoration-color:currentColor}
+.marque{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;flex:none}.marque img{width:118px;height:auto}
+.tete{position:sticky;top:12px;z-index:40;display:flex;align-items:center;gap:26px;margin:12px var(--bord) 0;padding:8px 8px 8px 22px;border-radius:99px;background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.42));border:1px solid var(--filet);box-shadow:var(--ombre);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
+.tete nav{display:flex;gap:26px;margin-inline-start:auto;font-weight:560;font-size:.98rem}
+.tete nav a{text-decoration:none;padding:9px 0;background:linear-gradient(currentColor,currentColor) 0 84%/0 2px no-repeat;transition:background-size .3s var(--sortie)}.tete nav a:hover,.tete nav a[aria-current]{background-size:100% 2px}
+.pied{margin:0 var(--bord) max(18px,env(safe-area-inset-bottom));padding:26px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 34px;font-size:.97rem;background:var(--verre);border:1px solid var(--filet);border-radius:28px}
+.pied nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-inline-start:auto}.pied nav a{text-decoration:none;padding:7px 0;font-weight:560}.pied nav a:hover{text-decoration:underline;text-underline-offset:4px}.pied p{flex-basis:100%;color:var(--doux)}
+.annonce{padding:9px var(--bord);background:var(--encre);color:#fff;font-size:.92rem;text-align:center}
+.perdu{min-height:80vh;display:grid;place-content:center;justify-items:center;gap:24px;padding:var(--bord);text-align:center}.perdu h1{font-size:clamp(2rem,6vw,4.4rem)}
+.document{max-width:860px;margin:clamp(24px,5vw,60px) auto;padding:clamp(24px,5vw,60px);background:var(--verre);border:1px solid var(--filet);box-shadow:var(--ombre);border-radius:34px;width:calc(100% - 2*var(--bord))}.document h1{font-size:clamp(2.1rem,5vw,3.6rem);margin-bottom:28px}.document h2{font-size:1.3rem;letter-spacing:-.02em;margin:40px 0 10px;line-height:1.3}.document p,.document li{max-width:66ch}.document p+p{margin-top:12px}
+.puce{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:99px;background:var(--verre2);box-shadow:inset 0 0 0 1px var(--filet);color:var(--encre);font-size:.96rem;font-weight:560;white-space:nowrap;transition:background .2s,color .2s}
+.puce:hover{background:rgba(255,255,255,.75)}.puce[aria-pressed=true],.puce[aria-checked=true],.puce[aria-selected=true]{background:var(--encre);color:#fff;box-shadow:none}
+.champ{width:100%;min-height:52px;padding:13px 17px;border-radius:18px;border:1px solid rgba(11,11,20,.2);background:rgba(255,255,255,.72);color:#0B0B14;line-height:1.5}
+.champ::placeholder{color:rgba(11,11,20,.62);opacity:1}.champ:focus{outline:2.5px solid #0B0B14;outline-offset:0;background:#fff}
+textarea.champ{resize:vertical;min-height:112px}
+.mot{position:fixed;z-index:90;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);width:max-content;max-width:min(560px,calc(100vw - 32px));padding:14px 22px;border-radius:22px;background:var(--encre);color:#fff;font-weight:600;opacity:0;pointer-events:none;transition:.35s var(--sortie)}
+.mot.vu{opacity:1;transform:translate(-50%,0)}
+/* un film : de vraies images, coupées au rythme de la recette */
+.film{position:absolute;inset:0;overflow:hidden;background:rgba(255,255,255,.3)}.film .plan{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1))}.film [data-suite]{opacity:0}
+.bande{display:flex;gap:5px;height:5px}.bande i{height:100%;border-radius:9px;background:rgba(255,255,255,.42);overflow:hidden}.bande b{display:block;height:100%;border-radius:9px;background:#fff;transform-origin:left;transform:scaleX(0)}
+@media(max-width:820px){.tete{gap:12px;padding-inline-start:18px}.tete nav{display:none}.tete .bouton{margin-inline-start:auto}.marque img{width:102px}.pied nav{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.bande b{transform:none}}
+@media(prefers-reduced-transparency:reduce){.verre,.tete,.pied,.document{background:#fff}.fume{background:#15121F}.flou,.tete{backdrop-filter:none}}
