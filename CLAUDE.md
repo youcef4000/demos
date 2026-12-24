@@ -36,7 +36,7 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   Ex. `projets/maxi-gastro/` : moteur Node de synchro fournisseurs → Shopify, tests avec `npm test`.
   Ex. `projets/referini/` : serveur de l'application Référini (contacts en commun), étude de marché et stratégie, tests avec `npm test`.
   Ex. `projets/batima/` : serveur de la plateforme Batima (`sites/batima/`) : comptes, paiement Chargily et Stripe, paie des formateurs, tests avec `npm test`.
-  Ex. `projets/filmini/` : serveur de Filmini (`sites/filmini/`, ancien nom Dawi : `sites/dawi/` ne fait que rediriger), images et vidéos de produits par IA (fal.ai) :
+  Ex. `projets/filmini/` : serveur de Filmini (`sites/filmini/`, ancien nom Dawi : `sites/dawi/` ne fait que rediriger), images et vidéos de produits par IA (OpenRouter, fal.ai en secours) :
   comptes, crédits, contrôle produit, Chargily et Stripe, codes de recharge, installation (`deploiement/installer.sh`), tests avec `npm test`.
   Jamais d'avatar, de visage, de 3D ni de produit dessiné : seulement de vraies photos et vidéos libres de droits (licences dans `projets/filmini/PHOTOS.md`,
   recettes dans `js/medias.js`), dites comme telles. `js/exemples.js` ne contient que de vraies générations, qui prennent leur place.

@@ -9,6 +9,8 @@ export const MARQUE = {
   bienvenue: 20,           // crédits offerts à la première connexion
   garde: 60,               // jours pendant lesquels les créations restent en ligne
 };
+// Dinars pour un dollar au marché parallèle, celui que paie vraiment le propriétaire. À mettre à jour : les tests et la gestion s'en servent.
+export const TAUX = 253;
 // Un crédit coûte environ 0,005 $ au fournisseur. projets/filmini/test/marge.test.mjs refuse un pack vendu trop bas.
 export const PACKS = [
   { id: 'essai', nom: 'Essai', credits: 400, da: 1000, eur: 5, dit: 'Pour un premier produit' },

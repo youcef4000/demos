@@ -1,43 +1,20 @@
-// Le client fal.ai : on dépose une demande, on demande des nouvelles, on va chercher le résultat. La clé reste ici.
-export class Panne extends Error { constructor(message, { statut = 0, definitif = false, compte = false } = {}) { super(message); Object.assign(this, { statut, definitif, compte }); } }
+// fal.ai, le secours : on dépose une demande, on demande des nouvelles, on va chercher le résultat.
+import { Fournisseur, Panne } from './fournisseur.mjs';
 
-export class Fal {
-  constructor({ cle = '', chercher = fetch, attendre = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) { Object.assign(this, { cle, chercher, attendre }); }
-  get pret() { return !!this.cle; }
-  async #appel(url, corps) {
-    // les adresses de suivi viennent du fournisseur : la clé ne part jamais ailleurs que chez lui
-    const h = new URL(url); if (h.protocol !== 'https:' || !/(^|\.)fal\.run$/.test(h.hostname)) throw new Panne('Adresse inattendue.', { definitif: true });
-    let r; try { r = await this.chercher(url, { method: corps ? 'POST' : 'GET', headers: { Authorization: `Key ${this.cle}`, ...(corps ? { 'Content-Type': 'application/json' } : {}) }, body: corps ? JSON.stringify(corps) : undefined, signal: AbortSignal.timeout(60000) }); } catch (e) { throw new Panne(`fal.ai ne répond pas : ${e.message}`); }
-    const d = await r.json().catch(() => ({}));
-    if (r.ok) return d;
+const PENSEE = { image: 'openrouter/router/vision', video: 'openrouter/router/video', texte: 'openrouter/router' };
+export class Fal extends Fournisseur {
+  nom = 'fal.ai'; mot = 'Key'; hotes = /(^|\.)fal\.run$/; frais = 1;
+  refus(statut, d) {
     const m = (typeof d.detail === 'string' ? d.detail : JSON.stringify(d.detail || d)).slice(0, 500);
-    // 401, 402, 403 : c'est le compte du propriétaire (clé, solde), pas la demande du client
-    throw new Panne(`fal.ai a refusé (${r.status}) : ${m}`, { statut: r.status, compte: [401, 402, 403].includes(r.status), definitif: [400, 404, 413, 422].includes(r.status) });
+    return new Panne(`fal.ai a refusé (${statut}) : ${m}`, { statut, compte: [401, 402, 403].includes(statut), definitif: [400, 413, 422].includes(statut), absent: statut === 404 });
   }
-  async deposer(modele, entree) { const d = await this.#appel(`https://queue.fal.run/${modele}`, entree); if (!d.status_url || !d.response_url) throw new Panne('Réponse incomplète de fal.ai.'); return { suivi: d.status_url, reponse: d.response_url }; }
-  async nouvelles(suivi) { const d = await this.#appel(suivi); return { fini: d.status === 'COMPLETED', erreur: d.error || '', place: d.queue_position ?? null }; }
-  resultat(reponse) { return this.#appel(reponse); }
-  // Pour les réponses courtes (textes, contrôles) : on attend sur place, 75 secondes au plus.
-  async demander(modele, entree, tours = 60) {
-    const { suivi, reponse } = await this.deposer(modele, entree);
-    for (let i = 0; i < tours; i++) { await this.attendre(i < 6 ? 600 : 1400); const n = await this.nouvelles(suivi); if (n.erreur) throw new Panne(String(n.erreur).slice(0, 300), { definitif: true }); if (n.fini) return this.resultat(reponse); }
+  async #deposer(modele, entree) { const d = await this.appel(`https://queue.fal.run/${modele}`, entree); if (!d.status_url || !d.response_url) throw new Panne('Réponse incomplète de fal.ai.'); return { suivi: d.status_url, reponse: d.response_url }; }
+  envoyer(voie, d) { return this.#deposer(voie.id, voie.entree(d)); }
+  async nouvelles(suivi) { const d = await this.appel(suivi); return { fini: d.status === 'COMPLETED', erreur: d.error ? String(d.error).slice(0, 400) : '', cout: 0, reponse: '' }; }
+  async prendre(reponse, type) { const r = await this.appel(reponse), url = type === 'image' ? r?.images?.[0]?.url : r?.video?.url; if (!url) throw new Panne('Résultat vide.', { definitif: true }); return this.telecharger(url, { hotes: /(^|\.)fal\.(media|run|ai)$/ }); }
+  async penser({ sorte, modele, systeme, demande, images = [], videos = [], max, chaleur }) {
+    const { suivi, reponse } = await this.#deposer(PENSEE[sorte], { model: modele, system_prompt: systeme, prompt: demande, temperature: chaleur, max_tokens: max + 2000, ...(images.length ? { image_urls: images } : {}), ...(videos.length ? { video_urls: videos } : {}) });
+    for (let i = 0; i < 60; i++) { await this.attendre(i < 6 ? 600 : 1400); const n = await this.nouvelles(suivi); if (n.erreur) throw new Panne(n.erreur, { definitif: true }); if (n.fini) { const r = await this.appel(reponse); return { texte: String(r.output || ''), cout: Number(r.usage?.cost) || 0.002 }; } }
     throw new Panne('Réponse trop longue.');
   }
-  // Le fichier produit, chez fal.media uniquement, avec une taille maximale.
-  async telecharger(url, max = 3e8) {
-    const h = new URL(url); if (h.protocol !== 'https:' || !/(^|\.)fal\.(media|run|ai)$/.test(h.hostname)) throw new Panne('Fichier à une adresse inattendue.', { definitif: true });
-    let r; try { r = await this.chercher(url, { signal: AbortSignal.timeout(180000) }); if (!r.ok) throw new Error(String(r.status)); } catch (e) { throw new Panne(`Fichier illisible : ${e.message}`); }
-    if (Number(r.headers?.get?.('content-length') || 0) > max) throw new Panne('Fichier trop lourd.', { definitif: true });
-    const b = Buffer.from(await r.arrayBuffer()); if (b.length > max) throw new Panne('Fichier trop lourd.', { definitif: true }); return b;
-  }
-}
-// Le vrai type d'un fichier, lu dans ses premiers octets (jamais dans son nom).
-export function typeDe(b) {
-  if (b.length < 16) return null;
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpg';
-  if (b.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return 'png';
-  if (b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') return 'webp';
-  if (b.toString('latin1', 4, 8) === 'ftyp') return 'mp4';
-  if (b.readUInt32BE(0) === 0x1a45dfa3) return 'webm';
-  return null;
 }

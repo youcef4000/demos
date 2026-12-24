@@ -28,11 +28,18 @@ CREATE UNIQUE INDEX IF NOT EXISTS achats_ref ON achats (ref) WHERE ref IS NOT NU
 CREATE TABLE IF NOT EXISTS bons (empreinte TEXT PRIMARY KEY, fin TEXT NOT NULL, credits INTEGER NOT NULL, note TEXT NOT NULL DEFAULT '', cree_le INTEGER NOT NULL, compte TEXT, pris_le INTEGER) STRICT;
 -- petites dépenses hors création : lecture des photos, textes, contrôles
 CREATE TABLE IF NOT EXISTS frais (jour TEXT PRIMARY KEY, usd REAL NOT NULL) STRICT;
+-- la veille : tout ce que le fournisseur propose ; etat : connu, nouveau, ecarte, parti
+CREATE TABLE IF NOT EXISTS modeles (id TEXT PRIMARY KEY, type TEXT NOT NULL, nom TEXT NOT NULL, fiche TEXT NOT NULL, tarif TEXT NOT NULL DEFAULT '', etat TEXT NOT NULL, vu_le INTEGER NOT NULL) STRICT;
+-- le modèle choisi depuis la gestion pour un niveau ; l'effacer remet celui de modeles.mjs
+CREATE TABLE IF NOT EXISTS choix (type TEXT NOT NULL, niveau TEXT NOT NULL, id TEXT NOT NULL, le INTEGER NOT NULL, PRIMARY KEY (type, niveau)) STRICT;
+CREATE TABLE IF NOT EXISTS reperes (cle TEXT PRIMARY KEY, le INTEGER NOT NULL) STRICT;
 `;
+// Colonnes ajoutées après coup : une base déjà en service les reçoit au démarrage.
+const PLUS = { creations: { chez: "TEXT NOT NULL DEFAULT 'openrouter'", prevu: 'REAL NOT NULL DEFAULT 0' } };
 
 export class Base {
   #req = new Map();
-  constructor(chemin = ':memory:') { this.chemin = chemin; this.db = new DatabaseSync(chemin); this.db.exec(SCHEMA); }
+  constructor(chemin = ':memory:') { this.chemin = chemin; this.db = new DatabaseSync(chemin); this.db.exec(SCHEMA); for (const [t, l] of Object.entries(PLUS)) { const la = new Set(this.db.prepare(`PRAGMA table_info(${t})`).all().map((x) => x.name)); for (const [c, d] of Object.entries(l)) if (!la.has(c)) this.db.exec(`ALTER TABLE ${t} ADD COLUMN ${c} ${d}`); } }
   #pre(sql) { let r = this.#req.get(sql); if (!r) this.#req.set(sql, (r = this.db.prepare(sql))); return r; }
   un(sql, ...p) { return this.#pre(sql).get(...p); }
   tous(sql, ...p) { return this.#pre(sql).all(...p); }

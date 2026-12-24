@@ -1,5 +1,5 @@
 // Le serveur de Filmini : l'API, et au même endroit le site et le studio. Node 22, aucune dépendance.
-// Lancer :  FILMINI_SECRET=… FAL_CLE=… node serveur.mjs      (voir README.md)
+// Lancer :  FILMINI_SECRET=… OPENROUTER_CLE=… node serveur.mjs      (voir README.md)
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, mkdirSync } from 'node:fs';
 import { copyFile, readFile, stat, unlink, writeFile } from 'node:fs/promises';
@@ -11,10 +11,12 @@ import { DUREES, FORMATS, LANGUES, NIVEAUX, PACK, SONS, compose, demandeUnePerso
 import { Atelier, MIME, enUri } from './atelier.mjs';
 import { Base } from './base.mjs';
 import { courrier } from './courriel.mjs';
-import { Fal, typeDe } from './fal.mjs';
-import { MODELES } from './modeles.mjs';
+import { Fal } from './fal.mjs';
+import { typeDe } from './fournisseur.mjs';
+import { OpenRouter } from './openrouter.mjs';
 import { Paiement } from './paiement.mjs';
 import { Regard } from './regard.mjs';
+import { Veille } from './veille.mjs';
 
 const SITE = fileURLToPath(new URL('../../sites/filmini/', import.meta.url)), DEMO = 'https://demos.bornzstudio.com/filmini/';
 const MIN = 6e4, H = 36e5, JOUR = 864e5, SESSION = 120 * JOUR;
@@ -30,7 +32,7 @@ const mailDe = (v) => { const m = texte(v, 120).toLowerCase(); if (!/^[^\s@,;<>"
 const memeBoite = (m) => { let [a, d] = m.split('@'); a = a.split('+')[0]; if (d === 'gmail.com' || d === 'googlemail.com') { a = a.replaceAll('.', ''); d = 'gmail.com'; } return `${a}@${d}`; };
 const SIGNES = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // sans 0, O, 1, I : on recopie ces codes à la main
 
-export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal(), courriel = courrier(), paiement = new Paiement(), admins = [], adresse = 'http://127.0.0.1:8795', proxy = false, prive = false, bienvenue = MARQUE.bienvenue, extraire, maintenant = Date.now }) {
+export function creerServeur({ base = new Base(), secret, dossier, sources = {}, lireListes, courriel = courrier(), paiement = new Paiement(), admins = [], adresse = 'http://127.0.0.1:8795', proxy = false, prive = false, bienvenue = MARQUE.bienvenue, extraire, maintenant = Date.now }) {
   if (!secret || secret.length < 32) throw new Error('FILMINI_SECRET doit faire au moins 32 caractères.');
   mkdirSync(dossier, { recursive: true });
   const $ = base, sceau = (usage, x) => createHmac('sha256', secret).update(`${usage}|${x}`).digest('hex'), sur = adresse.startsWith('https:'), hoteAttendu = new URL(adresse).host, LES_ADMINS = new Set(admins.map((m) => m.toLowerCase()));
@@ -39,7 +41,8 @@ export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal
   // Tout crédit passe par ici, et laisse une ligne. La base refuse un solde négatif et un doublon.
   const crediter = (compte, n, quoi, ref = null) => { $.faire('INSERT INTO mouvements (compte, n, quoi, ref, le) VALUES (?, ?, ?, ?, ?)', compte, n, quoi, ref, maintenant()); $.faire('UPDATE comptes SET credits = credits + ? WHERE id = ?', n, compte); };
   const frais = (usd) => $.faire('INSERT INTO frais VALUES (?, ?) ON CONFLICT DO UPDATE SET usd = usd + excluded.usd', new Date(maintenant()).toISOString().slice(0, 10), usd);
-  const regard = new Regard(fal, frais), atelier = new Atelier({ base, fal, regard, dossier, crediter, prevenir: auxAdmins, maintenant, ...(extraire ? { extraire } : {}) });
+  const regard = new Regard(sources, frais), veille = new Veille({ base, prevenir: auxAdmins, maintenant, ...(lireListes ? { chercher: lireListes } : {}) }), pret = () => Object.values(sources).some((x) => x.pret);
+  const atelier = new Atelier({ base, sources, veille, regard, dossier, crediter, prevenir: auxAdmins, maintenant, ...(extraire ? { extraire } : {}) });
 
   // ── Freins : trop d'essais, on attend ─────────────────────────────────────────────────
   const freins = new Map();
@@ -52,7 +55,7 @@ export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal
   const estAdmin = (c) => !!c && LES_ADMINS.has(c.mail), admin = (req) => { const c = exiger(req); if (!estAdmin(c)) refuser(403, 'Cette page est réservée à l’équipe.'); return c; };
   const cookie = (v, age) => `filmini=${v}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${sur ? '; Secure' : ''}`;
   const moi = (c) => ({ mail: c.mail, credits: $.un('SELECT credits FROM comptes WHERE id = ?', c.id).credits, admin: estAdmin(c) });
-  const pretAPenser = (c) => { if (!fal.pret) refuser(503, 'La génération n’est pas encore branchée.'); if (c.credits < 4 && !estAdmin(c)) refuser(402, 'Il faut quelques crédits pour utiliser l’assistant.'); };
+  const pretAPenser = (c) => { if (!pret()) refuser(503, 'La génération n’est pas encore branchée.'); if (c.credits < 4 && !estAdmin(c)) refuser(402, 'Il faut quelques crédits pour utiliser l’assistant.'); };
 
   // ── Créations ─────────────────────────────────────────────────────────────────────────
   const montrer = (c) => { const r = JSON.parse(c.reglages), a = c.avis && JSON.parse(c.avis); return { id: c.id, type: c.type, recette: c.recette, niveau: c.niveau, format: c.format, duree: c.duree, credits: c.credits, statut: c.statut, essai: c.essai, rendu: !!c.rendu, message: c.message || '', avis: a && { fidele: a.fidele, note: a.note }, url: c.statut === 'fini' && c.fichier ? `/api/fichier/${c.fichier}` : '', apercu: c.apercu ? `/api/fichier/${c.apercu}` : '', le: c.cree_le, nom: r.nom || '', reglages: { idee: r.idee, libre: r.libre, titre: r.titre, prix: r.prix, cta: r.cta, son: r.son, langue: r.langue, voix: r.voix, mains: r.mains } }; };
@@ -64,13 +67,13 @@ export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal
 
   function creer(c, d) {
     const cle = texte(d.cle, 40), vu = cle && dernieres.get(`${c.id} ${cle}`); if (vu) return vu;
-    const type = d.type === 'video' ? 'video' : d.type === 'image' ? 'image' : refuser(400, 'Image ou vidéo ?'), niveau = texte(d.niveau, 20), N = NIVEAUX[type][niveau] || refuser(400, 'Choisis un niveau.'), m = MODELES[type][niveau];
+    const type = d.type === 'video' ? 'video' : d.type === 'image' ? 'image' : refuser(400, 'Image ou vidéo ?'), niveau = texte(d.niveau, 20), N = NIVEAUX[type][niveau] || refuser(400, 'Choisis un niveau.'), m = veille.voies(type, niveau)[0];
     const libre = texte(d.libre, 6000), ids = libre ? ['libre'] : d.pack === true && type === 'image' ? PACK : [texte(d.recette, 20)]; for (const r of ids) if (r !== 'libre' && !recette(type, r)) refuser(400, 'Cette recette n’existe pas.');
     const format = FORMATS[type][d.format] ? d.format : refuser(400, 'Choisis un format.'), duree = type === 'video' ? (DUREES.includes(Number(d.duree)) ? Number(d.duree) : refuser(400, 'Choisis une durée.')) : 0; if (duree > (N.max || 0)) refuser(400, `Au niveau ${N.nom}, une vidéo dure ${N.max} secondes au plus.`);
     const nombre = d.pack === true ? 1 : entier(d.nombre, 1, type === 'image' ? 4 : 2, 1), photos = mesPhotos(c, d.photos);
     const r = { photos, nom: texte(d.nom, 80), fiche: texte(d.fiche, 900), avantages: texte(d.avantages, 400), idee: texte(d.idee, 1500), libre, titre: texte(d.titre, 70), prix: texte(d.prix, 24), cta: texte(d.cta, 30), son: SONS[d.son] ? d.son : 'ambiance', langue: LANGUES[d.langue] ? d.langue : 'fr', voix: texte(d.voix, 700), mains: d.mains !== false };
     if ([r.idee, r.libre, r.titre].some(demandeUnePersonne)) refuser(400, `${MARQUE.nom} ne crée ni avatar ni personne : seulement ton produit, et des mains si tu veux. Reformule sans la personne.`);
-    if (!fal.pret) refuser(503, 'La génération n’est pas encore branchée.');
+    if (!pret()) refuser(503, 'La génération n’est pas encore branchée.');
     if ($.un("SELECT COUNT(*) AS n FROM creations WHERE compte = ? AND statut IN ('attente', 'envoye', 'controle')", c.id).n + ids.length * nombre > 10) refuser(429, 'Dix créations tournent déjà. Attends qu’une se termine.');
     const un = prix(type, niveau, { duree }), total = un * ids.length * nombre, t = maintenant(), faites = [];
     if (moi(c).credits < total) refuser(402, `Il te faut ${total} crédits, tu en as ${moi(c).credits}.`, { manque: total - moi(c).credits });
@@ -93,21 +96,22 @@ export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal
     const c = $.un('SELECT mail FROM comptes WHERE id = ?', a.compte); if (c?.mail) discret(c.mail, `${a.credits} crédits ajoutés`, `Paiement reçu : ${a.montant.toLocaleString('fr-FR')} ${a.monnaie === 'eur' ? '€' : 'DA'}.\nTes ${a.credits} crédits sont dans ton studio, sans date de fin.`);
   }
 
+  const leModele = (d) => { const type = d.type === 'video' ? 'video' : 'image', niveau = texte(d.niveau, 20), id = texte(d.id, 120); if (!NIVEAUX[type][niveau]) refuser(400, 'Quel niveau ?'); if (!veille.fiche(id, type)) refuser(404, 'Ce modèle n’est plus proposé.'); return { type, niveau, id }; };
   function gestion() {
     const t = maintenant(), d = t - 30 * JOUR, somme = (m) => $.un("SELECT COALESCE(SUM(montant), 0) AS s, COUNT(*) AS n FROM achats WHERE statut = 'paye' AND monnaie = ? AND paye_le > ?", m, d), j = new Date(d).toISOString().slice(0, 10);
-    return { moteur: { pret: fal.pret, panne: atelier.panne, attente: $.un("SELECT COUNT(*) AS n FROM creations WHERE statut IN ('attente', 'envoye', 'controle')").n }, moyens: { chargily: paiement.pret('da'), stripe: paiement.pret('eur') },
+    return { moteur: { pret: pret(), panne: atelier.panne, sources: atelier.etat(), attente: $.un("SELECT COUNT(*) AS n FROM creations WHERE statut IN ('attente', 'envoye', 'controle')").n }, moyens: { chargily: paiement.pret('da'), stripe: paiement.pret('eur') },
       comptes: $.un('SELECT COUNT(*) AS n, COALESCE(SUM(credits), 0) AS credits FROM comptes WHERE mail IS NOT NULL'), da: somme('da'), eur: somme('eur'), bons: $.un('SELECT COALESCE(SUM(credits), 0) AS pris, COUNT(*) AS n FROM bons WHERE pris_le > ?', d),
       depense: { creations: $.un('SELECT COALESCE(SUM(cout), 0) AS s FROM creations WHERE cree_le > ?', d).s, assistant: $.un('SELECT COALESCE(SUM(usd), 0) AS s FROM frais WHERE jour >= ?', j).s },
       jours: $.tous("SELECT date(cree_le / 1000, 'unixepoch') AS jour, SUM(type = 'image') AS images, SUM(type = 'video') AS videos FROM creations WHERE cree_le > ? GROUP BY jour ORDER BY jour", d),
-      niveaux: $.tous("SELECT type, niveau, modele, COUNT(*) AS n, SUM(rendu) AS rendus, AVG(json_extract(avis, '$.fidele')) AS fidele, AVG((fini_le - cree_le) / 1000.0) AS secondes, SUM(cout) AS cout, SUM(CASE WHEN rendu THEN 0 ELSE credits END) AS credits FROM creations WHERE cree_le > ? GROUP BY type, niveau, modele ORDER BY n DESC", d),
+      niveaux: $.tous("SELECT type, niveau, modele, COUNT(*) AS n, SUM(rendu) AS rendus, AVG(json_extract(avis, '$.fidele')) AS fidele, AVG((fini_le - cree_le) / 1000.0) AS secondes, SUM(cout) AS cout, SUM(CASE WHEN rendu THEN 0 ELSE credits END) AS credits FROM creations WHERE cree_le > ? AND json_extract(reglages, '$.banc') IS NULL GROUP BY type, niveau, modele ORDER BY n DESC", d),
       gens: $.tous('SELECT c.mail, c.credits, c.bloque, c.cree_le AS le, (SELECT COUNT(*) FROM creations WHERE compte = c.id) AS n FROM comptes c WHERE c.mail IS NOT NULL ORDER BY c.vu_le DESC LIMIT 60'),
-      soucis: $.tous("SELECT id, type, recette, niveau, message, cree_le AS le FROM creations WHERE (statut = 'echec' OR rendu = 1) AND cree_le > ? ORDER BY cree_le DESC LIMIT 25", d), codes: $.tous('SELECT fin, credits, note, cree_le AS le, pris_le AS pris FROM bons ORDER BY cree_le DESC, fin LIMIT 60') };
+      soucis: $.tous("SELECT id, type, recette, niveau, message, cree_le AS le FROM creations WHERE (statut = 'echec' OR rendu = 1) AND credits > 0 AND cree_le > ? ORDER BY cree_le DESC LIMIT 25", d), codes: $.tous('SELECT fin, credits, note, cree_le AS le, pris_le AS pris FROM bons ORDER BY cree_le DESC, fin LIMIT 60'), veille: veille.etat() };
   }
 
   // ── Routes ────────────────────────────────────────────────────────────────────────────
   const ROUTES = {
-    'GET /sante': () => ({ ok: true, moteur: fal.pret && !atelier.panne }),
-    'GET /config': () => ({ pret: fal.pret, moyens: { da: paiement.pret('da'), eur: paiement.pret('eur') }, bienvenue, prive }),
+    'GET /sante': () => ({ ok: true, moteur: pret() && !atelier.panne }),
+    'GET /config': () => ({ pret: pret(), moyens: { da: paiement.pret('da'), eur: paiement.pret('eur') }, bienvenue, prive }),
     'POST /code': async ({ d, ip }) => {
       const mail = mailDe(d.mail); limiter(`code-ip ${ip}`, 20, H); if (prive && !LES_ADMINS.has(mail)) refuser(403, `${MARQUE.nom} est en essai privé : seule l’équipe peut entrer pour l’instant.`); limiter(`code ${mail}`, 4, H); const code = String(randomInt(0, 1e6)).padStart(6, '0');
       $.faire('INSERT INTO codes VALUES (?, ?, 0, ?) ON CONFLICT DO UPDATE SET code = excluded.code, essais = 0, expire = excluded.expire', mail, sceau('code', `${mail}|${code}`), maintenant() + 10 * MIN);
@@ -147,7 +151,7 @@ export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal
       return { texte: await regard.ecrire({ quoi: ['voix', 'image', 'video'].includes(d.quoi) ? d.quoi : 'video', langue: texte(d.langue, 4), duree: entier(d.duree, 4, 30, 10), nom: texte(d.nom, 80), fiche: texte(d.fiche, 900), avantages: texte(d.avantages, 400), idee: texte(d.idee, 1500) }) };
     },
     'POST /creer': ({ req, d }) => { const c = exiger(req); limiter(`creer ${c.id}`, 200, H); return creer(c, d); },
-    'GET /creations': ({ req, q }) => { const c = exiger(req), av = entier(q.get('avant') || 9e15, 1, 9e15, 9e15); return { ...moi(c), creations: $.tous('SELECT * FROM creations WHERE compte = ? AND cree_le < ? ORDER BY cree_le DESC LIMIT 40', c.id, av).map(montrer) }; },
+    'GET /creations': ({ req, q }) => { const c = exiger(req), av = entier(q.get('avant') || 9e15, 1, 9e15, 9e15); return { ...moi(c), creations: $.tous("SELECT * FROM creations WHERE compte = ? AND cree_le < ? AND json_extract(reglages, '$.banc') IS NULL ORDER BY cree_le DESC LIMIT 40", c.id, av).map(montrer) }; },
     'GET /etat': ({ req, q }) => { const c = exiger(req); return { credits: c.credits, creations: String(q.get('ids') || '').split(',').slice(0, 20).map((id) => $.un('SELECT * FROM creations WHERE id = ? AND compte = ?', id, c.id)).filter(Boolean).map(montrer) }; },
     'POST /effacer': async ({ req, d }) => { const c = exiger(req), x = $.un("SELECT * FROM creations WHERE id = ? AND compte = ? AND statut IN ('fini', 'echec')", texte(d.id, 40), c.id) || refuser(404, 'Cette création n’existe plus.'); await vider([x], []); $.faire('DELETE FROM creations WHERE id = ?', x.id); return { ok: true }; },
     // Une image réussie devient la photo de départ d'une vidéo
@@ -165,6 +169,18 @@ export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal
     'GET /gestion': ({ req }) => { admin(req); return gestion(); },
     'POST /gestion/crediter': ({ req, d }) => { admin(req); const c = $.un('SELECT * FROM comptes WHERE mail = ?', mailDe(d.mail)) || refuser(404, 'Cette personne doit d’abord se connecter une fois.'), n = entier(d.credits, -1e5, 1e5, 0); if (!n) refuser(400, 'Combien de crédits ?'); if (c.credits + n < 0) refuser(400, `Ce compte n’a que ${c.credits} crédits.`); $.ensemble(() => crediter(c.id, n, 'cadeau')); return gestion(); },
     'POST /gestion/bloquer': ({ req, d }) => { admin(req); $.faire('UPDATE comptes SET bloque = ? WHERE mail = ?', d.bloque ? 1 : 0, mailDe(d.mail)); return gestion(); },
+    // Modèles : chercher les nouveautés, en essayer une à côté du modèle actuel, la mettre en service, revenir en arrière
+    'POST /gestion/veille': async ({ req }) => { admin(req); limiter('veille', 10, H); await veille.passer({ force: true }); return gestion(); },
+    'POST /gestion/essayer': ({ req, d }) => {
+      const c = admin(req), { type, niveau, id } = leModele(d), photos = mesPhotos(c, [d.photo]), t = maintenant(); if (!pret()) refuser(503, 'La génération n’est pas encore branchée.');
+      const actuel = veille.voies(type, niveau).find((v) => v.chez === 'openrouter').id, dejaVu = (m) => $.un("SELECT 1 FROM creations WHERE modele = ? AND niveau = ? AND type = ? AND json_extract(reglages, '$.banc') IS NOT NULL AND json_extract(reglages, '$.photos[0]') = ? AND statut != 'echec'", m, niveau, type, photos[0]);
+      if ($.un("SELECT COUNT(*) AS n FROM creations WHERE json_extract(reglages, '$.banc') IS NOT NULL AND statut IN ('attente', 'envoye', 'controle')").n > 5) refuser(429, 'Des essais tournent déjà. Attends qu’ils se terminent.');
+      [id, ...(actuel !== id && !dejaVu(actuel) ? [actuel] : [])].forEach((m, i) => { const r = { photos, fiche: texte(d.fiche, 900), son: 'ambiance', langue: 'fr', mains: false, banc: { id: m } };
+        $.faire("INSERT INTO creations (id, compte, type, recette, niveau, format, duree, credits, statut, reglages, prompt, modele, cree_le) VALUES (?, ?, ?, 'studio', ?, ?, ?, 0, 'attente', ?, '', ?, ?)", nouvelId(), c.id, type, niveau, type === 'video' ? '9:16' : '4:5', type === 'video' ? 5 : 0, JSON.stringify(r), m, t - i); }); return gestion();
+    },
+    'POST /gestion/activer': ({ req, d }) => { admin(req); const { type, niveau, id } = leModele(d), non = veille.empeche(type, niveau, id); if (non) refuser(400, non); veille.activer(type, niveau, id); return gestion(); },
+    'POST /gestion/revenir': ({ req, d }) => { admin(req); if (!NIVEAUX[d.type]?.[d.niveau]) refuser(400, 'Quel niveau ?'); veille.revenir(d.type, d.niveau); return gestion(); },
+    'POST /gestion/ecarter': ({ req, d }) => { admin(req); veille.ecarter(texte(d.id, 120)); return gestion(); },
     // Codes de recharge à vendre à la main (BaridiMob, CCP, en classe). Ils s'affichent une seule fois.
     'POST /gestion/codes': ({ req, d }) => {
       admin(req); const nombre = entier(d.nombre, 1, 200, 1), credits = entier(d.credits, 10, 1e5, 0) || refuser(400, 'Combien de crédits par code ?'), codes = [];
@@ -224,7 +240,7 @@ export function creerServeur({ base = new Base(), secret, dossier, fal = new Fal
       res.statusCode = e instanceof Refus ? e.statut : 500; if (!req.complete) res.setHeader('Connection', 'close'); res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify({ ...(e.plus || {}), message: e instanceof Refus ? e.message : 'Le serveur a un problème. Réessaie dans un instant.' }));
     }
   });
-  serveur.atelier = atelier;
+  serveur.atelier = atelier; serveur.veille = veille;
   // Chaque heure : codes et sessions périmés, créations et photos trop vieilles.
   serveur.menage = async () => {
     const t = maintenant(), vieux = t - MARQUE.garde * JOUR; $.faire('DELETE FROM codes WHERE expire < ?', t); $.faire('DELETE FROM sessions WHERE expire < ?', t); $.faire("UPDATE achats SET statut = 'echec' WHERE statut = 'attente' AND cree_le < ?", t - 3 * JOUR); for (const [k, f] of freins) if (f.fin < t) freins.delete(k);
@@ -240,10 +256,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (prod && !(v.FILMINI_ADRESSE || '').startsWith('https://')) throw new Error('En production, FILMINI_ADRESSE doit commencer par https://');
   // Sans clé Resend, aucun e-mail ne part. En production, le site s'ouvre alors en essai privé : seules les adresses de FILMINI_ADMINS entrent, avec un code lu dans le journal du serveur.
   const prive = prod && !v.RESEND_CLE; if (prive && !(v.FILMINI_ADMINS || '').trim()) throw new Error('Sans RESEND_CLE, FILMINI_ADMINS est obligatoire : ce sont les seules adresses qui peuvent entrer.'); if (prive) console.warn('Essai privé : pas de clé Resend. Seules les adresses de FILMINI_ADMINS peuvent entrer ; leur code s’affiche dans ce journal.');
-  const cleFal = (v.FAL_CLE || '').trim().replace(/^Key\s+/i, ''); if (cleFal && !/^[^:\s]+:[^:\s]+$/.test(cleFal)) console.warn('FAL_CLE est incomplète : fal.ai attend identifiant:secret, en un seul morceau. Aucune création ne marchera.');
-  const base = new Base(join(donnees, 'filmini.db')), s = creerServeur({ base, secret: v.FILMINI_SECRET, dossier: join(donnees, 'fichiers'), fal: new Fal({ cle: cleFal }), adresse: (v.FILMINI_ADRESSE || `http://127.0.0.1:${port}`).replace(/\/$/, ''), proxy: v.PROXY === '1', admins: (v.FILMINI_ADMINS || '').split(',').map((x) => x.trim()).filter(Boolean), prive, ...(prive ? { bienvenue: 2000 } : v.FILMINI_BIENVENUE ? { bienvenue: Number(v.FILMINI_BIENVENUE) } : {}), // 2 000 crédits coûtent environ 10 $ de fournisseur
+  const cleOr = (v.OPENROUTER_CLE || '').trim().replace(/^Bearer\s+/i, ''), cleFal = (v.FAL_CLE || '').trim().replace(/^Key\s+/i, '');
+  if (!cleOr) console.warn('OPENROUTER_CLE est vide : aucune création ne marchera tant qu’un fournisseur n’est pas branché.'); else if (!cleOr.startsWith('sk-or-')) console.warn('OPENROUTER_CLE ne ressemble pas à une clé OpenRouter : elle commence par sk-or-.');
+  if (cleFal && !/^[^:\s]+:[^:\s]+$/.test(cleFal)) console.warn('FAL_CLE est incomplète : fal.ai attend identifiant:secret, en un seul morceau. Le secours ne marchera pas.');
+  const base = new Base(join(donnees, 'filmini.db')), s = creerServeur({ base, secret: v.FILMINI_SECRET, dossier: join(donnees, 'fichiers'), sources: { openrouter: new OpenRouter({ cle: cleOr }), fal: new Fal({ cle: cleFal }) }, adresse: (v.FILMINI_ADRESSE || `http://127.0.0.1:${port}`).replace(/\/$/, ''), proxy: v.PROXY === '1', admins: (v.FILMINI_ADMINS || '').split(',').map((x) => x.trim()).filter(Boolean), prive, ...(prive ? { bienvenue: 2000 } : v.FILMINI_BIENVENUE ? { bienvenue: Number(v.FILMINI_BIENVENUE) } : {}), // 2 000 crédits coûtent environ 10 $ de fournisseur
     courriel: courrier({ cle: v.RESEND_CLE, ...(v.COURRIEL_DE ? { de: v.COURRIEL_DE } : {}) }), paiement: new Paiement({ chargily: v.CHARGILY_CLE, stripe: v.STRIPE_CLE, stripeSignature: v.STRIPE_SIGNATURE }) });
-  const menage = async () => { try { await s.menage(); base.sauver(new Date().getDay()); } catch (e) { console.error(e); } }; menage(); setInterval(menage, H).unref(); setInterval(() => s.atelier.tour().catch((e) => console.error(e)), 1000).unref();
+  const regarder = () => s.veille.passer().catch((e) => console.error('veille', e.message));
+  const menage = async () => { regarder(); try { await s.menage(); base.sauver(new Date().getDay()); } catch (e) { console.error(e); } }; menage(); setInterval(menage, H).unref(); setInterval(() => s.atelier.tour().catch((e) => console.error(e)), 1000).unref();
   s.listen(port, v.HOTE || '127.0.0.1', () => console.log(`${MARQUE.nom} est ouvert : http://${v.HOTE || '127.0.0.1'}:${port}/`));
   for (const x of ['SIGINT', 'SIGTERM']) process.on(x, () => { s.close(() => { base.fermer(); process.exit(0); }); s.closeAllConnections?.(); });
 }

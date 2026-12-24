@@ -9,13 +9,15 @@ DOMAINE="${1:-}"; DIR="${FILMINI_DIR:-/opt/filmini}"; HOOKED="${HOOKED_DIR:-/opt
 [ -f "$RACINE/projets/filmini/serveur.mjs" ] && [ -f "$RACINE/sites/filmini/index.html" ] || { echo "Il manque sites/filmini ou projets/filmini à côté de ce script."; exit 1; }
 demande() { local v; read -r -p "$1" v < /dev/tty; printf '%s' "$v"; }
 demande_cle() { local v; read -r -s -p "$1" v < /dev/tty; echo > /dev/tty; printf '%s' "$v"; }
+cle_openrouter() { local v; v=$(demande_cle "Clé OpenRouter (commence par sk-or-) : "); v="${v#Bearer }"; [ -z "$v" ] || [[ "$v" == sk-or-* ]] || { echo "Cette clé ne vient pas d'OpenRouter : elle doit commencer par sk-or-. Relance avec la bonne clé." > /dev/tty; exit 1; }; printf '%s' "$v"; }
 
 command -v docker >/dev/null 2>&1 || { echo "==> Installation de Docker"; curl -fsSL https://get.docker.com | sh; }
 mkdir -p "$DIR"
 if [ ! -f "$DIR/filmini.env" ]; then
   echo "==> Réglages (Entrée pour laisser vide ; les clés ne s'affichent pas)"
   ADMIN=$(demande "Ton adresse e-mail d'administration : ")
-  FAL=$(demande_cle "Clé fal.ai (les deux moitiés : identifiant:secret) : "); FAL="${FAL#Key }"
+  OPENROUTER=$(cle_openrouter)
+  FAL=$(demande_cle "Clé fal.ai de secours (facultatif ; identifiant:secret) : "); FAL="${FAL#Key }"
   [ -z "$FAL" ] || [[ "$FAL" == ?*:?* ]] || { echo "Cette clé fal.ai est incomplète : il faut l'identifiant, deux points, puis le secret. Relance avec la clé entière."; exit 1; }
   echo "    Sans clé Resend, Filmini s'ouvre en essai privé : toi seul peux entrer. Tu pourras l'ajouter plus tard."
   RESEND=$(demande_cle "Clé Resend (e-mails de connexion ; Entrée pour l'essai privé) : "); DE=""
@@ -29,6 +31,7 @@ if [ ! -f "$DIR/filmini.env" ]; then
 FILMINI_ADRESSE=https://$DOMAINE
 FILMINI_SECRET=$(openssl rand -hex 32)
 FILMINI_ADMINS=$ADMIN
+OPENROUTER_CLE=$OPENROUTER
 FAL_CLE=$FAL
 RESEND_CLE=$RESEND
 COURRIEL_DE=Filmini <${DE:-bonjour@$DOMAINE}>
@@ -37,6 +40,9 @@ STRIPE_CLE=$STRIPE
 STRIPE_SIGNATURE=$SIGNATURE
 EOF
   umask 022
+elif ! grep -q '^OPENROUTER_CLE=' "$DIR/filmini.env"; then
+  # Installation d'avant OpenRouter : on ajoute la clé, le reste ne bouge pas.
+  OPENROUTER=$(cle_openrouter); printf 'OPENROUTER_CLE=%s\n' "$OPENROUTER" >> "$DIR/filmini.env"
 fi
 
 echo "==> Construction"
