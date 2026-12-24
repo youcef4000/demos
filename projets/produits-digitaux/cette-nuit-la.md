@@ -5,12 +5,12 @@ Boutique et application : https://demos.bornzstudio.com/cette-nuit-la/ (anglais 
 ## Le produit
 
 L'acheteur donne une date et un lieu. Le site recalcule le vrai ciel de ce moment. Le cadeau animé s'ouvre avec le
-bruit de la mer, la nuit. L'acheteur reçoit tout de suite :
+son que l'acheteur a choisi. L'acheteur reçoit tout de suite :
 
 | Offre | Prix | Contenu |
 |---|---|---|
 | L'affiche | 12,90 € | PDF A3 et A4, image 30 × 40 cm, fond d'écran |
-| Le cadeau complet | 19 € | L'affiche, le cadeau animé avec le bruit de la mer, par lien, la carte à plier avec QR code, cinq minutes de vagues en audio |
+| Le cadeau complet | 19 € | L'affiche, le cadeau animé avec le son choisi, par lien, la carte à plier avec QR code, le son choisi en fichier audio de cinq minutes |
 | Passer de l'une à l'autre | 6,10 € | Proposé seulement aux acheteurs de l'affiche, sur la page de livraison |
 
 ## Pourquoi ce produit (données relevées le 23/12/2026)
@@ -28,15 +28,22 @@ bruit de la mer, la nuit. L'acheteur reçoit tout de suite :
 Écartés : modèles de contrats de travail britanniques (risque juridique, pas un achat du 24 décembre), facturation électronique (échéance trop loin),
 chansons personnalisées (demande une IA musicale payante), CV et planners (saturés).
 
-## Le son
+## Les sons
 
-Demande du propriétaire (23/12) : **ni musique, ni instrument**, un son naturel qui apaise. Choix : de vraies vagues calmes, enregistrées la nuit.
+Demandes du propriétaire : **ni musique, ni instrument** (23/12), puis **beaucoup de sons au choix, pas seulement la mer** (24/12).
 
-- Une synthèse de 36 publications ([Buxton et al., PNAS 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8040792)) place les sons d'eau en tête pour le bien-être et
-  l'humeur ; les oiseaux font mieux contre le stress, mais ils évoquent le matin, pas la nuit. À ne pas transformer en promesse de santé dans les annonces.
-- Prise retenue : Felix Blume, plage de Klong Muang (Thaïlande), nuit du 19/10/2018, domaine public. Une vague toutes les 5 secondes environ, sans voix ni moteur.
-- Écarté : le grillon (un son presque pur à 2,7 kHz, répété chaque seconde ; il ressemble à un bip sur un téléphone).
-- Le son est le même pour tous les cadeaux. Ne jamais écrire qu'il vient du lieu ou de la date choisis.
+- **Dix-huit sons**, en cinq familles : l'eau (mer, galets, lac, ruisseau, cascade), au chaud (feu de bois, chat), pluie et vent (pluie sur les feuilles,
+  sur une tente, orage, vent dans les arbres, vent du désert), la nuit (grillons, grenouilles, hiboux), les oiseaux (rossignol, merle, aube).
+- **Le client en prend un, ou en mélange deux** et règle le dosage. Six mélanges tout prêts. Le son proposé au départ dépend de l'occasion (`SONS_OCC` dans `js/textes.js`).
+- **Tous sont de vraies prises de son du domaine public** (radio aporee, sur archive.org). La liste, les auteurs et les noms affichés sont dans `js/sons.js` ;
+  `pages.py` s'en sert pour les accueils et pour les crédits de la page de mentions.
+- Les sons ne viennent ni du lieu ni de la date choisis : c'est écrit dans les questions et dans les mentions. Ne jamais écrire le contraire dans une annonce.
+- Une synthèse de 36 publications ([Buxton et al., PNAS 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8040792)) place les sons d'eau en tête pour le bien-être et les
+  oiseaux en tête contre le stress. À ne pas transformer en promesse de santé.
+- Contrôle : un modèle de reconnaissance sonore (YAMNet) a servi à écarter voix, moteurs et musique, puis à relire les fichiers finis. Personne n'a encore tout écouté à l'oreille.
+- **Ajouter un son** : une ligne dans `outils/cette-nuit-la/sons.py`, une ligne dans `js/sons.js`, puis `sons.py` et `pages.py`. Ne jamais renommer une clé (`mer`, `pluie`…) : les cadeaux
+  déjà envoyés la contiennent. Un ancien cadeau, sans choix de son, garde la mer.
+- Le fichier audio de cinq minutes est mélangé et encodé en MP3 sur l'appareil du client (lamejs) : une vingtaine de secondes sur ordinateur, plus long sur téléphone.
 
 ## Ce qui est automatique
 
@@ -82,7 +89,7 @@ Le panier moyen et les taux d'achat sont des hypothèses. Le seuil est simple : 
 ```bash
 python3 projets/produits-digitaux/outils/cette-nuit-la/pages.py          # accueils français et anglais
 python3 -m http.server 8123 -d sites &                                    # puis :
-bash projets/produits-digitaux/outils/cette-nuit-la/son.sh                # le son de la mer (sources téléchargées)
+python3 -I projets/produits-digitaux/outils/cette-nuit-la/sons.py          # les 18 sons (prises d'origine téléchargées, plusieurs minutes)
 node projets/produits-digitaux/outils/cette-nuit-la/images.js             # exemples, images de partage, icônes
 node projets/produits-digitaux/outils/cette-nuit-la/annonces.js images     # visuels 4:5 et 9:16, dans sites/cette-nuit-la/ads/
 node projets/produits-digitaux/outils/cette-nuit-la/annonces.js video fr-noel   # aussi : fr, en-noel

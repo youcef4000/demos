@@ -1,11 +1,11 @@
-// Le disque vivant : le ciel, l'aiguille qui tourne, les étoiles qui s'allument et la mer en fond. Utilisé par l'accueil et par le cadeau.
+// Le disque vivant : le ciel, l'aiguille qui tourne, les étoiles qui s'allument et le son choisi en fond. Utilisé par l'accueil et par le cadeau.
 import { calculer, astres, dessiner, rgba, THEMES } from './ciel.js';
-import { reperes, Mer, DUREE } from './son.js';
+import { reperes, Ambiance, DUREE } from './son.js';
 import { couronne, toile } from './affiche.js';
 import { doux } from './commun.js';
 
 export class Vivant {
-  constructor(canvas, o = {}) { this.c = canvas; this.mer = new Mer(); this.g = canvas.getContext('2d'); this.th = THEMES[o.theme || 'cyano']; this.lang = o.langue || 'fr'; this.o = { accent: '#ff6a3d', marge: 1.24, ...o }; this.revele = o.revele == null ? 1 : o.revele; this.aiguille = o.aiguille !== false; this.base = performance.now(); this.taille(); new ResizeObserver(() => { this.taille(); if (this.ciel) this.couches(); }).observe(canvas); this.visible = true; new IntersectionObserver(e => { this.visible = e[0].isIntersecting; }).observe(canvas); const b = () => { this.trame(); requestAnimationFrame(b); }; requestAnimationFrame(b); }
+  constructor(canvas, o = {}) { this.c = canvas; this.amb = new Ambiance(o.son); this.g = canvas.getContext('2d'); this.th = THEMES[o.theme || 'cyano']; this.lang = o.langue || 'fr'; this.o = { accent: '#ff6a3d', marge: 1.24, ...o }; this.revele = o.revele == null ? 1 : o.revele; this.aiguille = o.aiguille !== false; this.base = performance.now(); this.taille(); new ResizeObserver(() => { this.taille(); if (this.ciel) this.couches(); }).observe(canvas); this.visible = true; new IntersectionObserver(e => { this.visible = e[0].isIntersecting; }).observe(canvas); const b = () => { this.trame(); requestAnimationFrame(b); }; requestAnimationFrame(b); }
   taille() { const b = this.c.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); this.k = k; this.W = Math.max(2, Math.round(b.width * k)); this.H = Math.max(2, Math.round(b.height * k)); this.c.width = this.W; this.c.height = this.H; this.r = Math.min(this.W, this.H) / 2 / this.o.marge; this.sale = true; }
   poser(ciel) { this.ciel = ciel; this.pa = reperes(ciel); this.couches(); }
   aller(t, lat, lon) { this.poser(astres(calculer(t, lat, lon))); }
@@ -19,12 +19,12 @@ export class Vivant {
     const d = performance.now(), jeton = this.jeton = {}; const { th } = this; const T = 86164e3, tours = 1.35, dep = +t1 - tours * T; // on tourne sur les dernières rotations, la date défile à part
     return new Promise(ok => { const pas = () => { if (this.jeton !== jeton) return ok(); const x = Math.min(1, (performance.now() - d) / ms), e = 1 - Math.pow(1 - x, 3); this.enVoyage = true; const g = this.g, cx = this.W / 2, cy = this.H / 2; g.clearRect(0, 0, this.W, this.H); dessiner(g, calculer(new Date(dep + (+t1 - dep) * e), lat, lon, true), { cx, cy, r: this.r, th, lignes: .6 + .4 * e }); couronne(g, cx, cy, this.r, th, null, this.lang); suivi && suivi(new Date(+t0 + (+t1 - +t0) * e)); if (x < 1) requestAnimationFrame(pas); else { this.enVoyage = false; this.aller(t1, lat, lon); ok(); } }; pas(); });
   }
-  preparer() { this.fige = true; return this.mer.jouer(); } // à l'ouverture : la mer commence, l'aiguille attend
-  muet(o) { this.mer.muet(o); }
-  async jouer() { await this.mer.jouer(); this.mer.recommencer(); this.fige = false; }
-  arreter() { if (this.joue) { this.base = performance.now() - this.mer.position() * DUREE * 1000; this.mer.arreter(); } }
-  get joue() { return this.mer.joue; }
-  position() { return this.fige ? 0 : this.joue ? this.mer.position() : doux ? 0 : (performance.now() - this.base) / 1000 / DUREE; }
+  preparer() { this.fige = true; return this.amb.jouer(); } // à l'ouverture : le son commence, l'aiguille attend
+  muet(o) { this.amb.muet(o); }
+  async jouer() { await this.amb.jouer(); this.amb.recommencer(); this.fige = false; }
+  arreter() { if (this.joue) { this.base = performance.now() - this.amb.position() * DUREE * 1000; this.amb.arreter(); } }
+  get joue() { return this.amb.joue; }
+  position() { return this.fige ? 0 : this.joue ? this.amb.position() : doux ? 0 : (performance.now() - this.base) / 1000 / DUREE; }
   trame() {
     if (!this.ciel || this.enVoyage || !this.visible || !this.A) return; const fige = doux && !this.joue; if (fige && !this.sale) return; this.sale = false;
     const { g, W, H, r, th } = this, cx = W / 2, cy = H / 2, p = this.position(), f = p % 1; g.clearRect(0, 0, W, H); g.drawImage(this.A, 0, 0);
