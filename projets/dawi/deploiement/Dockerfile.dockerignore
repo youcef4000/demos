@@ -1,0 +1,7 @@
+*
+!sites/dawi
+!projets/dawi
+projets/dawi/essais
+projets/dawi/donnees
+**/*.db*
+**/.env*

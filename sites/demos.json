@@ -196,6 +196,14 @@
       "city": "Algérie / Europe",
       "color": "#ffb000",
       "public": false
+    },
+    {
+      "slug": "dawi",
+      "title": "Dawi",
+      "sector": "Application · images et vidéos de produits",
+      "city": "Algérie",
+      "color": "#F2B36B",
+      "public": false
     }
   ]
 }

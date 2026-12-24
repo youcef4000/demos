@@ -36,6 +36,8 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   Ex. `projets/maxi-gastro/` : moteur Node de synchro fournisseurs → Shopify, tests avec `npm test`.
   Ex. `projets/referini/` : serveur de l'application Référini (contacts en commun), étude de marché et stratégie, tests avec `npm test`.
   Ex. `projets/batima/` : serveur de la plateforme Batima (`sites/batima/`) : comptes, paiement Chargily et Stripe, paie des formateurs, tests avec `npm test`.
+  Ex. `projets/dawi/` : serveur de Dawi (`sites/dawi/`), images et vidéos de produits par IA (fal.ai) : comptes, crédits, contrôle produit, Chargily et Stripe,
+  codes de recharge, installation (`deploiement/installer.sh`), tests avec `npm test`. Jamais d'avatar, de visage ni de 3D ; `js/exemples.js` ne contient que de vraies générations.
   Ex. `projets/ca-tourne/` : documentation et tests (`npm test`) de l'application vidéo `sites/ca-tourne/`, qui n'a pas de serveur.
   Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
   numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`, `sites/cette-nuit-la/`).
