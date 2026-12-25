@@ -62,6 +62,6 @@ async function demarrer() {
 addEventListener('zidli-change', () => { if (S.boutique && !document.querySelector('dialog[open]') && !$('.entree') && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) S.redessiner(); });
 addEventListener('hashchange', () => { const o = location.hash.slice(1); if (ONGLETS[o] && S.boutique && o !== S.onglet) S.aller(o); });
 // le réseau revient : on repart de zéro, et ce qui attendait part
-const revenu = () => { if (S.hors && !document.querySelector('dialog[open]')) { S.hors = false; S.boutique = null; demarrer(); } }; addEventListener('online', revenu); setInterval(() => S.hors && navigator.onLine && revenu(), 3e4);
+const revenu = () => { if (S.hors && !document.querySelector('dialog[open]')) { S.hors = false; S.boutique = null; demarrer(); } }; addEventListener('online', revenu); addEventListener('offline', () => { if (!DEMO && S.boutique && S.onglet === 'caisse') S.redessiner(); }); setInterval(() => S.hors && navigator.onLine && revenu(), 3e4);
 if (DEMO) demo(); parler(deviner()); demarrer();
 if ('serviceWorker' in navigator && !ESSAI && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

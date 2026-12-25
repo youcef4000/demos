@@ -20,7 +20,7 @@ const horloges = new Map();
 export const estSlug = (s) => typeof s === 'string' && /^[a-z0-9-]{1,60}$/.test(s);
 
 export class Moteur {
-  constructor(depot, { maintenant = Date.now, octets = (n) => crypto.getRandomValues(new Uint8Array(n)) } = {}) { Object.assign(this, { d: depot, maintenant, octets }); }
+  constructor(depot, { maintenant = Date.now, octets = (n) => crypto.getRandomValues(new Uint8Array(n)), signaler = null } = {}) { Object.assign(this, { d: depot, maintenant, octets, signaler }); }
   id() { return [...this.octets(9)].map((x) => (x % 36).toString(36)).join('') + this.maintenant().toString(36); }
   code(n = 6) { let s = ''; while (s.length < n) for (const x of this.octets(n * 2)) if (x < 248 && s.length < n) s += ALPHABET[x % 31]; return s; }
   jeton() { return btoa(String.fromCharCode(...this.octets(18))).replaceAll('+', '-').replaceAll('/', '_'); }
@@ -142,14 +142,14 @@ export class Moteur {
       const v = this.#verser(b, c.id, c.points - pris + gagne, t), points = v.points, crees = v.crees; if (pris) crees.push(this.#offrir(b, c.id, 'cagnotte', '', t, t + JOUR, { cout: pris, utilise_le: t }));
       if (nouveau) {
         if (r.retour.actif) { const des = this.demain(b, t); crees.push(this.#offrir(b, c.id, 'retour', r.retour.cadeau, des, des + r.retour.jours * JOUR)); }
-        if (c.parrain && r.ami.merci) { const p = this.d.un('clients', { id: c.parrain }); if (p && !p.efface_le) crees.push(this.#offrir(b, p.id, 'merci', r.ami.merci, t, t + 60 * JOUR)); }
+        if (c.parrain && r.ami.merci) { const p = this.d.un('clients', { id: c.parrain }); if (p && !p.efface_le) { crees.push(this.#offrir(b, p.id, 'merci', r.ami.merci, t, t + 60 * JOUR)); this.#dire(b, p.id, 'merci', { cadeau: r.ami.merci }); } }
         if (c.envoi) { this.d.changer('envois', c.envoi, { venu_le: t }); avant.envoi = c.envoi; }
       }
       const m = this.d.tous('messages', { client: c.id, revenu_le: null }, { tri: 'cree_le', baisse: true, limite: 1 })[0]; if (m && t > m.cree_le && t - m.cree_le < SUITE) { this.d.changer('messages', m.id, { revenu_le: t }); avant.message = m.id; }
       const e = this.#proposerVoisin(b, c, t); if (e) avant.propose = e.id;
       avant.crees = crees.map((g) => g.id); avant.apres = points;
       const p = { id: this.id(), boutique: b.id, client: c.id, montant: somme, points: gagne, calme: calme ? 1 : 0, nouveau: nouveau ? 1 : 0, qui: texte(qui, 30), cle: marque, avant, le: t, annule_le: null }; this.d.poser('passages', p);
-      this.d.changer('clients', c.id, { points, passages: c.passages + 1, total: c.total + somme, premier_le: Math.min(c.premier_le || t, t), dernier_le: Math.max(c.dernier_le || t, t) });
+      this.d.changer('clients', c.id, { points, passages: c.passages + 1, total: c.total + somme, premier_le: Math.min(c.premier_le || t, t), dernier_le: Math.max(c.dernier_le || t, t) }); this.#dire(b, c.id, 'passage', { gagne, points });
       return { passage: p, client: this.client(b, c.id), gagne, calme, nouveau, utilise: pris, nouveaux: crees.filter((g) => g.client === c.id && !g.utilise_le) };
     });
   }
@@ -162,32 +162,42 @@ export class Moteur {
       const points = p.avant.apres === undefined ? p.avant.points : c.points - (p.avant.apres - p.avant.points); if (points < 0) refuser('pris');
       for (const g of p.avant.crees) { const x = this.d.un('cadeaux', { id: g }); if (x?.utilise_le && x.sorte !== 'cagnotte') refuser('pris'); } for (const g of p.avant.crees) this.d.oter('cadeaux', { id: g });
       if (p.avant.envoi) this.d.changer('envois', p.avant.envoi, { venu_le: null }); if (p.avant.propose) this.d.oter('envois', { id: p.avant.propose, arrive: null }); if (p.avant.message) this.d.changer('messages', p.avant.message, { revenu_le: null });
-      const { passages, total, premier_le, dernier_le } = p.avant; this.d.changer('clients', p.client, { points, passages, total, premier_le, dernier_le }); this.d.changer('passages', p.id, { annule_le: t, cle: null }); return this.d.un('clients', { id: p.client });
+      const { premier_le, dernier_le } = p.avant; this.d.changer('clients', p.client, { points, passages: c.passages - 1, total: c.total - p.montant, premier_le, dernier_le }); this.#dire(b, p.client, 'solde'); this.d.changer('passages', p.id, { annule_le: t, cle: null }); return this.d.un('clients', { id: p.client });
     });
   }
-  remettre(b, id) { return this.d.ensemble(() => { const t = this.maintenant(), g = this.d.un('cadeaux', { id: String(id), boutique: b.id }); if (!g) refuser('cadeau-perdu', {}, 404); if (g.utilise_le) refuser('pris', {}, 409); if (g.expire <= t) refuser('expire'); if (g.des_le > t) refuser('demain'); this.d.changer('cadeaux', g.id, { utilise_le: t }); return { ...g, utilise_le: t }; }); }
+  // Un achat remboursé, même longtemps après : s'il était le dernier, il s'efface en entier ; sinon la visite reste et ses points repartent.
+  rembourser(b, id, motif) {
+    return this.d.ensemble(() => {
+      const p = this.d.un('passages', { id: String(id), boutique: b.id }); if (!p || p.annule_le) refuser('passage', {}, 404); try { return this.annuler(b, p.id); } catch (e) { if (!(e instanceof Refus) || !['dernier', 'pris', 'tard'].includes(e.code)) throw e; }
+      const c = this.client(b, p.client), n = Math.min(c.points, p.points); this.d.changer('passages', p.id, { montant: 0, points: 0, cle: null }); this.d.changer('clients', c.id, { points: c.points - n, total: Math.max(0, c.total - p.montant) });
+      if (n) this.d.poser('ajustements', { id: this.id(), boutique: b.id, client: c.id, points: -n, motif: texte(motif, 60) || 'remboursement', qui: '', le: this.maintenant() }); this.#dire(b, c.id, 'solde'); return this.d.un('clients', { id: c.id });
+    });
+  }
+  remettre(b, id) { return this.d.ensemble(() => { const t = this.maintenant(), g = this.d.un('cadeaux', { id: String(id), boutique: b.id }); if (!g) refuser('cadeau-perdu', {}, 404); if (g.utilise_le) refuser('pris', {}, 409); if (g.expire <= t) refuser('expire'); if (g.des_le > t) refuser('demain'); this.d.changer('cadeaux', g.id, { utilise_le: t }); this.#dire(b, g.client, 'solde'); return { ...g, utilise_le: t }; }); }
   // Le menu : le client choisit un cadeau à sa portée. Il ne dépense que son prix, le reste du solde ne bouge pas.
   echanger(b, id, cout) {
     return this.d.ensemble(() => {
       const t = this.maintenant(), c = this.client(b, id), x = simple(b.regles) ? null : menu(b.regles).find((y) => y.cout === Number(cout)); if (!x) refuser('cadeau-perdu', {}, 404); if (c.points < x.cout) refuser('solde');
-      this.d.changer('clients', c.id, { points: c.points - x.cout }); return this.#offrir(b, c.id, 'palier', x.cadeau, t, t + 90 * JOUR, { cout: x.cout, utilise_le: t });
+      this.d.changer('clients', c.id, { points: c.points - x.cout }); this.#dire(b, c.id, 'solde'); return this.#offrir(b, c.id, 'palier', x.cadeau, t, t + 90 * JOUR, { cout: x.cout, utilise_le: t });
     });
   }
   // Un cadeau remis par erreur revient sur la carte pendant 24 heures ; choisi dans le menu, ce sont ses points qui reviennent.
   rendre(b, id) {
     return this.d.ensemble(() => {
       const t = this.maintenant(), g = this.d.un('cadeaux', { id: String(id), boutique: b.id }); if (!g?.utilise_le || g.sorte === 'cagnotte') refuser('cadeau-perdu', {}, 404); if (t - g.utilise_le > JOUR) refuser('tard'); const c = this.client(b, g.client);
-      if (g.cout) { this.d.oter('cadeaux', { id: g.id }); this.d.changer('clients', c.id, { points: c.points + g.cout }); } else this.d.changer('cadeaux', g.id, { utilise_le: null }); return g;
+      if (g.cout) { this.d.oter('cadeaux', { id: g.id }); this.d.changer('clients', c.id, { points: c.points + g.cout }); } else this.d.changer('cadeaux', g.id, { utilise_le: null }); this.#dire(b, c.id, 'solde'); return g;
     });
   }
   // Changer un solde à la main : carte en carton retrouvée, erreur, geste. Toujours avec un motif, et le nom de qui l'a fait.
   corriger(b, id, { points, motif, qui = '' } = {}) {
     return this.d.ensemble(() => {
       const t = this.maintenant(), c = this.client(b, id), n = entier(points, -1e9, 1e9, 0), m = texte(motif, 60) || refuser('motif'); if (!n) refuser('points'); if (c.points + n < 0) refuser('solde');
-      this.d.poser('ajustements', { id: this.id(), boutique: b.id, client: c.id, points: n, motif: m, qui: texte(qui, 30), le: t }); this.d.changer('clients', c.id, { points: this.#verser(b, c.id, c.points + n, t).points }); return this.client(b, c.id);
+      this.d.poser('ajustements', { id: this.id(), boutique: b.id, client: c.id, points: n, motif: m, qui: texte(qui, 30), le: t }); this.d.changer('clients', c.id, { points: this.#verser(b, c.id, c.points + n, t).points }); this.#dire(b, c.id, 'solde'); return this.client(b, c.id);
     });
   }
-  geste(b, id, quoi) { const t = this.maintenant(), c = this.client(b, id); return this.#offrir(b, c.id, 'geste', texte(quoi, 80) || refuser('cadeau'), t, t + 30 * JOUR); }
+  geste(b, id, quoi) { const t = this.maintenant(), c = this.client(b, id), g = this.#offrir(b, c.id, 'geste', texte(quoi, 80) || refuser('cadeau'), t, t + 30 * JOUR); this.#dire(b, c.id, 'geste', { cadeau: g.texte }); return g; }
+  // Ce qui vient de changer sur une carte : le serveur s'en sert pour mettre à jour les téléphones. En démonstration, personne n'écoute.
+  #dire(b, client, sorte, infos = {}) { this.signaler?.({ boutique: b.id, client, sorte, ...infos }); }
 
   // ── La carte, vue par son propriétaire
   parJeton(j) { const c = typeof j === 'string' && j.length > 15 ? this.d.un('clients', { jeton: j }) : null; return c && !c.efface_le ? c : refuser('carte', {}, 404); }
@@ -202,7 +212,7 @@ export class Moteur {
   }
   regler(c, accord) { this.d.changer('clients', c.id, { accord: accord ? 1 : 0, accord_le: accord ? this.maintenant() : null }); return this.d.un('clients', { id: c.id }); }
   // Le nom, le numéro et la date de naissance disparaissent ; il reste des passages sans personne derrière.
-  effacer(c) { this.d.ensemble(() => { for (const x of ['cadeaux', 'messages', 'ajustements', 'abonnes']) this.d.oter(x, { client: c.id }); this.d.oter('envois', { client: c.id, arrive: null }); this.d.changer('clients', c.id, { prenom: '', tel: null, anniv: null, accord: 0, accord_le: null, code: null, invite: null, jeton: null, efface_le: this.maintenant() }); }); }
+  effacer(c) { const abonnes = this.d.tous('abonnes', { client: c.id }); this.d.ensemble(() => { for (const x of ['cadeaux', 'messages', 'ajustements', 'abonnes']) this.d.oter(x, { client: c.id }); this.d.oter('envois', { client: c.id, arrive: null }); this.d.changer('clients', c.id, { prenom: '', tel: null, anniv: null, accord: 0, accord_le: null, code: null, invite: null, jeton: null, efface_le: this.maintenant() }); }); if (abonnes.length) this.signaler?.({ boutique: c.boutique, client: c.id, sorte: 'efface', abonnes }); }
   #jours(auj, date) { const n = (x) => { const [m, j] = x.split('-').map(Number); return Date.UTC(2028, m - 1, j) / JOUR; }; const e = n(date) - n(auj); return e < 0 ? e + 366 : e; }
 
   // ── Les voisins
@@ -232,7 +242,7 @@ export class Moteur {
   absent(b, c, t = this.maintenant()) { if (!c.passages) return false; const j = (t - c.dernier_le) / JOUR, r = this.rythme(c); return r ? j > Math.min(90, Math.max(10, 2 * r)) : j > (b.regles.retour.actif ? b.regles.retour.jours : 21); }
   clients(b) {
     const t = this.maintenant(), h = this.heure(b, t), ecrits = new Map(); for (const m of this.d.tous('messages', { boutique: b.id }, { depuis: ['cree_le', t - SUITE] })) ecrits.set(m.client, Math.max(ecrits.get(m.client) || 0, m.cree_le));
-    const joints = new Set(this.d.tous('abonnes', { boutique: b.id }).map((x) => x.client)), prets = new Map(); for (const g of this.d.tous('cadeaux', { boutique: b.id, utilise_le: null })) if (g.expire > t) prets.set(g.client, [...(prets.get(g.client) || []), g]);
+    const joints = new Set(this.d.tous('abonnes', { boutique: b.id }).filter((x) => !x.cles?.attente).map((x) => x.client)), prets = new Map(); for (const g of this.d.tous('cadeaux', { boutique: b.id, utilise_le: null })) if (g.expire > t) prets.set(g.client, [...(prets.get(g.client) || []), g]);
     return this.d.tous('clients', { boutique: b.id, efface_le: null }, { tri: 'dernier_le', baisse: true }).map((c) => ({ id: c.id, code: c.code, prenom: c.prenom, tel: c.tel, accord: !!c.accord, prevenu: joints.has(c.id), vu: !!c.vu_le, source: c.source, servi: c.servi, anniv: c.anniv, origine: c.origine, points: c.points, passages: c.passages, total: c.total, premier_le: c.premier_le, dernier_le: c.dernier_le, cree_le: c.cree_le, absent: this.absent(b, c, t), rythme: this.rythme(c), ecrit_le: ecrits.get(c.id) || 0, fete: c.anniv ? this.#jours(h.date, c.anniv) : null, cadeaux: (prets.get(c.id) || []).map((g) => ({ id: g.id, sorte: g.sorte, texte: g.texte, des_le: g.des_le, expire: g.expire })) }));
   }
   fiche(b, id) { const c = this.client(b, id), x = this.clients(b).find((y) => y.id === c.id), p = c.parrain && this.d.un('clients', { id: c.parrain }), e = c.envoi && this.d.un('envois', { id: c.envoi }); return { ...x, code: c.code, jeton: c.jeton, invite: c.invite, par: p ? p.prenom || p.code : e ? this.d.un('boutiques', { id: e.de })?.nom || '' : '', amenes: this.d.tous('clients', { parrain: c.id }).filter((y) => y.passages > 0).length, passages_liste: this.d.tous('passages', { client: c.id, annule_le: null }, { tri: 'le', baisse: true, limite: 20 }).map(({ id: i, le, montant, points, qui }) => ({ id: i, le, montant, points, qui })), ajustements: this.d.tous('ajustements', { client: c.id }, { tri: 'le', baisse: true, limite: 20 }).map(({ id: i, le, points, motif, qui }) => ({ id: i, le, points, motif, qui })) }; }
@@ -288,8 +298,8 @@ export class Moteur {
     const t = this.maintenant(), x = texte(mot, 140), envoi = !!x && t - (b.annonce?.envoi_le || 0) >= SEMAINE, garde = envoi ? t : b.annonce?.envoi_le || 0;
     this.d.changer('boutiques', b.id, { annonce: { texte: x, le: t, fin: x ? t + entier(jours, 1, 30, 7) * JOUR : 0, envoi_le: garde } }); return { boutique: this.d.un('boutiques', { id: b.id }), envoi };
   }
-  // ceux qui ont dit oui et qu'on sait joindre
-  joints(b) { const l = new Map(); for (const a of this.d.tous('abonnes', { boutique: b.id })) l.set(a.client, [...(l.get(a.client) || []), a]); return this.d.tous('clients', { boutique: b.id, efface_le: null, accord: 1 }).filter((c) => l.has(c.id)).map((c) => ({ client: c, abonnes: l.get(c.id) })); }
+  // ceux qui ont dit oui et qu'on sait joindre ; reposes : sans rappel depuis une semaine. Une carte Google proposée mais pas encore gardée (cles.attente) ne compte pas.
+  joints(b, { reposes = false } = {}) { const l = new Map(), t = this.maintenant(), deja = new Set(reposes ? this.d.tous('messages', { boutique: b.id, canal: 'auto' }, { depuis: ['cree_le', t - SEMAINE] }).map((m) => m.client) : []); for (const a of this.d.tous('abonnes', { boutique: b.id })) if (!a.cles?.attente && !deja.has(a.client)) l.set(a.client, [...(l.get(a.client) || []), a]); return this.d.tous('clients', { boutique: b.id, efface_le: null, accord: 1 }).filter((c) => l.has(c.id)).map((c) => ({ client: c, abonnes: l.get(c.id) })); }
   abonner(c, { canal, adresse, cles = null }) { const ou = { client: c.id, canal, adresse }, x = this.d.un('abonnes', ou); if (x) this.d.changer('abonnes', x.id, { cles }); else this.d.poser('abonnes', { id: this.id(), boutique: c.boutique, ...ou, cles, cree_le: this.maintenant() }); }
 
   // ── L'annuaire : les magasins qui ont choisi d'y être. Un passant y trouve un cadeau de bienvenue, le magasin un client.

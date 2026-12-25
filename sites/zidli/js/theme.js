@@ -30,10 +30,10 @@ export const embleme = (b, c = '') => `<span class="embleme ${c}">${b.theme.logo
 const charger = (f) => new Promise((ok, non) => { const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); ok(i); }; i.onerror = () => { URL.revokeObjectURL(u); non(new Error('image')); }; i.src = u; });
 // Un logo donné par le commerçant : on le réduit, et on y lit ses deux couleurs.
 export async function lireLogo(fichier) {
-  const i = await charger(fichier), n = 192, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d', { willReadFrequently: true }), k = Math.min(n / i.width, n / i.height), l = i.width * k, h = i.height * k; x.drawImage(i, (n - l) / 2, (n - h) / 2, l, h);
+  const i = await charger(fichier), n = 192, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d', { willReadFrequently: true }), k = Math.min(n / i.width, n / i.height), l = i.width * k, h = i.height * k; x.fillStyle = '#fff'; x.fillRect(0, 0, n, n); x.drawImage(i, (n - l) / 2, (n - h) / 2, l, h);
   const d = x.getImageData(0, 0, n, n).data, bacs = new Map();
   for (let p = 0; p < d.length; p += 16) { if (d[p + 3] < 200) continue; const [r, g, b] = [d[p], d[p + 1], d[p + 2]], max = Math.max(r, g, b), min = Math.min(r, g, b), sat = max ? (max - min) / max : 0; if (min > 236) continue; const cle = `${r >> 5}-${g >> 5}-${b >> 5}`, o = bacs.get(cle) || { n: 0, r: 0, g: 0, b: 0 }; o.n += 0.25 + sat * 1.6; o.r += r * (0.25 + sat * 1.6); o.g += g * (0.25 + sat * 1.6); o.b += b * (0.25 + sat * 1.6); bacs.set(cle, o); }
   const tri = [...bacs.values()].sort((a, b) => b.n - a.n).map((o) => [o.r / o.n, o.g / o.n, o.b / o.n]), loin = (a, b) => Math.hypot(...a.map((v, j) => v - b[j]));
-  let logo = c.toDataURL('image/webp', 0.86); if (!logo.startsWith('data:image/webp') || logo.length > 85000) logo = c.toDataURL('image/jpeg', 0.8);
+  let logo = c.toDataURL('image/png'); if (logo.length > 85000) logo = c.toDataURL('image/webp', 0.86); if (logo.length > 85000) logo = c.toDataURL('image/jpeg', 0.8); // Apple Wallet ne lit que le PNG
   if (!tri.length) return { logo }; const c1 = hex(tri[0]), autre = tri.find((o) => loin(o, tri[0]) > 110); return { logo, c1, c2: autre ? hex(autre) : melange(c1, '#ffffff', 0.85) };
 }

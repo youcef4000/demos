@@ -2,6 +2,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync, rmSync } from 'node:fs';
 import { TABLES, completer } from '../../sites/zidli/js/tables.js';
+import { TABLES_API } from './api.mjs';
 
 const TABLE = (n, t) =>   `CREATE TABLE IF NOT EXISTS ${n} (${Object.entries(t.champs).map(([k, s]) => `${k} ${s === 'n' ? 'INTEGER' : 'TEXT'}${k === 'id' ? ' PRIMARY KEY' : ''}`).join(', ')}) STRICT;`;
 const INDEX = (n, t) => [...(t.uniques || []).map((c) => `CREATE UNIQUE INDEX IF NOT EXISTS u_${n}_${c.join('_')} ON ${n} (${c.join(', ')});`), ...(t.index || []).map((c) => `CREATE INDEX IF NOT EXISTS i_${n}_${c.join('_')} ON ${n} (${c.join(', ')});`),
@@ -14,11 +15,13 @@ CREATE TABLE IF NOT EXISTS sessions (jeton TEXT PRIMARY KEY, compte TEXT NOT NUL
 CREATE TABLE IF NOT EXISTS achats (id TEXT PRIMARY KEY, compte TEXT NOT NULL, boutique TEXT NOT NULL, duree TEXT NOT NULL, montant INTEGER NOT NULL, monnaie TEXT NOT NULL, ref TEXT UNIQUE, statut TEXT NOT NULL, cree_le INTEGER NOT NULL, paye_le INTEGER) STRICT;
 CREATE TABLE IF NOT EXISTS cartes (empreinte TEXT PRIMARY KEY, jours INTEGER NOT NULL, note TEXT NOT NULL DEFAULT '', boutique TEXT, cree_le INTEGER NOT NULL, utilise_le INTEGER) STRICT;
 CREATE TABLE IF NOT EXISTS abonnements (boutique TEXT PRIMARY KEY, stripe TEXT NOT NULL UNIQUE, cree_le INTEGER NOT NULL) STRICT;
+-- gardes : ce que le serveur fabrique une fois et garde (la clé des notifications)
+CREATE TABLE IF NOT EXISTS gardes (nom TEXT PRIMARY KEY, valeur TEXT NOT NULL) STRICT;
 CREATE TABLE IF NOT EXISTS factures (id TEXT PRIMARY KEY, le INTEGER NOT NULL) STRICT;
 `;
 export class Base {
   #req = new Map();
-  constructor(chemin = ':memory:') { this.chemin = chemin; this.profondeur = 0; this.db = new DatabaseSync(chemin); this.db.exec(`PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON; PRAGMA busy_timeout = 4000;\n${SERVEUR}`); this.#tables(); }
+  constructor(chemin = ':memory:') { this.chemin = chemin; this.profondeur = 0; this.db = new DatabaseSync(chemin); this.db.exec(`PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON; PRAGMA busy_timeout = 4000;\n${SERVEUR}${TABLES_API}`); this.#tables(); }
   // Une base d'avant une mise à jour reçoit ses nouvelles colonnes, vides : rien n'est perdu.
   #tables() { for (const [n, t] of Object.entries(TABLES)) { this.db.exec(TABLE(n, t)); const a = new Set(this.db.prepare(`PRAGMA table_info(${n})`).all().map((c) => c.name)); for (const [k, s] of Object.entries(t.champs)) if (!a.has(k)) this.db.exec(`ALTER TABLE ${n} ADD COLUMN ${k} ${s === 'n' ? 'INTEGER' : 'TEXT'}`); this.db.exec(INDEX(n, t)); } }
   pre(sql) { let r = this.#req.get(sql); if (!r) this.#req.set(sql, (r = this.db.prepare(sql))); return r; }

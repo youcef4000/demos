@@ -19,7 +19,7 @@ export function offrir(base, slug, jours, t = Date.now()) { const b = base.un('b
 export function effacer(base, mail) {
   const c = base.pre('SELECT id FROM comptes WHERE mail = ?').get(String(mail || '').trim().toLowerCase()); if (!c) throw new Error('Aucun compte à cette adresse.'); const l = base.tous('boutiques', { compte: c.id });
   if (l.some((b) => base.pre('SELECT 1 FROM abonnements WHERE boutique = ?').get(b.id))) throw new Error('Un abonnement Stripe est encore actif : arrêtez-le d’abord dans Stripe.');
-  base.ensemble(() => { for (const { id } of l) { for (const x of ['clients', 'passages', 'cadeaux', 'messages', 'equipe']) base.oter(x, { boutique: id }); for (const k of ['a', 'b']) base.oter('voisinages', { [k]: id }); for (const k of ['de', 'vers']) base.oter('envois', { [k]: id }); base.oter('boutiques', { id }); } for (const x of ['sessions', 'achats']) base.pre(`DELETE FROM ${x} WHERE compte = ?`).run(c.id); base.pre('DELETE FROM comptes WHERE id = ?').run(c.id); }); return l.length;
+  base.ensemble(() => { for (const { id } of l) { for (const x of ['clients', 'passages', 'cadeaux', 'messages', 'equipe', 'ajustements', 'abonnes']) base.oter(x, { boutique: id }); for (const x of ['cles', 'commandes']) base.pre(`DELETE FROM ${x} WHERE boutique = ?`).run(id); for (const k of ['a', 'b']) base.oter('voisinages', { [k]: id }); for (const k of ['de', 'vers']) base.oter('envois', { [k]: id }); base.oter('boutiques', { id }); } for (const x of ['sessions', 'achats']) base.pre(`DELETE FROM ${x} WHERE compte = ?`).run(c.id); base.pre('DELETE FROM comptes WHERE id = ?').run(c.id); }); return l.length;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
