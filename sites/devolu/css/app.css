@@ -2,7 +2,7 @@
 .app { min-height: 100dvh; }
 .cote { display: none; }
 .ico { flex: none; }
-.haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px calc(10px); position: sticky; top: 0; z-index: 20; background: #1d0e14 var(--matiere) center / 700px; box-shadow: 0 1px 0 #cdb07a66, 0 10px 26px rgb(0 0 0 / .28); }
+.haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(10px + env(safe-area-inset-top)) 18px 10px; position: sticky; top: 0; z-index: 20; background: #1d0e14 var(--matiere) center / 700px; box-shadow: 0 1px 0 #cdb07a66, 0 10px 26px rgb(0 0 0 / .28); }
 .haut .marque, .cote .marque { display: flex; align-items: center; gap: 11px; text-decoration: none; }
 .haut .marque span:first-child { width: 34px; } .haut .marque span + span { width: 104px; }
 :is(.haut, .cote, .tete-b) { --sceau-fond: #2a1720; --sceau-creux: #170c10; --pierre: #f6f1ea; --pierre-trait: #8f8088; }
