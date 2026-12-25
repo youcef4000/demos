@@ -32,6 +32,7 @@ const PAGES = {
     titre('Tous les cours'); const [cat, pro, m] = await Promise.all([api.catalogue(), api.progres(), api.moi()]);
     const cours = cat.filter((c) => pro[c.id] && part(c, pro[c.id]) < 1).sort((a, b) => derniere(pro[b.id]) - derniere(pro[a.id]));
     const neufs = cat.filter((c) => !c.exemple), une = cours[0] || cat.find((c) => c.boucle);
+    if (!une) { vue.innerHTML = '<section class="cadre etroit"><h1>Les premiers cours arrivent.</h1><p>Des gens de métier sont en train de tourner leurs vidéos. Tu en connais un, ou c’est toi ?</p><p class="actions"><a class="btn" href="../enseigner/">Devenir formateur</a></p></section>'; return; }
     const n = Object.fromEntries(ORDRE.map((k) => [k, cat.filter((c) => c.cat === k).length]));
     vue.innerHTML = `
     <section class="une" style="${teinte(une.cat)}"><div class="cadre"><div><p class="une-quoi">${cours[0] ? `Content de te revoir${m ? `, ${esc(m.prenom)}` : ''}` : 'À regarder ce soir'}</p><h1>${esc(une.titre)}</h1><p>${esc(une.accroche)}</p><p class="actions"><a class="btn" href="${cours[0] ? `#/lire/${une.slug}` : `#/lire/${une.slug}/${une.gratuit}`}">${ic('lire')}${cours[0] ? 'Reprendre' : 'Regarder la première leçon'}</a><a class="lien" href="#/cours/${une.slug}">Voir le cours</a></p></div>
@@ -106,7 +107,7 @@ const PAGES = {
     <section class="bloc"><h2>Mon profil</h2><form class="champ" id="profil"><label class="champ"><span>Prénom, sur tes attestations</span><input name="p" value="${esc(m.prenom)}" maxlength="40" required></label><button class="btn clair petit">Enregistrer</button></form></section>
     <section class="bloc"><h2>Mes données</h2><p>${DEMO ? 'Tout est gardé dans ce navigateur, y compris les vidéos que tu as envoyées.' : 'Tu peux tout récupérer ou tout effacer quand tu veux.'}</p><p class="actions"><button class="lien" type="button" data-exporter>Récupérer mes données</button><button class="lien" type="button" data-effacer>Tout effacer</button><button class="lien" type="button" data-sortir>Me déconnecter</button></p></section></section>`;
     $('#profil').onsubmit = async (e) => { e.preventDefault(); await api.profil({ prenom: e.target.p.value }); dire('Enregistré'); compte(); };
-    $('[data-rendre]')?.addEventListener('click', async () => { if (await confirmer('Te rembourser ?', 'Ton abonnement s’arrête tout de suite et tu récupères tout ce que tu as payé.', 'Oui, rembourser')) { await api.rendre(); dire('Remboursement demandé'); compte(); aller(); } });
+    $('[data-rendre]')?.addEventListener('click', async () => { if (await confirmer('Te rembourser ?', 'Ton abonnement s’arrête tout de suite et tu récupères tout ce que tu as payé.', 'Oui, rembourser')) { const r = await api.rendre(); dire(r?.message || 'Remboursement demandé'); compte(); aller(); } });
     $('[data-sortir]').onclick = async () => { await api.sortir(); compte(); location.hash = '#/'; };
     $('[data-exporter]').onclick = async () => { const u = URL.createObjectURL(new Blob([JSON.stringify(await api.exporter(), null, 2)], { type: 'application/json' })); Object.assign(document.createElement('a'), { href: u, download: 'mes-donnees-batima.json' }).click(); };
     $('[data-effacer]').onclick = async () => { if (await confirmer('Tout effacer ?', 'Tes notes, ta progression, tes cours et tes vidéos disparaissent. On ne peut pas revenir en arrière.', 'Tout effacer')) { await api.toutEffacer(); compte(); location.hash = '#/'; dire('Tout est effacé'); } };
@@ -143,4 +144,9 @@ let avant = location.hash;
 addEventListener('hashchange', async () => { const meme = avant.split('?')[0] === location.hash.split('?')[0]; avant = location.hash; await aller(); if (!meme) { scrollTo({ top: 0, behavior: 'instant' }); vue.focus({ preventScroll: true }); } });
 await compte(); await aller();
 if (new URLSearchParams(location.search).has('exemple') && DEMO) { await api.remplir(); compte(); aller(); }
+/* retour de la banque : sa confirmation met parfois quelques secondes à arriver */
+if (!DEMO && (await api.moi().catch(() => null))?.attente) (async () => {
+  dire('On attend la confirmation de ta banque…');
+  for (let i = 0; i < 40; i++) { await new Promise((ok) => setTimeout(ok, 3000)); const m = await api.moi().catch(() => null); if (m?.abonne) { dire('Tu es abonné. Tous les cours sont ouverts.'); await compte(); aller(); return; } if (m && !m.attente) return; }
+})();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

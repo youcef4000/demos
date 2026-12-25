@@ -7,12 +7,12 @@ const cat = await api.catalogue(), ex = cat.filter((c) => c.boucle), par = (k) =
 
 /* l'étagère : une cassette ouverte, les autres montrent leur tranche */
 const et = $('#etagere'), eco = calme || navigator.connection?.saveData;
-const rangees = ['cuir', 'dessin', 'pain', 'marketing', 'meca', 'poterie', 'podcast', '3d', 'tableur', 'bois'].map(par).filter(Boolean);
+const rangees = [...cat.filter((c) => !c.exemple && c.boucle), ...['cuir', 'dessin', 'pain', 'marketing', 'meca', 'poterie', 'podcast', '3d', 'tableur', 'bois'].map(par).filter(Boolean)].slice(0, 10);
 et.innerHTML = rangees.map((c) => `<li style="${teinte(c.cat)}"><a href="${esc(lien(c))}"><span class="dos"><i>${ic('lire')}</i><b>${esc(c.titre.replace(/ :.*$/, ''))}</b></span><span class="cassette"><img src="${esc(c.image)}" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="${esc(c.boucle)}"></video><span><em><strong>${esc(c.formateur.nom)}</strong>${s(c.lecons, 'leçon')}, ${environ(c.duree)}</em><b class="va-voir">${ic('lire')}Voir le cours</b></span></span></a></li>`).join('');
-const L = $$('li', et); et.style.setProperty('--n', L.length);
+const L = $$('li', et); et.style.setProperty('--n', L.length); et.hidden = !L.length;
 let ici = -1, minuterie, vu = true;
 function ouvrir(i) {
-  if (i === ici) return; ici = i;
+  if (i === ici || !L[i]) return; ici = i;
   L.forEach((x, j) => { const v = $('video', x), o = i === j; x.classList.toggle('ouvert', o); if (o && !eco) { if (!v.src) v.src = v.dataset.src; v.play().then(() => v.classList.add('va')).catch(() => {}); } else v.pause(); });
   $('.entete').style.cssText = teinte(rangees[i].cat);
 }
@@ -22,7 +22,7 @@ et.addEventListener('pointerover', (e) => { const x = e.pointerType === 'mouse' 
 et.addEventListener('pointerleave', suivre);
 et.addEventListener('focusin', (e) => { if (!e.target.matches(':focus-visible')) return; clearInterval(minuterie); ouvrir(L.indexOf(e.target.closest('li'))); });
 et.addEventListener('click', (e) => { const x = e.target.closest('li'); if (x && !x.classList.contains('ouvert')) { e.preventDefault(); clearInterval(minuterie); ouvrir(L.indexOf(x)); } });
-new IntersectionObserver(([e]) => { vu = e.isIntersecting; const v = $('video', L[ici]); if (v.src) { if (vu) v.play().catch(() => {}); else v.pause(); } }).observe(et);
+new IntersectionObserver(([e]) => { vu = e.isIntersecting; const v = L[ici] && $('video', L[ici]); if (v?.src) { if (vu) v.play().catch(() => {}); else v.pause(); } }).observe(et);
 $('#chercher').addEventListener('submit', (e) => { e.preventDefault(); location.href = `app/#/recherche?q=${encodeURIComponent($('#q').value.trim())}`; });
 
 /* les cours, les catégories, les prix */

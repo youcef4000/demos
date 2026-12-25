@@ -1,5 +1,5 @@
 /* Batima : le réseau d'abord pour les pages, la réserve d'abord pour les images et les polices. Les vidéos ne sont jamais mises en réserve. */
-const V = 'batima-6';
+const V = 'batima-7';
 const LISTE = ['./', 'app.css', 'app.js', 'lecteur.js', '../css/batima.css', ...['regles', 'exemples', 'api', 'config', 'stock', 'local', 'ui', 'video'].map((n) => `../js/${n}.js`), '../fonts/funnel-display-latin.woff2', '../fonts/funnel-sans-latin.woff2', '../img/icone.svg'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(V).then((c) => Promise.allSettled(LISTE.map((u) => c.add(u)))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k.startsWith('batima-') && k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

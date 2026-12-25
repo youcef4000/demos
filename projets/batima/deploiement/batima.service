@@ -8,6 +8,8 @@ User=batima
 EnvironmentFile=/etc/batima.env
 WorkingDirectory=/opt/batima/projets/batima
 ExecStart=/usr/bin/node serveur.mjs
+# la conversion des vidéos laisse passer les visiteurs d'abord
+Nice=5
 Restart=always
 RestartSec=3
 ProtectSystem=strict
