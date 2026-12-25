@@ -2,8 +2,8 @@
 import * as D from './donnees.js';
 import { ETAPES, etatCode } from './regles.js';
 
-const CLE = 'devolu.v4';
-const neuf = () => structuredClone({ entre: false, moi: D.MOI, pieces: D.PIECES, offres: D.OFFRES, ventes: D.VENTES, invitations: D.INVITATIONS, messages: D.MESSAGES, candidatures: D.CANDIDATURES, alertes: [], favoris: ['sac-regente', 'lampe-libellules', 'boucles-perles'], devoiles: [], admissions: D.ADMISSIONS, suivant: 149 });
+const CLE = 'devolu.v5';
+const neuf = () => structuredClone({ entre: false, moi: D.MOI, pieces: D.PIECES, offres: D.OFFRES, ventes: D.VENTES, invitations: D.INVITATIONS, messages: D.MESSAGES, candidatures: D.CANDIDATURES, alertes: [], favoris: ['sac-regente', 'fauteuil', 'bague-ovale'], devoiles: [], admissions: D.ADMISSIONS, suivant: 149 });
 
 let e = null;
 export function etat() {
@@ -17,7 +17,7 @@ export function garde() {
 }
 export function remetAZero() { e = neuf(); try { localStorage.removeItem(CLE); localStorage.removeItem('devolu.brouillon'); localStorage.removeItem('devolu.demande'); } catch { /* rien */ } }
 
-try { ['devolu.v1', 'devolu.v2', 'devolu.v3', 'devolu.palette', 'devolu.candidature'].forEach((k) => localStorage.removeItem(k)); } catch { /* rien */ } // anciennes versions de la démonstration
+try { ['devolu.v1', 'devolu.v2', 'devolu.v3', 'devolu.v4', 'devolu.palette', 'devolu.candidature'].forEach((k) => localStorage.removeItem(k)); } catch { /* rien */ } // anciennes versions de la démonstration
 
 export const id = (p) => p + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
 /** Un code reçu : soit le lien d'un membre, soit le code d'entrée créé par le propriétaire. */

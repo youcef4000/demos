@@ -9,54 +9,44 @@ from PIL import Image, ImageFilter, ImageDraw, ImageChops, ImageEnhance
 L, H = 960, 1200
 # nom : (source, mode, largeur max, hauteur max, éclaircissement, détails [(cx, cy, zoom)])  — debout : posé sur le sol ; plat : vu de dessus
 P = {
- 'sac-regente': ('v1-sac', 'debout', .70, .70, 1.22, [(.47, .62, .52), (.5, .24, .62)]),
+ 'sac-regente': ('v1-sac', 'debout', .74, .72, 1.22, [(.47, .62, .52), (.5, .24, .62)]),
+ 'sac-cognac': ('sac-cognac', 'debout', .84, .62, 1, [(.56, .5, .5), (.14, .26, .4)]),
  'sac-coralie': ('sac-rouge', 'debout', .80, .62, 1, [(.6, .52, .46), (.3, .8, .5)]),
  'sac-besace': ('sac-rose', 'debout', .76, .62, 1, [(.36, .42, .55), (.72, .62, .42)]),
+ 'sac-structure': ('sac-structure', 'debout', .68, .72, 1, [(.52, .5, .6), (.3, .28, .6)]),
+ 'cabas': ('cabas', 'debout', .74, .76, 1, [(.44, .66, .56), (.5, .18, .7)]),
+ 'sac-week-end': ('sac-olive', 'debout', .88, .66, 1.16, [(.24, .5, .44), (.62, .46, .42)]),
+ 'sac-reporter': ('sac-photo', 'debout', .86, .62, 1.1, [(.6, .34, .5), (.88, .56, .36)]),
  'montre-meridienne': ('v1-montre', 'debout', .80, .58, 1.12, [(.4, .5, .46), (.8, .42, .42)]),
- 'montre-gousset': ('gousset', 'plat', .58, .68, 1, [(.5, .6, .52), (.5, .16, .6)]),
- 'bague-emeraude': ('v1-bague', 'debout', .66, .66, 1.2, [(.44, .46, .5), (.5, .74, .7)]),
- 'bracelet-emeraudes': ('bracelet', 'plat', .90, .40, 1.05, [(.5, .5, .17), (.22, .5, .2)]),
- 'boucles-perles': ('boucles', 'plat', .72, .62, 1.04, [(.27, .28, .44), (.77, .72, .4)]),
- 'broche-noeud': ('broche', 'plat', .66, .62, 1.04, [(.5, .5, .46), (.24, .3, .44)]),
- 'camee': ('camee', 'plat', .54, .62, 1, [(.52, .52, .62), (.5, .12, .62)]),
- 'collier': ('collier', 'plat', .54, .78, 1.12, [(.5, .62, .7), (.5, .12, .9)]),
- 'escarpins-satin': ('v1-escarpins', 'debout', .82, .60, 1.2, [(.4, .7, .44), (.84, .42, .36)]),
- 'escarpins-noeud': ('escarpins-fuchsia', 'debout', .78, .62, 1, [(.24, .66, .46), (.74, .8, .44)]),
+ 'montre-fine': ('montre-fine', 'debout', .74, .64, 1.04, [(.62, .52, .56), (.3, .3, .5)]),
+ 'solitaire': ('solitaire', 'debout', .60, .66, 1.03, [(.5, .1, .6), (.6, .74, .7)]),
+ 'bague-ovale': ('bague-ovale', 'plat', .82, .50, 1.05, [(.5, .5, .5), (.82, .5, .34)]),
+ 'jonc': ('jonc-or', 'plat', .74, .60, 1.06, [(.78, .66, .5), (.2, .18, .44)]),
+ 'escarpins-satin': ('v1-escarpins', 'debout', .82, .60, 1.2, [(.4, .7, .44), (.62, .34, .46)]),
+ 'escarpins-noirs': ('escarpins-noirs', 'plat', .84, .62, 1.06, [(.2, .3, .44), (.76, .7, .46)]),
  'escarpins-velours': ('escarpins-rouges', 'debout', .84, .60, 1, [(.24, .4, .44), (.66, .7, .46)]),
+ 'bottines': ('bottines', 'debout', .80, .64, 1.08, [(.7, .3, .5), (.3, .82, .5)]),
  'veste-marine': ('costume-marine', 'plat', .72, .80, 1, [(.5, .24, .56), (.6, .62, .5)]),
- 'chale': ('chale', 'plat', .84, .72, 1.03, [(.5, .5, .44), (.22, .22, .42)]),
- 'lampe-libellules': ('lampe', 'debout', .62, .76, 1.05, [(.5, .28, .72), (.5, .66, .56)]),
- 'fauteuil-dore': ('fauteuil-dore', 'debout', .70, .76, 1.04, [(.42, .24, .6), (.62, .6, .62)]),
- 'chaise-palmette': ('chaise-verte', 'debout', .56, .76, 1.04, [(.62, .18, .72), (.48, .5, .86)]),
- 'pendule': ('pendule', 'debout', .56, .74, 1.02, [(.5, .42, .6), (.5, .8, .7)]),
- 'secretaire-laque': ('secretaire', 'debout', .74, .74, 1.12, [(.46, .26, .6), (.5, .46, .62)]),
- 'vase-camee': ('vase-rose', 'debout', .60, .70, 1, [(.5, .64, .62), (.5, .18, .62)]),
- 'vase-ambre': ('vase-ambre', 'debout', .58, .68, 1, [(.52, .62, .56), (.4, .26, .6)]),
- 'carafe-argent': ('carafe-verte', 'debout', .68, .70, 1, [(.2, .44, .46), (.58, .18, .5)]),
- 'carafe-bleue': ('carafe-bleue', 'debout', .46, .74, 1.05, [(.5, .74, .9), (.5, .16, .86)]),
- 'theiere': ('theiere', 'debout', .82, .58, 1.03, [(.46, .6, .44), (.18, .4, .4)]),
- 'coupe-argent': ('coupe-punch', 'debout', .80, .58, 1.08, [(.5, .3, .5), (.14, .26, .34)]),
- 'cafetiere': ('cafetiere', 'debout', .54, .74, 1.24, [(.5, .72, .7), (.48, .12, .8)]),
- 'appareil': ('appareil-argent', 'debout', .80, .60, 1.04, [(.34, .44, .52), (.76, .62, .44)]),
- 'flacon-email': ('flacon-vert', 'plat', .74, .52, 1.03, [(.36, .4, .34), (.74, .7, .4)]),
- 'etui-email': ('etui', 'plat', .78, .46, 1.18, [(.58, .62, .38), (.24, .46, .44)]),
- 'peigne-muguet': ('peigne', 'plat', .54, .66, 1.04, [(.56, .3, .66), (.42, .7, .66)]),
+ 'trench': ('trench', 'plat', .62, .84, 1.02, [(.5, .2, .8), (.72, .5, .6)]),
+ 'lunettes-ecaille': ('lunettes', 'debout', .84, .44, 1, [(.66, .5, .5), (.2, .6, .36)]),
+ 'lunettes-noires': ('lunettes-noires', 'debout', .84, .46, 1.05, [(.68, .6, .5), (.2, .4, .36)]),
+ 'fauteuil': ('fauteuil', 'debout', .84, .70, 1, [(.3, .28, .56), (.6, .6, .5)]),
+ 'lampe-bras': ('lampe-noire', 'debout', .72, .78, 1, [(.74, .28, .5), (.36, .1, .5)]),
+ 'vase-lune': ('vase-beige', 'debout', .56, .70, 1, [(.6, .62, .66), (.5, .2, .66)]),
+ 'vase-ocre': ('vase-ocre', 'debout', .50, .72, 1, [(.5, .6, .7), (.5, .2, .76)]),
 }
 
+def teinte(im, sat, r, v, b):
+    """Change la couleur du cuir ou du satin et laisse le métal : seuls les rouges saturés sont touchés."""
+    h, s, l = im.convert('RGB').convert('HSV').split(); m = ImageChops.multiply(h.point(lambda x: 255 if x > 168 or x < 13 else 0), s.point(lambda x: 255 if x > 22 else 0)).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(2))
+    g = im.convert('L').point(lambda x: min(255, int(x * sat))); t = Image.merge('RGB', [g.point(lambda x, k=k: min(255, int(x * k))) for k in (r, v, b)]); o = im.convert('RGB'); o.paste(t, (0, 0), m); o.putalpha(im.getchannel('A')); return o
+
 def ouvre(src, dec):
-    if src == 'chale':                       # l'outil troue le tissu : on le sépare du mur clair par la couleur
-        im = Image.open(f'{sys.argv[2]}/chale.png').convert('RGB'); fond = im.getpixel((12, 12))
-        d = ImageChops.difference(im, Image.new('RGB', im.size, fond)); r, v, b = d.split()
-        a = ImageChops.lighter(ImageChops.lighter(r, v), b).point(lambda x: max(0, min(255, int((x - 26) * 7))))
-        w, h = im.size; ImageDraw.Draw(a).rectangle((w*.127, h*.112, w*.885, h*.872), fill=255)
-        im.putalpha(a.filter(ImageFilter.GaussianBlur(.7))); return im
     im = Image.open(f'{dec}/{src}.png').convert('RGBA'); a = im.getchannel('A').point(lambda v: 0 if v < 46 else min(255, int((v - 46) * 255 / 190)))
     im.putalpha(a); im = im.crop(a.point(lambda v: 255 if v > 90 else 0).getbbox()); w, h = im.size; a = im.getchannel('A'); d = ImageDraw.Draw(a)
     if src == 'v1-sac':                      # l'ombre prise dans l'anse
         z = tuple(int(x) for x in (w*.18, 0, w*.80, h*.315)); m = a.crop(z).point(lambda v: 255 if v > 250 else 0).filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.GaussianBlur(2.2)).point(lambda v: max(0, min(255, int((v - 128) * 2.6))))
         a.paste(ImageChops.darker(a.crop(z), m), z); d.polygon([(0, h*.93), (w*.08, h*.936), (w*.16, h*.95), (w*.16, h), (0, h)], fill=0)
-    if src == 'boucles':                     # le présentoir
-        d.polygon([(0, 0), (w*.17, 0), (w*.075, h*.10), (w*.10, h*.16), (0, h*.18)], fill=0); d.rectangle((w*.475, 0, w*.60, h*.125), fill=0)
     if src == 'escarpins-rouges':            # le bijou posé sur la pointe et la signature de la semelle
         d.polygon([(w*.835, h*.49), (w, h*.49), (w, h*.685), (w*.955, h*.672), (w*.90, h*.655), (w*.845, h*.632)], fill=0)
         z = tuple(int(x) for x in (w*.165, h*.33, w*.345, h*.73)); f = im.crop(z).filter(ImageFilter.GaussianBlur(9)); m = Image.new('L', f.size, 0)
@@ -75,8 +65,24 @@ def ouvre(src, dec):
                             if 0 <= n[0] < r.width and 0 <= n[1] < r.height and q[n] and n not in vu: vu.add(n); pile.append(n)
                     if len(bloc) < 900:
                         for X, Y in bloc: d.rectangle((X*3 - 4, Y*3 - 4, X*3 + 6, Y*3 + 6), fill=0)
-    if src == 'v1-escarpins': d.rectangle((0, h*.80, w*.18, h), fill=0); d.rectangle((w*.86, h*.66, w, h*.80), fill=0)
-    im.putalpha(a); return im.crop(a.point(lambda v: 255 if v > 90 else 0).getbbox())
+    if src == 'v1-escarpins': d.rectangle((0, h*.80, w*.18, h), fill=0); d.rectangle((w*.93, h*.62, w, h*.80), fill=0); d.rectangle((w*.80, h*.712, w, h*.80), fill=0)
+    if src == 'sac-structure':               # la marque frappée dans le cuir, recouverte par le cuir voisin
+        z = (int(w*.70), int(h*.80), int(w*.88), int(h*.955)); q = im.crop((z[0] - int(w*.24), z[1], z[2] - int(w*.24), z[3])); m = Image.new('L', q.size, 0); ImageDraw.Draw(m).rounded_rectangle((14, 14, q.width - 14, q.height - 14), 30, fill=255); im.paste(q, z[:2], m.filter(ImageFilter.GaussianBlur(9)))
+    if src in ('lunettes', 'lunettes-noires'):   # le numéro imprimé sur la branche
+        z = tuple(int(k) for k in ((w*.70, h*.0, w*.84, h*.10) if src == 'lunettes' else (w*.70, h*.075, w*.84, h*.20))); q = im.crop(z).filter(ImageFilter.MedianFilter(15)).filter(ImageFilter.GaussianBlur(3)); m = Image.new('L', q.size, 0); ImageDraw.Draw(m).rounded_rectangle((10, 8, q.width - 10, q.height - 8), 8, fill=255); im.paste(q, z[:2], m.filter(ImageFilter.GaussianBlur(4)))
+    if src == 'jonc-or':                     # l'or de la photo tirait vers le vert
+        c = im.convert('RGB').split(); q = Image.merge('RGB', [c[0].point(lambda v: min(255, int(v*1.05))), c[1].point(lambda v: int(v*.93)), c[2].point(lambda v: int(v*.88))]); im.paste(q, (0, 0))
+    if src == 'escarpins-noirs': a = a.point(lambda v: 0 if v < 150 else v); d = ImageDraw.Draw(a)
+    if src == 'escarpins-noirs':             # l'intérieur en cuir, pris dans la photo d'origine
+        q = Image.open(f'{sys.argv[2]}/{src}.png').convert('RGB').crop((144, 276, 144 + w, 276 + h)); m = Image.new('L', im.size, 0); k = w / 1000
+        ImageDraw.Draw(m).polygon([(x*k, y*k) for x, y in ((84, 8), (130, 45), (200, 110), (262, 162), (350, 241), (400, 269), (445, 284), (478, 306), (478, 330), (455, 361), (420, 378), (385, 375), (340, 350), (290, 300), (230, 225), (170, 140), (110, 60), (84, 30))], fill=255)
+        m = m.filter(ImageFilter.GaussianBlur(1.5)); im.paste(q, (0, 0), m); a = ImageChops.lighter(a, m); d = ImageDraw.Draw(a); d.ellipse((888*k, 486*k, 933*k, 544*k), fill=0)
+    if src == 'trench':                      # le manteau seul, sans la chaise ni le chapeau
+        for z in ((.555, .40, 1, 1), (.53, .50, 1, 1), (.30, .602, 1, 1), (0, .674, 1, 1)): d.rectangle((w*z[0], h*z[1], w*z[2], h*z[3]), fill=0)
+    im.putalpha(a)
+    if src == 'v1-sac': im = teinte(im, .74, 1.0, .955, .935)
+    if src == 'v1-escarpins': im = teinte(im, 1.45, 1.0, .80, .69)
+    return im.crop(a.point(lambda v: 255 if v > 90 else 0).getbbox())
 
 def une(nom):
     src, mode, lm, hm, lum, det = P[nom]; dec, _, sor = sys.argv[1:4]

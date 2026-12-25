@@ -21,7 +21,7 @@ async function tour(nom, vue) {
   const p = await ctx.newPage(), ennuis = [];
   p.setDefaultTimeout(3000);
   p.on('console', (m) => ['error', 'warning'].includes(m.type()) && !/GL Driver|GPU stall/.test(m.text()) && ennuis.push(m.text())); p.on('pageerror', (e) => /Transition was (aborted|skipped)/.test(e.message) || ennuis.push(e.message)); /* le test change de page pendant un fondu */ p.on('response', (r) => r.status() >= 400 && ennuis.push(`${r.status()} ${r.url()}`));
-  if (nom === 'telephone' || nom === 'calme') await p.addInitScript('window.satinForce = true'); // le satin animé est testé ici, les images fixes dans les autres tours
+  if (nom === 'telephone' || nom === 'calme') await p.addInitScript('window.fondForce = true'); // le fond animé est testé ici, le dégradé simple dans les autres tours
   let n = 0;
   const vu = async (t) => { await p.waitForTimeout(sortie ? 450 : 100); const d = await p.evaluate((l) => Math.max(document.documentElement.scrollWidth, innerWidth) - l, vue.width); if (d > 0) ennuis.push(`${t} : déborde de ${d}px`); if (sortie) await p.screenshot({ path: join(sortie, `${nom}-${String(++n).padStart(2, '0')}-${t.replace(/\W+/g, '-')}.png`) }); };
   const suite = () => p.click('form .b:not([type=button]):not(label) >> nth=-1');
@@ -89,7 +89,7 @@ async function tour(nom, vue) {
   await bureau('pieces'); const f = p.locator('article', { hasText: 'Sac de voyage' });
   assert.ok(await f.locator('[data-a=vente]').isDisabled()); for (const c of await f.locator('[data-c]').all()) await c.check(); await vu('bureau, pièce'); await f.locator('[data-a=vente]').click();
   await app('catalogue'); assert.ok(await p.locator('.p', { hasText: 'Sac de voyage' }).count()); await vu('catalogue');
-  const avant = await p.locator('#grille .p').count(); await p.fill('#q', 'émeraude'); const apres = await p.locator('#grille .p').count(); assert.ok(apres > 0 && apres < avant); await p.click('[data-vide]'); assert.equal(await p.locator('#grille .p').count(), avant);
+  const avant = await p.locator('#grille .p').count(); await p.fill('#q', 'diamant'); const apres = await p.locator('#grille .p').count(); assert.ok(apres > 0 && apres < avant); await p.click('[data-vide]'); assert.equal(await p.locator('#grille .p').count(), avant);
   if (tel) await p.click('.b-filtres'); await p.selectOption('[data-f=teinte]', 'rouge'); await vu('filtres'); await p.selectOption('[data-f=tri]', 'bas'); await p.click('[data-raz]');
 
   // 7. Acheter et suivre jusqu'au bout
@@ -109,7 +109,7 @@ async function tour(nom, vue) {
 
   // 10. Côté vendeur : accepter une offre, fixer le coursier, signaler un écart, rembourser
   await va('ventes'); await vu('offre reçue'); await p.click('[data-oui]'); await p.waitForSelector('[data-creneau]'); await p.click('[data-creneau] >> nth=1'); await p.waitForTimeout(150); assert.match(await p.textContent('.encart'), /Coursier prévu/); await vu('coursier');
-  await va('suivi-v2'); await p.click('[data-ecart]'); await p.fill('#ec', 'Le viseur est rayé.'); await p.click('dialog form .b'); await p.waitForTimeout(150); assert.match(await p.textContent('.encart'), /viseur/);
+  await va('suivi-v2'); await p.click('[data-ecart]'); await p.fill('#ec', 'La branche est rayée.'); await p.click('dialog form .b'); await p.waitForTimeout(150); assert.match(await p.textContent('.encart'), /branche/);
   await bureau('ventes'); await p.click('[data-a=rembourse]'); await app('suivi-v2'); assert.match(await p.textContent('.encart'), /remboursé/);
   await p.goto(`${base}mentions/index.html`); await vu('mentions');
   } catch (x) { if (sortie) await p.screenshot({ path: join(sortie, `${nom}-panne.png`) }); throw x; }

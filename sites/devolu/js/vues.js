@@ -1,9 +1,9 @@
-// Une pièce, montrée partout de la même façon : sous sa vitrine dans une grille, puis posée sur le satin dans sa fiche.
+// Une pièce, montrée partout de la même façon : sur une carte dans une grille, puis en grand devant la lumière dans sa fiche.
 import { esc, src, icone, dateC, s, fenetre, $, $$ } from './commun.js';
 import { CATEGORIES, ETAPES, ETATS, TARIF, documents, euros, vigilance } from './regles.js';
 import { D } from './logo.js';
 
-/** Deux fonds seulement : satin champagne pour le cuir et la couleur, satin bordeaux pour l'or, l'argent et le verre. */
+/** Deux fonds seulement : clair pour le cuir et la couleur, foncé pour l'or, les pierres et la céramique. */
 export const fond = (p) => (p?.fond === 2 ? 't2' : 't1');
 const voile = (p) => `<span class="discrete">${D}<b>Photos sur demande</b><span>${esc(CATEGORIES[p.categorie].nom)}</span></span>`;
 /** `fav` : vrai ou faux pour montrer le cœur, absent sur le site public. `cache` : les photos ne sont pas encore demandées. */
@@ -23,8 +23,8 @@ export const echelle = (etat) => `<ol class="echelle" aria-label="État : ${ETAT
 /** Fiche complète. `actions` : le HTML des boutons d'achat. */
 export function fiche(p, { actions = '', chemin = '', cache = p.discrete, voir = false }) {
   const v = p.vendeur, cat = CATEGORIES[p.categorie], t = fond(p);
-  return `<section class="salle ${t === 't2' ? 'nuit' : ''}" data-satin="${t === 't2' ? 1 : 0}" data-plein><nav class="chemin" aria-label="Où vous êtes">${chemin}<span>${esc(p.titre)}</span></nav>
-<div class="fiche ${t}"><div class="galerie" tabindex="0" aria-label="Photos">${cache ? `<div class="vue">${voile(p)}</div>` : p.photos.map((x, i) => `<button type="button" class="vue" data-zoom="${i}" aria-label="Agrandir la photo ${i + 1}"><img src="${src(x)}" alt="${esc(p.titre)}${i ? `, détail ${i}` : ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></button>`).join('')}</div>
+  return `<section class="salle ${t === 't2' ? 'nuit' : ''}" data-fonce="${t === 't2' ? 1 : 0}" data-plein><nav class="chemin" aria-label="Où vous êtes">${chemin}<span>${esc(p.titre)}</span></nav>
+<div class="fiche ${t}"><div class="galerie" tabindex="0" aria-label="Photos">${cache ? `<div class="vue">${voile(p)}</div>` : p.photos.map((x, i) => `<button type="button" class="vue" data-zoom="${i}"${i ? '' : ' data-lueur=".46"'} aria-label="Agrandir la photo ${i + 1}"><img src="${src(x)}" alt="${esc(p.titre)}${i ? `, détail ${i}` : ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></button>`).join('')}</div>
 <div class="achat verre"><div><h1>${esc(p.maison)}</h1><p>${esc(p.titre)}</p></div>
 <div><p class="grandprix">${euros(p.prix)}</p><p class="compris">Contrôle par un expert et livraison assurée compris</p></div>
 ${actions}
@@ -35,7 +35,7 @@ ${actions}
 <section class="partie"><h2>Livraison et retour</h2><p>La pièce est contrôlée avant de vous être envoyée. Vous avez ensuite ${TARIF.accord} heures pour la vérifier. Si elle ne correspond pas à sa fiche, elle repart et vous êtes remboursé.${vigilance(p) ? ' Au-dessus de 10 000 €, une pièce d’identité est demandée pour ce type d’achat.' : ''}</p></section>
 ${p.expertise ? `<p class="aide">Fiche vérifiée le ${dateC(p.expertise)}. Exemple de démonstration.</p>` : ''}</div></div></section>`;
 }
-/** Agrandissement des photos au clic : la pièce seule, sur son satin. */
+/** Agrandissement des photos au clic : la pièce seule, sur son fond. */
 export function brancheGalerie(zone, p) {
   zone.addEventListener('click', (e) => {
     const b = e.target.closest('[data-zoom]'); if (!b) return; let i = Number(b.dataset.zoom); const n = p.photos.length;

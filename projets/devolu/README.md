@@ -4,14 +4,14 @@ Vente de pièces de luxe d'occasion entre membres. Le site est dans `sites/devol
 
 | Page | Pour qui |
 |---|---|
-| `index.html`, `piece/` | le public : quatorze pièces avec leur prix, comment ça marche, le calcul de la commission |
+| `index.html`, `piece/` | le public : les pièces ouvertes à tous, avec leur prix, comment ça marche, le calcul de la commission |
 | `invitation/` | la personne invitée. Sans code, rien à remplir. Codes d'essai : `DV-ADAM` (compte préparé par le propriétaire), `DV-ESSA` (lien d'un membre) |
 | `candidature/` | ancienne adresse, renvoie vers `invitation/` |
 | `app/` | le membre : accueil, catalogue, vendre, ventes, achats, favoris, messages, compte |
 | `comite/` | le propriétaire : personnes à valider, invitations, pièces à vérifier, ventes en cours |
 
-Le thème : la vitrine d'un joaillier. Trois couleurs, champagne, bordeaux et or, et trois matières : un satin qui bouge doucement, des panneaux de verre, un fil d'or.
-Chaque pièce est détourée et posée sur l'un des deux satins : bordeaux pour l'or, l'argent et le verre, champagne pour le cuir et la couleur. Pourquoi ces choix : `docs/etude-luxe.md`.
+Le thème : du verre cannelé, une grande lettre nette (Hanken Grotesk) et trois couleurs. Une claire, une foncée, et une troisième, rare, gardée pour ce qui compte : le bouton principal, la somme à recevoir, la lumière derrière la pièce.
+Trois mariages sont à l'essai, à comparer avec les pastilles du site ou par l'adresse : `?couleurs=nude`, `?couleurs=rouge`, `?couleurs=orange`. Pourquoi ces choix : `docs/etude-luxe.md`.
 
 ## Entrer : sur invitation seulement
 
@@ -23,10 +23,10 @@ Il n'y a pas d'inscription libre, et un test le vérifie. Deux portes :
 ## Où changer quoi
 
 - **Tarifs, seuils, critères, papiers par catégorie** : `js/regles.js`, et nulle part ailleurs.
-- **Pièces, membres et demandes d'exemple** : `js/donnees.js` (maisons inventées ; `fond` vaut 1 pour le satin champagne, 2 pour le bordeaux ; `VITRINE` et `ARRIVEES` choisissent les pièces de l'accueil).
-- **Couleurs, verre et caractères** : le haut de `css/style.css`. Le satin a ses propres teintes : `js/satin.js` (tissu animé) et `outils/satin.py` (images fixes).
-- **Mouvements** (défilement, reflets, rangées à faire glisser, passage d'une page à l'autre) : `js/fluide.js`. Si l'appareil est lent ou demande moins d'animations, les images fixes du satin prennent le relais.
-- **Logo** : `js/logo.js`.
+- **Pièces, membres et demandes d'exemple** : `js/donnees.js` (maisons inventées ; le deuxième champ vaut 1 pour un fond clair, 2 pour un fond foncé ; `MOTS`, `ARRIVEES` et `PUBLIQUES` choisissent les pièces montrées à tous).
+- **Couleurs, verre et caractères** : le haut de `css/style.css`. Le fond en verre cannelé est dans `js/verre.js` et prend les mêmes couleurs. Quand le mariage sera choisi : garder un seul bloc `[data-mariage]` et retirer `js/mariages.js`.
+- **Mouvements** (défilement, reflets, rangées à faire glisser, passage d'une page à l'autre) : `js/fluide.js`. Si l'appareil est lent ou demande moins d'animations, un dégradé fixe prend le relais.
+- **Logo** : `outils/logo.py` le trace et l'écrit dans `js/logo.js` et dans les pages.
 - **Une nouvelle pièce** : détourer la photo, puis `python3 outils/pieces.py`.
 
 ## Vérifier
@@ -39,7 +39,7 @@ npm test
 node outils/parcours.mjs
 ```
 
-La première commande teste les règles. La seconde fait le tour complet dans un vrai navigateur (créer un compte, inviter, valider, entrer, vendre, vérifier, acheter, négocier, inviter), sur quatre tailles d'écran, avec le satin animé et avec les images fixes. Elle demande Playwright.
+La première commande teste les règles. La seconde fait le tour complet dans un vrai navigateur (créer un compte, inviter, valider, entrer, vendre, vérifier, acheter, négocier, inviter), sur quatre tailles d'écran, avec le fond animé et avec le fond fixe. Elle demande Playwright.
 
 ## Ce qui n'existe pas encore
 

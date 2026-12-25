@@ -1,6 +1,6 @@
 // Tout ce qui glisse : défilement, reflet du verre sous le curseur, rangées de pièces, passage d'une page à l'autre.
 import Lenis from '../vendor/lenis.js';
-import { ondule } from './satin.js';
+import { ondule } from './verre.js';
 export { ondule };
 export const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const souris = matchMedia('(hover:hover) and (pointer:fine)').matches;
