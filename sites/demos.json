@@ -220,6 +220,14 @@
       "city": "Algérie / Europe",
       "color": "#ff6a13",
       "public": false
+    },
+    {
+      "slug": "devolu",
+      "title": "Dévolu",
+      "sector": "Place de marché privée · luxe d'occasion",
+      "city": "France / Europe",
+      "color": "#451a34",
+      "public": false
     }
   ]
 }
