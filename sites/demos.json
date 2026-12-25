@@ -176,7 +176,7 @@
     {
       "slug": "batima",
       "title": "Batima",
-      "sector": "Plateforme et application · apprendre un métier",
+      "sector": "Plateforme de cours en vidéo · abonnement",
       "city": "Algérie / francophonie",
       "color": "#2450ff",
       "public": false
@@ -219,6 +219,14 @@
       "sector": "Application · clients et fidélité pour commerçants",
       "city": "Algérie / Europe",
       "color": "#ff6a13",
+      "public": false
+    },
+    {
+      "slug": "devolu",
+      "title": "Dévolu",
+      "sector": "Place de marché privée · luxe d'occasion",
+      "city": "France / Europe",
+      "color": "#451a34",
       "public": false
     },
     {

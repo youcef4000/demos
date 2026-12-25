@@ -1,5 +1,5 @@
 // Ranger les données dans le navigateur. Le serveur a la même chose avec SQLite (projets/zidli/base.mjs) : mêmes noms, mêmes réponses.
-import { TABLES } from './tables.js';
+import { TABLES, completer } from './tables.js';
 
 const va = (o, ou) => Object.entries(ou).every(([k, v]) => (Array.isArray(v) ? v.includes(o[k]) : (o[k] ?? null) === (v ?? null)));
 
@@ -8,7 +8,7 @@ export class Depot {
   constructor({ contenu = '', garder = () => {} } = {}) { this.garder = garder; this.lire(contenu); this.profondeur = 0; }
   lire(contenu) { const d = contenu ? JSON.parse(contenu) : {}; this.t = Object.fromEntries(Object.keys(TABLES).map((n) => [n, new Map((d[n] || []).map((o) => [o.id, o]))])); }
   ecrit() { return JSON.stringify(Object.fromEntries(Object.entries(this.t).map(([n, m]) => [n, [...m.values()]]))); }
-  #copie(table, o) { const c = { ...o }; for (const [k, s] of Object.entries(TABLES[table].champs)) { c[k] = o[k] ?? null; if (s === 'j' && c[k]) c[k] = structuredClone(c[k]); } return c; }
+  #copie(table, o) { const c = { ...o }; for (const [k, s] of Object.entries(TABLES[table].champs)) { c[k] = o[k] ?? null; if (s === 'j' && c[k]) c[k] = structuredClone(c[k]); } return completer(table, c); }
   #change() { if (!this.profondeur) this.garder(this.ecrit()); }
   un(table, ou) { for (const o of this.t[table].values()) if (va(o, ou)) return this.#copie(table, o); return null; }
   tous(table, ou = {}, { tri = '', baisse = false, limite = Infinity, depuis = null } = {}) {

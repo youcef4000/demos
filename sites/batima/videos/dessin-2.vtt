@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.800
+Si tu as du mal à tracer de longues lignes bien lisses,
+
+00:00:05.300 --> 00:00:07.500
+le stabilisateur peut t’aider.
+
+00:00:07.800 --> 00:00:13.200
+Prends l’outil pinceau à main levée, ouvre le panneau « Tool Options »,
+
+00:00:13.400 --> 00:00:20.100
+déplie le menu, choisis « Stabilizer », et décoche « Delay ».
+
+00:00:20.600 --> 00:00:25.800
+Puis essaie plusieurs nombres d’échantillons : c’est la force de l’effet.
+
+00:00:26.300 --> 00:00:28.400
+Et c’est tout.
+
+00:00:31.900 --> 00:00:35.000
+J’explique un peu mieux.
+
+00:00:35.500 --> 00:00:41.800
+Une stabilisation crée toujours un retard entre la pointe du stylet et le trait.
+
+00:00:42.400 --> 00:00:48.800
+Ce retard laisse à Krita le temps de lisser ton mouvement.
+
+00:00:49.300 --> 00:00:57.000
+Plus il y a d’échantillons, plus il y a de retard, et plus le trait est lisse.
+
+00:00:57.200 --> 00:01:04.600
+À l’inverse, moins d’échantillons, moins de retard : tu es plus libre,
+
+00:01:04.700 --> 00:01:07.200
+mais le trait est moins lissé.

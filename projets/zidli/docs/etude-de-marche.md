@@ -66,6 +66,12 @@ Aucun ne met en avant, sur les pages que nous avons lues, le client amené par u
 - **Concurrence :** [Square Loyalty](https://square.com/us/en/software/loyalty) à partir de 45 $ par mois et par magasin. Zidli Plus à 29 $ est en dessous, mais Square est déjà dans la caisse.
 - **Conclusion :** marché le plus riche et le plus difficile. À garder pour la fin.
 
+## Le Maroc, un voisin qui a déjà essayé
+
+[Fidelix](https://fidelix.ma/) vend à Casablanca une carte rangée dans Apple Wallet et Google Wallet, gratuite jusqu'à 30 clients puis à 397 MAD par mois. Cinq mois après son premier commerce, il affichait 150 commerces et 4 572 cartes ([à propos](https://fidelix.ma/a-propos)), soit une trentaine de cartes par commerce d'après notre calcul.
+
+Ce qu'il faut en retenir : **le problème n'est pas de faire ouvrir un compte, c'est de faire sortir le code de l'écran.** Fidelix écrit que la majorité des inscrits n'en font rien. Zidli guide donc le commerçant par trois gestes de départ, avec un chevalet à imprimer le jour même. La comparaison complète est dans [fidelix.md](fidelix.md).
+
 ## Ce qui fait acheter
 
 | Ressort | Preuve | Dans Zidli |
@@ -108,7 +114,8 @@ Ces portraits sont construits à partir des sources ci-dessus et du bon sens du 
 - **Avis contre cadeau.** Interdit par Google, et le client le sent.
 - **Commission sur les ventes.** Impossible à vérifier en espèces, et elle fâche.
 - **Paiement dans l'application.** Trop tôt en Algérie.
-- **Envoi automatique de messages.** Le commerçant écrit de son propre numéro. C'est plus personnel, et son numéro risque moins d'être bloqué.
+- **Envoi automatique de SMS ou de WhatsApp.** Le commerçant écrit de son propre numéro. C'est plus personnel, et son numéro risque moins d'être bloqué. Seules les notifications de la carte partent seules, vers ceux qui les ont demandées, et une fois par semaine au plus en dehors des cadeaux.
+- **Campagnes par e-mail et conseils « par IA ».** Raisons dans [fidelix.md](fidelix.md).
 
 ## Le prix
 

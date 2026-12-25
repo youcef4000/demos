@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+L’outil « Liquify » de Krita est un mode de l’outil Transformation.
+
+00:00:05.000 --> 00:00:12.600
+Prends l’outil Transformation, puis fais un clic droit sur l’image.
+
+00:00:12.700 --> 00:00:20.000
+Par défaut tu es en mode libre : agrandir, tourner. Choisis « Liquify ».
+
+00:00:20.300 --> 00:00:28.000
+Tu as maintenant un contour de pinceau sur l’image,
+
+00:00:28.200 --> 00:00:34.600
+et tu peux déformer. Mais tu vois, c’est très lent.
+
+00:00:35.000 --> 00:00:43.800
+Cette lenteur vient d’un réglage par défaut, dans les options de l’outil.
+
+00:00:44.300 --> 00:00:54.000
+Ouvre les options, cachées derrière les couleurs, et mets « Preview » sur « Fast ».
+
+00:00:55.000 --> 00:01:00.800
+En rapide, tu gagnes en vitesse, mais l’image devient moins belle.
+
+00:01:00.800 --> 00:01:09.000
+Pas d’inquiétude : quand tu fais clic droit, puis Appliquer,
+
+00:01:09.000 --> 00:01:15.200
+ou Entrée, Krita recalcule tout et les lignes redeviennent nettes.
+
+00:01:15.200 --> 00:01:22.600
+C’était seulement un aperçu pour aller plus vite pendant la déformation.

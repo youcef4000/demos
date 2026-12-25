@@ -1,0 +1,94 @@
+/* Dévolu : matières et couleurs, communes au site, à la candidature, à l'application et au bureau. */
+@font-face { font-family: 'Dévolu Titre'; src: url(../fonts/antic-didone.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Dévolu Texte'; src: url(../fonts/ysabeau-office.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Dévolu Texte'; src: url(../fonts/ysabeau-office-italic.woff2) format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Dévolu Plume'; src: url(../fonts/pinyon-script.woff2) format('woff2'); font-display: swap; }
+
+/* Ambiance 1 : bois de violette (par défaut) */
+:root {
+  color-scheme: dark;
+  --fond: #170c10; --fond-2: #1f1117; --carte: #2a1720; --carte-2: #371e2a; --velours: #451a34;
+  --trait: rgb(205 176 122 / .24); --trait-fort: rgb(205 176 122 / .55);
+  --texte: #f1ebe5; --doux: #c0aeab; --laiton: #cdb07a; --laiton-vif: #efdcae;
+  --bouton: linear-gradient(100deg, #b8975c, #ecd9a8 46%, #c2a063 78%, #a98548); --bouton-texte: #23121a;
+  --bon: #a5cdae; --alerte: #eda383; --sceau-fond: #2a1720; --sceau-creux: #170c10; --pierre: #f6f1ea; --pierre-trait: #8f8088;
+  --ombre: 0 18px 50px rgb(6 2 4 / .55);
+  --matiere: url(../img/placage.webp);
+  --titre: 'Dévolu Titre', 'Bodoni MT', Didot, serif; --corps: 'Dévolu Texte', 'Gill Sans', Optima, sans-serif; --plume: 'Dévolu Plume', cursive;
+}
+/* Ambiance 2 : nacre */
+:root[data-ambiance='nacre'] {
+  color-scheme: light;
+  --fond: #e6e5e6; --fond-2: #dcdadd; --carte: #f6f5f6; --carte-2: #eae7ea; --velours: #d9ccd6;
+  --trait: rgb(82 53 40 / .2); --trait-fort: rgb(112 80 38 / .6);
+  --texte: #23141b; --doux: #63525a; --laiton: #75572a; --laiton-vif: #573e17;
+  --bouton: linear-gradient(100deg, #3a1c2a, #5a2a42 50%, #3a1c2a); --bouton-texte: #f5ecdc;
+  --bon: #2f6a45; --alerte: #a03d1c; --sceau-fond: #f6f5f6; --sceau-creux: #fff; --pierre: #6b2447; --pierre-trait: #d9b9c9;
+  --ombre: 0 18px 44px rgb(60 35 48 / .16);
+}
+/* Ambiance 3 : malachite */
+:root[data-ambiance='malachite'] {
+  --fond: #071713; --fond-2: #0b211b; --carte: #0f2c25; --carte-2: #163a31; --velours: #12483a;
+  --texte: #eef2ea; --doux: #a8beb3; --sceau-fond: #0f2c25; --sceau-creux: #071713; --pierre-trait: #6f8d80; --matiere: url(../img/malachite.webp);
+}
+:root[data-ambiance='malachite'] :is(.haut, .cote, .tete-b, .cand-sceau, .identite) { background-color: #7f8f88; background-blend-mode: multiply; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 400 1.0625rem/1.6 var(--corps); font-variant-numeric: lining-nums; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+:root[data-ambiance='nacre'] body { background: radial-gradient(90% 60% at 12% 0%, #efe3ea 0, transparent 60%), radial-gradient(80% 60% at 95% 18%, #dce9e6 0, transparent 60%), radial-gradient(70% 50% at 50% 100%, #e9e2d6 0, transparent 60%), var(--fond); background-attachment: fixed; }
+h1, h2, h3, .titre { font-family: var(--titre); font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -.005em; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+img, svg { display: block; max-width: 100%; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--laiton-vif); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.saut { position: fixed; left: 12px; top: -60px; z-index: 99; background: var(--carte); padding: 10px 16px; border: 1px solid var(--trait-fort); }
+.saut:focus { top: 12px; }
+
+/* Sceau et nom */
+.sceau, .mot, .cachet { width: 100%; height: auto; color: var(--laiton); overflow: visible; }
+.mot { color: var(--texte); }
+.sceau-fond { fill: var(--sceau-fond); }
+.pierre-f { fill: var(--pierre); }
+.pierre-t { stroke: var(--pierre-trait); stroke-width: .5; }
+
+/* Boutons */
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 50px; padding: .7em 1.6em; background: var(--bouton); background-size: 220% 100%; background-position: 0 0; color: var(--bouton-texte); font-weight: 600; letter-spacing: .01em; text-decoration: none; border-radius: 2px; transition: background-position .7s cubic-bezier(.2,.7,.2,1), opacity .2s; text-align: center; line-height: 1.2; }
+.bouton:hover { background-position: 90% 0; }
+.bouton[disabled] { opacity: .45; cursor: not-allowed; }
+.bouton.fin { background: none; color: var(--texte); box-shadow: inset 0 0 0 1px var(--trait-fort); font-weight: 500; }
+.bouton.fin:hover { box-shadow: inset 0 0 0 1px var(--laiton-vif); }
+.bouton.petit { min-height: 44px; padding: .4em 1.1em; font-size: .97rem; }
+.lien { text-decoration: underline; text-decoration-color: var(--trait-fort); min-height: 44px; display: inline-flex; align-items: center; }
+.lien:hover { text-decoration-color: currentColor; }
+
+/* Champs */
+.champ { display: grid; gap: .35em; min-width: 0; }
+.champ > label, .champ > .nom, fieldset > legend { font-weight: 600; font-size: 1rem; padding: 0; }
+.champ small, .aide { color: var(--doux); font-size: .95rem; line-height: 1.45; }
+input[type='text'], input[type='email'], input[type='tel'], input[type='number'], input[type='search'], select, textarea { width: 100%; min-height: 50px; padding: .65em .85em; background: var(--fond-2); border: 1px solid var(--trait-fort); border-radius: 2px; font-size: 1.0625rem; }
+:root[data-ambiance='nacre'] :is(input, select, textarea) { background: #fff; }
+textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--laiton) 50%), linear-gradient(-45deg, transparent 50%, var(--laiton) 50%); background-size: 6px 6px; background-position: right 20px center, right 14px center; background-repeat: no-repeat; padding-right: 40px; }
+::placeholder { color: var(--doux); opacity: .75; }
+input[type='checkbox'], input[type='radio'] { accent-color: var(--laiton); width: 20px; height: 20px; margin: 0; flex: none; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.erreur { color: var(--alerte); font-weight: 500; }
+
+/* Pastille « démonstration » */
+.demo { display: inline-flex; gap: .5em; align-items: baseline; color: var(--doux); font-size: .92rem; }
+
+/* Choix de l'ambiance */
+.ambiances { display: inline-flex; gap: 6px; }
+.ambiances button { width: 44px; height: 44px; display: grid; place-items: center; }
+.ambiances i { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--trait-fort); background: conic-gradient(from 210deg, #2a1319, #6d3630, #2a1319, #54262a, #2a1319); }
+.ambiances [data-a='nacre'] i { background: conic-gradient(#f4eef1, #dbe8e5, #f0e6da, #e7dbe6, #f4eef1); }
+.ambiances [data-a='malachite'] i { background: radial-gradient(circle at 34% 30%, #2f8a6c 0 12%, #0c4636 13% 28%, #1f6f57 29% 40%, #0a3529 41% 60%, #1b6650 61%); }
+.ambiances [aria-pressed='true'] i { box-shadow: 0 0 0 3px var(--fond), 0 0 0 4px var(--laiton-vif); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
