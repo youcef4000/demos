@@ -1,0 +1,7 @@
+*
+!sites/chhal
+!projets/chhal
+projets/chhal/donnees
+projets/chhal/docs
+**/*.db*
+**/.env*

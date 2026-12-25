@@ -1,0 +1,46 @@
+# Relève deux fois par jour les prix publiés par les directions du commerce, pour l'application Chhal (sites/chhal/).
+# Si un prix a changé : un commit sur main (un seul fichier, sites/chhal/data/prix.json), puis la publication des démos.
+name: Prix de Chhal
+
+on:
+  schedule:
+    - cron: '23 8,17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: prix-chhal
+
+jobs:
+  relever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Installer pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Relever les prix
+        run: node projets/chhal/releve/collecter.mjs
+      - name: Vérifier le fichier
+        run: node --test --test-name-pattern="source et une date" projets/chhal/test/site.test.mjs
+      - name: Enregistrer et publier
+        run: |
+          git add sites/chhal/data/prix.json
+          if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Chhal : relevé des prix du $(date -u +%d/%m/%Y)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Un commit fait par une action ne déclenche pas les autres : on lance la publication à la main.
+          gh workflow run pages.yml --ref main

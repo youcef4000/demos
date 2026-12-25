@@ -220,6 +220,14 @@
       "city": "Algérie / Europe",
       "color": "#ff6a13",
       "public": false
+    },
+    {
+      "slug": "chhal",
+      "title": "Chhal",
+      "sector": "Application · prix, courses et économies",
+      "city": "Algérie",
+      "color": "#0a3fcb",
+      "public": false
     }
   ]
 }

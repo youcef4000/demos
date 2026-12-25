@@ -50,6 +50,11 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   comptes, équipe, Chargily, Stripe et codes vendus en espèces, étude de marché et plan de vente (`docs/`), installation (`deploiement/installer.sh`), tests avec `npm test`.
   Le moteur (`sites/zidli/js/moteur.js`, `actions.js`) sert à la démonstration et au serveur : ne pas l'écrire deux fois. Les prix ne sont que dans `js/offres.js`.
   Jamais de tirage au sort, de cadeau contre un avis ni de chiffre promis ; l'exemple (`js/exemple.js`) est inventé et le dit.
+  Ex. `projets/chhal/` : serveur de Chhal (`sites/chhal/`), l'application algérienne des prix et des économies (« j'ai 2 000 DA, chhal yekfini ? ») :
+  relevé des prix officiels (`releve/`), prix et promos partagés, commerçants vérifiés, lecture d'affiches (OpenRouter), étude de marché et lancement (`docs/`),
+  installation (`deploiement/installer.sh`), tests avec `npm test`. `sites/chhal/data/prix.json` est écrit deux fois par jour par `.github/workflows/prix-chhal.yml` :
+  ne pas le modifier à la main. `index.html` et `ar/index.html` sont générés par `outils/pages.mjs`. Chaque prix montré a une source et une date ;
+  pas de collecte automatique sur Facebook ; une promo est jugée contre le marché, même celle d'un commerçant qui paie.
   Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
   numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`, `sites/cette-nuit-la/`).
   `sites/cette-nuit-la/` : les clés de déblocage ne sont que dans Stripe ; `index.html` et `en/index.html` sont générés par
