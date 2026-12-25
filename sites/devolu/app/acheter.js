@@ -3,11 +3,12 @@ import { etat, garde, id, piece, aMoi, ouvreVente } from '../js/magasin.js';
 import { CATEGORIES, ETATS, TARIF, commission, euros, vigilance } from '../js/regles.js';
 import { CONSEIL } from '../js/donnees.js';
 import { $, $$, esc, src, dit, fenetre, icone, s, ticketExemple } from '../js/commun.js';
-import { vignette, fiche, brancheGalerie } from '../js/vues.js';
+import { vignette, fiche, fond, rangee, brancheGalerie } from '../js/vues.js';
+import { pastille } from '../js/fluide.js';
 import { rafraichit, va } from './app.js';
 import { listeOffres, brancheOffres, tableau, encours } from './suivi.js';
 
-const TEINTES = { rouge: ['Rouge', '#a3202c'], rose: ['Rose', '#eaa9b8'], or: ['Or', '#c9a24b'], argent: ['Argent', '#b9bdc1'], blanc: ['Blanc', '#fbfaf6'], vert: ['Vert', '#2f6b4f'], bleu: ['Bleu', '#2b4691'], violet: ['Violet', '#8a7aa8'], noir: ['Noir', '#1c1c1c'] };
+const TEINTES = { rouge: 'Rouge', rose: 'Rose', or: 'Or', argent: 'Argent', blanc: 'Blanc', vert: 'Vert', bleu: 'Bleu', violet: 'Violet', noir: 'Noir' };
 const PRIX = { '': ['Tous les prix', () => true], a: ['Moins de 2 000 €', (p) => p < 2000], b: ['2 000 à 10 000 €', (p) => p >= 2000 && p <= 10000], c: ['Plus de 10 000 €', (p) => p > 10000] };
 const TRIS = { neuf: ['Plus récentes', (a, b) => new Date(b.publie) - new Date(a.publie)], bas: ['Prix croissant', (a, b) => a.prix - b.prix], haut: ['Prix décroissant', (a, b) => b.prix - a.prix] };
 const F = { q: '', cat: '', maison: '', etat: '', teinte: '', prix: '', tri: 'neuf' };
@@ -22,25 +23,24 @@ export function vueCatalogue(z, arg) {
   z.innerHTML = `<div class="page"><h1 class="vh">Catalogue</h1><div class="recherche">${icone('cherche')}<label class="vh" for="q">Chercher une pièce</label><input type="search" id="q" value="${esc(F.q)}" placeholder="Sac bordeaux, montre en or, lampe…" autocomplete="off"><button type="button" data-vide aria-label="Effacer la recherche" hidden>${icone('ferme')}</button></div>
 <div class="cats" role="group" aria-label="Catégories"><button type="button" data-cat="">Tout</button>${cats.map((k) => `<button type="button" data-cat="${k}">${CATEGORIES[k].nom}</button>`).join('')}</div>
 <div class="filtres"><button type="button" class="b vide petit b-filtres" aria-expanded="false">${icone('filtre')}Filtrer et trier</button><div class="f-corps">${choix('Maison', 'maison', [['', 'Toutes les maisons'], ...maisons.map((m) => [m, m])])}${choix('État', 'etat', [['', 'Tous les états'], ...Object.entries(ETATS).map(([k, e]) => [k, e.nom])])}${choix('Prix', 'prix', Object.entries(PRIX).map(([k, [n]]) => [k, n]))}
-<div class="teintes" role="group" aria-label="Couleur">${Object.entries(TEINTES).filter(([k]) => tout.some((p) => p.teinte === k)).map(([k, [n, c]]) => `<button type="button" data-teinte="${k}" aria-label="${n}" title="${n}"><i style="background:${c}"></i></button>`).join('')}</div>${choix('Trier', 'tri', Object.entries(TRIS).map(([k, [n]]) => [k, n]))}</div><span class="compte" role="status"></span></div></div>
+${choix('Couleur', 'teinte', [['', 'Toutes les couleurs'], ...Object.entries(TEINTES).filter(([k]) => tout.some((p) => p.teinte === k))])}${choix('Trier', 'tri', Object.entries(TRIS).map(([k, [n]]) => [k, n]))}</div><span class="compte" role="status"></span></div></div>
 <ul class="grille" id="grille"></ul><div id="fin"></div>`;
   const dessine = () => {
     const mots = plat(F.q).split(/\s+/).filter(Boolean).map((m) => (m.length > 3 ? m.replace(/s$/, '') : m)).filter((m) => !['de', 'en', 'a', 'la', 'le', 'du', 'et', 'aux', 'au', 'un', 'une'].includes(m));
-    const l = tout.filter((p) => { const t = plat([p.maison, p.titre, p.matiere, p.couleur, p.annee, TEINTES[p.teinte]?.[0], CATEGORIES[p.categorie].nom, CATEGORIES[p.categorie].exemples].join(' ')); return mots.every((m) => t.includes(m)) && (!F.cat || p.categorie === F.cat) && (!F.maison || p.maison === F.maison) && (!F.etat || p.etat === F.etat) && (!F.teinte || p.teinte === F.teinte) && PRIX[F.prix][1](p.prix); }).sort(TRIS[F.tri][1]);
+    const l = tout.filter((p) => { const t = plat([p.maison, p.titre, p.matiere, p.couleur, p.annee, TEINTES[p.teinte], CATEGORIES[p.categorie].nom, CATEGORIES[p.categorie].exemples].join(' ')); return mots.every((m) => t.includes(m)) && (!F.cat || p.categorie === F.cat) && (!F.maison || p.maison === F.maison) && (!F.etat || p.etat === F.etat) && (!F.teinte || p.teinte === F.teinte) && PRIX[F.prix][1](p.prix); }).sort(TRIS[F.tri][1]);
     const filtre = F.q || F.cat || F.maison || F.etat || F.teinte || F.prix;
     $('#grille', z).innerHTML = l.map(carte).join(''); $('.compte', z).textContent = s(l.length, 'pièce');
-    $$('[data-cat]', z).forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === F.cat)); $$('[data-teinte]', z).forEach((b) => b.setAttribute('aria-pressed', b.dataset.teinte === F.teinte)); $('[data-vide]', z).hidden = !F.q;
+    $$('[data-cat]', z).forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === F.cat)); pastille($('.cats', z), 'cats'); $('[data-vide]', z).hidden = !F.q;
     $('#fin', z).innerHTML = filtre ? `<div class="rien" style="margin-top:44px"><span>${l.length ? 'Vous ne trouvez pas la pièce exacte ?' : 'Aucune pièce ne correspond pour l’instant.'}</span><button type="button" class="l" data-cherche>Demander à ${CONSEIL.prenom} de la chercher</button><button type="button" class="l" data-raz>Effacer les filtres</button></div>` : '';
   };
   z.oninput = (e) => { if (e.target.id === 'q') { F.q = e.target.value; dessine(); } if (e.target.dataset.f) { F[e.target.dataset.f] = e.target.value; dessine(); } };
   z.onclick = (e) => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if ('cat' in d) { F.cat = d.cat; dessine(); }
-    if ('teinte' in d) { F.teinte = F.teinte === d.teinte ? '' : d.teinte; dessine(); }
+    if ('cat' in d) { F.cat = d.cat; dessine(); b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }
     if ('vide' in d) { F.q = $('#q').value = ''; dessine(); $('#q').focus(); }
     if ('raz' in d) { Object.assign(F, { q: '', cat: '', maison: '', etat: '', teinte: '', prix: '' }); rafraichit(); }
     if (b.classList.contains('b-filtres')) { const o = b.parentElement.classList.toggle('ouvert'); b.setAttribute('aria-expanded', o); }
-    if ('cherche' in d) { const t = [F.q, F.cat && CATEGORIES[F.cat].nom.toLowerCase(), F.maison, F.teinte && TEINTES[F.teinte][0].toLowerCase(), F.prix && PRIX[F.prix][0].toLowerCase()].filter(Boolean).join(', '); etat().messages.push({ de: 'moi', texte: `Je cherche : ${t}.`, date: new Date().toISOString() }); garde(); va('#messages', 'Recherche transmise à votre conseiller.'); }
+    if ('cherche' in d) { const t = [F.q, F.cat && CATEGORIES[F.cat].nom.toLowerCase(), F.maison, F.teinte && TEINTES[F.teinte].toLowerCase(), F.prix && PRIX[F.prix][0].toLowerCase()].filter(Boolean).join(', '); etat().messages.push({ de: 'moi', texte: `Je cherche : ${t}.`, date: new Date().toISOString() }); garde(); va('#messages', 'Recherche transmise à votre conseiller.'); }
   };
   dessine();
 }
@@ -52,8 +52,8 @@ export function vuePiece(z, i) {
   const actions = mienne ? `<div class="actions"><p>C’est votre pièce. Vous recevrez ${euros(commission(p.prix).net)}.</p>${p.statut === 'vente' ? '<div class="deux"><button class="b vide" data-prix>Changer le prix</button><button class="b vide" data-retire>Retirer de la vente</button></div>' : ''}</div>`
     : p.statut !== 'vente' ? '<p><b>Vendue</b></p>'
     : `<div class="actions"><button class="b plein" data-achat>Acheter</button>${c ? '<button class="b vide plein" data-photos>Demander les photos</button>' : ''}<div class="deux">${p.negociable ? `<button class="b vide" data-offrir ${offre ? 'disabled' : ''}>${offre ? 'Offre envoyée' : 'Faire une offre'}</button>` : ''}<button class="b vide" data-question ${p.negociable ? '' : 'style="grid-column:1/-1"'}>Poser une question</button></div><button class="l" style="justify-self:start" data-fav="${p.id}" data-texte aria-pressed="${fav}">${fav ? 'Dans vos favoris' : 'Ajouter aux favoris'}</button></div>`;
-  const autres = e.pieces.filter((x) => x.statut === 'vente' && x.id !== p.id && x.categorie === p.categorie).slice(0, 4);
-  z.innerHTML = fiche(p, { cache: c, voir: !c, actions, chemin: `<a href="#catalogue">Catalogue</a><a href="#catalogue-${p.categorie}">${CATEGORIES[p.categorie].nom}</a>` }) + (autres.length ? `<section class="sec"><h2 style="margin-bottom:20px">Dans la même catégorie</h2><ul class="grille">${autres.map(carte).join('')}</ul></section>` : '');
+  const autres = e.pieces.filter((x) => x.statut === 'vente' && x.id !== p.id && x.categorie === p.categorie);
+  z.innerHTML = fiche(p, { cache: c, voir: !c, actions, chemin: `<a href="#catalogue">Catalogue</a><a href="#catalogue-${p.categorie}">${CATEGORIES[p.categorie].nom}</a>` }) + (autres.length ? rangee('Dans la même catégorie', autres.map(carte)) : '');
   brancheGalerie(z, p);
   z.addEventListener('click', (ev) => {
     const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
@@ -66,7 +66,7 @@ export function vuePiece(z, i) {
     if ('retire' in d) { const f = fenetre('Retirer cette pièce ?', '<p>Elle ne sera plus visible. Vous pourrez la remettre en vente plus tard.</p><div class="rang" style="margin-top:22px"><button class="b" data-oui>Retirer</button><button class="l" data-non>Annuler</button></div>'); $('[data-non]', f).onclick = () => f.close(); $('[data-oui]', f).onclick = () => { p.statut = 'retiree'; garde(); f.close(); va('#ventes', 'Pièce retirée de la vente.'); }; }
   });
 }
-const resume = (p) => `<div class="resume t${p.fond || 6}">${cache(p) ? '<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">' : `<img src="${src(p.photos[0], true)}" alt="">`}<div><b>${esc(p.titre)}</b><span class="doux">${esc(p.maison)}</span></div></div>`;
+const resume = (p) => `<div class="resume ${fond(p)}">${cache(p) ? '<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">' : `<img src="${src(p.photos[0], true)}" alt="">`}<div><b>${esc(p.titre)}</b><span class="doux">${esc(p.maison)}</span></div></div>`;
 
 function achete(p) {
   const d = fenetre('Votre achat', `${resume(p)}<form class="pile" data-f novalidate><fieldset class="choix"><legend>Livraison</legend><label><input type="radio" name="liv" checked><span>À domicile, contre signature<small>${esc(etat().moi.ville)}, sous 5 à 8 jours après le contrôle</small></span></label><label><input type="radio" name="liv"><span>Remise au bureau<small>Sur rendez-vous avec ${CONSEIL.prenom}</small></span></label></fieldset>

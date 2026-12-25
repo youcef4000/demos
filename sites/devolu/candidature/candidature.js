@@ -3,8 +3,8 @@ import { CATEGORIES, documents } from '../js/regles.js';
 import { MAISONS } from '../js/donnees.js';
 import { etat, garde, id, lisCode, devenir, CODE_ESSAI } from '../js/magasin.js';
 import { $, esc, dit, photo, masque, ticketExemple } from '../js/commun.js';
+import { enHaut } from '../js/fluide.js';
 
-window.palettes();
 const CLE = 'devolu.candidature';
 const vide = () => ({ etape: 0, prenom: '', nom: '', ville: '', pays: '', courriel: '', tel: '', majeur: false, parrain: '', lien: '', confirme: false, code: '', piece: { categorie: '', maison: '', titre: '', docs: [], fichiers: {} }, souhait: 'Acheter et vendre', motif: '', charte: false });
 let c = vide();
@@ -23,13 +23,13 @@ const E = [
   { titre: 'Une pièce que vous possédez', dit: 'Celle que vous aimeriez vendre, ou une autre. Nous vérifions seulement qu’elle est à vous.',
     html: () => { const d = documents(c.piece.categorie || 'autre'), cles = d.filter((x) => x.cle), p = cles.find((x) => c.piece.fichiers[x.id]); return `<div class="deuxcol"><div class="champ"><label for="categorie">Catégorie</label><select id="categorie"><option value="">Choisir</option>${Object.entries(CATEGORIES).map(([k, t]) => `<option value="${k}" ${c.piece.categorie === k ? 'selected' : ''}>${t.nom}</option>`).join('')}</select></div>${champ('maison', 'Maison', c.piece.maison, { liste: 'maisons' })}</div><datalist id="maisons">${MAISONS.map((m) => `<option value="${esc(m)}">`).join('')}</datalist>
 ${champ('titre', 'Modèle ou description courte', c.piece.titre)}
-<div><p style="font-weight:500;font-size:15px;margin-bottom:8px">Preuve d’achat</p><div class="preuve">${p ? `<div class="rang"><img src="${c.piece.fichiers[p.id]}" alt="Votre preuve d’achat, zones masquées"><span><b>${p.nom}</b><br><span class="doux">Photo ajoutée</span></span></div><button type="button" class="l" data-ote="${p.id}">Retirer</button>` : `<div class="champ"><label for="genre">Type de document</label><select id="genre">${cles.map((x) => `<option value="${x.id}">${x.nom}</option>`).join('')}</select></div><div class="rang" style="align-self:end"><label class="b vide petit" style="cursor:pointer">Ajouter la photo<input type="file" accept="image/*" class="vh" id="fichier"></label></div><button type="button" class="l" style="justify-self:start" data-exemple>Essayer avec un ticket inventé</button>`}</div><p class="aide" style="margin-top:8px">Vous masquez votre nom et votre carte avant l’envoi.</p></div>
-<div><p style="font-weight:500;font-size:15px;margin-bottom:12px">Ce que vous avez aussi gardé</p><div class="verif" style="margin:0">${d.filter((x) => x.id !== p?.id).map((x) => `<label class="coche"><input type="checkbox" data-doc="${x.id}" ${c.piece.docs.includes(x.id) ? 'checked' : ''}><span>${x.nom}</span></label>`).join('')}</div></div>`; },
+<div><p style="font-weight:500;margin-bottom:10px">Preuve d’achat</p><div class="preuve">${p ? `<div class="rang"><img src="${c.piece.fichiers[p.id]}" alt="Votre preuve d’achat, zones masquées"><span><b>${p.nom}</b><br><span class="doux">Photo ajoutée</span></span></div><button type="button" class="l" data-ote="${p.id}">Retirer</button>` : `<div class="champ"><label for="genre">Type de document</label><select id="genre">${cles.map((x) => `<option value="${x.id}">${x.nom}</option>`).join('')}</select></div><div class="rang" style="align-self:end"><label class="b vide petit" style="cursor:pointer">Ajouter la photo<input type="file" accept="image/*" class="vh" id="fichier"></label></div><button type="button" class="l" style="justify-self:start" data-exemple>Essayer avec un ticket inventé</button>`}</div><p class="aide" style="margin-top:8px">Vous masquez votre nom et votre carte avant l’envoi.</p></div>
+<div><p style="font-weight:500;margin-bottom:14px">Ce que vous avez aussi gardé</p><div class="verif" style="margin:0">${d.filter((x) => x.id !== p?.id).map((x) => `<label class="coche"><input type="checkbox" data-doc="${x.id}" ${c.piece.docs.includes(x.id) ? 'checked' : ''}><span>${x.nom}</span></label>`).join('')}</div></div>`; },
     ok: () => (!c.piece.categorie ? ['categorie', 'Choisissez une catégorie.'] : !c.piece.maison.trim() ? ['maison', 'Indiquez la maison.'] : !c.piece.titre.trim() ? ['titre', 'Décrivez la pièce en quelques mots.'] : !documents(c.piece.categorie).some((d) => d.cle && c.piece.fichiers[d.id]) ? ['genre', 'Ajoutez la photo d’une preuve d’achat : ticket, facture ou certificat.'] : null) },
   { titre: 'Votre projet', dit: 'Dernière étape.',
     html: () => `<fieldset class="choix"><legend>Vous voulez surtout</legend><div class="etats" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">${['Acheter', 'Vendre', 'Acheter et vendre'].map((v) => `<label><input type="radio" name="souhait" value="${v}" ${c.souhait === v ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div></fieldset>
 <div class="champ"><label for="motif">Que cherchez-vous, ou que voulez-vous vendre ?</label><textarea id="motif" maxlength="600">${esc(c.motif)}</textarea></div>
-<div style="background:var(--t6);padding:20px 22px"><p style="font-weight:600;margin-bottom:8px">Les règles entre membres</p><ul style="display:grid;gap:7px">${CHARTE.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+<div class="regles"><b>Les règles entre membres</b><ul>${CHARTE.map((x) => `<li>${x}</li>`).join('')}</ul></div>
 <label class="coche"><input type="checkbox" id="charte" ${c.charte ? 'checked' : ''}><span>J’accepte ces règles</span></label>`,
     ok: () => (c.motif.trim().length < 20 ? ['motif', 'Écrivez une phrase ou deux.'] : !c.charte ? ['charte', 'Acceptez les règles pour envoyer votre demande.'] : null) },
 ];
@@ -38,8 +38,8 @@ function affiche(vers = c.etape, monte = true) {
   c.etape = Math.max(0, Math.min(E.length - 1, vers)); note();
   const e = E[c.etape], der = c.etape === E.length - 1;
   page.innerHTML = `<h1>${e.titre}</h1><p class="doux" style="margin-top:10px">${e.dit}</p><div class="av" role="img" aria-label="Étape ${c.etape + 1} sur ${E.length}">${E.map((_, i) => `<i class="${i <= c.etape ? 'ok' : ''}"></i>`).join('')}</div>
-<form class="pile" novalidate>${e.html()}<p class="erreur" role="alert"></p><div class="rang"><button class="b">${der ? 'Envoyer ma demande' : 'Continuer'}</button>${c.etape ? '<button type="button" class="l" data-retour>Revenir</button>' : ''}</div></form>`;
-  if (monte) { scrollTo(0, 0); page.focus({ preventScroll: true }); }
+<form class="pile verre" novalidate>${e.html()}<p class="erreur" role="alert"></p><div class="rang"><button class="b">${der ? 'Envoyer ma demande' : 'Continuer'}</button>${c.etape ? '<button type="button" class="l" data-retour>Revenir</button>' : ''}</div></form>`;
+  if (monte) { enHaut(); page.focus({ preventScroll: true }); }
 }
 page.addEventListener('input', (e) => {
   const t = e.target, k = t.id;
@@ -83,9 +83,9 @@ function envoie() {
   etat().candidatures.unshift(k); if (inv) inv.statut = 'candidature';
   if (!garde()) dit('Le navigateur est plein : la photo du document n’a pas été gardée.');
   localStorage.removeItem(CLE); c = vide();
-  page.innerHTML = `<h1>Demande envoyée</h1><p style="margin:12px 0 30px">Merci ${esc(k.prenom)}. Voici la suite.</p><ol class="etapes"><li class="ok"><b>Demande reçue</b><p>Aujourd’hui.</p></li><li><b>Vérification</b><p>${k.parrains.length ? 'Nous interrogeons le membre que vous citez et nous relisons' : 'Nous relisons'} votre preuve d’achat, sous deux jours ouvrés.</p></li><li><b>Appel de quinze minutes</b><p>Vous choisissez l’horaire.</p></li><li><b>Réponse écrite</b><p>Sous cinq jours ouvrés, avec la raison si c’est non.</p></li></ol>
+  page.innerHTML = `<h1>Demande envoyée</h1><p style="margin:12px 0 30px">Merci ${esc(k.prenom)}. Voici la suite.</p><ol class="etapes verre"><li class="ok" aria-current="step"><b>Demande reçue</b><p>Aujourd’hui.</p></li><li><b>Vérification</b><p>${k.parrains.length ? 'Nous interrogeons le membre que vous citez et nous relisons' : 'Nous relisons'} votre preuve d’achat, sous deux jours ouvrés.</p></li><li><b>Appel de quinze minutes</b><p>Vous choisissez l’horaire.</p></li><li><b>Réponse écrite</b><p>Sous cinq jours ouvrés, avec la raison si c’est non.</p></li></ol>
 <div class="essai"><span>Démonstration : rien n’a quitté votre appareil. Vous pouvez voir cette demande comme le propriétaire la verrait.</span><a class="l" href="../comite/index.html#demandes-${k.id}">Ouvrir dans le bureau</a></div><p style="margin-top:28px"><a class="b vide" href="../index.html">Retour au site</a></p>`;
-  scrollTo(0, 0); page.focus({ preventScroll: true });
+  enHaut(); page.focus({ preventScroll: true });
 }
 affiche(location.hash === '#invitation' ? 0 : c.etape, false);
 if (location.hash === '#invitation') $('#parrain').focus();

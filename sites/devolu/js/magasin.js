@@ -2,7 +2,7 @@
 import * as D from './donnees.js';
 import { ETAPES } from './regles.js';
 
-const CLE = 'devolu.v2';
+const CLE = 'devolu.v3';
 const neuf = () => structuredClone({ entre: false, moi: D.MOI, pieces: D.PIECES, offres: D.OFFRES, ventes: D.VENTES, invitations: D.INVITATIONS, messages: D.MESSAGES, candidatures: D.CANDIDATURES, alertes: [], favoris: ['sac-regente', 'lampe-libellules', 'boucles-perles'], devoiles: [], admissions: [], suivant: 148 });
 
 let e = null;
@@ -17,7 +17,7 @@ export function garde() {
 }
 export function remetAZero() { e = neuf(); try { localStorage.removeItem(CLE); localStorage.removeItem('devolu.brouillon'); localStorage.removeItem('devolu.candidature'); } catch { /* rien */ } }
 
-try { localStorage.removeItem('devolu.v1'); } catch { /* rien */ } // ancienne version de la démonstration
+try { ['devolu.v1', 'devolu.v2', 'devolu.palette'].forEach((k) => localStorage.removeItem(k)); } catch { /* rien */ } // anciennes versions de la démonstration
 
 export const id = (p) => p + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
 /** Un code reçu : soit l'invitation d'un membre, soit le code d'entrée donné par le bureau. */

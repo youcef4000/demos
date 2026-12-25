@@ -2,6 +2,7 @@
 import { MOT } from '../js/logo.js';
 import { etat, garde, lisCode, devenir } from '../js/magasin.js';
 import { $, $$, esc, dit, icone, src } from '../js/commun.js';
+import { enHaut, glissiere, passe, pastille } from '../js/fluide.js';
 import { vueAccueil, vueSuivi, actions, offresATraiter } from './suivi.js';
 import { vueCatalogue, vuePiece, vueFavoris, vueAchats } from './acheter.js';
 import { vueVendre, vueVentes } from './vendre.js';
@@ -9,16 +10,15 @@ import { vueMessages, vueCompte } from './compte.js';
 
 const VUES = { accueil: ['Accueil', vueAccueil], catalogue: ['Catalogue', vueCatalogue], piece: ['Pièce', vuePiece], favoris: ['Favoris', vueFavoris], achats: ['Mes achats', vueAchats], vendre: ['Vendre', vueVendre], ventes: ['Mes ventes', vueVentes], suivi: ['Suivi', vueSuivi], messages: ['Messages', vueMessages], compte: ['Mon compte', vueCompte] };
 const racine = $('#app');
-const DEMO = '<div class="demo"><span>Site de démonstration<span class="g"> : pièces, membres et prix d’exemple.</span></span><span data-palettes></span></div>';
+const DEMO = '<p class="demo">Site de démonstration : pièces, membres et prix d’exemple.</p>';
 
 function porte() {
   document.body.classList.remove('avec-bas');
   const exemple = etat().moi.numero === '0147';
-  racine.innerHTML = `${DEMO}<main class="porte"><div class="vue t1"><img src="${src('sac-regente')}" alt=""></div><form novalidate><a class="marque" href="../index.html" aria-label="Dévolu, retour au site">${MOT}</a><h1>Se connecter</h1>
+  racine.innerHTML = `${DEMO}<main class="porte"><img src="${src('sac-regente')}" alt="" width="960" height="1200"><form novalidate class="verre"><a class="marque" href="../index.html" aria-label="Dévolu, retour au site">${MOT}</a><h1>Se connecter</h1>
 <div class="champ"><label for="code">Code d’accès</label><input id="code" type="text" placeholder="DV-0000" maxlength="9" autocapitalize="characters" autocomplete="off"><p class="erreur" role="alert"></p></div>
 <button class="b">Entrer</button><button type="button" class="b vide" data-visite>${exemple ? 'Visiter avec un compte d’exemple' : `Reprendre avec le compte de ${esc(etat().moi.prenom)}`}</button>
 <p class="aide">Pas encore membre ? <a class="l" href="../candidature/index.html">Demander un accès</a></p></form></main>`;
-  window.palettes();
   $('form', racine).onsubmit = (e) => {
     e.preventDefault();
     const r = lisCode($('#code').value);
@@ -32,9 +32,9 @@ function porte() {
 
 function ossature() {
   document.body.classList.add('avec-bas');
-  racine.innerHTML = `${DEMO}<header class="haut"><div class="cadre"><nav aria-label="Rubriques" id="menu"></nav><a class="marque" href="#accueil" aria-label="Dévolu, accueil">${MOT}</a><div class="outils" id="outils"></div></div></header>
-<main id="vue" tabindex="-1" class="app cadre"></main><nav class="onglets-bas" aria-label="Espace membre" id="bas"></nav>`;
-  window.palettes();
+  racine.innerHTML = `<header class="tete"><a class="marque" href="#accueil" aria-label="Dévolu, accueil">${MOT}</a><div class="outils" id="outils"></div></header>
+<div class="coque"><aside class="rail verre"><a class="marque" href="#accueil" aria-label="Dévolu, accueil">${MOT}</a><nav aria-label="Espace membre" id="menu"></nav><div id="moi" style="display:contents"></div>${DEMO}</aside>
+<main id="vue" tabindex="-1" class="app"></main></div><nav class="onglets-bas" aria-label="Espace membre" id="bas"></nav>`;
 }
 
 const puce = (n) => (n ? `<span class="puce" aria-label="${n} à traiter">${n}</span>` : '');
@@ -42,9 +42,12 @@ export function menus() {
   const [r, arg] = route(), a = actions(), achats = a.filter((x) => x.vente?.role === 'acheteur').length, ventes = a.length - achats, lus = etat().messages.at(-1)?.de === 'conseil' && !etat().lu ? 1 : 0;
   const ici = r === 'suivi' ? (etat().ventes.find((v) => v.id === arg)?.role === 'vendeur' ? 'ventes' : 'achats') : r === 'piece' ? 'catalogue' : r;
   const l = (k, dans, cl = '') => `<a href="#${k}" class="${cl}" ${k === ici ? 'aria-current="page"' : ''}>${dans}</a>`;
-  $('#menu').innerHTML = l('catalogue', 'Catalogue') + l('vendre', 'Vendre') + l('ventes', `Mes ventes${puce(ventes)}`) + l('achats', `Mes achats${puce(achats)}`);
-  $('#outils').innerHTML = l('favoris', `${icone('coeur')}<span class="vh">Favoris</span>`) + l('messages', `${icone('message')}<span class="vh">Messages</span>${puce(lus)}`, 'g2') + l('compte', `${icone('compte')}<span class="vh">Mon compte</span>`, 'g2');
-  $('#bas').innerHTML = l('accueil', `${icone('grille')}<span>Accueil</span>${puce(a.length)}`) + l('catalogue', `${icone('cherche')}<span>Catalogue</span>`) + l('vendre', `${icone('plus')}<span>Vendre</span>`) + l('messages', `${icone('message')}<span>Messages</span>${puce(lus)}`) + l('compte', `${icone('compte')}<span>Compte</span>`);
+  const n = (k, i, nom, nb = 0) => l(k, `${icone(i)}<span>${nom}</span>${puce(nb)}`), m = etat().moi;
+  $('#menu').innerHTML = n('accueil', 'grille', 'Accueil') + n('catalogue', 'cherche', 'Catalogue') + n('vendre', 'plus', 'Vendre') + n('ventes', 'etiquette', 'Mes ventes', ventes) + n('achats', 'sac', 'Mes achats', achats) + n('favoris', 'coeur', 'Favoris') + n('messages', 'message', 'Messages', lus);
+  $('#moi').innerHTML = l('compte', `<i aria-hidden="true">${esc((m.prenom || 'M')[0])}</i><span>${esc(m.prenom || 'Mon compte')}<small>Mon compte</small></span>`, 'moi');
+  $('#outils').innerHTML = l('achats', `${icone('sac')}<span class="vh">Mes achats</span>`) + l('favoris', `${icone('coeur')}<span class="vh">Favoris</span>`);
+  $('#bas').innerHTML = n('accueil', 'grille', 'Accueil', a.length) + n('catalogue', 'cherche', 'Catalogue') + n('vendre', 'plus', 'Vendre') + n('messages', 'message', 'Messages', lus) + n('compte', 'compte', 'Compte');
+  pastille($('#menu'), 'menu'); pastille($('#bas'), 'bas');
 }
 
 export const route = () => { const h = decodeURIComponent(location.hash.slice(1)), [r, ...x] = h.split('-'); return VUES[r] ? [r, x.join('-')] : ['accueil', '']; };
@@ -54,16 +57,23 @@ function pose() {
   document.title = r === 'piece' && $('h1', n) ? `${$('h1', n).textContent}, Dévolu` : `${VUES[r][0]}, Dévolu`;
   return n;
 }
-let premiere = true;
+let premiere = true; const pile = [];
 function affiche() {
   if (!etat().entre) return porte();
   if (!$('#vue')) ossature();
-  const n = pose(); scrollTo({ top: 0, behavior: 'instant' }); if (!premiere) n.focus({ preventScroll: true }); premiere = false;
+  const ici = location.hash || '#accueil', d = pile.at(-1), retour = pile.at(-2)?.h === ici ? pile.at(-2) : null; if (d) d.y = d.vu ?? scrollY; // en revenant en arrière, on retrouve sa place
+  if (retour) pile.pop(); else if (d?.h !== ici) pile.push({ h: ici });
+  const change = () => { const n = pose(); $$('.rangee', n).forEach(glissiere); enHaut(retour?.y || 0); if (!premiere) n.focus({ preventScroll: true }); premiere = false; };
+  if (premiere) return change();
+  // La pièce touchée grandit jusqu'à sa fiche ; au retour, elle reprend sa place dans le catalogue.
+  const id = (h) => (h?.startsWith('#piece-') ? h.slice(7) : ''), vers = id(ici), depuis = id(d?.h), image = (i) => i && [...$$(`[data-piece="${CSS.escape(i)}"] img`)].find((x) => { const b = x.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; });
+  passe(change, { avant: () => image(vers) || null, apres: () => (depuis && !vers ? image(depuis) : null) });
 }
+addEventListener('scroll', () => { const d = pile.at(-1); if (d && d.h === (location.hash || '#accueil')) d.vu = scrollY; }, { passive: true });
 /** Redessine la page courante après une action, sans bouger. */
-export function rafraichit(annonce) { const y = scrollY, n = pose(); scrollTo({ top: y, behavior: 'instant' }); n.focus({ preventScroll: true }); if (annonce) dit(annonce); }
+export function rafraichit(annonce) { const y = scrollY, r = $$('.rangee').map((x) => x.scrollLeft), n = pose(); $$('.rangee', n).forEach((x, i) => { x.scrollLeft = r[i] || 0; glissiere(x); }); enHaut(y); n.focus({ preventScroll: true }); if (annonce) dit(annonce); }
 export const va = (h, annonce) => { if (location.hash === h) affiche(); else location.hash = h; if (annonce) dit(annonce); };
-export function ouvre() { racine.innerHTML = ''; premiere = true; affiche(); }
+export function ouvre() { racine.innerHTML = ''; premiere = true; pile.length = 0; affiche(); }
 export function sors() { etat().entre = false; garde(); racine.innerHTML = ''; porte(); }
 
 // Le cœur fonctionne partout de la même façon

@@ -55,8 +55,8 @@ L'institut Baymard a testé sept grands sites de luxe : accueil et fiches produi
 
 | Constat | Décision |
 |---|---|
-| La pièce détourée sur un fond uni | Le thème : chaque pièce a son fond de couleur. Il la suit partout, du catalogue au tableau de bord |
-| Une seule couleur de marque | Quatre palettes, à choisir : vert et rose, grenat et beurre, bleu roi et pêche, tabac et ciel. Une couleur forte pour les boutons, six fonds pâles pour les pièces |
+| La pièce détourée sur un fond uni | Chaque pièce est posée sur un satin, champagne ou bordeaux, choisi pour la faire ressortir. Il la suit partout, du catalogue au tableau de bord |
+| Une seule couleur de marque | Le bordeaux, sur champagne, avec un fil d'or. Rien d'autre : la couleur vient des pièces |
 | Le prix tout compris lève le premier obstacle | Un seul prix affiché, contrôle et livraison compris |
 | L'offre est le chemin des pièces chères | « Acheter » d'abord, « Faire une offre » juste dessous, avec trois montants proposés |
 | Un conseiller de confiance | Un interlocuteur nommé, qui prépare la fiche et répond |
@@ -66,11 +66,11 @@ L'institut Baymard a testé sept grands sites de luxe : accueil et fiches produi
 | Les ventes privées comptent | « Vente discrète » : la pièce apparaît sans photo, le membre les demande |
 | 40 % des vendeurs sont des acheteurs | Acheter et vendre dans le même compte ; un achat se remet en vente en un geste |
 
-Retiré de la première version : les fonds sombres, les matières, les animations au défilement, le vocabulaire inventé (cabinet, tiroirs, sceau) et les phrases à effet.
+Retiré de la première version : le tableau de bord sombre, les animations au défilement, le vocabulaire inventé (cabinet, tiroirs, sceau) et les phrases à effet.
 
 ## 5. Ce que cette étude ne prouve pas
 
 - Net-a-Porter, Cartier, Rebag, Brunello Cucinelli, Collector Square, Watchfinder, Chrono24 et le site de The RealReal refusent les visites automatiques ; Christie's et Loro Piana n'ont pas répondu. Leurs pages n'ont pas été vues. Les chiffres cités viennent de la presse et des comptes publiés.
 - Un site bien fait accompagne une vente, il ne la crée pas : ces maisons vendent d'abord par leur stock, leur nom et leurs vendeurs.
-- Le choix entre les quatre palettes n'a pas été testé. Montrez-les à dix personnes de votre cible avant de trancher.
+- Le fond blanc des grands sites n'a pas été repris : le propriétaire voulait une sensation de luxe plus forte. Le satin et le verre sont un choix de marque, pas un résultat d'étude. Montrez le site à dix personnes de votre cible avant l'ouverture.
 - L'étude de Baymard date de 2021 ; elle peut avoir vieilli.

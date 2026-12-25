@@ -1,4 +1,5 @@
 // Petits outils partagés par toutes les pages.
+import './fluide.js';
 const IMG = new URL('../img/p/', import.meta.url).href;
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -8,8 +9,8 @@ export const dateC = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'nume
 export const depuis = (d) => { const h = (Date.now() - new Date(d)) / 36e5; return h < 1 ? 'à l’instant' : h < 24 ? `il y a ${Math.round(h)} h` : h < 48 ? 'hier' : `il y a ${Math.round(h / 24)} jours`; };
 export const s = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
-const T = { cherche: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>', coeur: '<path d="M12 20.5C5.5 15.8 3 12.6 3 9.1 3 6.3 5.1 4.4 7.5 4.4c1.9 0 3.5 1 4.5 2.9 1-1.9 2.6-2.9 4.5-2.9 2.4 0 4.5 1.9 4.5 4.7 0 3.5-2.5 6.7-9 11.4z"/>', message: '<path d="M3.5 5h17v12h-9L6.5 21v-4h-3z"/>', compte: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.8-6.6 8-6.6s7.4 2.2 8 6.6"/>', ferme: '<path d="M5 5l14 14M19 5L5 19"/>', coche: '<path d="M4 12.5l5 5L20 6.5"/>', plus: '<path d="M12 4v16M4 12h16"/>', photo: '<path d="M3 7.5h4.5L9 5h6l1.500 2.500H21V19H3z"/><circle cx="12" cy="13" r="3.600"/>', grille: '<path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/>', cadenas: '<path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/>', filtre: '<path d="M3 7h18M6.500 12h11M10 17h4"/>', camion: '<path d="M2.500 6h12v11h-12zM14.500 10H19l2.500 3.500V17h-7z"/><circle cx="7" cy="18" r="1.800"/><circle cx="17.500" cy="18" r="1.800"/>' };
-export const icone = (n) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">${T[n]}</svg>`;
+const T = { cherche: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>', coeur: '<path d="M12 20.5C5.5 15.8 3 12.6 3 9.1 3 6.3 5.1 4.4 7.5 4.4c1.9 0 3.5 1 4.5 2.9 1-1.9 2.6-2.9 4.5-2.9 2.4 0 4.5 1.9 4.5 4.7 0 3.5-2.5 6.7-9 11.4z"/>', message: '<path d="M3.5 5h17v12h-9L6.5 21v-4h-3z"/>', compte: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.8-6.6 8-6.6s7.4 2.2 8 6.6"/>', ferme: '<path d="M5 5l14 14M19 5L5 19"/>', coche: '<path d="M4 12.5l5 5L20 6.5"/>', plus: '<path d="M12 4v16M4 12h16"/>', photo: '<path d="M3 7.5h4.5L9 5h6l1.5 2.500H21V19H3z"/><circle cx="12" cy="13" r="3.6"/>', grille: '<path d="M4 4h6.5v6.500H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.500V20H4zM13.5 13.500H20V20h-6.5z"/>', cadenas: '<path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/>', gauche: '<path d="M14.5 5l-7 7 7 7"/>', droite: '<path d="M9.5 5l7 7-7 7"/>', etiquette: '<path d="M3.5 3.5h8L20.5 12.5l-8 8-9-9z"/><circle cx="8" cy="8" r="1.3"/>', sac: '<path d="M4.5 8.5h15l1 12h-17zM8.5 8.500V7a3.5 3.5 0 0 1 7 0v1.5"/>', filtre: '<path d="M3 7h18M6.5 12h11M10 17h4"/>', camion: '<path d="M2.5 6h12v11h-12zM14.5 10H19l2.5 3.500V17h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>' };
+export const icone = (n) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true">${T[n]}</svg>`;
 
 let minuterie;
 export function dit(texte) {

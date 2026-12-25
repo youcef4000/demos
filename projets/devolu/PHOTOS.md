@@ -1,7 +1,7 @@
 # Images de Dévolu
 
 32 pièces, quatre fichiers chacune dans `sites/devolu/img/p/` : `<nom>.webp` (détourée, fond transparent), `<nom>-p.webp` (petite), `<nom>-2.webp` et `<nom>-3.webp` (détails).
-Fabriquées par `outils/pieces.py` à partir de photos détourées avec `@imgly/background-removal-node` 1.4.5. Le fond de couleur est donné par la page, l'ombre par le script.
+Fabriquées par `outils/pieces.py` à partir de photos détourées avec `@imgly/background-removal-node` 1.4.5. Le satin est donné par la page, l'ombre par le script.
 Crédits publics : `sites/devolu/mentions/`.
 
 ## Créées avec une IA (Higgsfield, nano_banana_3)
@@ -48,6 +48,11 @@ Licence : https://www.shopify.com/stock-photos/licenses/shopify-some-rights-rese
 | `escarpins-velours` | 2022/05/iso-republic-red-heels-crown-toe.jpg | couronne retirée, signature de semelle floutée |
 | `veste-marine` | 2018/11/suit-clothing.jpg | |
 | `appareil` | 2018/11/picography-classic-analog-camera-1.jpg | |
+
+## Le satin (Pexels)
+
+Photo n° 7717488, [licence Pexels](https://www.pexels.com/fr-fr/license/) : usage commercial et modification permis, sans mention obligatoire.
+`satin.webp` (gris, pour l'animation), `satin-champagne.webp` et `satin-bordeaux.webp` : `outils/satin.py`.
 
 ## Calculées
 

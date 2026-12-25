@@ -14,14 +14,14 @@ const serveur = createServer(async (q, r) => {
 });
 await new Promise((ok) => serveur.listen(0, ok));
 const base = (process.argv[3] !== '-' && process.argv[3]) || `http://localhost:${serveur.address().port}/devolu/`;
-const nav = await chromium.launch();
+const nav = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
-async function tour(nom, vue, palette) {
+async function tour(nom, vue) {
   const tel = vue.width < 700, ctx = await nav.newContext({ viewport: vue, hasTouch: tel, isMobile: tel, reducedMotion: nom === 'calme' ? 'reduce' : 'no-preference' });
   const p = await ctx.newPage(), ennuis = [];
   p.setDefaultTimeout(3000);
-  p.on('console', (m) => ['error', 'warning'].includes(m.type()) && ennuis.push(m.text())); p.on('pageerror', (e) => ennuis.push(e.message)); p.on('response', (r) => r.status() >= 400 && ennuis.push(`${r.status()} ${r.url()}`));
-  await p.addInitScript((a) => { try { localStorage.setItem('devolu.palette', a); } catch { /* page vide entre deux */ } }, palette);
+  p.on('console', (m) => ['error', 'warning'].includes(m.type()) && !/GL Driver|GPU stall/.test(m.text()) && ennuis.push(m.text())); p.on('pageerror', (e) => /Transition was (aborted|skipped)/.test(e.message) || ennuis.push(e.message)); /* le test change de page pendant un fondu */ p.on('response', (r) => r.status() >= 400 && ennuis.push(`${r.status()} ${r.url()}`));
+  if (nom === 'telephone' || nom === 'calme') await p.addInitScript('window.satinForce = true'); // le satin animé est testé ici, les images fixes dans les autres tours
   let n = 0;
   const vu = async (t) => { await p.waitForTimeout(sortie ? 450 : 100); const d = await p.evaluate((l) => Math.max(document.documentElement.scrollWidth, innerWidth) - l, vue.width); if (d > 0) ennuis.push(`${t} : déborde de ${d}px`); if (sortie) await p.screenshot({ path: join(sortie, `${nom}-${String(++n).padStart(2, '0')}-${t.replace(/\W+/g, '-')}.png`) }); };
   const suite = () => p.click('form .b:not([type=button]):not(label) >> nth=-1');
@@ -35,6 +35,8 @@ async function tour(nom, vue, palette) {
   // 1. Le site public
   await p.goto(`${base}index.html`); await p.waitForSelector('#grille .p, .grille .p'); await vu('site');
   for (const x of await p.locator('img').all()) await x.scrollIntoViewIfNeeded(); await vu('site-bas');
+  const liens = await p.evaluate(async () => { const d = await import('./js/donnees.js'); return [...d.VITRINE, ...d.ARRIVEES]; }); await p.click('#grille a >> nth=1'); await p.waitForSelector('.achat h1'); // on suit un vrai lien, puis on ouvre chaque pièce montrée à l'accueil
+  for (const i of liens) { await p.evaluate((x) => { location.hash = x; }, i); await p.waitForFunction((x) => document.querySelector('.galerie img')?.src.includes(`/${x}.webp`), i); }
   await p.goto(`${base}piece/index.html#sac-regente`); await p.waitForSelector('.achat'); await vu('fiche publique'); assert.match(await p.textContent('.achat'), /6\s200/);
 
   // 2. Demander un accès, avec un code d'invitation
@@ -73,7 +75,7 @@ async function tour(nom, vue, palette) {
   assert.ok(await f.locator('[data-a=vente]').isDisabled()); for (const c of await f.locator('[data-c]').all()) await c.check(); await vu('bureau, pièce'); await f.locator('[data-a=vente]').click();
   await app('catalogue'); assert.ok(await p.locator('.p', { hasText: 'Sac de voyage' }).count()); await vu('catalogue');
   const avant = await p.locator('#grille .p').count(); await p.fill('#q', 'émeraude'); const apres = await p.locator('#grille .p').count(); assert.ok(apres > 0 && apres < avant); await p.click('[data-vide]'); assert.equal(await p.locator('#grille .p').count(), avant);
-  if (tel) await p.click('.b-filtres'); await p.click('[data-teinte=rouge]'); await vu('filtres'); await p.selectOption('[data-f=tri]', 'bas'); await p.click('[data-raz]');
+  if (tel) await p.click('.b-filtres'); await p.selectOption('[data-f=teinte]', 'rouge'); await vu('filtres'); await p.selectOption('[data-f=tri]', 'bas'); await p.click('[data-raz]');
 
   // 7. Acheter et suivre jusqu'au bout
   await va('piece-montre-meridienne'); await vu('fiche'); await p.click('.achat [data-fav]'); await p.waitForTimeout(60); assert.match(await p.textContent('.achat [data-fav]'), /Dans vos favoris/);
@@ -100,7 +102,7 @@ async function tour(nom, vue, palette) {
   assert.deepEqual(ennuis, [], nom); console.log(`${nom} : parcours complet, aucune erreur`);
 }
 try {
-  const TOURS = { bureau: [{ width: 1366, height: 820 }, 'vert'], telephone: [{ width: 390, height: 780 }, 'grenat'], petit: [{ width: 340, height: 620 }, 'roi'], calme: [{ width: 900, height: 700 }, 'tabac'] };
-  const r = await Promise.allSettled(Object.entries(TOURS).filter(([k]) => !process.argv[4] || k === process.argv[4]).map(([k, [v, c]]) => tour(k, v, c)));
+  const TOURS = { bureau: { width: 1366, height: 820 }, telephone: { width: 390, height: 780 }, petit: { width: 340, height: 620 }, calme: { width: 900, height: 700 } };
+  const r = await Promise.allSettled(Object.entries(TOURS).filter(([k]) => !process.argv[4] || k === process.argv[4]).map(([k, v]) => tour(k, v)));
   r.filter((x) => x.status === 'rejected').forEach((x) => { console.error(x.reason.stack?.split('\n').slice(0, 9).join('\n')); process.exitCode = 1; });
 } finally { await nav.close(); serveur.close(); }
