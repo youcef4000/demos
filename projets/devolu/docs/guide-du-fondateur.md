@@ -8,7 +8,7 @@ Recherches faites en décembre 2026. Les tarifs, les seuils et les délais sont 
 
 1. **Trente à cinquante personnes que vous connaissez.** Appelez-les une par une. Demandez deux pièces à chacune. Le catalogue ouvre plein, et les premières ventes se font entre gens qui se font confiance. Première année offerte.
 2. **Leurs invités.** Trois invitations par membre et par an. Celui qui invite répond de son invité pendant six mois.
-3. **Les candidatures en ligne.** À ouvrir en dernier, quand le catalogue est assez fourni.
+3. **Pas d'inscription en ligne.** On entre avec un code que vous créez dans le bureau, ou avec le lien d'un membre, que vous validez. Rien d'autre.
 
 ### Le barème, sur 100
 

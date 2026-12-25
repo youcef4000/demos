@@ -6,7 +6,9 @@ export const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const souris = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 /* Défilement à inertie, à la souris seulement : au doigt, celui du téléphone est déjà le meilleur. */
-const lenis = !calme && souris ? new Lenis({ autoRaf: true, lerp: .1, anchors: { offset: -100 }, prevent: (n) => n.closest?.('dialog, textarea, .rail') }) : null;
+const lenis = !calme && souris ? new Lenis({ autoRaf: true, lerp: .1, prevent: (n) => n.closest?.('dialog, textarea, .rail') }) : null;
+// Un lien vers un endroit de la page y glisse. Les liens qui changent de vue (espace membre, bureau) ne sont pas concernés.
+if (lenis) document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href*="#"]'), u = a && new URL(a.href), n = u?.pathname === location.pathname && u.hash && document.getElementById(decodeURIComponent(u.hash.slice(1))); if (n) lenis.scrollTo(n); });
 export const enHaut = (y = 0) => { if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); } else scrollTo({ top: y, behavior: 'instant' }); };
 new MutationObserver(() => { if (document.querySelector('dialog[open]')) lenis?.stop(); else lenis?.start(); }).observe(document.body, { childList: true });
 

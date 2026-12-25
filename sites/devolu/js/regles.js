@@ -9,7 +9,8 @@ export const TARIF = {
   valeurMin: 500, // en dessous, la pièce n'est pas acceptée
   cotisation: 600, // par an, après l'année fondatrice offerte
   accord: 72, // heures données à l'acheteur après réception
-  invitations: 3, // par membre et par an
+  invitations: 3, // liens par membre et par an
+  validite: 30, // jours pendant lesquels un code d'entrée fonctionne
   offreMin: 0.7, // une offre plus basse n'est pas transmise au vendeur
 };
 
@@ -94,6 +95,26 @@ export function manquePourSoumettre(p) {
   if (!(Number(p.prix) >= TARIF.valeurMin)) m.push(`Un prix d’au moins ${TARIF.valeurMin} €`);
   return m;
 }
+
+/* ─── L'entrée : sur invitation seulement ─── */
+// Il n'y a pas d'inscription libre. Deux portes : le code que le propriétaire crée pour une personne nommée, ou le lien d'un membre, que le propriétaire valide.
+
+/** Les coordonnées d'une personne invitée sont-elles complètes ? Renvoie [champ, message], ou null si tout va bien. */
+export function manqueCoordonnees({ prenom = '', nom = '', tel = '', courriel = '' } = {}) {
+  if (!prenom.trim()) return ['prenom', 'Indiquez le prénom.'];
+  if (!nom.trim()) return ['nom', 'Indiquez le nom.'];
+  if (tel.replace(/\D/g, '').length < 8) return ['tel', 'Ce numéro de téléphone est incomplet.'];
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(courriel.trim())) return ['courriel', 'Cette adresse électronique est incomplète.'];
+  return null;
+}
+/** Où en est un code d'entrée : il sert une seule fois, à une seule personne, pendant un temps limité. */
+export function etatCode(a, maintenant = Date.now()) {
+  if (a.annule) return 'annule';
+  if (a.servi) return 'servi';
+  return maintenant - new Date(a.date) > TARIF.validite * 864e5 ? 'expire' : 'ouvert';
+}
+/** Ce qu'on montre d'une coordonnée à la personne qui tient le code : assez pour se reconnaître, pas assez pour l'apprendre. */
+export const voile = (t) => (t.includes('@') ? t.replace(/^(.).*(@.*)$/, '$1•••$2') : `se termine par ${t.replace(/\D/g, '').slice(-2)}`);
 
 /* ─── La sélection ─── */
 // On ne demande jamais le revenu, le patrimoine, l'origine ni un relevé de compte : la décision repose sur le parrain, la pièce et un appel.

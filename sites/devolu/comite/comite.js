@@ -1,6 +1,6 @@
-// Bureau : demandes d'accès, pièces à vérifier, ventes en cours. C'est l'écran du propriétaire.
-import { etat, garde, code, piece, avance } from '../js/magasin.js';
-import { avis, CONSEILS, SEUILS, PORTES, GRILLES, CONTROLES, sommeGrille, CATEGORIES, ETATS, documents, indiceProvenance, euros, commission, vigilance, ETAPES } from '../js/regles.js';
+// Bureau : invitations, personnes à valider, pièces à vérifier, ventes en cours. C'est l'écran du propriétaire.
+import { etat, garde, code, lien, prepareCompte, piece, avance } from '../js/magasin.js';
+import { avis, CONSEILS, SEUILS, PORTES, GRILLES, CONTROLES, sommeGrille, CATEGORIES, ETATS, documents, indiceProvenance, euros, commission, vigilance, ETAPES, TARIF, manqueCoordonnees, etatCode } from '../js/regles.js';
 import { $, $$, esc, src, dateC, depuis, dit, fenetre, icone, s } from '../js/commun.js';
 import { enHaut, pastille } from '../js/fluide.js';
 import { barre, fond } from '../js/vues.js';
@@ -9,7 +9,7 @@ const e = etat, nom = (c) => `${c.prenom} ${c.nom}`;
 const attente = () => e().candidatures.filter((c) => ['attente', 'entretien', 'liste'].includes(c.statut));
 const aLire = () => e().pieces.filter((p) => p.statut === 'verification');
 const enRoute = () => e().ventes.filter((v) => v.etape < 5 && !v.clos && piece(v.piece));
-const ONGLETS = { demandes: ['Demandes d’accès', () => attente().length, 'compte', 'Demandes'], pieces: ['Pièces à vérifier', () => aLire().length, 'photo', 'Pièces'], ventes: ['Ventes en cours', () => enRoute().length, 'camion', 'Ventes'] };
+const ONGLETS = { demandes: ['Personnes à valider', () => attente().length, 'compte', 'Personnes'], invitations: ['Invitations', () => 0, 'plus', 'Invitations'], pieces: ['Pièces à vérifier', () => aLire().length, 'photo', 'Pièces'], ventes: ['Ventes en cours', () => enRoute().length, 'camion', 'Ventes'] };
 const STATUT = { entretien: 'Appel proposé', liste: 'Sur liste d’attente', admis: 'Admise', refus: 'Refusée' };
 const note = (c) => avis({ ...c, notes: Object.fromEntries(Object.keys(GRILLES).map((k) => [k, sommeGrille(c.grille?.[k])])) });
 
@@ -17,7 +17,7 @@ const note = (c) => avis({ ...c, notes: Object.fromEntries(Object.keys(GRILLES).
 function demandes(z, choisi) {
   const l = e().candidatures, vives = attente(), closes = l.filter((c) => !vives.includes(c)), c = l.find((x) => x.id === choisi) || vives[0] || closes[0];
   const ligne = (x) => { const a = note(x); return `<li><a href="#demandes-${x.id}" ${x === c ? 'aria-current="true"' : ''}><span class="note">${a.total}</span><span><b>${esc(nom(x))}</b><small>${esc(x.ville)}, ${depuis(x.date)}</small><small>${STATUT[x.statut] || CONSEILS[a.conseil].nom}</small></span></a></li>`; };
-  z.innerHTML = `<div class="page"><h1>Demandes d’accès</h1><p>${vives.length ? `${s(vives.length, 'demande')} à traiter. La note sur 100 aide à décider, la décision reste la vôtre.` : 'Aucune demande en attente.'}</p></div>
+  z.innerHTML = `<div class="page"><h1>Personnes à valider</h1><p>${vives.length ? `${s(vives.length, 'personne')}, toutes invitées par un membre. La note sur 100 aide à décider, la décision reste la vôtre.` : 'Personne n’attend. Les demandes viennent des liens envoyés par vos membres.'}</p></div>
 <div class="partage ${choisi ? 'ouvert' : ''}"><div class="dossiers verre"><ul>${vives.map(ligne).join('')}</ul>${closes.length ? `<h2 style="font-size:20px;margin:28px 0 6px">Déjà traitées</h2><ul>${closes.map(ligne).join('')}</ul>` : ''}</div><div class="detail">${c ? `<div class="verre">${dossier(c)}</div>` : ''}</div></div>`;
   if (c) branche(z, c);
 }
@@ -39,9 +39,9 @@ ${a.lignes.map((l) => `<section class="critere"><div><h3>${l.nom}</h3><span clas
 <div class="decide">${clos ? `<button class="b vide petit" data-rouvre>Rouvrir la demande</button>${c.statut === 'refus' ? '<button class="l" data-efface>Effacer ce dossier</button>' : ''}` : `${[['admis', 'Admettre'], ['entretien', 'Proposer un appel'], ['liste', 'Mettre en attente'], ['refus', 'Refuser']].map(([q, n]) => `<button class="b petit ${({ admettre: 'admis', completer: 'admis', entretien: 'entretien', attente: 'liste' })[a.conseil] === q ? '' : 'vide'}" data-d="${q}" ${q === 'admis' && a.bloque.length ? 'disabled' : ''}>${n}</button>`).join('')}${a.bloque.length ? `<p class="aide" style="flex-basis:100%">Pour admettre, il manque : ${a.bloque.map((x) => x.nom.toLowerCase()).join(', ')}.</p>` : ''}`}</div>`;
 }
 const LETTRES = {
-  admis: (c, x) => `Bonjour ${c.prenom},\n\nVotre demande est acceptée.\n\nVotre code d’accès : ${x.code}. Il est personnel et sert une seule fois.\n\nPour toute question, votre conseiller vous répond du lundi au samedi, de 9 h à 19 h.\n\nDévolu`,
+  admis: (c, x) => `Bonjour ${c.prenom},\n\nVotre demande est acceptée.\n\nVotre code d’entrée : ${x.code}\n${lien(x.code)}\n\nIl est personnel et sert une seule fois.\n\nPour toute question, votre conseiller vous répond du lundi au samedi, de 9 h à 19 h.\n\nDévolu`,
   entretien: (c) => `Bonjour ${c.prenom},\n\nNous avons lu votre demande et nous aimerions vous appeler un quart d’heure, au téléphone ou en visio. Gardez votre pièce près de vous.\n\nIndiquez-nous deux horaires qui vous conviennent cette semaine.\n\nDévolu`,
-  liste: (c) => `Bonjour ${c.prenom},\n\nNous gardons votre demande. Il nous manque un élément pour l’accepter : un membre qui vous connaît, ou une pièce avec sa preuve d’achat.\n\nVous pouvez l’ajouter à tout moment. Sans nouvelle dans six mois, nous effacerons votre dossier.\n\nDévolu`,
+  liste: (c) => `Bonjour ${c.prenom},\n\nNous gardons votre demande. Il nous manque un élément pour l’accepter : la confirmation du membre qui vous invite, ou une pièce avec sa preuve d’achat.\n\nVous pouvez l’ajouter à tout moment. Sans nouvelle dans six mois, nous effacerons votre dossier.\n\nDévolu`,
   refus: (c) => `Bonjour ${c.prenom},\n\nNous ne pouvons pas accepter votre demande. La raison : [à écrire].\n\nVous pouvez demander qu’une autre personne relise votre dossier. Vos documents seront effacés dans six mois, ou tout de suite si vous le demandez.\n\nDévolu`,
 };
 const TITRE = { admis: 'Admettre', entretien: 'Proposer un appel à', liste: 'Mettre en attente', refus: 'Refuser' };
@@ -67,9 +67,34 @@ function branche(z, c) {
       if (t.includes('[à écrire]')) { $('.erreur', d).textContent = 'Remplacez « [à écrire] » par la raison.'; return; }
       if (bas && !$('#pq', d).value.trim()) { $('.erreur', d).textContent = 'Écrivez votre raison.'; return; }
       c.statut = q; c.decision = { date: new Date().toISOString(), lettre: t, raison: $('#pq', d)?.value.trim() || '' };
-      if (q === 'admis') { c.code = x.code; e().suivant += 1; e().admissions.push({ code: x.code, numero: x.numero, prenom: c.prenom, ville: c.ville, candidature: c.id, date: new Date().toISOString() }); }
+      if (q === 'admis') { c.code = x.code; e().suivant += 1; e().admissions.unshift({ code: x.code, numero: x.numero, prenom: c.prenom, nom: c.nom, tel: c.tel || '', courriel: c.courriel || '', ville: c.ville, candidature: c.id, date: new Date().toISOString() }); }
+      const inv = e().invitations.find((i) => i.code === c.invitation); if (inv && ['admis', 'refus'].includes(q)) inv.statut = q === 'admis' ? 'membre' : 'refusee';
       d.close(); garde(); if (location.hash === `#demandes-${c.id}`) redis(); else location.hash = `#demandes-${c.id}`; dit(q === 'admis' ? `${c.prenom} est membre. Code : ${x.code}` : 'Décision enregistrée.'); if (q === 'admis') enHaut();
     };
+  };
+}
+
+/* ─── Invitations : la seule façon d'entrer ─── */
+const copie = async (t, ok) => { try { await navigator.clipboard.writeText(t); dit(ok); } catch { dit(t); } };
+const MOT_INVITATION = (a) => `Bonjour ${a.prenom},\n\nVotre compte Dévolu est prêt. Ouvrez ce lien pour entrer :\n${lien(a.code)}\n\nVotre code : ${a.code}. Il est à votre nom, sert une seule fois et reste valable ${TARIF.validite} jours.\n\nDévolu`;
+function invitations(z) {
+  const l = e().admissions, m = e().invitations, S = { servi: 'Compte ouvert', annule: 'Annulé', expire: 'Expiré' }, M = { candidature: 'À valider', membre: 'Devenu membre', refusee: 'Refusé', bloque: 'Bloqué' };
+  const saisie = (k, n, o) => `<div class="champ"><label for="${k}">${n}</label><input id="${k}" type="${o || 'text'}" maxlength="90" autocomplete="off"></div>`;
+  z.innerHTML = `<div class="page"><h1>Invitations</h1><p>Personne ne s’inscrit seul. On entre avec un code créé ici, ou avec le lien d’un membre que vous validez ensuite.</p></div>
+<div class="duo-c" style="margin-top:34px"><section class="verre"><h2 style="margin-bottom:20px">Créer un compte</h2><form class="pile" data-f novalidate><div class="deuxcol">${saisie('prenom', 'Prénom')}${saisie('nom', 'Nom')}</div>${saisie('tel', 'Téléphone', 'tel')}${saisie('courriel', 'Adresse électronique', 'email')}<p class="erreur" role="alert"></p><button class="b" style="justify-self:start">Créer son code</button><p class="aide">Démonstration : n’entrez pas de vraie personne. Le code marche sur cet appareil seulement.</p></form></section>
+<div><section class="verre"><h2 style="margin-bottom:14px">Vos codes</h2><div class="lignes" id="codes">${l.map((a) => { const k = etatCode(a); return `<div data-code="${a.code}"><span><b>${esc(`${a.prenom} ${a.nom || ''}`)}</b><br><span class="doux">${a.code}, ${dateC(a.date)}${a.candidature ? ', invité par un membre' : ''}</span></span><span class="rang">${k === 'ouvert' ? '<button class="l" data-a="message">Envoyer</button><button class="l" data-a="annule">Annuler</button>' : `<span class="doux">${S[k]}</span>`}</span></div>`; }).join('') || '<p class="doux">Aucun code pour l’instant.</p>'}</div></section>
+<section class="verre"><h2 style="margin-bottom:14px">Liens de vos membres</h2><div class="lignes" id="liens">${m.map((i) => `<div data-code="${i.code}"><span><b>${esc(i.pour)}</b><br><span class="doux">Par le membre ${esc(i.par || '0147')}, ${dateC(i.date)}</span></span>${i.statut === 'envoyee' ? '<button class="l" data-a="bloque">Bloquer</button>' : i.statut === 'candidature' ? '<a class="l" href="#demandes">À valider</a>' : `<span class="doux">${M[i.statut]}</span>`}</div>`).join('') || '<p class="doux">Aucun lien envoyé.</p>'}</div></section></div></div>`;
+  const montre = (a) => { const d = fenetre(`Le code de ${a.prenom}`, `<p class="grandprix" style="margin:0 0 18px">${a.code}</p><div class="champ"><label for="mo">Message à lui envoyer</label><textarea id="mo" class="lettre">${esc(MOT_INVITATION(a))}</textarea></div><div class="rang" style="margin-top:20px"><button type="button" class="b" data-c="tout">Copier le message</button><button type="button" class="b vide" data-c="lien">Copier le lien</button></div>`); d.onclick = (ev) => { const q = ev.target.dataset?.c; if (q === 'tout') copie($('#mo', d).value, 'Message copié.'); if (q === 'lien') copie(lien(a.code), 'Lien copié.'); if (ev.target === d) d.close(); }; };
+  $('[data-f]', z).onsubmit = (ev) => {
+    ev.preventDefault(); const p = Object.fromEntries(['prenom', 'nom', 'tel', 'courriel'].map((k) => [k, $(`#${k}`, z).value])), ko = manqueCoordonnees(p);
+    if (ko) { $('.erreur', z).textContent = ko[1]; return $(`#${ko[0]}`, z).focus(); }
+    const a = prepareCompte(p); affiche(); montre(a);
+  };
+  z.onclick = (ev) => {
+    const b = ev.target.closest('button[data-a]'); if (!b) return; const k = b.closest('[data-code]').dataset.code, a = l.find((x) => x.code === k), q = b.dataset.a;
+    if (q === 'message') return montre(a);
+    if (q === 'annule') a.annule = true; if (q === 'bloque') m.find((x) => x.code === k).statut = 'bloque';
+    garde(); affiche(); dit(q === 'annule' ? 'Code annulé. Il ne fonctionne plus.' : 'Lien bloqué. Il ne fonctionne plus.');
   };
 }
 
@@ -100,7 +125,7 @@ function ventes(z) {
   };
 }
 
-const VUES = { demandes, pieces, ventes };
+const VUES = { demandes, invitations, pieces, ventes };
 const route = () => { const [r, ...x] = location.hash.slice(1).split('-'); return VUES[r] ? [r, x.join('-')] : ['demandes', '']; };
 function onglets() {
   const [r] = route(), puce = (q) => (q() ? `<span class="puce" aria-label="${q()} à traiter">${q()}</span>` : '');

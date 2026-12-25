@@ -18,13 +18,13 @@ function porte() {
   racine.innerHTML = `${DEMO}<main class="porte"><img src="${src('sac-regente')}" alt="" width="960" height="1200"><form novalidate class="verre"><a class="marque" href="../index.html" aria-label="Dévolu, retour au site">${MOT}</a><h1>Se connecter</h1>
 <div class="champ"><label for="code">Code d’accès</label><input id="code" type="text" placeholder="DV-0000" maxlength="9" autocapitalize="characters" autocomplete="off"><p class="erreur" role="alert"></p></div>
 <button class="b">Entrer</button><button type="button" class="b vide" data-visite>${exemple ? 'Visiter avec un compte d’exemple' : `Reprendre avec le compte de ${esc(etat().moi.prenom)}`}</button>
-<p class="aide">Pas encore membre ? <a class="l" href="../candidature/index.html">Demander un accès</a></p></form></main>`;
+<p class="aide">On devient membre sur invitation. <a class="l" href="../invitation/index.html">J’ai une invitation</a></p></form></main>`;
   $('form', racine).onsubmit = (e) => {
     e.preventDefault();
     const r = lisCode($('#code').value);
-    if (r?.genre === 'entree') { devenir(r); location.hash = '#accueil'; return ouvre(); }
-    if (r) { location.href = '../candidature/index.html#invitation'; return; }
-    $('.erreur', racine).textContent = $('#code').value.trim() ? 'Ce code n’est pas reconnu. Il a peut-être déjà servi.' : 'Entrez le code reçu par courrier électronique.';
+    if (r?.candidature) { devenir(r); location.hash = '#accueil'; return ouvre(); } // demande déjà validée : ses règles sont acceptées
+    if (r) { location.href = `../invitation/index.html#${r.code}`; return; }
+    $('.erreur', racine).textContent = $('#code').value.trim() ? 'Ce code n’est pas reconnu. Il a peut-être déjà servi.' : 'Entrez le code reçu.';
     $('#code').focus();
   };
   $('[data-visite]').onclick = () => { etat().entre = true; garde(); ouvre(); };

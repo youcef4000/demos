@@ -1,4 +1,4 @@
-// Le tour complet dans un vrai navigateur : demander un accès, admettre, entrer, vendre, vérifier, acheter, négocier, inviter.
+// Le tour complet dans un vrai navigateur : créer un compte, inviter, valider, entrer, vendre, vérifier, acheter, négocier, inviter.
 // node projets/devolu/outils/parcours.mjs [dossier de captures ou -] [adresse en ligne ou -] [un seul tour : bureau, telephone, petit, calme]   (demande Playwright)
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -39,26 +39,41 @@ async function tour(nom, vue) {
   for (const i of liens) { await p.evaluate((x) => { location.hash = x; }, i); await p.waitForFunction((x) => document.querySelector('.galerie img')?.src.includes(`/${x}.webp`), i); }
   await p.goto(`${base}piece/index.html#sac-regente`); await p.waitForSelector('.achat'); await vu('fiche publique'); assert.match(await p.textContent('.achat'), /6\s200/);
 
-  // 2. Demander un accès, avec un code d'invitation
-  await p.goto(`${base}candidature/index.html#invitation`); await p.fill('#parrain', 'dv essa');
-  for (const [k, v] of Object.entries({ prenom: 'Lina', nom: 'Exemple', ville: 'Marseille', pays: 'France', courriel: 'lina@exemple.fr', tel: '+33 6 00 00 00 00' })) await p.fill(`#${k}`, v);
+  // 2. Sans code, on n'entre pas
+  const invite = async (h = '') => { await p.goto('about:blank'); await p.goto(`${base}invitation/index.html${h}`); await p.waitForSelector('#page h1'); };
+  await p.goto(`${base}candidature/index.html`); await p.waitForURL(/invitation/); await p.waitForSelector('#code'); await vu('invitation'); assert.equal(await p.locator('#page input').count(), 1, 'rien à remplir sans code');
+  await p.click('#f-code .b'); await erreur(/Entrez/); await p.fill('#code', 'DV-0000'); await p.click('#f-code .b'); await erreur(/reconnu/); await invite('#DV-0000'); await erreur(/reconnu/);
+
+  // 2 bis. Le propriétaire crée un compte, la personne entre avec son code, une seule fois
+  await bureau('invitations'); await vu('bureau, invitations'); await p.click('[data-f] .b'); await erreur(/prénom/);
+  for (const [k, v] of Object.entries({ prenom: 'Sami', nom: 'Exemple', tel: '+33 6 00 00 00 42', courriel: 'sami@exemple' })) await p.fill(`#${k}`, v);
+  await p.click('[data-f] .b'); await erreur(/adresse/); await p.fill('#courriel', 'sami@exemple.fr'); await p.click('[data-f] .b'); await p.waitForSelector('dialog .lettre'); await vu('bureau, code créé');
+  const direct = (await p.textContent('dialog .grandprix')).trim(); assert.match(await p.inputValue('#mo'), new RegExp(`invitation/index.html#${direct}[\\s\\S]*30 jours`)); await p.keyboard.press('Escape');
+  await p.click('[data-code=DV-ADAM] [data-a=annule]'); assert.match(await p.textContent('[data-code=DV-ADAM]'), /Annulé/); await p.click('[data-code=DV-M4RS] [data-a=bloque]'); assert.match(await p.textContent('[data-code=DV-M4RS]'), /Bloqué/);
+  for (const k of ['DV-ADAM', 'DV-M4RS']) { await invite(`#${k}`); await erreur(/reconnu/); }
+  await invite(`#${direct}`); assert.match(await p.textContent('#page'), /Sami Exemple/); assert.ok(!/00 00 00|sami@/.test(await p.textContent('#page')), 'les coordonnées restent voilées'); await vu('compte préparé');
+  await p.click('#f-compte .b'); await erreur(/Cochez/); await p.check('#oui'); await p.click('#f-compte .b'); await p.waitForSelector('#vue h1'); assert.match(await p.textContent('#vue h1'), /Sami/); await invite(`#${direct}`); await erreur(/déjà servi/);
+
+  // 2 ter. Un membre envoie son lien : la personne remplit sa demande
+  await app('compte'); await p.fill('#ip', 'Lina'); await p.click('[data-f] .b'); await p.waitForTimeout(150); const parrain = await p.getAttribute('[data-copie]', 'data-copie'); await invite(`#${parrain}`); assert.match(await p.textContent('#page'), /Le membre 0149 vous invite/);
+  for (const [k, v] of Object.entries({ prenom: 'Lina', nom: 'Exemple', ville: 'Marseille', pays: 'France', courriel: 'lina@exemple.fr', tel: '+33 6 00 00 00 00', lien: 'Une amie de longue date' })) await p.fill(`#${k}`, v);
   await suite(); await erreur(/majeures/); await p.check('#majeur'); await vu('accès, vous'); await suite();
   await p.selectOption('#categorie', 'montres'); await p.fill('#maison', 'Maison d’exemple'); await p.fill('#titre', 'Montre ronde');
   await suite(); await erreur(/preuve/); await masque('[data-exemple]'); await p.check('[data-doc=garantie]'); await p.check('[data-doc=boite]'); await vu('accès, pièce'); await suite();
   await p.fill('#motif', 'Je veux vendre une montre héritée, puis acheter un sac.'); await suite(); await erreur(/règles/); await p.check('#charte'); await vu('accès, projet'); await suite(); await vu('accès, envoyé');
-  assert.match(await p.textContent('h1'), /envoyée/);
+  assert.match(await p.textContent('h1'), /envoyée/); await bureau('invitations'); assert.match(await p.textContent(`[data-code=${parrain}]`), /À valider/); await bureau('demandes');
 
   // 3. Le bureau lit, note, admet
-  await p.click('a[href^="../comite/index.html"]'); await p.waitForSelector('.detail h2'); assert.match(await p.textContent('.detail h2'), /Lina/);
+  await p.click('.dossiers a >> nth=0'); await p.waitForSelector('.detail h2'); assert.match(await p.textContent('.detail h2'), /Lina/);
   assert.ok(await p.isDisabled('[data-d=admis]')); await p.check('[data-porte=identite]'); await p.check('[data-porte=preuve]');
   await p.click('[data-d=admis]'); await p.waitForSelector('dialog'); assert.ok(await p.isVisible('#pq'), 'sous le seuil, une raison est demandée'); await p.keyboard.press('Escape');
   for (const [q, k] of [['entretien', 5], ['intention', 3]]) for (let i = 0; i < k; i++) await p.click(`label:has([name=${q}${i}][value="4"])`);
   await vu('bureau, demande'); const total = parseInt(await p.textContent('.score strong')); assert.ok(total >= 70, `note ${total}`);
   await p.click('[data-d=admis]'); await vu('message'); await p.click('dialog form .b'); await p.waitForTimeout(250);
-  const code = (await p.textContent('.encart')).match(/DV-\w{4}/)[0]; await bureau('demandes'); await vu('bureau, liste'); await bureau('ventes'); await vu('bureau, ventes');
+  const code = (await p.textContent('.encart')).match(/DV-\w{4}/)[0]; await bureau('invitations'); assert.match(await p.textContent(`[data-code=${parrain}]`), /Devenu membre/); await bureau('demandes'); await vu('bureau, liste'); await bureau('ventes'); await vu('bureau, ventes');
 
   // 4. Entrer avec le code
-  await p.goto(`${base}app/index.html`); await vu('connexion'); await p.fill('#code', 'DV-0000'); await p.click('form .b'); await erreur(/reconnu/);
+  await app('compte'); await p.click('[data-sors]'); await p.waitForSelector('#code'); await vu('connexion'); await p.fill('#code', 'DV-0000'); await p.click('form .b'); await erreur(/reconnu/);
   await p.fill('#code', code); await p.click('form .b'); await p.waitForSelector('#vue h1'); assert.match(await p.textContent('#vue h1'), /Lina/); await vu('accueil neuf');
   await va('compte'); await p.click('[data-sors]'); await p.fill('#code', code); await p.click('form .b'); await erreur(/déjà servi/); await p.click('[data-visite]'); await p.waitForSelector('#vue h1');
 
