@@ -1,9 +1,9 @@
 {
   "name": "batima-serveur",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Serveur de Batima : comptes, progression, paiement, part des formateurs. Aucune dépendance.",
+  "description": "Serveur de Batima : comptes, envoi et conversion des vidéos, relecture, paiement, paie des formateurs. Node et ffmpeg, aucune dépendance npm.",
   "engines": { "node": ">=22.13" },
   "scripts": {
     "start": "node serveur.mjs",

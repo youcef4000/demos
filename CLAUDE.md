@@ -35,7 +35,8 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
 - Code serveur d'un projet client (hors démo) : dans `projets/<client>/` (jamais publié, ne tourne pas sur le VPS).
   Ex. `projets/maxi-gastro/` : moteur Node de synchro fournisseurs → Shopify, tests avec `npm test`.
   Ex. `projets/referini/` : serveur de l'application Référini (contacts en commun), étude de marché et stratégie, tests avec `npm test`.
-  Ex. `projets/batima/` : serveur de la plateforme Batima (`sites/batima/`) : comptes, paiement Chargily et Stripe, paie des formateurs, tests avec `npm test`.
+  Ex. `projets/batima/` : serveur de la plateforme de cours vidéo Batima (`sites/batima/`) : comptes, envoi et conversion des vidéos (ffmpeg), relecture, paiement Chargily et Stripe,
+  paie des formateurs à la minute, tests avec `npm test`. Les prix et les parts ne sont que dans `sites/batima/js/regles.js`. Les cours sont tournés par de vrais formateurs : jamais de cours fait par une IA.
   Ex. `projets/filmini/` : serveur de Filmini (`sites/filmini/`, ancien nom Dawi : `sites/dawi/` ne fait que rediriger), images et vidéos de produits par IA (OpenRouter, fal.ai en secours) :
   comptes, crédits, contrôle produit, Chargily et Stripe, codes de recharge, installation (`deploiement/installer.sh`), tests avec `npm test`.
   Jamais d'avatar, de visage, de 3D ni de produit dessiné : seulement de vraies photos et vidéos libres de droits (licences dans `projets/filmini/PHOTOS.md`,
