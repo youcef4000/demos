@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.600
+Sers-toi des espaces de travail : passe sur l’espace Shading.
+
+00:00:06.900 --> 00:00:11.000
+Tu as tout de suite un écran mieux adapté à cette tâche.
+
+00:00:11.900 --> 00:00:15.200
+Crée de nouveaux matériaux et attribue-les aux objets.
+
+00:00:15.700 --> 00:00:23.200
+Choisis une couleur de base pour le rendu, et une couleur d’affichage pour la vue normale.
+
+00:00:23.900 --> 00:00:31.800
+Tu peux copier une couleur ou une valeur avec Ctrl + C, puis Ctrl + V.
+
+00:00:32.400 --> 00:00:38.200
+Le matériau par défaut a beaucoup de curseurs. La plupart ne te servent pas encore.
+
+00:00:38.500 --> 00:00:40.900
+Voici les plus utiles.
+
+00:00:41.300 --> 00:00:45.400
+Specular : à quel point la matière brille.
+
+00:00:45.700 --> 00:00:52.400
+Roughness : des reflets flous ou nets. Plus c’est bas, plus la surface reflète.
+
+00:00:53.300 --> 00:00:57.400
+Metallic : donne un aspect métal, plus sombre.
+
+00:00:58.100 --> 00:01:04.200
+Les matériaux de base sont là. On passe à la préparation des UV.
+
+00:01:04.700 --> 00:01:09.800
+D’abord, change la couleur d’affichage pour « Texture ».

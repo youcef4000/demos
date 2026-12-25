@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:05.500 --> 00:00:12.400
+Aujourd’hui : vérifier les valeurs de ta peinture avec un seul raccourci, dans Krita.
+
+00:00:13.100 --> 00:00:14.400
+C’est parti.
+
+00:00:14.700 --> 00:00:18.200
+On va utiliser l’épreuvage à l’écran.
+
+00:00:18.700 --> 00:00:23.600
+Par défaut, le raccourci est Ctrl + Y.
+
+00:00:24.500 --> 00:00:27.800
+Tu appuies, et tes couleurs changent.
+
+00:00:28.600 --> 00:00:32.500
+Au départ, c’est un profil CMJN, pour l’impression.
+
+00:00:33.000 --> 00:00:39.200
+Ctrl + Y encore une fois, et on revient à la normale.
+
+00:00:39.200 --> 00:00:41.400
+Une petite notification s’affiche dans le coin.
+
+00:00:41.700 --> 00:00:47.200
+Je vais dans « Image », « Properties », puis « Softproofing ».
+
+00:00:47.500 --> 00:00:55.200
+À la place du profil CMJN, je choisis « Grayscale », les niveaux de gris.
+
+00:00:55.700 --> 00:01:02.400
+Dans « Rendering Intent », je remplace « Absolute » par « Perceptual ».
+
+00:01:03.600 --> 00:01:07.200
+Une fois réglé, tu valides avec OK.
+
+00:01:07.700 --> 00:01:15.300
+Maintenant, avec Ctrl + Y, tu vois ton image en gris.
+
+00:01:15.600 --> 00:01:20.100
+Rien n’est converti : seul l’affichage change.
+
+00:01:20.200 --> 00:01:25.800
+Tu peux toujours prélever une couleur, par exemple le rouge de la veste,
+
+00:01:26.200 --> 00:01:27.600
+et peindre avec.
+
+00:01:28.000 --> 00:01:32.400
+Ctrl + Y, et le rouge est bien là.
+
+00:01:33.300 --> 00:01:37.000
+Très utile pour contrôler tes valeurs pendant que tu peins.

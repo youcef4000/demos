@@ -1,10 +1,10 @@
 /* Le modèle économique, au même endroit pour la page formateurs et le pilotage. Toutes les valeurs par défaut sont des hypothèses. */
-import{CLES,REGLES,recu}from'./immeuble.js';
-export const DEFAUT={nouv:150,crois:10,renouv:45,an:40,part:50,fixe:650000,cac:900,portes:1,porte:120000,amenes:30,variable:35};
+import{ABOS as CLES,REGLES,recu}from'./regles.js';
+export const DEFAUT={nouv:150,crois:10,renouv:45,an:40,part:50,fixe:650000,cac:900,portes:0,porte:60000,amenes:30,variable:80};
 export const melange=an=>({mois:(100-an)/200,semestre:(100-an)/200,an:an/100});
 export const mensuel=an=>{const m=melange(an);return CLES.reduce((s,c)=>s+m[c.id]*c.da/c.duree,0)};
 export const premiereCle=an=>{const m=melange(an);return CLES.reduce((s,c)=>s+m[c.id]*c.da,0)};
-/* ce que la maison garde sur un abonné et un mois, après formateurs et serveurs */
+/* ce que la maison garde sur un abonné et un mois, après formateurs, vidéos et serveurs */
 export const marge=h=>{const r=recu(mensuel(h.an));return r.net*(1-h.part/100)-h.variable};
 export const seuil=h=>Math.ceil((h.fixe+h.portes*h.porte)/marge(h));
 /* gain mensuel d'un formateur : sa part du temps regardé, plus 20 % de la première clé des gens qu'il amène */
