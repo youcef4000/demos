@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zidli pour les développeurs : relier un site de vente</title>
+<meta name="description" content="Une commande payée sur le site du magasin remplit la même carte qu’au comptoir. Quatre demandes HTTP, une clé, aucune bibliothèque.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://demos.bornzstudio.com/zidli/developpeurs/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zidli"><meta property="og:url" content="https://demos.bornzstudio.com/zidli/developpeurs/"><meta property="og:title" content="Relier un site de vente à Zidli"><meta property="og:description" content="Une commande en ligne remplit la même carte qu’au comptoir."><meta property="og:image" content="https://demos.bornzstudio.com/zidli/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd23f"><link rel="icon" href="../img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icone-180.png">
+<link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/vitrine.css"><link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+<header class="tete-page"><div class="large barre"><a class="marque" href="../"><img src="../img/mot-soleil.svg" alt="Zidli" width="118" height="45"></a></div><div class="large"><h1>Relier un site de vente</h1><p class="chapo">Une commande payée sur le site du magasin remplit la même carte qu’au comptoir. Quatre demandes HTTP, une clé, aucune bibliothèque.</p></div></header>
+<main class="large doc">
+<nav class="sommaire" aria-label="Sommaire"><a href="#cle">La clé</a><a href="#commande">Envoyer une commande</a><a href="#carte">Lire une carte</a><a href="#creer">Créer une carte</a><a href="#annuler">Annuler</a><a href="#erreurs">Les refus</a><a href="#regles">À savoir</a></nav>
+<!--demo--><p class="note">Cette documentation décrit le service installé. La démonstration en ligne n’a pas de serveur : aucune clé ne peut y être créée. Remplacez <code>https://votre-domaine</code> par l’adresse de votre installation.</p><!--/demo-->
+
+<h2 id="cle">La clé</h2>
+<p>Le patron la crée dans l’application : Magasin, puis « Votre site de vente ». Elle n’est montrée qu’une fois, elle ouvre un seul magasin, et elle se retire au même endroit. Cinq clés au plus par magasin.</p>
+<p>Elle voyage dans l’en-tête de chaque demande, toujours <strong>depuis votre serveur</strong>. Dans une page, n’importe qui pourrait la lire : les navigateurs sont d’ailleurs refusés.</p>
+<pre tabindex="0"><code>Authorization: Bearer zid_…</code></pre>
+
+<h2 id="commande">Envoyer une commande</h2>
+<p>À appeler quand la commande est payée. Le client donne le code de sa carte ou son numéro de téléphone.</p>
+<pre tabindex="0"><code>curl https://votre-domaine/api/v1/achats \
+  -H "Authorization: Bearer $ZIDLI_CLE" \
+  -H "Content-Type: application/json" \
+  -d '{"carte": "K7M2P", "montant": 4500, "reference": "CMD-1042"}'</code></pre>
+<div class="cadre" tabindex="0"><table><thead><tr><th>Champ</th><th>Ce que c’est</th></tr></thead><tbody>
+<tr><td><code>carte</code> ou <code>tel</code></td><td>Le code écrit sur la carte, ou le numéro du client. L’un des deux suffit.</td></tr>
+<tr><td><code>montant</code></td><td>Le total payé, dans la monnaie du magasin : 4500 pour 4 500 DA, 12.50 pour 12,50 €.</td></tr>
+<tr><td><code>reference</code></td><td>Votre numéro de commande, 60 caractères au plus. La même référence ne compte qu’une fois : en cas de doute, renvoyez.</td></tr></tbody></table></div>
+<p>Réponse <code>201</code> la première fois, <code>200</code> si la commande était déjà comptée :</p>
+<pre tabindex="0"><code>{
+  "reference": "CMD-1042",
+  "statut": "comptee",
+  "montant": 4500,
+  "gagne": 1,
+  "carte": "K7M2P",
+  "prenom": "Karima",
+  "mode": "passages",
+  "solde": 4,
+  "monnaie": "DZD",
+  "passages": 2,
+  "prochain": { "cadeau": "Un plat au choix offert", "reste": 4 },
+  "a_choisir": [],
+  "cadeaux": [
+    { "cadeau": "Une boisson offerte",
+      "des": "2026-12-26T23:00:00.000Z",
+      "jusque": "2027-01-08T23:00:00.000Z" }
+  ]
+}</code></pre>
+<div class="cadre" tabindex="0"><table><thead><tr><th>Champ</th><th>Ce que c’est</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td><code>passages</code> (des cases), <code>montant</code> (des points) ou <code>cagnotte</code> (de l’argent mis de côté).</td></tr>
+<tr><td><code>solde</code>, <code>gagne</code></td><td>Des cases, des points, ou une somme dans la monnaie du magasin, selon le mode.</td></tr>
+<tr><td><code>prochain</code></td><td>Le prochain cadeau et ce qu’il manque. En mode cagnotte : <code>{ "a_partir_de": 500 }</code>.</td></tr>
+<tr><td><code>a_choisir</code></td><td>Les cadeaux du menu que le client peut déjà prendre, avec leur prix.</td></tr>
+<tr><td><code>cadeaux</code></td><td>Les cadeaux qui l’attendent, valables entre <code>des</code> et <code>jusque</code>.</td></tr></tbody></table></div>
+
+<h2 id="carte">Lire une carte</h2>
+<p>Pour afficher « il vous manque 2 passages » dans le panier, par exemple.</p>
+<pre tabindex="0"><code>GET /api/v1/carte?carte=K7M2P
+GET /api/v1/carte?tel=0550112233</code></pre>
+<p>La réponse est la même qu’au-dessus, sans <code>reference</code>, <code>statut</code>, <code>montant</code> ni <code>gagne</code>.</p>
+
+<h2 id="creer">Créer une carte</h2>
+<pre tabindex="0"><code>POST /api/v1/cartes
+{ "prenom": "Karima", "tel": "0550112233", "accord": false }</code></pre>
+<p>La réponse contient aussi <code>lien</code>, l’adresse de sa carte. Ce lien est personnel : montrez-le au client, à personne d’autre. <code>accord</code> ne vaut <code>true</code> que si le client a coché lui-même une case pour recevoir des messages.</p>
+
+<h2 id="annuler">Annuler une commande</h2>
+<pre tabindex="0"><code>DELETE /api/v1/achats/CMD-1042</code></pre>
+<p>À appeler après un remboursement, sans limite de temps. Ce que la commande avait donné est repris, et un deuxième appel ne change plus rien. Une référence annulée ne peut pas resservir.</p>
+
+<h2 id="erreurs">Les refus</h2>
+<pre tabindex="0"><code>{ "erreur": { "code": "client", "message": "Aucune carte ne correspond." } }</code></pre>
+<p>Fiez-vous au <code>code</code>, il ne change pas. Le <code>message</code> est là pour vos journaux.</p>
+<div class="cadre" tabindex="0"><table><thead><tr><th>Statut</th><th>Code</th><th>Que faire</th></tr></thead><tbody>
+<tr><td>401</td><td><code>cle</code></td><td>Clé absente, fausse ou retirée. En créer une autre.</td></tr>
+<tr><td>404</td><td><code>client</code></td><td>Aucune carte. Proposer d’en créer une.</td></tr>
+<tr><td>404</td><td><code>commande</code></td><td>Cette référence n’a jamais été comptée.</td></tr>
+<tr><td>404</td><td><code>action</code></td><td>Adresse ou méthode inconnue.</td></tr>
+<tr><td>409</td><td><code>annule</code></td><td>Cette commande a été annulée. Prendre une autre référence.</td></tr>
+<tr><td>400</td><td><code>deja</code></td><td>Ce numéro a déjà une carte : envoyer la commande avec <code>tel</code>.</td></tr>
+<tr><td>400</td><td><code>tel</code>, <code>prenom</code>, <code>montant</code>, <code>reference</code>, <code>json</code></td><td>Corriger ce champ avant de renvoyer.</td></tr>
+<tr><td>429</td><td><code>trop</code></td><td>Plus de 120 demandes dans la minute. Attendre et renvoyer.</td></tr></tbody></table></div>
+<p>Pas de réponse, ou une erreur <code>500</code> ? Renvoyez la même demande avec la même référence. Rien ne sera compté deux fois.</p>
+
+<h2 id="regles">À savoir</h2>
+<p>Une commande vaut un passage au comptoir : elle donne les mêmes cases, déclenche le cadeau de la deuxième visite et le merci de l’ami.</p>
+<p>Un cadeau se remet au comptoir. L’API ne permet ni de remettre un cadeau ni de dépenser une cagnotte.</p>
+<p>N’envoyez que ce qui est écrit ici. Zidli ne demande ni adresse, ni e-mail, ni contenu du panier.</p>
+</main>
+<footer class="pied-site large"><a class="marque" href="../"><img src="../img/mot.svg" alt="Zidli" width="92" height="35" loading="lazy"></a><p><a href="../">Retour au site</a><a href="../mentions/">Conditions et données</a></p></footer>
+</body>
+</html>

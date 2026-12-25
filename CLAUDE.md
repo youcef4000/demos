@@ -48,7 +48,8 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   Les prix ne se changent que dans `js/offres.js` (la page d'accueil les répète, un test le vérifie). Un avis « raté » cite toujours l'agent mot pour mot ; les deux rapports
   d'exemple (`data/`) sont de vraies conversations d'un agent d'essai : ne pas les retoucher.
   Ex. `projets/zidli/` : serveur de Zidli (`sites/zidli/`), la carte de magasin qui amène des clients (amis, voisins, deuxième visite, absents) :
-  comptes, équipe, Chargily, Stripe et codes vendus en espèces, étude de marché et plan de vente (`docs/`), installation (`deploiement/installer.sh`), tests avec `npm test`.
+  comptes, équipe, notifications, Apple Wallet et Google Wallet, API des sites de vente (`api.mjs`, documentée dans `sites/zidli/developpeurs/`), Chargily, Stripe et codes vendus
+  en espèces, étude de marché, comparaison avec Fidelix et plan de vente (`docs/`), installation (`deploiement/installer.sh`), tests avec `npm test`.
   Le moteur (`sites/zidli/js/moteur.js`, `actions.js`) sert à la démonstration et au serveur : ne pas l'écrire deux fois. Les prix ne sont que dans `js/offres.js`.
   Jamais de tirage au sort, de cadeau contre un avis ni de chiffre promis ; l'exemple (`js/exemple.js`) est inventé et le dit.
   Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits

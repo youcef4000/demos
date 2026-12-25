@@ -69,3 +69,19 @@ details { border-top: 1px solid var(--trait); } summary { min-height: 52px; disp
 }
 
 .membre[open] { padding-bottom: 14px; } .membre .qr-magasin { margin-block: 14px; } .membre .bouton { margin-inline-end: 16px; }
+
+/* les trois gestes de départ */
+.depart ol { display: grid; gap: 14px; width: 100%; } .depart li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; color: var(--encre2); } .depart li > .ico { width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: #fff; color: var(--encre); } .depart li b { display: block; font-weight: 600; line-height: 34px; } .depart li p { color: var(--encre); line-height: 1.45; } .depart .fait > .ico { background: var(--menthe); color: #fff; } .depart .suivant { color: var(--encre); } .depart .suivant > .ico { background: var(--encre); color: var(--citron); } .depart .lien { margin-inline-start: .8rem; }
+.attente { border-top: 1px solid var(--trait); padding-top: 1rem; } .comptoir.hors { max-width: 560px; }
+.cagnotte { font: 900 2.4rem/1.1 var(--titre); color: var(--vif); margin-bottom: .5rem; } .solde { display: grid; gap: .3rem; }
+.gain.remis .lien { min-height: 0; font-size: .88rem; }
+.paliers { display: grid; gap: 8px; } .palier { display: grid; grid-template-columns: 84px 1fr 40px; gap: 8px; align-items: center; } .entetes { display: grid; grid-template-columns: 84px 1fr; gap: 8px; margin: .3rem 0 .3rem; } .palier .rond { width: 40px; } .palier .rond .ico { width: 18px; height: 18px; } #vaut { font-size: 1.12rem; line-height: 1.3; }
+.option { padding: 12px 0; border-bottom: 1px solid var(--trait); } .option:last-of-type { border: 0; } .etat.ok { color: var(--menthe); display: inline-flex; align-items: center; gap: .3rem; } .rang .lien { font-size: .88rem; }
+.etapes { display: grid; gap: .7rem; counter-reset: e; } .etapes li { counter-increment: e; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; line-height: 1.45; } .etapes li::before { content: counter(e); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brume); font: 900 1.15rem/1 var(--titre); }
+.fichier { position: relative; justify-self: start; } .fichier:focus-within { outline: 3px solid var(--mandarine); outline-offset: 3px; } code { font-size: 1rem; overflow-wrap: anywhere; user-select: all; }
+.histoire small { display: block; color: var(--encre2); } .histoire b { white-space: nowrap; }
+.avis { display: grid; gap: 8px; margin-top: .8rem; } .avis li { display: grid; grid-template-columns: 38px 1fr; gap: 11px; align-items: start; background: #fff; border-radius: 16px; padding: 11px 13px; line-height: 1.35; font-size: .92rem; } .avis .embleme { width: 38px; height: 38px; border-radius: 10px; } .avis small, .avis b, .avis li > span > span { display: block; } .avis small { color: var(--encre2); } .avis b { font-weight: 600; }
+.rangs { margin-top: 34px; max-width: 620px; } .barres { display: grid; gap: 10px; margin-top: .8rem; } .barres li { display: grid; grid-template-columns: minmax(110px, 34%) 1fr 3rem; gap: 12px; align-items: center; line-height: 1.25; } .barres i { height: 14px; border-radius: 0 4px 4px 0; background: var(--encre); } [dir=rtl] .barres i { border-radius: 4px 0 0 4px; } .barres b { font: 900 1.1rem/1 var(--titre); } .rangs table { margin-top: .6rem; width: 100%; } .resultats-titre { margin-top: 30px; }
+.membre summary small { font-weight: 500; margin-inline-start: .4rem; }
+.suivre { margin-top: 30px; } .lien:has(.ico) { display: inline-flex; align-items: center; gap: .5rem; } .ajout { border-top: 1px solid var(--trait); padding-top: 1rem; }
+.moteur .paire > .bouton { height: 52px; } .clients + .bouton { display: flex; margin: 10px 0; } @media (min-width: 1100px) { .suivre .chiffres { grid-template-columns: repeat(3, 1fr); column-gap: 34px; } }

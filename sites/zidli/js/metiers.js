@@ -1,6 +1,7 @@
 // Les recettes de départ, métier par métier : règle, cadeaux, heures calmes, couleurs. Le commerçant change tout ensuite.
 // Chaque texte : [français, arabe, anglais]. Un bon cadeau coûte peu au magasin et compte pour le client.
 import { PAYS } from './pays.js';
+import { REGLES } from './tables.js';
 
 const M = (icone, noms, mode, objectif, avance, couleurs, cadeau, retour, ami, merci, voisin, calme, extra = {}) => ({ icone, noms, mode, objectif, avance, couleurs, cadeau, retour, ami, merci, voisin, calme, jours: 14, motif: 'rond', police: 'ronde', ...extra });
 export const METIERS = {
@@ -41,6 +42,6 @@ export function preparer(metier, pays, langue) {
   const m = METIERS[metier] || METIERS.autre, i = ['fr', 'ar', 'en'].indexOf(langue), mot = (x) => x[i < 0 ? 0 : i], [jours, de, a] = m.calme;
   return {
     theme: { c1: m.couleurs[0][0], c2: m.couleurs[0][1], motif: m.motif, police: m.police, logo: '' },
-    regles: { mode: m.mode, objectif: m.objectif, avance: m.avance, pas: PAS[PAYS[pays]?.monnaie] || 100, cadeau: mot(m.cadeau), retour: { actif: true, cadeau: mot(m.retour), jours: m.jours }, ami: { actif: true, cadeau: mot(m.ami), merci: mot(m.merci) }, voisin: { actif: true, cadeau: mot(m.voisin) }, reveil: { actif: true, cadeau: mot(REVEIL) }, anniversaire: { actif: true, cadeau: mot(ANNIVERSAIRE) }, calme: { actif: false, jours, de, a, fois: 2 } },
+    regles: { ...structuredClone(REGLES), mode: m.mode, objectif: m.objectif, avance: m.avance, pas: PAS[PAYS[pays]?.monnaie] || 100, cadeau: mot(m.cadeau), retour: { actif: true, cadeau: mot(m.retour), jours: m.jours }, ami: { actif: true, cadeau: mot(m.ami), merci: mot(m.merci) }, voisin: { actif: true, cadeau: mot(m.voisin) }, reveil: { actif: true, cadeau: mot(REVEIL) }, anniversaire: { actif: true, cadeau: mot(ANNIVERSAIRE) }, calme: { actif: false, jours, de, a, fois: 2 } },
   };
 }
