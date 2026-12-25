@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.200
+C’est un tableau, avec une ligne par lieu.
+
+00:00:04.000 --> 00:00:08.300
+Mais sur la page « Fiche d’un lieu », il y a cinq blocs sur le même écran :
+
+00:00:08.700 --> 00:00:15.400
+la liste des lieux, la fiche du lieu, ses personnes, ses adhésions et ses inscriptions.
+
+00:00:15.900 --> 00:00:20.600
+Chacun de ces blocs s’appelle une vue. C’est le mot qu’on va utiliser.
+
+00:00:21.300 --> 00:00:23.400
+Une vue sert à voir des données.
+
+00:00:23.900 --> 00:00:29.800
+On la reconnaît à son cadre et à ces petits boutons, en haut à droite.
+
+00:00:31.400 --> 00:00:36.800
+Une page, c’est donc un écran qu’on compose avec une ou plusieurs vues.
+
+00:00:37.200 --> 00:00:39.500
+Elles n’ont pas toutes la même apparence.
+
+00:00:39.800 --> 00:00:43.500
+Ici, la liste des lieux est un tableau : une ligne par lieu.
+
+00:00:44.000 --> 00:00:49.400
+Là, la fiche montre un seul lieu, une information sous l’autre, comme un formulaire.
+
+00:00:49.500 --> 00:00:54.000
+Ce sont deux types de vue. Il y en a d’autres, qu’on verra plus tard.
+
+00:00:54.600 --> 00:01:02.900
+Et pourtant, regarde bien : cette ligne et cette fiche montrent les mêmes informations.
+
+00:01:06.200 --> 00:01:12.300
+Si je modifie le « Café des possibles », par exemple son projet, qui est terminé,
+
+00:01:12.600 --> 00:01:18.200
+et que je le remets « en projet », l’information change aussi de l’autre côté.

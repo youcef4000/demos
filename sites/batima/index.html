@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Batima, l’immeuble où chaque porte t’apprend un métier</title>
-<meta name="description" content="Photo, IA, couture, pâtisserie, données, solaire : douze portes, soixante-douze leçons de quatre minutes qui finissent par un geste. La première de chaque porte est gratuite.">
+<title>Batima, des cours en vidéo tournés par des gens de métier</title>
+<meta name="description" content="Apprends un métier à distance : cuir, mécanique, cuisine, 3D, marketing. Des cours en vidéo filmés par ceux qui le font. Première leçon gratuite. Et si tu sais faire, donne ton cours.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://demos.bornzstudio.com/batima/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Batima">
-<meta property="og:title" content="Batima, chaque porte t’apprend un métier">
-<meta property="og:description" content="Sonne à une porte. Quelqu’un te montre un geste en quatre minutes. À toi de le faire.">
+<meta property="og:title" content="Batima, des cours en vidéo tournés par des gens de métier">
+<meta property="og:description" content="Un abonnement, tous les cours. La moitié revient à ceux qui enseignent.">
 <meta property="og:url" content="https://demos.bornzstudio.com/batima/"><meta property="og:image" content="https://demos.bornzstudio.com/batima/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; media-src 'self' blob:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" href="fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/batima.css"><link rel="stylesheet" href="css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -22,124 +21,68 @@
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <a class="logo" href="./" aria-label="Batima, accueil"><span data-logo></span>batima</a>
-  <nav aria-label="Principal"><a href="#etages">Les étages</a><a href="#lecon">Essayer une leçon</a><a href="#cles">Les clés</a><a href="createurs/">Enseigner ici</a></nav>
-  <a class="entrer" href="app/">Entrer</a>
+  <nav aria-label="Principal"><a href="app/">Les cours</a><a href="enseigner/">Enseigner</a><a href="#abonnement">Abonnement</a></nav>
+  <div class="fin"><a class="lien seconnecter" href="app/#/moi">Se connecter</a><a class="btn petit" href="app/">Voir les cours</a></div>
 </header>
 
 <main id="contenu">
 <section class="hero">
-  <div class="hero-texte">
-    <h1>Quelqu’un, dans cet immeuble, sait faire ce que tu veux apprendre.</h1>
-    <p class="chapo">Sonne à une porte. On te montre un geste en quatre minutes. Puis c’est toi qui le fais, sur ton téléphone, depuis chez toi.</p>
-    <p class="actions"><a class="sonne" href="#interphone">Sonner à une porte</a><a class="lien" href="#lecon">Essayer une leçon</a></p>
+  <div class="cadre hero-haut">
+    <h1>Apprends un métier avec ceux qui le font.</h1>
+    <div><p>Des cours en vidéo, filmés par des gens de métier. Tu regardes sur ton téléphone, chez toi, autant de fois qu’il le faut.</p>
+    <form class="recherche" role="search" id="chercher" action="app/" method="get"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label class="vh" for="q">Chercher un cours</label><input id="q" name="q" type="search" placeholder="Cuir, pain, 3D…" autocomplete="off" enterkeyhint="search"><button class="btn petit">Chercher</button></form></div>
   </div>
-  <div class="immeuble" aria-hidden="true"><div class="facade" id="facade"></div></div>
+  <ul class="etagere" id="etagere" aria-label="Cours à découvrir"></ul>
 </section>
 
-<section class="interphone" id="interphone">
-  <div class="cadre">
-    <h2>À qui tu sonnes&nbsp;?</h2>
-    <div class="combine">
-      <div class="visio">
-        <div class="ecran"><div class="piece allumee" id="ecran"><img src="img/hall.webp" alt="" width="1440" height="1080" loading="lazy"></div></div>
-        <div class="reponse" aria-live="polite"><p id="reponse">Appuie sur un bouton. Quelqu’un répond à chaque porte.</p><p id="monter"></p></div>
-      </div>
-      <div class="platine"><div class="noms" id="noms"></div><button class="muet" id="muet" type="button" aria-pressed="false">Son activé</button></div>
+<section class="ecran" id="ecran" aria-label="Comment on apprend sur Batima">
+  <div class="ecran-colle">
+    <div class="ecran-textes" id="textes">
+      <article><h2>Tu regardes quelqu’un faire.</h2><p>Pas de robot, pas de diaporama. Une personne, ses mains ou son écran, et le geste en vrai.</p></article>
+      <article><h2>Tu reprends à la seconde près.</h2><p>Le bus arrive, tu fermes. Ce soir, la vidéo t’attend là où tu l’as laissée.</p></article>
+      <article><h2>Tu notes, la note s’accroche.</h2><p>Chaque note garde son moment. Tu la touches, la vidéo y retourne.</p></article>
+      <article><h2>Tu demandes au formateur.</h2><p>Il reçoit ta question avec l’instant exact. Plus besoin d’expliquer où tu bloques.</p></article>
+    </div>
+    <div class="appareil" id="appareil" style="--c:#d81b62;--e:#fff" aria-hidden="true">
+      <div class="app-video"><video muted loop playsinline preload="none" poster="videos/couv-dessin.webp" data-src="videos/boucle-dessin.mp4"></video>
+        <div class="app-ligne"><i></i><b class="rep-n"></b><b class="rep-q"></b></div><span class="app-temps" id="apptemps">0:00</span></div>
+      <div class="app-cote"><p class="app-cours">Dessiner proprement dans Krita</p>
+        <ol><li class="ici">Les valeurs, d’une seule touche</li><li>La ligne stabilisée</li><li>Déformer sans flou</li><li>Travailler en miroir</li></ol>
+        <div class="app-note"><b>0:26</b><p>Ctrl + Y : tout passe en gris. Encore une fois pour revenir.</p></div>
+        <div class="app-question"><b>0:52</b><p>Ça marche aussi quand j’ai plusieurs calques ?</p></div></div>
     </div>
   </div>
 </section>
 
-<section class="montee" id="etages" aria-label="Les six étages">
-  <div class="cage"><div class="tour" id="tour"></div><div class="gaine2" aria-hidden="true"><div class="cabine2" id="cabine"><i></i><b>1</b><span></span></div></div></div>
+<section class="cours-une"><div class="cadre"><div class="titre-ligne"><h2>Commence par une leçon gratuite.</h2><a class="lien" href="app/">Voir tous les cours</a></div><div class="cours-grille" id="grille"></div>
+<p class="precision">Pour ouvrir la plateforme, ces cours utilisent de vraies vidéos publiées sous licence libre. Leurs auteurs sont crédités et n’enseignent pas sur Batima. <a href="legal/#videos">Auteurs et licences</a></p></div></section>
+
+<section class="metiers" id="metiers"><div class="cadre"><h2>Douze étagères à remplir.</h2></div><ul id="mur"></ul></section>
+
+<section class="enseigne nuit" id="enseigner">
+  <div class="cadre enseigne-haut"><h2>Tu sais faire quelque chose&nbsp;? Filme-le.</h2><p>Coiffeur, mécanicienne, prof, soudeur, monteuse : tu envoies tes vidéos, on les relit, elles sont en ligne. Puis chaque minute regardée te rapporte.</p></div>
+  <div class="bobine" id="bobine" aria-hidden="true"><div class="film" id="film"></div></div>
+  <div class="cadre"><ol class="quatre"><li><strong>Tu filmes</strong><span>Un téléphone à l’horizontale et une fenêtre suffisent. Une leçon dure cinq à dix minutes.</span></li><li><strong>Tu envoies</strong><span>Batima vérifie l’image et le son, puis te dit quoi reprendre.</span></li><li><strong>On relit</strong><span>Une personne regarde tout ton cours et te répond.</span></li><li><strong>Tu gagnes</strong><span>La moitié du net des abonnements va aux formateurs, selon le temps regardé.</span></li></ol>
+  <div class="gagner"><div><h3>Combien ça peut rapporter</h3><p>Déplace les deux curseurs. C’est un calcul, pas une promesse : au début, il y aura peu d’abonnés.</p>
+    <label class="curseur"><span>Abonnés qui regardent tes cours <output id="o1">400</output></span><input type="range" id="r1" min="10" max="3000" step="10" value="400"></label>
+    <label class="curseur"><span>Part de leur temps passée chez toi <output id="o2">25 %</output></span><input type="range" id="r2" min="5" max="100" step="5" value="25"></label></div>
+    <div class="resultat"><p><span>Par mois</span><b id="gain">0 DA</b></p><small id="calcul"></small><p class="actions"><a class="btn c" href="studio/">Donner un cours</a><a class="lien" href="enseigner/">Tout savoir avant</a></p></div></div></div>
 </section>
 
-<section class="lecon nuit" id="lecon">
-  <div class="scene"><canvas id="oeuf" role="img" aria-label="Un œuf sur une table, éclairé par une lampe que tu déplaces"></canvas><span class="lampe" id="lampe" aria-hidden="true"></span><p class="soustitre" id="soustitre" aria-live="polite"></p></div>
-  <div class="consigne">
-    <h2>Essaie. Là, tout de suite.</h2>
-    <p>Première leçon de la porte Photo. Écoute trente secondes, puis attrape la lampe et cherche la lumière des portraitistes.</p>
-    <p><button class="sonne" id="ecouter" type="button">Écouter la leçon</button></p>
-    <div class="reglages">
-      <label>Côté <input type="range" id="az" min="-88" max="88" step="1" value="4"></label>
-      <label>Hauteur <input type="range" id="el" min="6" max="82" step="1" value="16"></label>
-    </div>
-    <p class="conseil" id="conseil" aria-live="polite">Fais glisser la lampe dans l’image.</p>
-    <p id="bravo" hidden><a class="sonne" href="app/#porte/photo">Continuer au 1er étage</a></p>
-  </div>
-</section>
+<section class="abo" id="abonnement"><div class="cadre"><div><h2>Un abonnement. Tous les cours.</h2><ul class="compris"><li>Toutes les leçons, dans les douze catégories</li><li>Tes questions aux formateurs</li><li>Tes notes et ta progression, sur téléphone et ordinateur</li><li>Une attestation à la fin de chaque cours</li></ul></div><div id="tarifs"></div></div></section>
 
-<section class="concierge" id="concierge">
-  <div class="cadre">
-    <div class="demande">
-      <h2>Dis au concierge combien de temps tu as.</h2>
-      <p>Il connaît chaque porte. Il te trace un chemin pour ce soir, étage par étage.</p>
-      <fieldset><legend>Ce soir, j’ai</legend><div class="choix" id="temps"><label><input type="radio" name="t" value="5"><span>5 min</span></label><label><input type="radio" name="t" value="15" checked><span>15 min</span></label><label><input type="radio" name="t" value="30"><span>30 min</span></label></div></fieldset>
-      <fieldset><legend>Et j’ai envie de</legend><div class="choix" id="envie"><label><input type="radio" name="e" value="vendre" checked><span>gagner ma vie</span></label><label><input type="radio" name="e" value="mains"><span>faire de mes mains</span></label><label><input type="radio" name="e" value="ia"><span>comprendre l’IA</span></label><label><input type="radio" name="e" value="tete"><span>me sentir mieux</span></label></div></fieldset>
-      <p><button class="lien" id="voixconcierge" type="button">Écouter le concierge</button></p>
-    </div>
-    <div class="trajet"><div class="plan" id="plan"></div><ol id="etapes"></ol></div>
-  </div>
-</section>
-
-<section class="argent" id="argent">
-  <div class="cadre">
-    <div><h2>La moitié de ton abonnement va aux gens que tu as regardés.</h2>
-      <p>Même s’ils n’ont que cent abonnés. Chaque mois, tu reçois un ticket qui montre à qui est allé ton argent, à la minute près.</p>
-      <p>Un formateur ne gagne pas plus en étirant ses vidéos. Un geste que tu réussis lui compte cinq minutes.</p>
-      <p><a class="lien" href="createurs/">Tu sais faire quelque chose ? Viens l’enseigner</a></p></div>
-    <div class="caisse"><div class="fente" aria-hidden="true"></div><div class="ticket" id="ticket"></div></div>
-  </div>
-</section>
-
-<section class="cles" id="cles">
-  <div class="cadre">
-    <div class="cles-tete"><h2>Prends une clé.</h2><div class="choix monnaie" role="radiogroup" aria-label="Monnaie"><label><input type="radio" name="m" value="da" checked><span>Algérie, en dinars</span></label><label><input type="radio" name="m" value="eur"><span>Ailleurs, en euros</span></label></div></div>
-    <div class="tableau" id="tableau"></div>
-    <ul class="compris"><li>Les douze portes, leurs soixante-douze leçons et les nouvelles</li><li>Les explications en français et en darija, lues à voix haute</li><li>Les leçons hors connexion</li><li>Ta clé s’arrête toute seule : aucun prélèvement surprise</li></ul>
-    <p class="sans">Sans clé, la première leçon de chaque porte reste gratuite.</p>
-  </div>
-</section>
-
-<section class="porte-libre" id="enseigner">
-  <div class="cadre">
-    <div class="battant" id="battant" aria-hidden="true"><div class="nomplaque"><span id="surporte">Ton nom ici</span></div><i></i></div>
-    <div><h2>Mets ton nom sur une porte.</h2>
-      <p>Aujourd’hui, la maison tient les douze portes. Chacune cherche son formateur : couturière, barbier, électricien, analyste. Si tu sais faire et montrer, on vient filmer. Tu ne paies rien.</p>
-      <p><label class="champ">Écris ton nom sur la porte<input id="nom" type="text" maxlength="22" autocomplete="given-name" placeholder="Yasmine, couturière"></label></p>
-      <p><a class="sonne" id="versporte" href="createurs/">Voir comment ça marche</a></p></div>
-  </div>
-</section>
-
-<section class="terrasse" id="terrasse">
-  <img src="img/terrasse.webp" alt="" width="1760" height="990" loading="lazy">
-  <div class="ciel"><h2>Là-haut, on étend ce qu’on a fait.</h2><p>Au bout de six leçons, tu montes sur la terrasse avec quelque chose de fait par toi.</p></div>
-  <div class="corde" id="corde"></div>
-  <p class="final"><a class="sonne" href="app/">Entrer dans l’immeuble</a></p>
-</section>
-
-<section class="questions" id="questions">
-  <div class="cadre">
-    <h2>Avant de monter</h2>
-    <div>
-      <details><summary>Il faut un ordinateur&nbsp;?</summary><p>Non. Tout est pensé pour le téléphone, tenu d’une main. L’ordinateur sert seulement si tu préfères voir plus grand.</p></details>
-      <details><summary>Je pars de zéro. C’est pour moi&nbsp;?</summary><p>Oui. Le premier geste de chaque porte prend moins de deux minutes et n’est jamais noté. C’est là que la plupart des gens abandonnent ailleurs.</p></details>
-      <details><summary>Comment je sais qu’une leçon est à jour&nbsp;?</summary><p>Chaque leçon porte une date de vérification et une date limite, comme un yaourt. Une leçon sur l’IA se revérifie tous les trois mois, un sablé tous les cinq ans.</p></details>
-      <details><summary>Comment je paie depuis l’Algérie&nbsp;?</summary><p>Par carte CIB ou Edahabia, d’avance, pour la durée de ta clé.<!--demo--> Sur cette démonstration, la clé est offerte : aucune carte n’est demandée.<!--/demo--></p></details>
-      <details><summary>Qui a écrit les leçons&nbsp;?</summary><p>La maison, en attendant les formateurs. Quand quelqu’un prend une porte, il refait les leçons avec ses mains et sa voix, et son nom s’affiche sur la plaque.</p></details>
-      <details><summary>Et si ça ne me plaît pas&nbsp;?</summary><p>Tu as sept jours pour rendre ta clé. On te rembourse, même si tu as regardé des leçons.</p></details>
-    </div>
-  </div>
-</section>
+<section class="faq"><div class="cadre"><h2>Avant de commencer</h2><div>
+  <details><summary>Qui donne les cours&nbsp;?</summary><p>Des personnes qui font ce métier. Elles s’inscrivent, filment leurs propres vidéos et répondent à tes questions. Aucun cours n’est fait par une intelligence artificielle.</p></details>
+  <details><summary>Je n’ai qu’un téléphone. Ça marche&nbsp;?</summary><p>Oui. Tout est pensé pour le téléphone. Tu peux aussi l’ajouter à ton écran d’accueil, comme une application.</p></details>
+  <details><summary>Comment je paie depuis l’Algérie&nbsp;?</summary><p>Avec une carte Edahabia ou CIB, en dinars. Depuis l’étranger, avec une carte bancaire, en euros. Pas de renouvellement automatique : quand c’est fini, c’est fini.</p></details>
+  <details><summary>Et si ça ne me plaît pas&nbsp;?</summary><p>Tu regardes d’abord la leçon gratuite. Ensuite, tu as sept jours après le paiement pour demander le remboursement complet.</p></details>
+  <details><summary>J’aurai un diplôme&nbsp;?</summary><p>Non. Tu auras une attestation qui dit que tu as suivi le cours en entier. Ce que tu sais faire, tu le montres avec ce que tu as fabriqué.</p></details>
+  <details><summary>Je peux enseigner sans être connu&nbsp;?</summary><p>Oui, et sans payer. On regarde ton cours, pas ton nombre d’abonnés. <a href="enseigner/">Voir comment ça marche</a></p></details>
+</div></div></section>
 </main>
 
-<footer class="pied">
-  <div class="haut"><a class="logo" href="./" aria-label="Batima, accueil"><span data-logo></span>batima</a>
-    <div><a href="app/">L’application</a><a href="createurs/">Enseigner ici</a><a href="studio/">Le studio du formateur</a></div>
-    <div><a href="#cles">Les clés</a><a href="aide/">Aide</a><a href="https://bornzstudio.com">Bornz Studio</a></div>
-    <div><a href="legal/#conditions">Conditions</a><a href="legal/#donnees">Tes données</a><a href="legal/#mentions">Mentions légales</a></div></div>
-  <p class="note"><!--demo-->Site de démonstration. <!--/demo-->Les soixante-douze leçons se jouent vraiment ; elles sont écrites par la maison, et les formateurs restent à recruter. Les pièces sont des images créées par IA et les voix sont synthétiques.</p>
-</footer>
-<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
-<script type="module" src="js/site.js"></script>
+<footer class="pied"><div class="haut"><a class="logo" href="./" aria-label="Batima, accueil"><span data-logo></span>batima</a><nav aria-label="Apprendre"><a href="app/">Les cours</a><a href="app/#/mes-cours">Mes cours</a><a href="#abonnement">Abonnement</a></nav><nav aria-label="Enseigner"><a href="enseigner/">Donner un cours</a><a href="studio/">Espace formateur</a><a href="enseigner/contrat.html">Le contrat</a></nav><nav aria-label="Batima"><a href="aide/">Aide</a><a href="legal/">Règles et données</a><a href="legal/#videos">Crédits des vidéos</a></nav></div>
+<p class="note"><!--demo-->Site de démonstration. L’inscription, l’envoi de vidéos et la relecture marchent, mais tout reste dans ton navigateur et aucun paiement n’est pris. <!--/demo-->Vidéos d’exemple sous licences Creative Commons, <a href="legal/#videos">auteurs et sources</a>.</p></footer>
+<script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script type="module" src="js/accueil.js"></script>
 </body>
 </html>

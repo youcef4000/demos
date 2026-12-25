@@ -1,10 +1,13 @@
-import{LOGO}from'./immeuble.js';
-import'./compte.js';
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-$$('[data-logo]').forEach(e=>e.outerHTML=LOGO);
-const i=$('#imprimer');if(i)i.onclick=()=>print();
-const net=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),c=$('#cherche');
-/* on cherche dans les questions et dans les réponses, mot par mot */
-if(c)c.oninput=()=>{const m=net(c.value).split(/\s+/).filter(x=>x.length>1);let n=0;
-  $$('.aide details').forEach(d=>{const t=net(d.textContent),o=m.every(x=>t.includes(x));d.classList.toggle('hors',!o);d.open=o&&m.length>0&&n<3;if(o)n++});$$('.aide').forEach(s=>s.classList.toggle('hors',!$('details:not(.hors)',s)));
-  $('#trouve').innerHTML=!m.length?'':n?`${n} réponse${n>1?'s':''}`:'Rien là-dessus. <a class="lien" href="#ecrire">Demande à quelqu’un</a>'};
+/* Pages de texte : logo, barre de démonstration, simulateur, recherche dans l'aide, impression. */
+import { $, $$, poserLogos, barreDemo, calme } from './ui.js';
+import { simulateur } from './simulateur.js';
+poserLogos(); barreDemo(''); simulateur();
+$('#imprimer')?.addEventListener('click', () => print());
+const v = $('.ens-hero video'); if (v && calme) { v.removeAttribute('autoplay'); v.pause(); }
+const q = $('#cherche'), nu = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+q?.addEventListener('input', () => {
+  const m = nu(q.value).split(/\s+/).filter((x) => x.length > 1); let n = 0;
+  for (const d of $$('.aide details')) { const ok = m.every((x) => nu(d.textContent).includes(x)); d.classList.toggle('hors', !ok); d.open = ok && m.length > 0 && q.value.length > 3; n += ok; }
+  for (const s of $$('.aide')) s.classList.toggle('hors', !$('details:not(.hors)', s));
+  $('#trouve').textContent = !m.length ? '' : n ? `${n} réponse${n > 1 ? 's' : ''}` : 'Rien là-dessus. Écris-nous, plus bas.';
+});

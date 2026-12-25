@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Les modificateurs, on en a parlé dans les bases, sans vraiment les utiliser.
+
+00:00:05.400 --> 00:00:15.200
+C’est une autre façon de modeler, à la place des retouches définitives en mode Édition.
+
+00:00:16.300 --> 00:00:23.000
+Un modificateur ne change vraiment la forme que quand tu l’appliques.
+
+00:00:23.100 --> 00:00:28.500
+Tu peux donc revenir dessus à tout moment et garder la forme d’origine.
+
+00:00:30.600 --> 00:00:37.800
+Exemple : on supprime une moitié du visage et on ajoute un modificateur « Mirror ».
+
+00:00:38.400 --> 00:00:44.700
+Il recopie la forme de l’autre côté d’un axe, à partir de l’origine de l’objet.
+
+00:00:45.300 --> 00:00:54.000
+Si tu bouges les points, ils peuvent passer de l’autre côté et mal se rejoindre au centre.
+
+00:00:54.400 --> 00:01:00.600
+Active alors l’option Clipping : les points restent collés au centre.
+
+00:01:01.500 --> 00:01:08.200
+Attention à ne pas en coller par erreur : il faudrait désactiver l’option pour les libérer.
