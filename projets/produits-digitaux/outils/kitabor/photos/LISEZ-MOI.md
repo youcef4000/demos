@@ -13,6 +13,6 @@ Trois couleurs : blanc glacé, bleu cobalt et **un seul** élément orange vif, 
 | parler-a-l-ia | une femme parle face à une tête de verre éclairée de l'intérieur |
 | filmer-sans-camera | un présentateur sort d'un grand téléphone de verre givré (aussi en page d'accueil) |
 | gagner-du-temps | une main s'apprête à retourner un sablier de sable orange |
-| comprendre-ses-chiffres | **provisoire** : gros plan du sablier, le sable qui reste. À remplacer par cinq verres remplis de plus en plus haut, comme les barres d'un graphique |
+| comprendre-ses-chiffres | cinq verres remplis de plus en plus haut, comme les barres d'un graphique (jus ramené à l'orange de la série) |
 
 Pour un nouveau livre : une scène réelle qu'on comprend sans lire le titre, sujet dans les trois quarts hauts (le verre couvre le bas).
