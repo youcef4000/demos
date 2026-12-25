@@ -35,7 +35,8 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
 - Code serveur d'un projet client (hors démo) : dans `projets/<client>/` (jamais publié, ne tourne pas sur le VPS).
   Ex. `projets/maxi-gastro/` : moteur Node de synchro fournisseurs → Shopify, tests avec `npm test`.
   Ex. `projets/referini/` : serveur de l'application Référini (contacts en commun), étude de marché et stratégie, tests avec `npm test`.
-  Ex. `projets/batima/` : serveur de la plateforme Batima (`sites/batima/`) : comptes, paiement Chargily et Stripe, paie des formateurs, tests avec `npm test`.
+  Ex. `projets/batima/` : serveur de la plateforme de cours vidéo Batima (`sites/batima/`) : comptes, envoi et conversion des vidéos (ffmpeg), relecture, paiement Chargily et Stripe,
+  paie des formateurs à la minute, tests avec `npm test`. Les prix et les parts ne sont que dans `sites/batima/js/regles.js`. Les cours sont tournés par de vrais formateurs : jamais de cours fait par une IA.
   Ex. `projets/filmini/` : serveur de Filmini (`sites/filmini/`, ancien nom Dawi : `sites/dawi/` ne fait que rediriger), images et vidéos de produits par IA (OpenRouter, fal.ai en secours) :
   comptes, crédits, contrôle produit, Chargily et Stripe, codes de recharge, installation (`deploiement/installer.sh`), tests avec `npm test`.
   Jamais d'avatar, de visage, de 3D ni de produit dessiné : seulement de vraies photos et vidéos libres de droits (licences dans `projets/filmini/PHOTOS.md`,
@@ -47,9 +48,15 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   Les prix ne se changent que dans `js/offres.js` (la page d'accueil les répète, un test le vérifie). Un avis « raté » cite toujours l'agent mot pour mot ; les deux rapports
   d'exemple (`data/`) sont de vraies conversations d'un agent d'essai : ne pas les retoucher.
   Ex. `projets/zidli/` : serveur de Zidli (`sites/zidli/`), la carte de magasin qui amène des clients (amis, voisins, deuxième visite, absents) :
-  comptes, équipe, Chargily, Stripe et codes vendus en espèces, étude de marché et plan de vente (`docs/`), installation (`deploiement/installer.sh`), tests avec `npm test`.
+  comptes, équipe, notifications, Apple Wallet et Google Wallet, API des sites de vente (`api.mjs`, documentée dans `sites/zidli/developpeurs/`), Chargily, Stripe et codes vendus
+  en espèces, étude de marché, comparaison avec Fidelix et plan de vente (`docs/`), installation (`deploiement/installer.sh`), tests avec `npm test`.
   Le moteur (`sites/zidli/js/moteur.js`, `actions.js`) sert à la démonstration et au serveur : ne pas l'écrire deux fois. Les prix ne sont que dans `js/offres.js`.
   Jamais de tirage au sort, de cadeau contre un avis ni de chiffre promis ; l'exemple (`js/exemple.js`) est inventé et le dit.
+  Ex. `projets/chhal/` : serveur de Chhal (`sites/chhal/`), l'application algérienne des prix et des économies (« j'ai 2 000 DA, chhal yekfini ? ») :
+  relevé des prix officiels (`releve/`), prix et promos partagés, commerçants vérifiés, lecture d'affiches (OpenRouter), étude de marché et lancement (`docs/`),
+  installation (`deploiement/installer.sh`), tests avec `npm test`. `sites/chhal/data/prix.json` est écrit deux fois par jour par `.github/workflows/prix-chhal.yml` :
+  ne pas le modifier à la main. `index.html` et `ar/index.html` sont générés par `outils/pages.mjs`. Chaque prix montré a une source et une date ;
+  pas de collecte automatique sur Facebook ; une promo est jugée contre le marché, même celle d'un commerçant qui paie.
   Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
   numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`, `sites/cette-nuit-la/`).
   `sites/cette-nuit-la/` : les clés de déblocage ne sont que dans Stripe ; `index.html` et `en/index.html` sont générés par

@@ -8,3 +8,6 @@ __pycache__/
 
 # Base locale du serveur Référini (numéros chiffrés, jamais dans le dépôt)
 projets/referini/*.db*
+
+# Base locale du serveur Chhal
+projets/chhal/donnees/

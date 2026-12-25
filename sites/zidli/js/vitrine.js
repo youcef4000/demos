@@ -2,22 +2,23 @@
 import { apercu } from './app/apercu.js';
 import { API } from './config.js';
 import { ico } from './icones.js';
-import { deviner, dico, langue, LANGUES, mot, nombre, parler, retenir, somme } from './langues.js';
+import { deviner, dico, langue, mot, nombre, parler, somme } from './langues.js';
 import { METIERS, preparer } from './metiers.js';
 import { SITE, VIVANT } from './mots-site.js';
 import { MARQUE, PRIX } from './offres.js';
 import { $, $$, html, lienMessage } from './outils.js';
+import { choixLangue, traduire } from './page.js';
 import { facade, magasin, rue } from './rue.js';
 import { embleme, styleDe } from './theme.js';
 
-const t = dico(VIVANT), FR = new Map($$('[data-m]').map((e) => [e, e.textContent])), f = $('#moi'), PAYS_DE = { dz: 'DZ', eu: 'FR', us: 'US' };
+const t = dico(VIVANT), f = $('#moi'), PAYS_DE = { dz: 'DZ', eu: 'FR', us: 'US' };
 const fuseau = Intl.DateTimeFormat().resolvedOptions().timeZone; let zone = /^America\//.test(fuseau) ? 'us' : /^Europe\//.test(fuseau) ? 'eu' : 'dz', metier = 'cafe', choisi = 'resto', laRue = null;
 const noms = () => ({ a: { fr: 'Karima', ar: 'كريمة', en: 'Karima' }[langue()], b: { fr: 'Rafik', ar: 'رفيق', en: 'Rafik' }[langue()], c: { fr: 'Nadia', ar: 'نادية', en: 'Nadia' }[langue()] }), nom = () => f.nom.value.trim() || t('placeholder');
 const boutique = (m = metier, n = nom()) => ({ nom: n, metier: m, langue: langue(), ...preparer(m, PAYS_DE[zone], langue()) });
 
 function textes() {
-  for (const [e, fr] of FR) { const x = SITE[e.dataset.m]; e.textContent = langue() === 'fr' ? fr : x[langue() === 'ar' ? 0 : 1]; } document.title = t('titre'); f.nom.placeholder = t('placeholder');
-  $('#langues').innerHTML = Object.keys(LANGUES).map((l) => `<button type="button" data-langue="${l}" aria-pressed="${l === langue()}" lang="${l}" aria-label="${LANGUES[l]}">${l === 'ar' ? 'ع' : l.toUpperCase()}</button>`).join(''); for (const b of $$('[data-langue]')) b.onclick = () => { parler(b.dataset.langue); retenir(b.dataset.langue); tout(); };
+  traduire(SITE); document.title = t('titre'); f.nom.placeholder = t('placeholder');
+  choixLangue($('#langues'), tout);
   f.metier.innerHTML = Object.entries(METIERS).map(([k, m]) => `<option value="${k}"${k === metier ? ' selected' : ''}>${mot(m.noms)}</option>`).join(''); for (const a of [$('#ecrire'), $('#ecrire2')]) a.href = lienMessage('whatsapp', MARQUE.whatsapp, t('aide')); for (const a of $$('a[href^="app/"], a[href^="essai/"]')) a.href = `${a.getAttribute('href').split('?')[0]}?l=${langue()}`;
 }
 // de vrais morceaux de l'application, au nom du magasin écrit en haut

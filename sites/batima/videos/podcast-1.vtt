@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.800
+D’abord, on s’assure qu’on peut enregistrer.
+
+00:00:04.400 --> 00:00:12.400
+Dans la configuration audio, on voit que j’utilise le pilote Core Audio.
+
+00:00:12.900 --> 00:00:21.400
+Pour la sortie, j’utilise mon interface audio, une SSL.
+
+00:00:21.900 --> 00:00:26.000
+Sur « sortie intégrée », le son sortirait de l’ordinateur.
+
+00:00:26.600 --> 00:00:32.900
+Pour l’enregistrement, pareil : ma carte son. Ou « intégré » pour le micro de l’ordinateur.
+
+00:00:33.700 --> 00:00:39.700
+Mes canaux d’enregistrement : je suis sur deux canaux, donc en stéréo.
+
+00:00:39.800 --> 00:00:42.800
+Je pourrais choisir un seul canal si c’était nécessaire.
+
+00:00:43.500 --> 00:00:45.400
+On reste sur deux.

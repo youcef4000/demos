@@ -11,7 +11,9 @@ demande() { local v; read -r -p "$1" v < /dev/tty; printf '%s' "$v"; }
 demande_cle() { local v; read -r -s -p "$1" v < /dev/tty; echo > /dev/tty; printf '%s' "$v"; }
 
 command -v docker >/dev/null 2>&1 || { echo "==> Installation de Docker"; curl -fsSL https://get.docker.com | sh; }
-mkdir -p "$DIR"
+mkdir -p "$DIR" "$DIR/portefeuilles"
+# Apple Wallet et Google Wallet (facultatif, voir README.md) : les fichiers posés ici ne sont lus que par Zidli.
+chown -R 1000:1000 "$DIR/portefeuilles"; chmod 700 "$DIR/portefeuilles"; find "$DIR/portefeuilles" -type f -exec chmod 600 {} +
 if [ ! -f "$DIR/zidli.env" ]; then
   echo "==> Réglages (Entrée pour laisser vide ; les clés ne s'affichent pas)"
   ADMIN=$(demande "Ton adresse e-mail d'administration : ")
@@ -21,6 +23,7 @@ if [ ! -f "$DIR/zidli.env" ]; then
   CHARGILY=$(demande_cle "Clé secrète Chargily, pour l'Algérie (facultatif) : ")
   STRIPE=$(demande_cle "Clé secrète Stripe (facultatif) : ")
   SIGNATURE=$(demande_cle "Secret du webhook Stripe (facultatif) : ")
+  EMETTEUR=$(demande "Numéro d'émetteur Google Wallet (facultatif) : ")
   [[ "$ADMIN" == ?*@?*.?* ]] || { echo "Il faut ton adresse e-mail d'administration. Relance."; exit 1; }
   umask 077
   cat > "$DIR/zidli.env" <<EOF
@@ -32,6 +35,7 @@ COURRIEL_DE=Zidli <${DE:-bonjour@$DOMAINE}>
 CHARGILY_CLE=$CHARGILY
 STRIPE_CLE=$STRIPE
 STRIPE_SIGNATURE=$SIGNATURE
+GOOGLE_EMETTEUR=$EMETTEUR
 EOF
   umask 022
 fi
@@ -63,7 +67,7 @@ services:
     image: zidli
     restart: unless-stopped
     env_file: ./zidli.env
-    volumes: ["donnees:/donnees"]
+    volumes: ["donnees:/donnees", "./portefeuilles:/donnees/portefeuilles:ro"]
 EOF
   case "$CAS" in
     hooked) printf '    networks: [hooked]\nnetworks:\n  hooked:\n    name: %s\n    external: true\nvolumes:\n  donnees:\n' "$RESEAU" ;;

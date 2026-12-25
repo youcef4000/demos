@@ -38,13 +38,21 @@ https://demos.bornzstudio.com/zidli/app/?nom=Burger%20Rayan&metier=resto&pays=DZ
 1. **Une question.** « Vos nouveaux clients, ils viennent comment ? » Il répond presque toujours : par quelqu'un.
 2. **Le geste.** Donnez-lui votre téléphone avec sa carte. Validez un passage devant lui.
 3. **L'offre.** « Je vous la pose maintenant. Vous ne payez rien avant dix clients amenés. »
-4. **L'affiche.** Imprimez-la et posez-la le jour même. Sans affiche, il ne se passe rien.
+4. **Le code, tout de suite.** Arrivez avec le chevalet déjà imprimé à son nom, et une puce NFC collée derrière. Posez-les avant de partir, là où ses clients attendent : la table, le miroir, la file.
+5. **Sa propre carte.** Il la prend sur son téléphone, vous validez son premier passage. Les trois gestes de départ sont faits.
+
+**Pourquoi l'installer vous-même.** Fidelix, au Maroc, écrit que la majorité des commerçants inscrits ne commencent jamais, parce que le code reste dans l'écran ([leur page](https://fidelix.ma/a-propos)). Une installation de dix minutes vaut mieux que dix relances.
+
+**Le premier cadeau.** Un habitué doit l'atteindre en cinq à huit semaines. Calculez avec le commerçant ce que le cadeau lui coûte vraiment : le [guide](https://demos.bornzstudio.com/zidli/guide/) a un calculateur.
 
 **Ses objections**
 
 | Il dit | Vous répondez |
 | --- | --- |
 | « J'ai déjà une carte en carton. » | « Gardez-la. Celle-ci fait venir l'ami, le carton non. » |
+| « J'ai peur pour les données de mes clients. » | « La carte peut ne rien demander du tout. Elle n'a alors qu'un code. » |
+| « Et quand le réseau tombe ? » | « Le comptoir garde les passages et les envoie après. » |
+| « Je vends aussi sur Internet. » | « Vos commandes remplissent la même carte. » |
 | « Mes clients n'installent rien. » | « Il n'y a rien à installer. Regardez. » |
 | « Je n'ai pas le temps. » | « Un scan, un bouton. Votre vendeur a son propre accès. » |
 | « Ça va me coûter des cafés. » | « Vous choisissez le cadeau, et le merci part seulement si l'ami est venu. » |
@@ -66,9 +74,13 @@ https://demos.bornzstudio.com/zidli/app/?nom=Burger%20Rayan&metier=resto&pays=DZ
 - **Semaine 3.** Repassez deux fois. Reliez-les entre voisins. Corrigez ce qui bloque.
 - **Semaine 4.** Ouvrez la page Résultats avec chacun. Proposez Zidli Plus à ceux qui approchent dix.
 
-**Trois chiffres à suivre par magasin :** cartes prises par jour, part des clients revenus une deuxième fois, clients amenés.
+**Trois chiffres à suivre par magasin :** cartes prises par jour, part des clients revenus une deuxième fois, clients amenés. Et un signal d'alarme : aucun cadeau remis après deux mois veut dire que le premier est trop loin.
 
 **Quand s'arrêter pour réfléchir.** Si après quatre semaines aucun des cinq magasins n'a cinq clients amenés, ne cherchez pas un sixième magasin. Changez d'abord le cadeau, l'affiche ou la phrase dite au comptoir.
+
+## À vendre en plus
+
+Une plaque avec le logo du magasin et une puce NFC. Fidelix facture la sienne 150 MAD, 300 avec le logo ([leur page](https://fidelix.ma/plaque-nfc-maroc)). Demandez un prix à un imprimeur avant d'annoncer le vôtre. Le chevalet en papier reste gratuit.
 
 ## Encaisser
 
@@ -83,4 +95,6 @@ https://demos.bornzstudio.com/zidli/app/?nom=Burger%20Rayan&metier=resto&pays=DZ
 - [ ] **Le décret 06-215.** Demander à la direction du commerce si la carte doit être déclarée, et par qui.
 - [ ] **Les données.** Faire relire la page « Conditions et données », et voir les formalités auprès de l'autorité algérienne (ANPDP).
 - [ ] **La facture.** Un statut qui permet d'encaisser un abonnement.
+- [ ] **Apple Wallet et Google Wallet.** Ouvrir les deux comptes (voir le README), puis essayer une vraie carte sur un iPhone et sur un Android.
+- [ ] **Une vraie notification** reçue sur un iPhone et sur un Android, téléphone verrouillé.
 - [ ] **Un paiement réel** de bout en bout avec chaque moyen, puis son remboursement.

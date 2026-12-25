@@ -1,42 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Batima, l’application</title>
-<meta name="description" content="Ton immeuble, ta clé, tes gestes. Douze leçons à faire tout de suite, sans compte.">
+<title>Batima, tous les cours</title>
+<meta name="description" content="Regarde les cours en vidéo de Batima, prends des notes, pose tes questions et reprends où tu t’es arrêté.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://demos.bornzstudio.com/batima/app/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Batima">
-<meta property="og:title" content="Batima, l’application">
-<meta property="og:description" content="Ton immeuble, ta clé, tes gestes. Douze leçons à faire tout de suite, sans compte.">
-<meta property="og:url" content="https://demos.bornzstudio.com/batima/app/"><meta property="og:image" content="https://demos.bornzstudio.com/batima/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Batima"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self' blob:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta property="og:title" content="Batima, des cours en vidéo tournés par des gens de métier"><meta property="og:description" content="Artisanat, cuisine, mécanique, 3D, marketing. La première leçon de chaque cours est gratuite.">
+<meta property="og:url" content="https://demos.bornzstudio.com/batima/app/"><meta property="og:image" content="https://demos.bornzstudio.com/batima/img/og.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; media-src 'self' blob:; font-src 'self'; connect-src 'self' blob:; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="../img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icone-180.png"><link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/batima.css"><link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="fond" id="fond" aria-hidden="true"><img alt=""></div>
-<nav class="cabine" id="cabine" aria-label="Application" hidden>
-  <a class="logo" href="../" aria-label="Batima, retour au site"><span data-logo></span>batima</a>
-  <div class="etage" id="etage" aria-hidden="true"><b>R</b><span>Hall</span><i></i></div>
-  <ul>
-    <li><a href="#soir"><i><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/></svg></i><span id="navsoir">Ce soir</span></a></li>
-    <li><a href="#etages"><i><svg viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></i><span>Étages</span></a></li>
-    <li><a href="#facade"><i><svg viewBox="0 0 24 24"><path d="M5 20V4h14v16M9.5 8.5h0M14.5 8.5h0M9.5 12.5h0M14.5 12.5h0M10 20v-3.5h4V20"/></svg></i><span>Façade</span></a></li>
-    <li><a href="#cle"><i><svg viewBox="0 0 24 24"><path d="M12 3.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 11.5V21M12 16h3.5M12 20h2.5"/></svg></i><span>Ma clé</span></a></li>
-    <li><a href="#moi"><i><svg viewBox="0 0 24 24"><path d="M12 4a3.7 3.7 0 1 0 0 7.4A3.7 3.7 0 0 0 12 4zM4.5 20c.6-3.7 3.6-5.5 7.5-5.5s6.9 1.8 7.5 5.5"/></svg></i><span>Moi</span></a></li>
-  </ul>
-  <p class="boite" id="boite"></p>
-</nav>
-<p class="temoinb" id="temoinb" hidden>Appartement témoin, données d’exemple <button type="button" data-sortir>Emménager</button></p>
-<main id="ecran" tabindex="-1"></main>
-<div class="battants" id="battants" aria-hidden="true" hidden><i></i><i></i><b></b></div>
-<dialog id="dialogue"></dialog>
-<noscript><p style="padding:40px">L’application a besoin de JavaScript. Le site se lit sans : <a href="../">revenir à l’accueil</a>.</p></noscript>
+<a class="saut" href="#vue">Aller au contenu</a>
+<header class="entete" id="entete">
+  <a class="logo" href="../" aria-label="Batima, accueil du site"><span data-logo></span>batima</a>
+  <nav aria-label="Principal"><a href="#/">Découvrir</a><a href="#/mes-cours">Mes cours</a></nav>
+  <form class="recherche" role="search" id="recherche"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label class="vh" for="q">Chercher un cours</label><input id="q" name="q" type="search" placeholder="Que veux-tu apprendre ?" autocomplete="off" enterkeyhint="search"></form>
+  <div class="fin" id="fin"></div>
+</header>
+<main id="vue" tabindex="-1"><noscript><p class="cadre" style="padding-block:80px">Les vidéos ont besoin de JavaScript. Active-le puis recharge la page.</p></noscript></main>
+<nav class="onglets" id="onglets" aria-label="Application"><a href="#/">Découvrir</a><a href="#/recherche">Chercher</a><a href="#/mes-cours">Mes cours</a><a href="#/moi">Moi</a></nav>
 <script type="module" src="app.js"></script>
 </body>
 </html>
