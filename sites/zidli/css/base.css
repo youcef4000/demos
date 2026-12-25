@@ -1,0 +1,65 @@
+/* Zidli : les fondations. Le blanc et l'aubergine sont à Zidli ; toutes les autres couleurs viennent des magasins. */
+@font-face { font-family: Zain; font-weight: 900; font-display: swap; src: url(../fonts/zain-900.woff2) format('woff2'); unicode-range: U+0000-02FF, U+2000-22FF; }
+@font-face { font-family: Zain; font-weight: 900; font-display: swap; src: url(../fonts/zain-900-arabe.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Zain; font-weight: 700; font-display: swap; src: url(../fonts/zain-700.woff2) format('woff2'); unicode-range: U+0000-02FF, U+2000-22FF; }
+@font-face { font-family: Zain; font-weight: 700; font-display: swap; src: url(../fonts/zain-700-arabe.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Readex; font-weight: 160 700; font-display: swap; src: url(../fonts/readex.woff2) format('woff2'); unicode-range: U+0000-02FF, U+2000-22FF; }
+@font-face { font-family: Readex; font-weight: 160 700; font-display: swap; src: url(../fonts/readex-arabe.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Marcellus; font-display: swap; src: url(../fonts/marcellus.woff2) format('woff2'); unicode-range: U+0000-02FF, U+2000-22FF; }
+@font-face { font-family: Anton; font-display: swap; src: url(../fonts/anton.woff2) format('woff2'); unicode-range: U+0000-02FF, U+2000-22FF; }
+@font-face { font-family: Lobster; font-display: swap; src: url(../fonts/lobster.woff2) format('woff2'); unicode-range: U+0000-02FF, U+2000-22FF; }
+:root { --encre: #2a1033; --encre2: #66536f; --trait: #e4dcea; --brume: #f5f1f8; --mandarine: #ff6a13; --citron: #ffd23f; --menthe: #0f8a61; --grenade: #c4173f; --titre: Zain, sans-serif; --texte: Readex, system-ui, sans-serif; color-scheme: light; }
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--encre); font: 380 1rem/1.5 var(--texte); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+h1, h2, h3, .titre { font-family: var(--titre); font-weight: 900; line-height: 1.02; letter-spacing: -.012em; margin: 0; text-wrap: balance; }
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) .titre { line-height: 1.25; letter-spacing: 0; }
+p { margin: 0; text-wrap: pretty; } a { color: inherit; } img, svg { display: block; max-width: 100%; } ul, ol { margin: 0; padding: 0; list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; } button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mandarine); outline-offset: 3px; }
+.ico { width: 1.25em; height: 1.25em; flex: none; }
+[dir=rtl] .sens { transform: scaleX(-1); }
+.cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 52px; padding: .7em 1.35em; border: 0; border-radius: 16px; background: var(--mandarine); color: var(--encre); font-weight: 600; line-height: 1.2; text-decoration: none; text-align: center; transition: transform .16s, background .16s, box-shadow .16s; }
+.bouton:hover { background: #ff7d2f; } .bouton:active { transform: scale(.97); } .bouton[disabled] { opacity: .5; pointer-events: none; }
+.bouton.nuit { background: var(--encre); color: #fff; } .bouton.nuit:hover { background: #42204e; }
+.bouton.creux { background: transparent; box-shadow: inset 0 0 0 2px var(--encre); } .bouton.creux:hover { background: var(--brume); }
+.bouton.doux { background: var(--brume); color: var(--encre); } .bouton.doux:hover { background: #ebe3f1; }
+.bouton.magasin { background: var(--c1); color: var(--sur1); } .bouton.magasin:hover { filter: brightness(1.1); }
+.bouton.danger { background: transparent; color: var(--grenade); box-shadow: inset 0 0 0 2px currentColor; }
+.bouton.petit { min-height: 42px; padding: .45em .95em; font-size: .92rem; border-radius: 13px; } .bouton.large { width: 100%; }
+.lien { background: none; border: 0; padding: .35em 0; min-height: 40px; font-weight: 600; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+
+.champ { display: grid; gap: .4rem; } .champ > span, .champ > label { font-weight: 550; font-size: .95rem; } .champ small { color: var(--encre2); font-size: .85rem; line-height: 1.4; }
+.champ input:not([type=checkbox], [type=color], [type=range]), .champ select, .champ textarea { width: 100%; min-height: 52px; padding: .65rem .95rem; border: 2px solid var(--trait); border-radius: 14px; background: #fff; font-size: 1.05rem; transition: border-color .15s; }
+.champ textarea { min-height: 92px; resize: vertical; line-height: 1.45; } .champ :is(input, select, textarea):focus { border-color: var(--encre); outline: 0; } .champ ::placeholder { color: #8f7f98; }
+.champ input[type=color] { width: 64px; height: 52px; padding: 4px; border: 2px solid var(--trait); border-radius: 14px; background: #fff; }
+.inter { display: flex; align-items: center; gap: .9rem; cursor: pointer; } .inter > span:first-child { flex: 1; }
+.inter input { appearance: none; flex: none; width: 54px; height: 32px; margin: 0; border-radius: 99px; background: #b9abc2; position: relative; cursor: pointer; transition: background .18s; }
+.inter input::after { content: ''; position: absolute; top: 4px; inset-inline-start: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: inset-inline-start .18s; } .inter input:checked { background: var(--menthe); } .inter input:checked::after { inset-inline-start: 26px; }
+.coche { display: grid; grid-template-columns: 28px 1fr; gap: .75rem; align-items: start; font-size: .93rem; line-height: 1.45; cursor: pointer; } .coche input { width: 26px; height: 26px; margin: 0; accent-color: var(--encre); }
+.erreur { color: var(--grenade); font-weight: 550; } .doux { color: var(--encre2); }
+
+.embleme { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px; background: var(--c1); color: var(--sur1); overflow: hidden; flex: none; } .embleme .ico { width: 58%; height: 58%; } .embleme img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.banne { height: 48px; background: var(--banne) repeat-x 50% 0 / auto 100%; }
+
+.feuille { width: min(540px, 100%); max-width: none; max-height: 94dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 26px 26px 0 0; background: #fff; color: var(--encre); overflow: auto; overscroll-behavior: contain; }
+.feuille:focus { outline: 0; } .feuille::backdrop { background: rgb(42 16 51 / .56); } .feuille[open] { animation: monte .3s cubic-bezier(.2, .9, .3, 1); } .feuille .dedans { padding: 1.5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); display: grid; gap: 1.1rem; }
+.feuille .fermer { position: sticky; float: inline-end; top: 14px; margin: 14px; margin-bottom: -56px; z-index: 5; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--brume); color: var(--encre); } .feuille h2 { font-size: 1.75rem; padding-inline-end: 3rem; }
+@keyframes monte { from { transform: translateY(60px); opacity: 0; } }
+@media (min-width: 700px) { .feuille { margin: auto; border-radius: 26px; } }
+#bulle { position: fixed; z-index: 99; bottom: calc(96px + env(safe-area-inset-bottom)); left: 50%; translate: -50% 20px; max-width: min(92vw, 460px); padding: .85rem 1.2rem; border-radius: 16px; background: var(--encre); color: #fff; font-weight: 500; line-height: 1.35; opacity: 0; pointer-events: none; transition: .25s; width: max-content; } #bulle.vue { opacity: 1; translate: -50% 0; } #bulle.non { background: var(--grenade); }
+
+.marque { display: inline-flex; align-items: center; } .marque img { height: 32px; width: auto; }
+.langues { display: inline-flex; gap: 2px; padding: 3px; border-radius: 13px; background: var(--brume); } .langues button { min-width: 44px; min-height: 38px; padding: 0 .6rem; border: 0; border-radius: 10px; background: none; font-weight: 550; font-size: .9rem; } .langues button[aria-pressed=true] { background: #fff; box-shadow: 0 1px 3px rgb(42 16 51 / .18); }
+.qr { width: 100%; height: auto; }
+.perdu { max-width: 34rem; margin: 18vh auto; padding: 0 1.25rem; display: grid; gap: 1rem; justify-items: start; } .perdu h1 { font-size: 2.6rem; }
+
+/* la rangée de cases : la même mécanique partout, le dessin de chaque métier dedans */
+.cases { display: grid; grid-template-columns: repeat(var(--col, 5), 1fr); gap: 9px; } .case { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; border: 2.5px dashed color-mix(in srgb, var(--vif) 38%, #fff); color: color-mix(in srgb, var(--vif) 45%, #fff); font: 700 1.05rem/1 var(--titre); }
+.case.pleine { background: var(--c1); border: 0; color: var(--sur1); } .case .ico { width: 54%; height: 54%; } .case.but { border-style: solid; border-color: var(--c1); background: var(--c2); color: var(--sur2); } .case.neuve { animation: tampon .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes tampon { 0% { transform: scale(2.1) rotate(-22deg); opacity: 0; } 55% { transform: scale(.88) rotate(4deg); opacity: 1; } }
+.jauge { height: 26px; border-radius: 99px; background: color-mix(in srgb, var(--vif) 15%, #fff); overflow: hidden; } .jauge i { display: block; height: 100%; min-width: 26px; border-radius: 99px; background: var(--c1); transition: width .7s cubic-bezier(.2, .9, .3, 1); }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

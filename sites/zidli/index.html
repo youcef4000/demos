@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zidli : la carte de magasin qui amène de nouveaux clients</title>
+<meta name="description" content="Vos clients gardent votre carte dans leur téléphone, reviennent, et amènent leurs amis. Pour tous les magasins, à vos couleurs. Gratuit jusqu’à dix clients amenés.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<link rel="canonical" href="https://demos.bornzstudio.com/zidli/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Zidli"><meta property="og:url" content="https://demos.bornzstudio.com/zidli/">
+<meta property="og:title" content="Un client en amène un autre"><meta property="og:description" content="La carte de votre magasin dans le téléphone de vos clients, et une bonne raison de revenir accompagnés."><meta property="og:image" content="https://demos.bornzstudio.com/zidli/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd23f"><link rel="icon" href="img/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="fonts/zain-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/appli.css"><link rel="stylesheet" href="css/vitrine.css">
+</head>
+<body>
+<a class="saut" href="#contenu" data-m="saut">Aller au contenu</a>
+<div class="ouverture">
+  <header class="tete-site large"><a class="marque" href="./"><img src="img/mot-soleil.svg" alt="Zidli" width="118" height="45"></a>
+    <nav aria-label="Zidli"><a href="#marche" data-m="nav.marche">Comment ça marche</a><a href="#metiers" data-m="nav.metiers">Votre métier</a><a href="#prix" data-m="nav.prix">Prix</a></nav><div class="langues" id="langues"></div></header>
+  <main id="contenu" class="large accroche">
+    <h1 data-m="h1">Un client en amène un autre.</h1>
+    <p class="chapo" data-m="chapo">Zidli met la carte de votre magasin dans le téléphone de vos clients, avec une bonne raison de revenir accompagnés.</p>
+    <form class="enseigne-form" id="moi" action="app/" method="get"><label class="champ"><span data-m="moi.nom">Votre magasin</span><input name="nom" maxlength="26" autocomplete="organization" placeholder="Café Atlas" required></label><label class="champ"><span data-m="moi.metier">Vous vendez</span><select name="metier"></select></label><button class="bouton nuit" data-m="moi.voir">Voir ma carte</button></form>
+    <!--demo--><p class="sous" data-m="moi.sous">Gratuit, sans compte. Vous entrez dans une démonstration à votre nom.</p><!--/demo-->
+  </main>
+  <div class="rue-scene" id="rue" role="img" aria-label="Une rue de magasins. Une cliente entre chez vous, revient avec un ami, et le voisin vous envoie quelqu’un."></div>
+</div>
+
+<section class="faits large" id="pourquoi">
+  <h2 data-m="faits.h">On choisit un magasin parce que quelqu’un en a parlé.</h2>
+  <div class="foules">
+    <figure><div class="foule" data-foule="58" data-ton="orange"></div><figcaption><b>58</b><span data-m="faits.a">Algériens interrogés sur 100 ont choisi parce que leur entourage le conseillait.</span></figcaption></figure>
+    <figure><div class="foule" data-foule="31" data-ton="violet"></div><figcaption><b>31</b><span data-m="faits.b">sur 100 ont choisi après avoir vu une publicité.</span></figcaption></figure>
+  </div>
+  <p class="note"><span data-m="faits.note">HEC Alger, 2018 : 150 personnes interrogées sur le choix de leur opérateur mobile, plusieurs réponses possibles. C’est un petit échantillon, et le seul chiffre algérien de ce genre que nous ayons trouvé.</span> <a href="https://hec.dz/new.hec/wp-content/uploads/2018/01/Articles_Francais_REVUE.N%C2%B024.2018.pdf" target="_blank" rel="noopener" data-m="faits.lire">Lire l’étude</a></p>
+  <div class="ailleurs">
+    <div><h3 data-m="faits.c">78 clients sur 100 ne viennent qu’une fois</h3><p data-m="faits.c.t">Mais après une deuxième visite, plus d’un sur deux revient encore. Toute la bataille est là : le deuxième passage.</p><p class="note"><a href="https://bloomintelligence.com/blog/restaurant-customer-segmentation/" target="_blank" rel="noopener">Bloom Intelligence</a><span data-m="faits.c.n">, 3,9 millions de clients de restaurants aux États-Unis.</span></p></div>
+    <div><h3 data-m="faits.d">57 Français sur 100 partiraient pour un meilleur prix</h3><p data-m="faits.d.t">Une remise attire donc des gens prêts à repartir pour la remise d’à côté. Un cadeau pour la prochaine fois donne envie de revenir.</p><p class="note"><a href="https://www.relationclientmag.fr/techno-ux-1256/barometre-etude-2161/etude-shopfully-2026-la-proximite-reste-la-priorite-des-acheteurs-36695" target="_blank" rel="noopener">Shopfully 2026</a><span data-m="faits.d.n">, 6 605 personnes dans huit pays.</span></p></div>
+  </div>
+</section>
+
+<section class="marche" id="marche"><div class="large">
+  <h2 data-m="marche.h">Ce qui se passe chez vous</h2>
+  <ol class="temps">
+    <li><div><h3 data-m="m1.h">Il scanne, sa carte s’ouvre</h3><p data-m="m1.t">Un code sur le comptoir, son appareil photo, un prénom et un numéro. La carte est à vos couleurs, et déjà commencée.</p></div><div class="piece" data-piece="carte"></div></li>
+    <li><div><h3 data-m="m2.h">Il a une raison de revenir</h3><p data-m="m2.t">Dès le premier passage, un cadeau l’attend pour la prochaine fois. S’il s’éloigne, Zidli vous le dit et prépare le message. Vous l’envoyez depuis votre WhatsApp.</p></div><div class="piece" data-piece="retour"></div></li>
+    <li><div><h3 data-m="m3.h">Il offre votre cadeau à un ami</h3><p data-m="m3.t">Lui reçoit son merci quand l’ami est vraiment venu, pas avant. Et vous savez qui a amené qui.</p></div><div class="piece" data-piece="ami"></div></li>
+    <li><div><h3 data-m="m4.h">La rue vous envoie du monde</h3><p data-m="m4.t">Le coiffeur propose votre cadeau à ses clients, vous proposez le sien aux vôtres. Vous choisissez les voisins avec qui vous faites équipe.</p></div><div class="piece" data-piece="voisin"></div></li>
+  </ol>
+  <p class="appel"><a class="bouton" href="essai/" data-m="marche.b">Le faire moi-même, en quatre gestes</a></p>
+</div></section>
+
+<section class="metiers" id="metiers"><div class="large"><h2 data-m="metiers.h">Chaque magasin a sa recette</h2><p class="chapo" data-m="metiers.t">Le mécanisme ne change pas. Les cadeaux, les couleurs, le store et l’écriture sont les vôtres. Voici ce que Zidli propose au départ, tout se modifie.</p></div>
+  <div class="enfilade" id="enfilade" role="group"></div><div class="large recette" id="recette" aria-live="polite"></div></section>
+
+<section class="prix large" id="prix">
+  <h2 data-m="prix.h">Vous payez quand ça marche.</h2>
+  <div class="zones filtres" id="zones" role="group"></div>
+  <div class="formules">
+    <article><h3 data-m="prix.gratuit">La carte</h3><p class="montant" data-m="prix.zero">Gratuite</p><p data-m="prix.gratuit.t">Pour toujours, sans limite de clients : carte, cadeaux, deuxième visite, anniversaires, heures calmes, équipe, affiche, résultats.</p><p data-m="prix.gratuit.u">Et vos dix premiers clients amenés par un ami ou un voisin.</p><a class="bouton creux" href="app/" data-m="prix.gratuit.b">Créer ma carte</a></article>
+    <article class="plus"><h3>Zidli Plus</h3><p class="montant" id="mois"></p><p id="an"></p><p data-m="prix.plus.t">Après ces dix clients, les amis, les voisins et le réveil des absents continuent. Sans engagement, sans commission sur vos ventes.</p><a class="bouton nuit" id="ecrire" target="_blank" rel="noopener" data-m="prix.plus.b">Demander sur WhatsApp</a></article>
+  </div>
+  <form class="calcul" id="calcul"><h3 data-m="calcul.h">À partir de combien de passages est-ce remboursé ?</h3><label class="champ"><span data-m="calcul.panier">Un client dépense en moyenne</span><span class="regle"><input type="range" name="panier"><output id="o-panier"></output></span></label><label class="champ"><span data-m="calcul.marge">Et il vous en reste</span><span class="regle"><input type="range" name="marge" min="5" max="80" step="5" value="30"><output id="o-marge"></output></span></label><p class="verdict" id="verdict" aria-live="polite"></p></form>
+</section>
+
+<section class="questions large"><h2 data-m="faq.h">Vos questions</h2><div class="liste-q">
+  <details><summary data-m="q1">Mes clients doivent-ils installer une application ?</summary><p data-m="r1">Non. La carte est une page qui s’ouvre dans leur téléphone. Ils peuvent la poser sur l’écran d’accueil, comme une application.</p></details>
+  <details><summary data-m="q2">Et un client sans smartphone ?</summary><p data-m="r2">Vous l’inscrivez au comptoir avec son numéro. Ensuite, vous le retrouvez avec ses quatre derniers chiffres.</p></details>
+  <details><summary data-m="q3">Est-ce que Zidli écrit à mes clients ?</summary><p data-m="r3">Jamais. Zidli prépare les mots, vous les envoyez depuis votre propre numéro. Et seulement à ceux qui ont dit oui.</p></details>
+  <details><summary data-m="q4">Est-ce autorisé ?</summary><p data-m="r4">En Algérie, une vente promotionnelle se déclare à la direction du commerce de votre wilaya (décret exécutif 06-215) : demandez-lui si votre carte est concernée. En Europe, l’accord du client pour les messages est obligatoire, et la carte le demande. Zidli n’organise ni loterie ni tirage au sort.</p></details>
+  <details><summary data-m="q5">À qui sont les données ?</summary><p data-m="r5">À vous. Vous téléchargez votre liste quand vous voulez. Un voisin ne voit jamais vos clients, et chaque client peut effacer sa carte seul.</p></details>
+  <details><summary data-m="q6">Ça marche sans connexion ?</summary><p data-m="r6">La carte du client reste lisible, mais il faut une connexion au comptoir pour valider un passage. Le réseau mobile suffit.</p></details>
+  <details><summary data-m="q7">Que valent vos chiffres ?</summary><p data-m="r7">Zidli compte les passages validés au comptoir, rien d’autre. Il dit d’où vient un client. Il ne prétend pas savoir s’il serait venu sans la carte.</p></details>
+</div></section>
+
+<section class="fin-site"><div class="large"><h2 data-m="fin.h">Votre carte peut être sur le comptoir demain matin.</h2><p><a class="bouton nuit" href="app/" data-m="fin.b">Créer ma carte</a><a class="bouton creux" id="ecrire2" target="_blank" rel="noopener" data-m="fin.c">Parler à quelqu’un</a></p></div></section>
+<footer class="pied-site large"><a class="marque" href="./"><img src="img/mot.svg" alt="Zidli" width="92" height="35" loading="lazy"></a><p><a href="mentions/" data-m="pied.mentions">Conditions et données</a><a href="mentions/#clients" data-m="pied.clients">Vous avez une carte chez un commerçant ?</a></p><p class="doux" data-m="pied.par">Imaginé en Algérie par Bornz Studio.</p></footer>
+<script type="module" src="js/vitrine.js"></script>
+</body>
+</html>

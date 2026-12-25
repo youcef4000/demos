@@ -1,0 +1,4 @@
+qrcode.js : QR Code Generator for JavaScript, Kazuhiko Arase, licence MIT. « QR Code » est une marque déposée de DENSO WAVE INCORPORATED.
+jsqr.js : jsQR, Cozmo, licence Apache 2.0 (https://github.com/cozmo/jsQR), regroupé et réduit.
+../js/icones.js : tracés de Phosphor Icons, licence MIT (https://phosphoricons.com).
+../fonts : Zain (Boutros), Readex Pro, Marcellus, Anton et Lobster, licence SIL Open Font 1.1.

@@ -212,6 +212,14 @@
       "city": "France / Europe",
       "color": "#E4371F",
       "public": false
+    },
+    {
+      "slug": "zidli",
+      "title": "Zidli",
+      "sector": "Application · clients et fidélité pour commerçants",
+      "city": "Algérie / Europe",
+      "color": "#ff6a13",
+      "public": false
     }
   ]
 }

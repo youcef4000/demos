@@ -46,6 +46,10 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   comptes, contrôles, suivi de chaque semaine, étude de marché et plan de vente (`docs/`), installation (`deploiement/installer.sh`), tests avec `npm test`.
   Les prix ne se changent que dans `js/offres.js` (la page d'accueil les répète, un test le vérifie). Un avis « raté » cite toujours l'agent mot pour mot ; les deux rapports
   d'exemple (`data/`) sont de vraies conversations d'un agent d'essai : ne pas les retoucher.
+  Ex. `projets/zidli/` : serveur de Zidli (`sites/zidli/`), la carte de magasin qui amène des clients (amis, voisins, deuxième visite, absents) :
+  comptes, équipe, Chargily, Stripe et codes vendus en espèces, étude de marché et plan de vente (`docs/`), installation (`deploiement/installer.sh`), tests avec `npm test`.
+  Le moteur (`sites/zidli/js/moteur.js`, `actions.js`) sert à la démonstration et au serveur : ne pas l'écrire deux fois. Les prix ne sont que dans `js/offres.js`.
+  Jamais de tirage au sort, de cadeau contre un avis ni de chiffre promis ; l'exemple (`js/exemple.js`) est inventé et le dit.
   Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
   numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`, `sites/cette-nuit-la/`).
   `sites/cette-nuit-la/` : les clés de déblocage ne sont que dans Stripe ; `index.html` et `en/index.html` sont générés par
