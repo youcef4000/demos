@@ -1,6 +1,14 @@
 // Ce que tous les écrans peuvent dire : [français, arabe, anglais].
 export const COMMUNS = {
   fermer: ['Fermer', 'إغلاق', 'Close'], annuler: ['Annuler', 'إلغاء', 'Cancel'], copie: ['Lien copié', 'تم نسخ الرابط', 'Link copied'],
+  sansnom: ['Client {code}', 'زبون {code}', 'Customer {code}'],
+  'refus.paliers': ['Deux cadeaux demandent la même chose. Écartez-les.', 'هديتان تتطلبان نفس العدد. باعد بينهما.', 'Two gifts cost the same. Space them out.'],
+  'refus.minimum': ['La cagnotte n’a pas encore atteint le minimum.', 'لم يبلغ الرصيد الحد الأدنى بعد.', 'The balance has not reached the minimum yet.'],
+  'refus.solde': ['Il n’y a pas assez sur cette carte.', 'الرصيد غير كافٍ على هذه البطاقة.', 'There is not enough on this card.'],
+  'refus.numero': ['Ce client n’a pas laissé de numéro.', 'هذا الزبون لم يترك رقمًا.', 'This customer did not leave a number.'],
+  'refus.motif': ['Écrivez pourquoi : on le retrouvera dans la fiche.', 'اكتب السبب: سيبقى في ملف الزبون.', 'Say why: it will stay on their profile.'],
+  'refus.points': ['Écrivez combien.', 'اكتب العدد.', 'Enter how much.'],
+  'refus.liste': ['La liste est vide.', 'القائمة فارغة.', 'The list is empty.'],
   'refus.nom': ['Écrivez le nom du magasin.', 'اكتب اسم المتجر.', 'Enter the shop name.'],
   'refus.prenom': ['Écrivez un prénom.', 'اكتب الاسم الأول.', 'Enter a first name.'],
   'refus.tel': ['Ce numéro ne semble pas complet. Vérifiez-le.', 'هذا الرقم غير كامل. تحقق منه.', 'This number looks incomplete. Please check it.'],

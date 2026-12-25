@@ -1,12 +1,11 @@
 // Le même rangement que js/depot.js, dans un fichier SQLite (intégré à Node). Les tables communes viennent de js/tables.js ; celles du serveur sont ici.
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync, rmSync } from 'node:fs';
-import { TABLES } from '../../sites/zidli/js/tables.js';
+import { TABLES, completer } from '../../sites/zidli/js/tables.js';
 
-const COMMUNES = Object.entries(TABLES).map(([n, t]) => [
-  `CREATE TABLE IF NOT EXISTS ${n} (${Object.entries(t.champs).map(([k, s]) => `${k} ${s === 'n' ? 'INTEGER' : 'TEXT'}${k === 'id' ? ' PRIMARY KEY' : ''}`).join(', ')}) STRICT;`,
-  ...(t.uniques || []).map((c) => `CREATE UNIQUE INDEX IF NOT EXISTS u_${n}_${c.join('_')} ON ${n} (${c.join(', ')});`), ...(t.index || []).map((c) => `CREATE INDEX IF NOT EXISTS i_${n}_${c.join('_')} ON ${n} (${c.join(', ')});`),
-].join('\n')).join('\n');
+const TABLE = (n, t) =>   `CREATE TABLE IF NOT EXISTS ${n} (${Object.entries(t.champs).map(([k, s]) => `${k} ${s === 'n' ? 'INTEGER' : 'TEXT'}${k === 'id' ? ' PRIMARY KEY' : ''}`).join(', ')}) STRICT;`;
+const INDEX = (n, t) => [...(t.uniques || []).map((c) => `CREATE UNIQUE INDEX IF NOT EXISTS u_${n}_${c.join('_')} ON ${n} (${c.join(', ')});`), ...(t.index || []).map((c) => `CREATE INDEX IF NOT EXISTS i_${n}_${c.join('_')} ON ${n} (${c.join(', ')});`),
+].join('\n');
 const SERVEUR = `
 CREATE TABLE IF NOT EXISTS comptes (id TEXT PRIMARY KEY, mail TEXT UNIQUE, stripe_client TEXT, cree_le INTEGER NOT NULL, vu_le INTEGER NOT NULL) STRICT;
 CREATE TABLE IF NOT EXISTS codes (mail TEXT PRIMARY KEY, code TEXT NOT NULL, essais INTEGER NOT NULL DEFAULT 0, expire INTEGER NOT NULL) STRICT;
@@ -19,9 +18,11 @@ CREATE TABLE IF NOT EXISTS factures (id TEXT PRIMARY KEY, le INTEGER NOT NULL) S
 `;
 export class Base {
   #req = new Map();
-  constructor(chemin = ':memory:') { this.chemin = chemin; this.profondeur = 0; this.db = new DatabaseSync(chemin); this.db.exec(`PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON; PRAGMA busy_timeout = 4000;\n${COMMUNES}\n${SERVEUR}`); }
+  constructor(chemin = ':memory:') { this.chemin = chemin; this.profondeur = 0; this.db = new DatabaseSync(chemin); this.db.exec(`PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON; PRAGMA busy_timeout = 4000;\n${SERVEUR}`); this.#tables(); }
+  // Une base d'avant une mise à jour reçoit ses nouvelles colonnes, vides : rien n'est perdu.
+  #tables() { for (const [n, t] of Object.entries(TABLES)) { this.db.exec(TABLE(n, t)); const a = new Set(this.db.prepare(`PRAGMA table_info(${n})`).all().map((c) => c.name)); for (const [k, s] of Object.entries(t.champs)) if (!a.has(k)) this.db.exec(`ALTER TABLE ${n} ADD COLUMN ${k} ${s === 'n' ? 'INTEGER' : 'TEXT'}`); this.db.exec(INDEX(n, t)); } }
   pre(sql) { let r = this.#req.get(sql); if (!r) this.#req.set(sql, (r = this.db.prepare(sql))); return r; }
-  #lire(table, o) { if (!o) return null; const c = { ...o }; for (const [k, s] of Object.entries(TABLES[table].champs)) if (s === 'j' && c[k]) c[k] = JSON.parse(c[k]); return c; }
+  #lire(table, o) { if (!o) return null; const c = { ...o }; for (const [k, s] of Object.entries(TABLES[table].champs)) if (s === 'j' && c[k]) c[k] = JSON.parse(c[k]); return completer(table, c); }
   #val(table, k, v) { const s = TABLES[table]?.champs[k]; if (!s) throw new Error(`champ inconnu : ${table}.${k}`); return v === undefined || v === null ? null : s === 'j' ? JSON.stringify(v) : s === 'n' ? Math.round(Number(v)) : String(v); }
   #ou(table, ou, depuis) {
     const c = [], p = []; for (const [k, v] of Object.entries(ou)) { if (v === null || v === undefined) { this.#val(table, k, null); c.push(`${k} IS NULL`); } else if (Array.isArray(v)) { c.push(`${k} IN (${v.map(() => '?').join(', ')})`); p.push(...v.map((x) => this.#val(table, k, x))); } else { c.push(`${k} = ?`); p.push(this.#val(table, k, v)); } }

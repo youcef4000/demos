@@ -1,5 +1,6 @@
 // Ce que les cinq écrans du commerçant partagent : le magasin ouvert, les appels, les petits dessins.
 import { DEMO, appeler } from '../api.js';
+import { dessinCarte } from '../dessin.js';
 import { ico } from '../icones.js';
 import { dico, langue, monnaieDe, mot, nombre, somme } from '../langues.js';
 import { METIERS } from '../metiers.js';
@@ -8,19 +9,20 @@ import { $, bulle, html } from '../outils.js';
 import { PAYS } from '../pays.js';
 
 export const t = dico(APP);
-export const S = { boutique: null, boutiques: [], onglet: 'caisse', equipier: '', exemple: false, redessiner: () => {}, choisir: async () => {} };
+// equipier : le prénom de celui qui tient le comptoir ; role : patron, responsable ou vendeur ; hors : le comptoir s'est ouvert sans réseau
+export const S = { boutique: null, boutiques: [], onglet: 'caisse', equipier: '', role: 'patron', hors: false, exemple: false, redessiner: () => {}, choisir: async () => {} };
 export const pays = () => PAYS[S.boutique.pays] || PAYS.DZ;
 export const argent = (centimes) => somme(centimes, monnaieDe(S.boutique.pays));
 export const appel = (action, d = {}) => appeler(action, { boutique: S.boutique?.id, ...d });
 export const dire = (e) => { if (!e?.code) console.error(e); bulle(t(`refus.${e?.code && APP[`refus.${e.code}`] ? e.code : 'serveur'}`, e?.infos), 'non'); };
 // une action qui peut échouer : le bouton attend, l'erreur se dit
 export async function tenter(bouton, f) { if (bouton) bouton.disabled = true; try { return await f(); } catch (e) { dire(e); return null; } finally { if (bouton) bouton.disabled = false; } }
-export const initiale = (c) => `<span class="initiale o-${c.origine === 'ami' || c.origine === 'voisin' ? c.origine : 'seul'}" aria-hidden="true">${html([...(c.prenom || '?')][0].toUpperCase())}</span>`;
-export function progression(b, points, { avant = -1 } = {}) {
-  const r = b.regles || b, dessin = METIERS[b.metier]?.icone || 'star', total = r.objectif;
-  if (r.mode === 'montant') return `<div class="jauge" role="img" aria-label="${points} / ${total}"><i style="width:${Math.max(4, (points / total) * 100)}%"></i></div><p class="doux compte">${nombre(points)} / ${nombre(total)}</p>`;
-  return `<div class="cases" style="--col:${total > 12 ? 10 : total > 6 ? Math.ceil(total / 2) : total}" role="img" aria-label="${points} / ${total}">${Array.from({ length: total }, (_, i) => { const plein = i < points, but = i === total - 1; return `<span class="case${plein ? ' pleine' : ''}${but ? ' but' : ''}${avant >= 0 && plein && i >= avant ? ' neuve' : ''}">${but ? ico('gift') : plein ? ico(dessin) : i + 1}</span>`; }).join('')}</div>`;
-}
+export const initiale = (c) => `<span class="initiale o-${c.origine === 'ami' || c.origine === 'voisin' ? c.origine : 'seul'}" aria-hidden="true">${c.prenom ? html([...c.prenom][0].toUpperCase()) : ico('identification-card')}</span>`;
+// une carte sans prénom se nomme par son code
+export const nomClient = (c) => (c.prenom ? html(c.prenom) : t('sansnom', { code: `<bdi>${html(c.code || '')}</bdi>` }));
+export const progression = (b, points, { avant = -1 } = {}) => `${(b.regles || b).mode === 'cagnotte' ? `<p class="cagnotte"><bdi>${argent(points)}</bdi></p>` : ''}${dessinCarte(b, points, { avant, serre: true })}`;
+// ce qu'un passage ou une correction ajoute, dans l'unité de la carte
+export const gain = (n) => (S.boutique.regles.mode === 'cagnotte' ? argent(n) : nombre(n));
 export const provenance = (f) => (f.par ? t(f.origine === 'ami' ? 'p.ami' : 'p.voisin', { nom: html(f.par) }) : '');
 export const nomMetier = (m) => mot(METIERS[m]?.noms || METIERS.autre.noms);
 export const nomPays = (p) => mot(PAYS[p].noms);

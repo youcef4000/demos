@@ -4,6 +4,7 @@ import { Depot } from './depot.js';
 import { METIERS } from './metiers.js';
 import { JOUR, H, MIN, Moteur } from './moteur.js';
 import { PAYS } from './pays.js';
+import { possibles } from './regles.js';
 
 const PRENOMS = {
   dz: 'Amina Yacine Lina Sofiane Meriem Bilal Nour Karim Imane Walid Sara Mehdi Rania Amine Hanane Nabil Yasmine Farid Asma Riad Salima Hichem Kenza Omar Ines Adel Wafa Samir Lamia Nassim Dounia Tarek Houda Zaki Manel Fares Selma Anis Nesrine Djamel Ikram Lotfi Chahra Mounir Racha Younes Sabrina Redouane Feriel Khaled Malika Idir Tina Massinissa Dalia Ryad Loubna Hamza Siham Fouad Maya Rachid'.split(' '),
@@ -21,13 +22,18 @@ export const estFictif = (tel) => /^(12125550|3363998|\d{2,3}50000|\d{2,3}5000)/
 // du hasard qui donne toujours la même chose
 export const des = (graine) => () => { graine = (graine + 0x6d2b79f5) | 0; let x = Math.imul(graine ^ (graine >>> 15), 1 | graine); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
 const PANIER = { dz: [60000, 420000], eu: [900, 6200], us: [1200, 7800] };
+const LIEU = { dz: { lat: 36.7694, lng: 3.0553 }, eu: { lat: 45.7676, lng: 4.8344 }, us: { lat: 41.8919, lng: -87.6278 } }; // un quartier, pas une adresse
 const RYTHME = { cafe: 5, resto: 9, patisserie: 6, epicerie: 5, sport: 5, jeux: 8 };
 
 export function semer({ nom, metier = 'cafe', pays = 'DZ', langue = 'fr', fuseau, theme, infos, maintenant = Date.now(), graine = 7 } = {}) {
   const r = des(graine), depot = new Depot(); let t = maintenant - 88 * JOUR;
   const m = new Moteur(depot, { maintenant: () => t, octets: (n) => Uint8Array.from({ length: n }, () => Math.floor(r() * 256)) }), zone = PAYS[pays]?.zone || 'dz', entre = (a, b) => a + r() * (b - a);
-  const neuf = m.creer({ compte: 'demo', nom, metier, pays, langue, fuseau, theme }); depot.changer('boutiques', neuf.id, { plus_fin: maintenant + 24 * JOUR, infos: { ...neuf.infos, ...infos } }); const b = depot.un('boutiques', { id: neuf.id });
-  const amis = VOISINS[zone].filter(([x]) => x !== metier).slice(0, 3).map(([x, n, adresse]) => { const w = m.creer({ compte: 'voisin', nom: n, metier: x, pays, langue, fuseau }); depot.changer('boutiques', w.id, { plus_fin: maintenant + 60 * JOUR, infos: { ...w.infos, adresse } }); return w; });
+  const neuf = m.creer({ compte: 'demo', nom, metier, pays, langue, fuseau, theme }); depot.changer('boutiques', neuf.id, { plus_fin: maintenant + 24 * JOUR, infos: { ...neuf.infos, annuaire: true, lieu: LIEU[pays] || LIEU[zone], ...infos }, etapes: { affiche: t, puce: t, passer: t } });
+  const equipe = { dz: ['Salim', 'Nawel'], eu: ['Jules', 'Maya'], us: ['Jake', 'Nia'] }[zone]; equipe.forEach((prenom, i) => depot.poser('equipe', { id: m.id(), boutique: neuf.id, prenom, jeton: m.jeton(), cree_le: t, role: i ? 'vendeur' : 'responsable' }));
+  // un petit cadeau à portée de quelques visites, le beau tout au bout
+  const g = neuf.regles, petit = g.mode === 'montant' ? Math.round(g.objectif * 0.4) : Math.max(3, Math.round(g.objectif / 2)); if (g.mode !== 'cagnotte' && petit < g.objectif && g.ami.merci) m.modifier(depot.un('boutiques', { id: neuf.id }), { regles: { servi: true, cadeaux: [{ cout: petit, cadeau: g.ami.merci }, { cout: g.objectif, cadeau: g.cadeau }] } });
+  const b = depot.un('boutiques', { id: neuf.id });
+  const amis = VOISINS[zone].filter(([x]) => x !== metier).slice(0, 3).map(([x, n, adresse], j) => { const w = m.creer({ compte: 'voisin', nom: n, metier: x, pays, langue, fuseau }); depot.changer('boutiques', w.id, { plus_fin: maintenant + 60 * JOUR, infos: { ...w.infos, adresse, annuaire: true, lieu: { lat: LIEU[zone].lat + 0.0006 * (j + 1), lng: LIEU[zone].lng - 0.0004 * (j + 1) } } }); return w; });
   t = maintenant - 70 * JOUR; m.demander(b, amis[0].slug); m.repondre(amis[0], m.voisins(amis[0])[0].id, true); t = maintenant - 52 * JOUR; m.demander(b, amis[1].slug); m.repondre(amis[1], m.voisins(amis[1])[0].id, true);
 
   // qui arrive quand, et à quel rythme il revient
@@ -44,14 +50,16 @@ export function semer({ nom, metier = 'cafe', pays = 'DZ', langue = 'fr', fuseau
   for (const e of evenements) {
     const p = qui[e.i]; t = e.t;
     if (!p.id) {
-      t -= 2 * MIN; const x = { prenom: p.prenom, tel: `+${numero(pays, p.i)}`, accord: p.accord };
+      t -= 2 * MIN; const x = { prenom: p.prenom, tel: `+${numero(pays, p.i)}`, accord: p.accord, source: ['table', 'table', 'comptoir', 'puce', 'table', 'vitrine', 'comptoir', 'story'][Math.floor(r() * 8)], servi: r() < 0.7 ? equipe[r() < 0.6 ? 0 : 1] : null };
       if (r() < 0.55) { const d = new Date(maintenant + Math.floor(entre(-170, 180)) * JOUR); x.anniv = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
       if (p.i === 6) { const d = new Date(maintenant + 3 * JOUR); x.anniv = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; x.accord = true; }
       if (p.origine === 'ami') { const l = depot.tous('clients', { boutique: b.id }).filter((c) => c.passages > 1); if (l.length) x.a = l[Math.floor(r() * Math.min(l.length, 9))].invite; }
       if (p.origine === 'voisin') { const w = amis[Math.floor(p.i / 5) % 2], jeton = m.jeton(); depot.poser('envois', { id: m.id(), de: w.id, vers: b.id, client: `ex-${p.i}`, jeton, cree_le: t - 2 * JOUR, expire: t + 20 * JOUR, arrive: null, venu_le: null }); x.v = jeton; }
       p.id = m.inscrire(b, x).id; t = e.t;
     }
-    const x = m.passer(b, p.id, { montant: Math.round(entre(bas, haut) / (zone === 'dz' ? 1000 : 50)) * (zone === 'dz' ? 1000 : 50), confirme: true });
+    const x = m.passer(b, p.id, { montant: Math.round(entre(bas, haut) / (zone === 'dz' ? 1000 : 50)) * (zone === 'dz' ? 1000 : 50), confirme: true, qui: r() < 0.6 ? equipe[0] : equipe[1] });
+    // au menu, la plupart prennent le petit cadeau, d'autres attendent le grand
+    const l = possibles(b.regles, x.client.points); if (l.length && r() < (l.length > 1 ? 0.8 : 0.3)) m.echanger(b, p.id, l.at(-1).cout);
     for (const g of m.cadeaux(x.client, t)) if (g.des_le <= t && g.sorte !== 'palier' ? r() < 0.8 : r() < 0.35) if (g.des_le <= t) m.remettre(b, g.id);
     // certains prennent le cadeau d'à côté
     const env = depot.tous('envois', { client: p.id, arrive: null }).find((y) => y.expire > t + H); if (env && r() < 0.05) { t += 2 * H; if (t < maintenant) { const w = depot.un('boutiques', { id: env.vers }), c = m.inscrire(w, { prenom: p.prenom, tel: `+${numero(pays, p.i)}`, v: env.jeton }); m.passer(w, c.id, { montant: bas }); } }
@@ -59,6 +67,6 @@ export function semer({ nom, metier = 'cafe', pays = 'DZ', langue = 'fr', fuseau
   // quelques messages déjà partis, et ceux qui sont revenus
   t = maintenant - 16 * JOUR; let n = 0; for (const c of m.clients(b)) if (n < 7 && c.accord && c.passages && c.dernier_le < t - 8 * JOUR) { m.ecrire(b, c.id, 'reveil'); n++; if (n % 3 === 1) { t = maintenant - (12 - n) * JOUR; const x = m.passer(b, c.id, { montant: Math.round(haut / 2), confirme: true }); const g = m.cadeaux(x.client, t).find((y) => y.sorte === 'reveil'); if (g) m.remettre(b, g.id); t = maintenant - 16 * JOUR; } }
   // un troisième voisin attend une réponse
-  t = maintenant - 5 * H; m.demander(amis[2], b.slug); t = maintenant;
+  t = maintenant - 5 * H; m.demander(amis[2], b.slug); t = maintenant - JOUR; m.annoncer(depot.un('boutiques', { id: b.id }), { texte: { fr: 'Dimanche, on ouvre jusqu’à minuit.', ar: 'يوم الأحد نبقى مفتوحين إلى منتصف الليل.', en: 'This Sunday we stay open until midnight.' }[langue] }); t = maintenant;
   return { depot, slug: b.slug, id: b.id };
 }
