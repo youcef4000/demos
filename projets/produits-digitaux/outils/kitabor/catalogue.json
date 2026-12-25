@@ -9,7 +9,7 @@
     { "slug": "parler-a-l-ia", "haut": 60, "annonce": "ChatGPT, Claude et Gemini au travail", "lignes": ["Parler", "à l’IA"] },
     { "slug": "filmer-sans-camera", "haut": 80, "annonce": "Créer des vidéos avec un avatar IA", "lignes": ["Filmer sans", "caméra"] },
     { "slug": "gagner-du-temps", "haut": 135, "annonce": "Confier ses tâches répétitives à une IA", "lignes": ["Gagner", "du temps"] },
-    { "slug": "comprendre-ses-chiffres", "haut": 135, "annonce": "Savoir ce que l’on gagne vraiment", "lignes": ["Comprendre", "ses chiffres"] }
+    { "slug": "comprendre-ses-chiffres", "haut": 260, "annonce": "Savoir ce que l’on gagne vraiment", "lignes": ["Comprendre", "ses chiffres"] }
   ],
   "stripe": { "vendre-en-ligne": "", "creer-sa-marque": "", "parler-a-l-ia": "", "filmer-sans-camera": "", "gagner-du-temps": "", "comprendre-ses-chiffres": "", "tout": "" }
 }
