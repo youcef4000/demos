@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TARIF, commission, vigilance, TIROIRS, documents, indiceProvenance, manquePourSoumettre, avis, notesDepart, CRITERES, PORTES, euros } from '../../../sites/devolu/js/regles.js';
+import { TARIF, commission, vigilance, CATEGORIES, documents, indiceProvenance, manquePourSoumettre, avis, notesDepart, CRITERES, PORTES, euros } from '../../../sites/devolu/js/regles.js';
 
 const portesOk = Object.fromEntries(PORTES.map((p) => [p.id, true]));
 
@@ -22,8 +22,8 @@ test('vigilance : seulement au-dessus de 10 000 €, pour montres, bijoux et orf
   assert.equal(vigilance({ categorie: 'sacs', prix: 25000 }), false);
 });
 
-test('chaque tiroir a ses documents, au moins une preuve clé et six vues', () => {
-  for (const [id, t] of Object.entries(TIROIRS)) {
+test('chaque catégorie a ses papiers, au moins une preuve clé et six vues', () => {
+  for (const [id, t] of Object.entries(CATEGORIES)) {
     const d = documents(id);
     assert.ok(d.every((x) => x.nom && x.poids > 0), id);
     assert.ok(d.some((x) => x.cle), id);
@@ -32,7 +32,7 @@ test('chaque tiroir a ses documents, au moins une preuve clé et six vues', () =
 });
 
 test('indice de provenance : 0 sans rien, 100 avec tout, jamais plus', () => {
-  for (const id of Object.keys(TIROIRS)) {
+  for (const id of Object.keys(CATEGORIES)) {
     assert.equal(indiceProvenance(id, []).indice, 0);
     const tout = documents(id).map((d) => d.id);
     assert.equal(indiceProvenance(id, [...tout, ...tout, 'inconnu']).indice, 100);
@@ -72,4 +72,4 @@ test('un parrain non confirmé ne compte pas, et une note ne dépasse pas son ma
   assert.equal(avis({ notes: { parrainage: -5 } }).total, 0);
 });
 
-test('euros : espaces et symbole', () => assert.equal(euros(12400), '12\u202f400\u00a0€'));
+test('euros : espaces et symbole', () => assert.equal(euros(12400), '12\u00a0400\u00a0€'));

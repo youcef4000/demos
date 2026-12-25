@@ -1,9 +1,9 @@
-// Mémoire de la maquette : tout reste dans le navigateur de la personne. Rien n'est envoyé.
+// Mémoire de la démonstration : tout reste dans le navigateur de la personne. Rien n'est envoyé.
 import * as D from './donnees.js';
 import { ETAPES } from './regles.js';
 
-const CLE = 'devolu.v1';
-const neuf = () => structuredClone({ entre: false, moi: D.MOI, pieces: D.PIECES, offres: D.OFFRES, ventes: D.VENTES, coffre: D.COFFRE, invitations: D.INVITATIONS, messages: D.MESSAGES, candidatures: D.CANDIDATURES, souhaits: [], favoris: ['sac'], devoiles: [], reserves: {}, admissions: [], suivant: 148 });
+const CLE = 'devolu.v2';
+const neuf = () => structuredClone({ entre: false, moi: D.MOI, pieces: D.PIECES, offres: D.OFFRES, ventes: D.VENTES, invitations: D.INVITATIONS, messages: D.MESSAGES, candidatures: D.CANDIDATURES, alertes: [], favoris: ['sac-regente', 'lampe-libellules', 'boucles-perles'], devoiles: [], admissions: [], suivant: 148 });
 
 let e = null;
 export function etat() {
@@ -17,6 +17,8 @@ export function garde() {
 }
 export function remetAZero() { e = neuf(); try { localStorage.removeItem(CLE); localStorage.removeItem('devolu.brouillon'); localStorage.removeItem('devolu.candidature'); } catch { /* rien */ } }
 
+try { localStorage.removeItem('devolu.v1'); } catch { /* rien */ } // ancienne version de la démonstration
+
 export const id = (p) => p + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
 /** Un code reçu : soit l'invitation d'un membre, soit le code d'entrée donné par le bureau. */
 export const CODE_ESSAI = 'DV-ESSA';
@@ -28,11 +30,11 @@ export function lisCode(saisi) {
   const inv = etat().invitations.find((i) => i.code === c && i.statut === 'envoyee');
   return inv ? { genre: 'invitation', code: c, parrain: etat().moi.numero } : null;
 }
-/** Ouvre l'espace d'une personne admise : son compte part de zéro, le cabinet reste le même. */
+/** Ouvre l'espace d'une personne admise : son compte part de zéro, le catalogue reste le même. */
 export function devenir(a) {
   const adm = etat().admissions.find((x) => x.code === a.code); if (adm) adm.servi = true; // un code n'ouvre qu'une fois
-  Object.assign(etat(), { entre: true, moi: { numero: a.numero, prenom: a.prenom, ville: a.ville, depuis: a.date, reglages: { ville: true, voile: false, courriel: true } }, offres: [], ventes: [], coffre: [], invitations: [], souhaits: [], favoris: [], devoiles: [], reserves: {},
-    messages: [{ de: 'conciergerie', texte: `Bienvenue ${a.prenom}. Vous êtes le membre ${a.numero}. Pour déposer votre première pièce, préparez son ticket de caisse\u00a0: le reste se fait en quelques minutes.`, date: new Date().toISOString() }] });
+  Object.assign(etat(), { entre: true, moi: { numero: a.numero, prenom: a.prenom, ville: a.ville, depuis: a.date, reglages: { ville: true, discrete: false, courriel: false } }, offres: [], ventes: [], invitations: [], alertes: [], favoris: [], devoiles: [],
+    messages: [{ de: 'conseil', texte: `Bienvenue ${a.prenom}. Je suis Camille, votre conseiller. Vous pouvez m’écrire ici pour vendre, acheter ou faire estimer une pièce.`, date: new Date().toISOString() }] });
   garde();
 }
 export const piece = (i) => etat().pieces.find((p) => p.id === i);
@@ -46,7 +48,6 @@ export function ouvreVente(p, { role, prix, avec }) {
   const v = { id: id('v'), piece: p.id, role, prix, avec, etape: 1, dates: [new Date().toISOString(), new Date().toISOString()] };
   etat().ventes.unshift(v);
   p.statut = 'vendue';
-  delete etat().reserves[p.id];
   etat().offres.filter((o) => o.piece === p.id && o.statut === 'attente').forEach((o) => { o.statut = 'close'; });
   garde();
   return v;

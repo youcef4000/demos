@@ -1,56 +1,52 @@
-// Le bureau : candidatures, expertise, ventes et méthode. C'est l'écran de la personne qui tient le cercle.
-import { sceau, mot, cachet } from '../js/sceau.js';
-import { choix } from '../js/ambiance.js';
+// Bureau : demandes d'accès, pièces à vérifier, ventes en cours. C'est l'écran du propriétaire.
 import { etat, garde, code, piece, avance } from '../js/magasin.js';
-import { avis, CONSEILS, CRITERES, SEUILS, PORTES, GRILLES, CONTROLES, sommeGrille, TIROIRS, ETATS, ETAPES, documents, indiceProvenance, euros, commission, vigilance, TARIF } from '../js/regles.js';
-import { $, $$, esc, src, dateC, depuis, dit, fenetre, lettres, maj1 } from '../js/commun.js';
+import { avis, CONSEILS, SEUILS, PORTES, GRILLES, CONTROLES, sommeGrille, CATEGORIES, ETATS, documents, indiceProvenance, euros, commission, vigilance, ETAPES } from '../js/regles.js';
+import { $, $$, esc, src, dateC, depuis, dit, fenetre, icone, s } from '../js/commun.js';
 
-$('#app').innerHTML = `<header class="tete-b"><a class="marque" href="../index.html" aria-label="Dévolu, retour au site"><span>${sceau({ grave: false })}</span><span>${mot({})}</span></a><p>Bureau du comité</p>${choix()}</header><nav class="onglets" id="onglets" aria-label="Bureau"></nav><main id="vue" tabindex="-1"></main>`;
-
-const e = etat;
+window.palettes();
+const e = etat, nom = (c) => `${c.prenom} ${c.nom}`;
 const attente = () => e().candidatures.filter((c) => ['attente', 'entretien', 'liste'].includes(c.statut));
-const aLire = () => e().pieces.filter((p) => p.statut === 'expertise');
+const aLire = () => e().pieces.filter((p) => p.statut === 'verification');
 const enRoute = () => e().ventes.filter((v) => v.etape < 5 && !v.clos && piece(v.piece));
-const ONGLETS = { candidatures: ['Candidatures', () => attente().length], expertise: ['Expertise', () => aLire().length], ventes: ['Ventes en cours', () => enRoute().length], methode: ['La méthode', () => 0] };
+const ONGLETS = { demandes: ['Demandes d’accès', () => attente().length, 'compte', 'Demandes'], pieces: ['Pièces à vérifier', () => aLire().length, 'photo', 'Pièces'], ventes: ['Ventes en cours', () => enRoute().length, 'camion', 'Ventes'] };
+const STATUT = { entretien: 'Appel proposé', liste: 'Sur liste d’attente', admis: 'Admise', refus: 'Refusée' };
+const note = (c) => avis({ ...c, notes: Object.fromEntries(Object.keys(GRILLES).map((k) => [k, sommeGrille(c.grille?.[k])])) });
 
-/** Les notes viennent de la grille ; le parrainage et la pièce se calculent seuls. */
-const lu = (c) => ({ ...c, notes: Object.fromEntries(Object.keys(GRILLES).map((k) => [k, sommeGrille(c.grille?.[k])])) });
-const nom = (c) => `${c.prenom} ${c.nom}`;
-const STATUT = { attente: '', entretien: 'Entretien proposé', liste: 'Sur liste d’attente', admis: 'Admise', refus: 'Non retenue' };
-
-function candidatures(z, choisi) {
-  const l = e().candidatures, vives = attente(), closes = l.filter((c) => !vives.includes(c));
-  const c = l.find((x) => x.id === choisi) || vives[0] || closes[0];
-  const ligne = (x) => { const a = avis(lu(x)); return `<li><a href="#candidature-${x.id}" ${x === c ? 'aria-current="true"' : ''}><span class="cercle" style="--v:${a.total}">${a.total}</span><span><b>${esc(nom(x))}</b><small>${esc(x.ville)}, ${depuis(x.date)}<br>${STATUT[x.statut] || CONSEILS[a.conseil].nom}</small></span></a></li>`; };
-  z.innerHTML = `<div class="partage ${choisi ? 'ouvert' : ''}"><div class="file"><h2 style="padding-top:0">À décider</h2>${vives.length ? `<ul>${vives.map(ligne).join('')}</ul>` : '<p class="doux" style="padding:0 12px">Aucun dossier en attente.</p>'}${closes.length ? `<h2>Décidées</h2><ul>${closes.map(ligne).join('')}</ul>` : ''}</div><div class="detail">${c ? dossier(c) : '<div class="vide"><p>Aucune candidature pour l’instant.</p></div>'}</div></div>`;
+/* ─── Demandes d'accès ─── */
+function demandes(z, choisi) {
+  const l = e().candidatures, vives = attente(), closes = l.filter((c) => !vives.includes(c)), c = l.find((x) => x.id === choisi) || vives[0] || closes[0];
+  const ligne = (x) => { const a = note(x); return `<li><a href="#demandes-${x.id}" ${x === c ? 'aria-current="true"' : ''}><span class="note">${a.total}</span><span><b>${esc(nom(x))}</b><small>${esc(x.ville)}, ${depuis(x.date)}</small><small>${STATUT[x.statut] || CONSEILS[a.conseil].nom}</small></span></a></li>`; };
+  z.innerHTML = `<div class="page"><h1>Demandes d’accès</h1><p>${vives.length ? `${s(vives.length, 'demande')} à traiter. La note sur 100 aide à décider, la décision reste la vôtre.` : 'Aucune demande en attente.'}</p></div>
+<div class="partage ${choisi ? 'ouvert' : ''}"><div class="dossiers"><ul>${vives.map(ligne).join('')}</ul>${closes.length ? `<h2 style="font-size:20px;margin:28px 0 6px">Déjà traitées</h2><ul>${closes.map(ligne).join('')}</ul>` : ''}</div><div class="detail">${c ? dossier(c) : ''}</div></div>`;
   if (c) branche(z, c);
 }
+const fichiers = (p) => { const l = documents(p.categorie).filter((d) => p.fichiers?.[d.id]); return l.length ? `<div class="rang" style="margin-top:12px">${l.map((d) => `<img src="${p.fichiers[d.id]}" alt="${d.nom}, zones masquées par la personne" style="height:170px;width:auto">`).join('')}</div>` : ''; };
 
 function dossier(c) {
-  const a = avis(lu(c)), k = CONSEILS[a.conseil], p = c.piece, i = indiceProvenance(p.categorie, p.docs), clos = ['admis', 'refus'].includes(c.statut);
-  const auto = { parrainage: `<ul class="questions-n">${c.parrains.length ? c.parrains.map((x, n) => `<li><div>${esc(x.nom)}${x.lien ? `<small>${esc(x.lien)}</small>` : ''}</div><label class="coche" style="padding:0"><input type="checkbox" data-parrain="${n}" ${x.confirme ? 'checked' : ''} ${clos ? 'disabled' : ''}><span>A répondu « oui, je lui vendrais une pièce »</span></label></li>`).join('') : '<li><div>Personne ne répond encore de ce dossier.<small>Un parrain confirmé vaut 22 points, deux valent 30.</small></div></li>'}</ul>`,
-    piece: `<ul class="questions-n"><li><div>${esc(p.maison)}, ${esc(p.titre)}<small>${TIROIRS[p.categorie].nom}. ${i.mention}, indice ${i.indice} sur 100. ${p.docs.length} élément${p.docs.length > 1 ? 's' : ''} : ${documents(p.categorie).filter((d) => p.docs.includes(d.id)).map((d) => d.nom.toLowerCase()).join(', ') || 'aucun'}.</small></div></li></ul>${docs(p)}` };
-  const grille = (q) => `<ul class="questions-n">${GRILLES[q].map((g, n) => `<li><div><b>${g.nom}</b>. ${g.question}<small>5 points : ${g.cinq}</small></div><div class="points" role="radiogroup" aria-label="${g.nom}, note sur 5">${[0, 1, 2, 3, 4, 5].map((v) => `<label><input type="radio" name="${q}${n}" data-g="${q}" data-n="${n}" value="${v}" ${(c.grille?.[q]?.[n] ?? -1) === v ? 'checked' : ''} ${clos ? 'disabled' : ''}>${v}</label>`).join('')}</div></li>`).join('')}</ul>`;
-  return `<a class="lien revenir" href="#candidatures">Tous les dossiers</a><div class="d-tete"><div>${cachet(nom(c))}</div><div><h1>${esc(nom(c))}</h1><p class="doux">${esc(c.ville)}, ${esc(c.pays)}. Veut ${c.souhait === 'les deux' ? 'acheter et vendre' : esc(c.souhait)}. Reçue ${depuis(c.date)}${c.ici ? ', depuis cet appareil' : ', dossier d’exemple'}.</p></div></div>
-${c.decision ? `<div class="note" style="margin-bottom:22px"><b>${STATUT[c.statut]}${c.code ? `, code ${c.code}` : ''}</b>${dateC(c.decision.date)}. ${c.decision.raison ? `Hors barème : ${esc(c.decision.raison)}. ` : ''}${c.code ? `Le code ouvre l’espace membre une seule fois. <a href="../app/index.html">Essayer d’entrer</a>` : ''}</div>` : ''}
-<p class="citation" style="margin-bottom:26px">« ${esc(c.motif)} »</p>
-<div class="score"><div class="haut-s"><strong>${a.total}<small> sur 100</small></strong><div class="c"><b>${k.nom}</b><span class="doux">${k.dit}</span></div></div><div class="reglette" style="--v:${a.total}%"><span style="left:${SEUILS.entretien}%"><em><b>${SEUILS.entretien}</b>, on appelle</em></span><span style="left:${SEUILS.admis}%"><em><b>${SEUILS.admis}</b>, on admet</em></span></div></div>
-<div class="bloc"><h2>Vérifications obligatoires</h2><div class="portes">${PORTES.map((x) => `<label class="coche"><input type="checkbox" data-porte="${x.id}" ${c.portes[x.id] ? 'checked' : ''} ${clos ? 'disabled' : ''}><span>${x.nom}</span></label>`).join('')}</div></div>
-<div class="bloc"><h2 style="margin-bottom:0">Le barème</h2>${a.lignes.map((l) => `<section class="critere"><div class="t"><h3>${l.nom}</h3><p class="n">${l.note}<small> sur ${l.max}</small></p></div><p class="doux">${l.dit}</p>${auto[l.id] || grille(l.id)}</section>`).join('')}</div>
-<div class="decide">${clos ? `<button class="bouton fin petit" data-rouvre>Rouvrir le dossier</button>${c.statut === 'refus' ? '<button class="lien" data-efface>Effacer ce dossier</button>' : ''}` : `${[['admis', 'Admettre'], ['entretien', 'Proposer un entretien'], ['liste', 'Liste d’attente'], ['refus', 'Décliner']].map(([q, n]) => `<button class="bouton petit ${({ admettre: 'admis', completer: 'admis', entretien: 'entretien', attente: 'liste' })[a.conseil] === q ? '' : 'fin'}" data-d="${q}" ${q === 'admis' && a.bloque.length ? 'disabled' : ''}>${n}</button>`).join('')}${a.bloque.length ? `<p class="aide" style="flex-basis:100%">Pour admettre, il manque : ${a.bloque.map((x) => x.nom.toLowerCase()).join(', ')}.</p>` : ''}`}</div>`;
+  const a = note(c), k = CONSEILS[a.conseil], p = c.piece, clos = ['admis', 'refus'].includes(c.statut), i = indiceProvenance(p.categorie, p.docs), pris = documents(p.categorie).filter((d) => p.docs.includes(d.id)).map((d) => d.nom.split(',')[0].toLowerCase());
+  const auto = {
+    parrainage: c.parrains.length ? `<ul class="notes">${c.parrains.map((x, n) => `<li><span>${esc(x.nom)}${x.lien ? `<small>${esc(x.lien)}</small>` : ''}</span><label class="coche"><input type="checkbox" data-parrain="${n}" ${x.confirme ? 'checked' : ''} ${clos ? 'disabled' : ''}><span>Confirme connaître cette personne</span></label></li>`).join('')}</ul>` : '<p class="doux" style="margin-top:6px">Aucun parrain. Un parrain confirmé vaut 22 points, deux valent 30.</p>',
+    piece: `<div class="resume t${p.fond || 6}" style="margin:12px 0 0;${p.photos?.[0] ? '' : 'grid-template-columns:1fr'}">${p.photos?.[0] ? `<img src="${src(p.photos[0], true)}" alt="">` : ''}<div><b>${esc(p.titre)}</b><span class="doux">${esc(p.maison)}, ${CATEGORIES[p.categorie].nom.toLowerCase()}</span><br>${i.mention} : ${pris.join(', ') || 'aucun papier'}.</div></div>${fichiers(p)}`,
+  };
+  const grille = (q) => `<ul class="notes">${GRILLES[q].map((g, n) => `<li><span>${g.question}<small>5 points : ${g.cinq}</small></span><span class="points" role="radiogroup" aria-label="${g.nom}, note sur 5">${[0, 1, 2, 3, 4, 5].map((v) => `<label><input type="radio" name="${q}${n}" data-g="${q}" data-n="${n}" value="${v}" ${(c.grille?.[q]?.[n] ?? -1) === v ? 'checked' : ''} ${clos ? 'disabled' : ''}>${v}</label>`).join('')}</span></li>`).join('')}</ul>`;
+  return `<p class="retour-liste" style="margin-bottom:16px"><a class="l" href="#demandes">Toutes les demandes</a></p><h2 style="font-size:34px">${esc(nom(c))}</h2><p class="doux">${esc(c.ville)}, ${esc(c.pays)}. ${esc(c.souhait)}. Reçue ${depuis(c.date)}${c.ici ? ', depuis cet appareil' : ''}.</p>
+${c.decision ? `<div class="encart t4" style="margin:18px 0 0"><p><b>${STATUT[c.statut]}</b> le ${dateC(c.decision.date)}.${c.decision.raison ? ` Raison notée : ${esc(c.decision.raison)}.` : ''}${c.code ? ` Code d’accès : <b>${c.code}</b>, utilisable une fois. <a href="../app/index.html">Essayer ce code</a>` : ''}</p></div>` : ''}
+<p style="margin-top:16px;max-width:62ch">« ${esc(c.motif)} »</p>
+<div class="score t${p.fond || 6}"><strong>${a.total}</strong><div><b>${k.nom}</b>. ${k.dit}<div class="regle" aria-hidden="true"><i style="width:${a.total}%"></i><span style="left:${SEUILS.entretien}%"><em>${SEUILS.entretien}, appeler</em></span><span style="left:${SEUILS.admis}%"><em>${SEUILS.admis}, admettre</em></span></div></div></div>
+<h3 style="font-size:21px">Vérifications obligatoires</h3><div class="verif">${PORTES.map((x) => `<label class="coche"><input type="checkbox" data-porte="${x.id}" ${c.portes[x.id] ? 'checked' : ''} ${clos ? 'disabled' : ''}><span>${x.nom}</span></label>`).join('')}</div>
+${a.lignes.map((l) => `<section class="critere"><div><h3>${l.nom}</h3><span class="pt">${l.note} / ${l.max}</span></div>${auto[l.id] || `<p class="doux">${l.dit}</p>${grille(l.id)}`}</section>`).join('')}
+<div class="decide">${clos ? `<button class="b vide petit" data-rouvre>Rouvrir la demande</button>${c.statut === 'refus' ? '<button class="l" data-efface>Effacer ce dossier</button>' : ''}` : `${[['admis', 'Admettre'], ['entretien', 'Proposer un appel'], ['liste', 'Mettre en attente'], ['refus', 'Refuser']].map(([q, n]) => `<button class="b petit ${({ admettre: 'admis', completer: 'admis', entretien: 'entretien', attente: 'liste' })[a.conseil] === q ? '' : 'vide'}" data-d="${q}" ${q === 'admis' && a.bloque.length ? 'disabled' : ''}>${n}</button>`).join('')}${a.bloque.length ? `<p class="aide" style="flex-basis:100%">Pour admettre, il manque : ${a.bloque.map((x) => x.nom.toLowerCase()).join(', ')}.</p>` : ''}`}</div>`;
 }
-const docs = (p) => { const l = documents(p.categorie).filter((d) => p.fichiers?.[d.id]); return l.length ? `<div class="docs-b" style="margin-top:12px">${l.map((d) => `<figure><img src="${p.fichiers[d.id]}" alt="${d.nom}, zones masquées par la personne">${d.nom}</figure>`).join('')}</div>` : ''; };
-
 const LETTRES = {
-  admis: (c, x) => `${c.prenom},\n\nLa porte vous est ouverte. Vous êtes le membre ${x.numero}.\n\nVotre code d’entrée : ${x.code}. Il sert une fois, et à vous seul.\n\nVos six premiers mois sont une période d’essai, pour vous comme pour nous. Déposez une première pièce quand vous le voulez, ou confiez-nous ce que vous cherchez.\n\nLe bureau`,
-  entretien: (c) => `${c.prenom},\n\nVotre dossier nous intéresse et nous aimerions vous entendre. Comptez un quart d’heure, au téléphone ou en visio, avec votre pièce à portée de main.\n\nRépondez à ce message avec deux moments qui vous conviennent cette semaine.\n\nLe bureau`,
-  liste: (c) => `${c.prenom},\n\nNous gardons votre dossier. Il lui manque un élément pour que nous puissions vous dire oui : un membre qui réponde de vous, ou une pièce avec sa preuve d’achat.\n\nVous pouvez le compléter à tout moment, votre place reste la même. Sans nouvelles dans six mois, nous l’effacerons.\n\nLe bureau`,
-  refus: (c) => `${c.prenom},\n\nNous ne pouvons pas vous accueillir aujourd’hui. La raison : [à écrire, en une phrase vraie].\n\nVous pouvez demander qu’une autre personne du bureau relise votre dossier. Vos documents seront effacés dans six mois, ou tout de suite si vous le demandez.\n\nLe bureau`,
+  admis: (c, x) => `Bonjour ${c.prenom},\n\nVotre demande est acceptée.\n\nVotre code d’accès : ${x.code}. Il est personnel et sert une seule fois.\n\nPour toute question, votre conseiller vous répond du lundi au samedi, de 9 h à 19 h.\n\nDévolu`,
+  entretien: (c) => `Bonjour ${c.prenom},\n\nNous avons lu votre demande et nous aimerions vous appeler un quart d’heure, au téléphone ou en visio. Gardez votre pièce près de vous.\n\nIndiquez-nous deux horaires qui vous conviennent cette semaine.\n\nDévolu`,
+  liste: (c) => `Bonjour ${c.prenom},\n\nNous gardons votre demande. Il nous manque un élément pour l’accepter : un membre qui vous connaît, ou une pièce avec sa preuve d’achat.\n\nVous pouvez l’ajouter à tout moment. Sans nouvelle dans six mois, nous effacerons votre dossier.\n\nDévolu`,
+  refus: (c) => `Bonjour ${c.prenom},\n\nNous ne pouvons pas accepter votre demande. La raison : [à écrire].\n\nVous pouvez demander qu’une autre personne relise votre dossier. Vos documents seront effacés dans six mois, ou tout de suite si vous le demandez.\n\nDévolu`,
 };
-const VERBE = { admis: 'Admettre', entretien: 'Proposer un entretien à', liste: 'Mettre en attente', refus: 'Décliner' };
+const TITRE = { admis: 'Admettre', entretien: 'Proposer un appel à', liste: 'Mettre en attente', refus: 'Refuser' };
 
 function branche(z, c) {
-  const redis = (t) => { garde(); const y = scrollY; candidatures(z, c.id); scrollTo(0, y); onglets(); if (t) dit(t); };
+  const redis = (t) => { garde(); const y = scrollY; demandes(z, location.hash.includes('-') ? c.id : ''); scrollTo({ top: y, behavior: 'instant' }); onglets(); if (t) dit(t); };
   z.onchange = (ev) => {
     const t = ev.target, foc = t.name ? `[name="${t.name}"][value="${t.value}"]` : t.dataset.porte ? `[data-porte="${t.dataset.porte}"]` : `[data-parrain="${t.dataset.parrain}"]`;
     if (t.dataset.porte) c.portes[t.dataset.porte] = t.checked;
@@ -60,65 +56,57 @@ function branche(z, c) {
   };
   z.onclick = (ev) => {
     const b = ev.target.closest('button'); if (!b) return;
-    if ('rouvre' in b.dataset) { e().admissions = e().admissions.filter((x) => x.code !== c.code); c.statut = 'attente'; delete c.decision; delete c.code; return redis('Dossier rouvert. Le code éventuel ne fonctionne plus.'); }
-    if ('efface' in b.dataset) { e().candidatures.splice(e().candidatures.indexOf(c), 1); garde(); location.hash = '#candidatures'; affiche(); return dit('Dossier effacé.'); }
+    if ('rouvre' in b.dataset) { e().admissions = e().admissions.filter((x) => x.code !== c.code); c.statut = 'attente'; delete c.decision; delete c.code; return redis('Demande rouverte. L’ancien code ne fonctionne plus.'); }
+    if ('efface' in b.dataset) { e().candidatures.splice(e().candidatures.indexOf(c), 1); garde(); location.hash = '#demandes'; affiche(); return dit('Dossier effacé.'); }
     if (!b.dataset.d) return;
-    const q = b.dataset.d, x = { numero: String(e().suivant).padStart(4, '0'), code: code() }, total = avis(lu(c)).total, bas = q === 'admis' && total < SEUILS.admis;
-    const d = fenetre(`${VERBE[q]} ${c.prenom}`, `<form class="pile" data-f novalidate><div class="champ"><label for="lt">La lettre</label><textarea id="lt" class="lettre">${esc(LETTRES[q](c, x))}</textarea>${q === 'refus' ? '<small>Écrivez la vraie raison : preuve absente, parrain non confirmé, réponse de l’entretien. Jamais l’origine, la fortune, la religion, la santé ou la vie privée.</small>' : ''}</div>${bas ? `<div class="champ"><label for="pq">Pourquoi passer outre le barème ?</label><input type="text" id="pq" maxlength="160"><small>${total} points sur 100. Votre raison reste au dossier : c’est elle qui vous protège si l’on vous demande des comptes.</small></div>` : ''}<p class="erreur" role="alert"></p><button class="bouton">${q === 'admis' ? 'Admettre et donner le code' : 'Enregistrer la décision'}</button><p class="aide">Démonstration : la lettre n’est envoyée à personne. La décision, elle, est gardée ici.</p></form>`, 'large');
+    const q = b.dataset.d, x = { numero: String(e().suivant).padStart(4, '0'), code: code() }, total = note(c).total, bas = q === 'admis' && total < SEUILS.admis;
+    const d = fenetre(`${TITRE[q]} ${c.prenom}`, `<form class="pile" data-f novalidate><div class="champ"><label for="lt">Message envoyé</label><textarea id="lt" class="lettre">${esc(LETTRES[q](c, x))}</textarea>${q === 'refus' ? '<p class="aide">Écrivez la vraie raison : preuve absente, parrain non confirmé, réponse pendant l’appel. Jamais l’origine, la fortune, la religion, la santé ou la vie privée.</p>' : ''}</div>${bas ? `<div class="champ"><label for="pq">Pourquoi admettre sous ${SEUILS.admis} points ?</label><input type="text" id="pq" maxlength="160"><p class="aide">Votre raison reste au dossier.</p></div>` : ''}<p class="erreur" role="alert"></p><button class="b plein">${q === 'admis' ? 'Admettre et créer le code' : 'Enregistrer'}</button><p class="aide">Démonstration : le message n’est pas envoyé.</p></form>`);
     $('[data-f]', d).onsubmit = (f) => {
       f.preventDefault(); const t = $('#lt', d).value.trim();
-      if (t.includes('[à écrire')) { $('.erreur', d).textContent = 'Remplacez la partie entre crochets par la raison.'; return; }
-      if (bas && !$('#pq', d).value.trim()) { $('.erreur', d).textContent = 'Écrivez votre raison : elle reste au dossier.'; return; }
+      if (t.includes('[à écrire]')) { $('.erreur', d).textContent = 'Remplacez « [à écrire] » par la raison.'; return; }
+      if (bas && !$('#pq', d).value.trim()) { $('.erreur', d).textContent = 'Écrivez votre raison.'; return; }
       c.statut = q; c.decision = { date: new Date().toISOString(), lettre: t, raison: $('#pq', d)?.value.trim() || '' };
       if (q === 'admis') { c.code = x.code; e().suivant += 1; e().admissions.push({ code: x.code, numero: x.numero, prenom: c.prenom, ville: c.ville, candidature: c.id, date: new Date().toISOString() }); }
-      d.close(); redis(q === 'admis' ? `Bienvenue au membre ${x.numero}. Code d’entrée : ${x.code}` : 'Décision enregistrée.');
-      if (q === 'admis') scrollTo({ top: 0, behavior: 'smooth' });
+      d.close(); garde(); if (location.hash === `#demandes-${c.id}`) redis(); else location.hash = `#demandes-${c.id}`; dit(q === 'admis' ? `${c.prenom} est membre. Code : ${x.code}` : 'Décision enregistrée.'); if (q === 'admis') scrollTo(0, 0);
     };
   };
 }
 
-function expertise(z) {
+/* ─── Pièces à vérifier ─── */
+function pieces(z) {
   const l = aLire();
-  z.innerHTML = `<div class="entete"><div><h1>Expertise</h1><p>Une pièce n’entre au cabinet qu’une fois ces six points cochés. L’expert la verra en main au moment de la vente.</p></div></div>${l.length ? `<div class="pieces-b">${l.map((p) => { const i = indiceProvenance(p.categorie, p.docs), v = p.controles || []; return `<article class="piece-b" data-id="${p.id}"><div class="galerie">${p.photos.slice(0, 4).map((x, n) => `<img src="${src(x, n > 0)}" alt="${n ? `Vue ${n + 1}` : esc(p.titre)}" loading="lazy">`).join('')}</div><div class="f-texte"><div><p class="doux">${esc(p.maison)}, ${TIROIRS[p.categorie].nom.toLowerCase()}. Membre ${esc(p.vendeur.numero)}, déposée ${depuis(p.soumis)}</p><h2>${esc(p.titre)}</h2></div>
-<p><span class="f-prix" style="font-size:1.9rem">${euros(p.prix)}</span> <span class="doux">Commission ${euros(commission(p.prix).commission)}</span></p><p>${ETATS[p.etat]?.nom || ''}. ${esc(p.defauts || 'Aucun défaut déclaré.')}</p><p class="doux">${[p.matiere, p.couleur, p.annee, p.mesures].filter(Boolean).map(esc).join(', ')}</p>
-<div><b>${i.mention}, indice ${i.indice} sur 100</b><p class="doux">${p.docs.length ? documents(p.categorie).filter((d) => p.docs.includes(d.id)).map((d) => d.nom).join(', ') : 'Aucun document'}</p>${docs(p)}</div>${vigilance(p) ? '<div class="note"><b>Plus de 10 000 €</b>Contrôle d’identité renforcé à faire avant l’entrée au cabinet.</div>' : ''}
-<ul>${CONTROLES.map((t, n) => `<li><label class="coche"><input type="checkbox" data-c="${n}" ${v[n] ? 'checked' : ''}><span>${t}</span></label></li>`).join('')}</ul><div class="rang"><button class="bouton petit" data-a="cabinet" ${CONTROLES.every((_, n) => v[n]) ? '' : 'disabled'}>Faire entrer au cabinet</button><button class="bouton fin petit" data-a="completer">Poser une question</button><button class="lien" data-a="refusee">Refuser</button></div></div></article>`; }).join('')}</div>` : `<div class="vide"><div class="cachet-v">${cachet('loupe')}</div><p>Aucune pièce à relire. Déposez-en une depuis l’espace membre pour essayer.</p><a class="bouton petit" href="../app/index.html#deposer">Déposer une pièce</a></div>`}`;
-  z.onchange = (ev) => { const n = ev.target.dataset.c; if (n === undefined) return; const p = piece(ev.target.closest('[data-id]').dataset.id); (p.controles ||= [])[n] = ev.target.checked; garde(); $(`[data-id="${p.id}"] [data-a=cabinet]`, z).disabled = !CONTROLES.every((_, k) => p.controles[k]); };
+  z.innerHTML = `<div class="page"><h1>Pièces à vérifier</h1><p>${l.length ? 'Une pièce est mise en vente quand les six points sont cochés.' : 'Aucune pièce à vérifier.'}</p></div>${l.length ? l.map((p) => { const v = p.controles || [], pris = documents(p.categorie).filter((d) => p.docs.includes(d.id)).map((d) => d.nom.split(',')[0].toLowerCase()); return `<article class="suivi sec t${p.fond || 6}" data-id="${p.id}"><div><div class="vue"><img src="${src(p.photos[0])}" alt="${esc(p.titre)}"></div>${p.photos.length > 1 ? `<div class="photos" style="margin-top:8px;grid-template-columns:repeat(3,1fr)">${p.photos.slice(1, 4).map((x, n) => `<div style="background:var(--t)"><img src="${src(x, true)}" alt="Vue ${n + 2}" loading="lazy"></div>`).join('')}</div>` : ''}</div>
+<div><h2>${esc(p.titre)}</h2><p class="doux">${esc(p.maison)}. Membre ${esc(p.vendeur.numero)}, reçue ${depuis(p.soumis)}.</p><dl class="faits" style="margin:18px 0 22px"><div><dt>Prix demandé</dt><dd>${euros(p.prix)}, dont ${euros(commission(p.prix).commission)} de commission</dd></div><div><dt>État</dt><dd>${ETATS[p.etat]?.nom || ''}. ${esc(p.defauts || 'Aucun défaut déclaré.')}</dd></div><div><dt>Matière</dt><dd>${esc(p.matiere || 'À compléter')}</dd></div><div><dt>Papiers</dt><dd>${pris.join(', ').replace(/^./, (x) => x.toUpperCase()) || 'Aucun'}</dd></div></dl>${fichiers(p)}${vigilance(p) ? '<p class="encart t2" style="margin-bottom:18px;padding:16px 18px">Au-dessus de 10 000 € : contrôle d’identité renforcé avant la mise en vente.</p>' : ''}
+<ul class="pile" style="gap:12px;margin:6px 0 24px">${CONTROLES.map((t, n) => `<li><label class="coche"><input type="checkbox" data-c="${n}" ${v[n] ? 'checked' : ''}><span>${t}</span></label></li>`).join('')}</ul><div class="rang"><button class="b" data-a="vente" ${CONTROLES.every((_, n) => v[n]) ? '' : 'disabled'}>Mettre en vente</button><button class="b vide" data-a="completer">Poser une question</button><button class="l" data-a="refusee">Refuser</button></div></div></article>`; }).join('') : `<div class="rien" style="margin-top:30px"><span>Envoyez une pièce depuis l’espace membre pour essayer.</span><a class="l" href="../app/index.html#vendre">Vendre une pièce</a></div>`}`;
+  z.onchange = (ev) => { const n = ev.target.dataset.c; if (n === undefined) return; const p = piece(ev.target.closest('[data-id]').dataset.id); (p.controles ||= [])[n] = ev.target.checked; garde(); $(`[data-id="${p.id}"] [data-a=vente]`, z).disabled = !CONTROLES.every((_, k) => p.controles[k]); };
   z.onclick = (ev) => {
-    const b = ev.target.closest('[data-a]'); if (!b) return; const p = piece(b.closest('[data-id]').dataset.id), a = b.dataset.a;
-    const fin = (t) => { garde(); affiche(); dit(t); };
-    if (a === 'cabinet') { p.statut = 'cabinet'; p.publie = p.expertise = new Date().toISOString(); return fin(`${p.titre} est au cabinet.`); }
-    const d = fenetre(a === 'refusee' ? 'Refuser la pièce' : 'Poser une question', '<form class="pile" data-f novalidate><div class="champ"><label for="mo">Ce que le membre lira</label><textarea id="mo" maxlength="300"></textarea></div><button class="bouton">Envoyer</button></form>');
-    $('[data-f]', d).onsubmit = (f) => { f.preventDefault(); const t = $('#mo', d).value.trim(); if (!t) return $('#mo', d).focus(); p.statut = a; p.motif = t; delete p.controles; d.close(); fin(a === 'refusee' ? 'Pièce refusée, le membre est prévenu.' : 'Question envoyée au membre.'); };
+    const b = ev.target.closest('[data-a]'); if (!b) return; const p = piece(b.closest('[data-id]').dataset.id), a = b.dataset.a, fin = (t) => { garde(); affiche(); dit(t); };
+    if (a === 'vente') { p.statut = 'vente'; p.publie = p.expertise = new Date().toISOString(); return fin(`${p.titre} : en vente.`); }
+    const d = fenetre(a === 'refusee' ? 'Refuser cette pièce' : 'Poser une question au vendeur', '<form class="pile" data-f novalidate><div class="champ"><label for="mo">Message au vendeur</label><textarea id="mo" maxlength="300"></textarea></div><p class="erreur" role="alert"></p><button class="b plein">Envoyer</button></form>');
+    $('[data-f]', d).onsubmit = (f) => { f.preventDefault(); const t = $('#mo', d).value.trim(); if (!t) { $('.erreur', d).textContent = 'Écrivez un message.'; return; } p.statut = a; p.motif = t; delete p.controles; d.close(); fin(a === 'refusee' ? 'Pièce refusée.' : 'Question envoyée.'); };
   };
 }
 
+/* ─── Ventes en cours ─── */
 function ventes(z) {
   const l = enRoute();
-  z.innerHTML = `<div class="entete"><div><h1>Ventes en cours</h1><p>${l.length ? `${euros(l.reduce((s, v) => s + v.prix, 0))} gardés en attente, dont ${euros(l.reduce((s, v) => s + commission(v.prix).commission, 0))} de commission à venir.` : 'Rien en route.'}</p></div></div>${l.length ? `<ul class="registre">${l.map((v) => { const p = piece(v.piece), [vd, ac] = v.role === 'vendeur' ? [e().moi.numero, v.avec.numero] : [v.avec.numero, e().moi.numero]; return `<li class="ligne-v" data-id="${v.id}"><img class="mini" src="${src(p.photos[0] || 'sac', true)}" alt="" width="60" height="75"><span><b>${esc(p.titre)}</b><br><span class="doux">De ${esc(vd)} à ${esc(ac)}</span></span><span class="prix">${euros(v.prix)}</span><span class="crans" style="flex-wrap:wrap"><ol class="etapes" aria-hidden="true">${ETAPES.map((_, i) => `<li class="${i <= v.etape ? 'fait' : ''}"></li>`).join('')}</ol>${v.litige ? `<b class="erreur">Écart signalé</b> « ${esc(v.litige)} » <button class="lien" data-a="rembourse">Rembourser l’acheteur</button><button class="lien" data-a="maintien">Écart non confirmé</button>` : `${ETAPES[v.etape].nom}. <button class="lien" data-a="avance">Marquer « ${ETAPES[v.etape + 1].nom.toLowerCase()} »</button>`}</span></li>`; }).join('')}</ul>` : `<div class="vide"><div class="cachet-v">${cachet('route')}</div><p>Aucune vente en cours.</p></div>`}`;
+  z.innerHTML = `<div class="page"><h1>Ventes en cours</h1></div>${l.length ? `<div class="sommes"><a><b>${euros(l.reduce((t, v) => t + v.prix, 0))}</b><span>Argent bloqué</span></a><a><b>${euros(l.reduce((t, v) => t + commission(v.prix).commission, 0))}</b><span>Commission à venir</span></a><a><b>${l.length}</b><span>${l.length > 1 ? 'Ventes' : 'Vente'} en cours</span></a></div>
+<table class="tab" style="margin-top:36px"><thead><tr><th>Pièce</th><th>Vendeur et acheteur</th><th>Étape</th><th class="n">Prix</th><th>Action</th></tr></thead><tbody>${l.map((v) => { const p = piece(v.piece), [vd, ac] = v.role === 'vendeur' ? [e().moi.numero, v.avec.numero] : [v.avec.numero, e().moi.numero]; return `<tr data-id="${v.id}"><td><span class="q t${p.fond || 6}"><img src="${src(p.photos[0], true)}" alt="" width="72" height="84"><span><b>${esc(p.titre)}</b><span class="doux">${esc(p.maison)}</span></span></span></td><td>${esc(vd)} vers ${esc(ac)}</td><td>${v.litige ? `<b>Écart signalé</b><br><span class="doux">${esc(v.litige)}</span>` : ETAPES[v.etape].nom}<span class="avance" aria-hidden="true">${ETAPES.map((_, i) => `<i class="${i <= v.etape ? 'ok' : ''}"></i>`).join('')}</span></td><td class="n">${euros(v.prix)}</td><td>${v.litige ? '<button class="l" data-a="maintien">Vente maintenue</button> <button class="l" data-a="rembourse">Rembourser</button>' : '<button class="b vide petit" data-a="avance">Étape suivante</button>'}</td></tr>`; }).join('')}</tbody></table>` : '<div class="rien" style="margin-top:30px">Aucune vente en cours.</div>'}`;
   z.onclick = (ev) => {
-    const b = ev.target.closest('[data-a]'); if (!b) return; const v = e().ventes.find((x) => x.id === b.closest('[data-id]').dataset.id);
-    if (b.dataset.a === 'avance') avance(v);
-    if (b.dataset.a === 'maintien') delete v.litige;
-    if (b.dataset.a === 'rembourse') { v.clos = 'Acheteur remboursé'; delete v.litige; piece(v.piece).statut = 'retiree'; }
-    garde(); affiche(); dit('Suivi mis à jour des deux côtés.');
+    const b = ev.target.closest('[data-a]'); if (!b) return; const v = e().ventes.find((x) => x.id === b.closest('[data-id]').dataset.id), a = b.dataset.a;
+    if (a === 'avance') { if (v.role === 'vendeur' && v.etape === 1) v.creneau ||= 'Horaire fixé par votre conseiller'; avance(v); } if (a === 'maintien') delete v.litige; if (a === 'rembourse') { v.clos = 'Acheteur remboursé'; delete v.litige; piece(v.piece).statut = 'retiree'; }
+    garde(); affiche(); dit('Suivi mis à jour chez les deux membres.');
   };
 }
 
-function methode(z) {
-  z.innerHTML = `<div class="entete"><div><h1>La méthode</h1><p>Le bouche-à-oreille amène les bonnes personnes. Le barème évite que l’on choisisse à la tête.</p></div></div><div class="methode">
-<ol class="portee"><li><h3>D’abord, trente personnes que vous connaissez</h3><p>Vous les appelez une par une. Chacune apporte deux pièces : le cabinet ouvre avec soixante pièces, pas une vitrine vide. Première année offerte.</p></li><li><h3>Puis leurs invités</h3><p>${maj1(lettres(TARIF.invitations, true))} invitations par membre et par an. Celui qui invite répond de son invité pendant six mois : si l’un triche, on en parle aux deux.</p></li><li><h3>Enfin, ceux qui frappent à la porte</h3><p>La candidature en ligne, pour qui ne connaît personne. Mêmes questions, même barème, et vous n’ouvrez que lorsque le cabinet peut les accueillir.</p></li></ol>
-<section><h2 style="margin-bottom:12px">Ce qui compte</h2><table class="table-m"><thead><tr><th>Critère</th><th class="g">Ce que l’on regarde</th><th class="d">Points</th></tr></thead><tbody>${CRITERES.map((k) => `<tr><th>${k.nom}</th><td class="g">${{ parrainage: 'Un parrain confirmé vaut 22 points, deux valent 30.', piece: 'L’indice de provenance de la pièce présentée, ramené sur 30.', entretien: GRILLES.entretien.map((g) => g.nom).join(', ') + '. Cinq questions, de 0 à 5.', intention: GRILLES.intention.map((g) => g.nom).join(', ') + '. Trois questions, de 0 à 5.' }[k.id]}</td><td class="d">${k.max}</td></tr>`).join('')}</tbody></table><p style="margin-top:18px">À partir de ${SEUILS.admis}, on admet. Entre ${SEUILS.entretien} et ${SEUILS.admis - 1}, on appelle. En dessous, on garde en attente. Et quatre vérifications ne se négocient pas : ${PORTES.map((p) => p.nom.toLowerCase()).join(', ')}.</p></section>
-<section><h2 style="margin-bottom:12px">Ce qu’on ne demande jamais</h2><p style="max-width:66ch">Le salaire, le patrimoine, un relevé de compte, l’origine, la religion, la santé ou la situation de famille. En France, écarter quelqu’un pour sa situation économique peut être jugé discriminatoire. Une pièce à soi avec son ticket de caisse en dit autant, sans la question.</p></section>
-<section><h2 style="margin-bottom:12px">Et si quelqu’un déçoit</h2><p style="max-width:66ch">Un premier manquement à la charte : un appel. Un second, dans l’année : le compte est suspendu et le parrain perd ses invitations de l’année. Une contrefaçon : sortie immédiate, et la pièce est retirée.</p></section></div>`;
+const VUES = { demandes, pieces, ventes };
+const route = () => { const [r, ...x] = location.hash.slice(1).split('-'); return VUES[r] ? [r, x.join('-')] : ['demandes', '']; };
+function onglets() {
+  const [r] = route(), puce = (q) => (q() ? `<span class="puce" aria-label="${q()} à traiter">${q()}</span>` : '');
+  $('#onglets').innerHTML = Object.entries(ONGLETS).map(([k, [n, q]]) => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}>${n}${puce(q)}</a>`).join('');
+  $('#bas').innerHTML = Object.entries(ONGLETS).map(([k, [, q, i, court]]) => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}>${icone(i)}<span>${court}</span>${puce(q)}</a>`).join('');
 }
-
-const VUES = { candidatures, candidature: candidatures, expertise, ventes, methode };
-const route = () => { const [r, ...x] = location.hash.slice(1).split('-'); return VUES[r] ? [r, x.join('-')] : ['candidatures', '']; };
-function onglets() { const [r] = route(); $('#onglets').innerHTML = Object.entries(ONGLETS).map(([k, [n, q]]) => `<a href="#${k}" ${k === r || (k === 'candidatures' && r === 'candidature') ? 'aria-current="page"' : ''}>${n}${q() ? `<span class="puce" aria-label="${q()} en attente">${q()}</span>` : ''}</a>`).join(''); const c = $('#onglets [aria-current]'); if (c) $('#onglets').scrollLeft = c.offsetLeft - 18; }
-function affiche() {
-  const [r, a] = route(), n = document.createElement('main'); n.id = 'vue'; n.tabIndex = -1; $('#vue').replaceWith(n);
-  VUES[r](n, a); onglets(); document.title = `${ONGLETS[r === 'candidature' ? 'candidatures' : r][0]} · Bureau Dévolu`;
-}
-addEventListener('hashchange', () => { $$('dialog[open]').forEach((d) => d.close()); if (location.hash === '#vue') return; const y = scrollY; affiche(); if (route()[0] !== 'candidature' || innerWidth < 1040) scrollTo(0, 0); else scrollTo(0, Math.min(y, 0)); $('#vue').focus({ preventScroll: true }); });
+function affiche() { const [r, a] = route(), v = $('#vue'), n = v.cloneNode(false); v.replaceWith(n); VUES[r](n, a); onglets(); document.title = `${ONGLETS[r][0]}, bureau Dévolu`; }
+let avant = route()[0];
+addEventListener('hashchange', () => { $$('dialog[open]').forEach((d) => d.close()); const [r] = route(); affiche(); if (r !== avant || innerWidth < 1001) scrollTo({ top: 0, behavior: 'instant' }); avant = r; $('#vue').focus({ preventScroll: true }); });
 affiche();

@@ -1,4 +1,4 @@
-// Les règles du cercle, au même endroit pour le site, l'application et le bureau.
+// Les règles du service, au même endroit pour le site, l'espace membre et le bureau.
 // Tout ce qui se décide (critères, seuils, commission) se change ici et nulle part ailleurs. Testé : projets/devolu/test/.
 
 /* ─── Tarif : propositions de départ, à valider par le fondateur ─── */
@@ -6,10 +6,9 @@ export const TARIF = {
   commission: 0.12, // part gardée sur le prix de vente
   minimum: 90, // commission minimale, en euros
   plafond: 2400, // commission maximale, en euros
-  valeurMin: 500, // en dessous, la pièce n'entre pas
+  valeurMin: 500, // en dessous, la pièce n'est pas acceptée
   cotisation: 600, // par an, après l'année fondatrice offerte
   accord: 72, // heures données à l'acheteur après réception
-  reserve: 24, // heures de réserve quand on jette son dévolu
   invitations: 3, // par membre et par an
   offreMin: 0.7, // une offre plus basse n'est pas transmise au vendeur
 };
@@ -25,7 +24,7 @@ export function commission(prix) {
  *  (France, art. L. 561-2 11° du code monétaire et financier, depuis le 1er août 2026). */
 export const vigilance = (piece) => ['montres', 'joaillerie', 'table'].includes(piece.categorie) && Number(piece.prix) > 10000;
 
-/* ─── Les tiroirs : catégories, documents attendus, vues demandées ─── */
+/* ─── Les catégories : papiers attendus, photos demandées, mesures ─── */
 // poids : ce que la pièce justificative apporte au dossier. `cle` : au moins un document clé est obligatoire pour vendre.
 const D = {
   ticket: { nom: 'Ticket de caisse ou facture', aide: 'Boutique, date, montant. Votre nom et votre carte sont masqués.', poids: 30, cle: true },
@@ -48,28 +47,28 @@ const D = {
   controle: { nom: 'Contrôle technique ou expertise', aide: 'De moins de six mois.', poids: 15 },
 };
 
-export const TIROIRS = {
+export const CATEGORIES = {
   sacs: { nom: 'Sacs', exemples: 'À main, pochettes, sacs du soir', docs: ['ticket', 'carte', 'serie', 'boite', 'housse', 'cadenas', 'entretien'], vues: ['Face', 'Dos', 'Dessous et angles', 'Intérieur', 'Fermoir', 'Numéro ou date'], mesures: 'Dimensions (cm)' },
   montres: { nom: 'Montres', exemples: 'Montres-bracelets, montres de poche', docs: ['ticket', 'garantie', 'serie', 'boite', 'livret', 'revision', 'maillons'], vues: ['Cadran', 'Fond', 'Profil et couronne', 'Boucle', 'Numéro de série', 'Au poignet'], mesures: 'Diamètre (mm)' },
-  joaillerie: { nom: 'Joaillerie', exemples: 'Bagues, colliers, broches, perles', docs: ['ticket', 'gemmo', 'carte', 'serie', 'boite', 'estimation', 'entretien'], vues: ['Face', 'Profil', 'Poinçon', 'Serti de près', 'Portée', 'Écrin'], mesures: 'Tour de doigt, longueur ou poids' },
+  joaillerie: { nom: 'Bijoux', exemples: 'Bagues, colliers, broches, perles', docs: ['ticket', 'gemmo', 'carte', 'serie', 'boite', 'estimation', 'entretien'], vues: ['Face', 'Profil', 'Poinçon', 'Serti de près', 'Portée', 'Écrin'], mesures: 'Tour de doigt, longueur ou poids' },
   vetements: { nom: 'Vêtements', exemples: 'Haute couture, tailleurs, manteaux', docs: ['ticket', 'etiquettes', 'etiquetteBoutique', 'housse', 'entretien', 'serie'], vues: ['Face', 'Dos', 'Étiquette', 'Doublure', 'Coutures', 'Détail'], mesures: 'Taille et mesures à plat' },
   chaussures: { nom: 'Chaussures', exemples: 'Souliers, bottes, sandales du soir', docs: ['ticket', 'boite', 'housse', 'serie', 'entretien', 'etiquetteBoutique'], vues: ['Paire de face', 'Profil', 'Semelles', 'Talons', 'Intérieur', 'Pointure'], mesures: 'Pointure' },
   accessoires: { nom: 'Accessoires', exemples: 'Foulards, ceintures, lunettes, cravates', docs: ['ticket', 'carte', 'boite', 'housse', 'serie', 'etiquettes'], vues: ['Vue générale', 'Détail', 'Marquage', 'Envers', 'Défauts', 'Boîte'], mesures: 'Taille ou dimensions' },
-  bagages: { nom: 'Malles et bagages', exemples: 'Malles, valises, sacs de voyage', docs: ['ticket', 'serie', 'carte', 'cadenas', 'housse', 'entretien', 'origine'], vues: ['Fermé', 'Ouvert', 'Angles', 'Serrure', 'Marquage', 'Roues ou poignée'], mesures: 'Dimensions (cm)' },
-  ecriture: { nom: 'Écriture et petits objets', exemples: 'Stylos, briquets, appareils photo', docs: ['ticket', 'garantie', 'serie', 'boite', 'livret', 'entretien'], vues: ['Vue générale', 'Plume ou mécanisme', 'Poinçon', 'Gravure', 'Défauts', 'Écrin'], mesures: 'Dimensions' },
-  table: { nom: 'Table et orfèvrerie', exemples: 'Argenterie, porcelaine, cristal', docs: ['ticket', 'serie', 'carte', 'boite', 'origine', 'estimation'], vues: ['Ensemble', 'Poinçons', 'Dessous', 'Détail', 'Défauts', 'Coffret'], mesures: 'Nombre de pièces, dimensions, poids' },
-  art: { nom: 'Art et mobilier', exemples: 'Tableaux, livres rares, luminaires', docs: ['ticket', 'carte', 'origine', 'estimation', 'serie', 'entretien'], vues: ['Vue générale', 'Signature', 'Dos ou dessous', 'Détail', 'Restaurations', 'En situation'], mesures: 'Dimensions (cm)' },
-  automobiles: { nom: 'Automobiles et nautisme', exemples: 'Voitures de collection, bateaux', docs: ['immat', 'controle', 'entretien', 'ticket', 'livret', 'serie'], vues: ['Trois quarts avant', 'Trois quarts arrière', 'Habitacle', 'Compteur', 'Moteur', 'Plaque constructeur'], mesures: 'Année et kilométrage ou heures' },
-  autre: { nom: 'Tiroir libre', exemples: 'Instruments, jeux, objets de voyage', docs: ['ticket', 'carte', 'serie', 'boite', 'estimation', 'origine'], vues: ['Vue générale', 'Détail', 'Marquage', 'Envers', 'Défauts', 'Emballage'], mesures: 'Ce qui aide à se la représenter' },
+  bagages: { nom: 'Bagages', exemples: 'Malles, valises, sacs de voyage', docs: ['ticket', 'serie', 'carte', 'cadenas', 'housse', 'entretien', 'origine'], vues: ['Fermé', 'Ouvert', 'Angles', 'Serrure', 'Marquage', 'Roues ou poignée'], mesures: 'Dimensions (cm)' },
+  ecriture: { nom: 'Petits objets', exemples: 'Stylos, briquets, appareils photo', docs: ['ticket', 'garantie', 'serie', 'boite', 'livret', 'entretien'], vues: ['Vue générale', 'Plume ou mécanisme', 'Poinçon', 'Gravure', 'Défauts', 'Écrin'], mesures: 'Dimensions' },
+  table: { nom: 'Arts de la table', exemples: 'Argenterie, porcelaine, cristal', docs: ['ticket', 'serie', 'carte', 'boite', 'origine', 'estimation'], vues: ['Ensemble', 'Poinçons', 'Dessous', 'Détail', 'Défauts', 'Coffret'], mesures: 'Nombre de pièces, dimensions, poids' },
+  art: { nom: 'Mobilier et objets', exemples: 'Tableaux, livres rares, luminaires', docs: ['ticket', 'carte', 'origine', 'estimation', 'serie', 'entretien'], vues: ['Vue générale', 'Signature', 'Dos ou dessous', 'Détail', 'Restaurations', 'En situation'], mesures: 'Dimensions (cm)' },
+  automobiles: { nom: 'Automobiles', exemples: 'Voitures de collection, bateaux', docs: ['immat', 'controle', 'entretien', 'ticket', 'livret', 'serie'], vues: ['Trois quarts avant', 'Trois quarts arrière', 'Habitacle', 'Compteur', 'Moteur', 'Plaque constructeur'], mesures: 'Année et kilométrage ou heures' },
+  autre: { nom: 'Autre', exemples: 'Instruments, jeux, objets de voyage', docs: ['ticket', 'carte', 'serie', 'boite', 'estimation', 'origine'], vues: ['Vue générale', 'Détail', 'Marquage', 'Envers', 'Défauts', 'Emballage'], mesures: 'Dimensions' },
 };
 
-export const documents = (categorie) => (TIROIRS[categorie] || TIROIRS.autre).docs.map((id) => ({ id, ...D[id] }));
+export const documents = (categorie) => (CATEGORIES[categorie] || CATEGORIES.autre).docs.map((id) => ({ id, ...D[id] }));
 
 export const ETATS = {
   neuf: { nom: 'Jamais porté', dit: 'Étiquettes ou protections encore en place.' },
-  parfait: { nom: 'Comme neuf', dit: 'Porté une ou deux fois, aucune trace visible.' },
-  tresbon: { nom: 'Très bel état', dit: 'De légères traces, toutes photographiées.' },
-  patine: { nom: 'Belle patine', dit: 'La pièce a vécu, et cela se voit joliment.' },
+  parfait: { nom: 'Comme neuf', dit: 'Porté une ou deux fois, sans trace visible.' },
+  tresbon: { nom: 'Très bon état', dit: 'Traces légères, décrites et photographiées.' },
+  patine: { nom: 'Bon état', dit: 'Usure visible, décrite et photographiée.' },
 };
 
 /** Indice de provenance, de 0 à 100 : la part du dossier qui est réunie. */
@@ -79,13 +78,13 @@ export function indiceProvenance(categorie, fournis = []) {
   const acquis = docs.filter((d) => fournis.includes(d.id)).reduce((s, d) => s + d.poids, 0);
   const indice = Math.round((acquis / total) * 100);
   const cle = docs.some((d) => d.cle && fournis.includes(d.id));
-  return { indice, cle, manque: docs.filter((d) => !fournis.includes(d.id)), mention: indice >= 80 ? 'Dossier complet' : indice >= 50 ? 'Dossier solide' : cle ? 'Dossier à compléter' : 'Preuve d’achat manquante' };
+  return { indice, cle, manque: docs.filter((d) => !fournis.includes(d.id)), mention: indice >= 80 ? 'Dossier complet' : indice >= 50 ? 'Dossier solide' : cle ? 'Dossier incomplet' : 'Preuve d’achat manquante' };
 }
 
 /** Une pièce peut-elle être soumise à l'expertise ? Renvoie la liste de ce qui manque. */
 export function manquePourSoumettre(p) {
   const m = [];
-  if (!TIROIRS[p.categorie]) m.push('Le tiroir');
+  if (!CATEGORIES[p.categorie]) m.push('La catégorie');
   if (!p.maison?.trim()) m.push('La maison');
   if (!p.titre?.trim()) m.push('Le nom de la pièce');
   if (!ETATS[p.etat]) m.push('L’état');
@@ -97,7 +96,7 @@ export function manquePourSoumettre(p) {
 }
 
 /* ─── La sélection ─── */
-// On ne demande jamais le revenu, le patrimoine, l'origine ni un relevé de compte : c'est la pièce, le parrain et la conduite qui parlent.
+// On ne demande jamais le revenu, le patrimoine, l'origine ni un relevé de compte : la décision repose sur le parrain, la pièce et un appel.
 export const PORTES = [
   { id: 'majeur', nom: 'Majeur' },
   { id: 'identite', nom: 'Identité vérifiée' },
@@ -107,9 +106,9 @@ export const PORTES = [
 
 export const CRITERES = [
   { id: 'parrainage', nom: 'Parrainage', max: 30, dit: 'Qui répond de cette personne ?' },
-  { id: 'piece', nom: 'Pièce de candidature', max: 30, dit: 'Que propose-t-elle, avec quel dossier ?' },
-  { id: 'entretien', nom: 'Entretien', max: 25, dit: 'Un quart d’heure au téléphone ou en visio.' },
-  { id: 'intention', nom: 'Intention', max: 15, dit: 'Pourquoi entrer, et qu’apporte-t-elle au cercle ?' },
+  { id: 'piece', nom: 'Première pièce', max: 30, dit: 'Que propose-t-elle, avec quel dossier ?' },
+  { id: 'entretien', nom: 'Entretien', max: 25, dit: 'Quinze minutes au téléphone ou en visio.' },
+  { id: 'intention', nom: 'Intention', max: 15, dit: 'Que veut-elle acheter ou vendre ?' },
 ];
 
 // La grille : mêmes questions pour tout le monde, notées de 0 à 5. La somme donne la note du critère.
@@ -122,14 +121,14 @@ export const GRILLES = {
     { nom: 'La discrétion', question: '« Vous reconnaissez une pièce au poignet d’une amie. Et alors ? »', cinq: 'N’en parle à personne, sans avoir besoin qu’on explique pourquoi.' },
   ],
   intention: [
-    { nom: 'L’apport', question: '« Que verrait-on de vous au cabinet dans les trois mois ? »', cinq: 'Une pièce précise à céder, ou une recherche précise à confier.' },
-    { nom: 'La durée', question: '« Et dans un an ? »', cinq: 'Veut échanger dans le temps, pas écouler un stock.' },
+    { nom: 'L’apport', question: '« Que pensez-vous vendre ou acheter dans les trois mois ? »', cinq: 'Une pièce précise à vendre, ou une recherche précise.' },
+    { nom: 'La durée', question: '« Et dans un an ? »', cinq: 'Vend et achète de temps en temps, sans stock à écouler.' },
     { nom: 'Le goût', question: '« Quelle pièce ne vendrez-vous jamais ? »', cinq: 'Sait dire ce qui lui plaît et pourquoi.' },
   ],
 };
 export const sommeGrille = (l) => (l || []).reduce((s, n) => s + (Number(n) || 0), 0);
 
-/** Ce que le bureau vérifie avant de laisser entrer une pièce au cabinet. */
+/** Ce que le bureau vérifie avant de mettre une pièce en vente. */
 export const CONTROLES = [
   'Le ticket ou le certificat correspond à la pièce : maison, modèle, date',
   'Le numéro de série ou le poinçon est lisible et cohérent avec l’année',
@@ -168,20 +167,20 @@ export function avis(c) {
 }
 
 export const CONSEILS = {
-  admettre: { nom: 'À admettre', dit: 'Toutes les vérifications sont faites et le barème est atteint.' },
-  completer: { nom: 'À compléter', dit: 'Le profil convient, il reste une vérification obligatoire.' },
-  entretien: { nom: 'À appeler', dit: 'Le dossier hésite : un entretien tranchera.' },
+  admettre: { nom: 'À admettre', dit: 'Vérifications faites, barème atteint.' },
+  completer: { nom: 'À compléter', dit: 'Il reste une vérification obligatoire.' },
+  entretien: { nom: 'À appeler', dit: 'Un appel est nécessaire pour décider.' },
   attente: { nom: 'Liste d’attente', dit: 'Trop peu d’éléments pour l’instant.' },
 };
 
 /* ─── Le chemin d'une vente ─── */
 export const ETAPES = [
-  { id: 'reserve', nom: 'Réservée', dit: 'La pièce est retirée du cabinet.' },
-  { id: 'paiement', nom: 'Paiement reçu', dit: 'La somme est gardée par le prestataire de paiement, pas par le vendeur.' },
-  { id: 'enlevement', nom: 'Enlevée', dit: 'Un coursier assuré la prend chez le vendeur.' },
-  { id: 'expertise', nom: 'Expertisée', dit: 'Un expert la compare à son dossier et signe son rapport.' },
-  { id: 'livraison', nom: 'Remise en main propre', dit: 'L’acheteur a 72 heures pour donner son accord.' },
-  { id: 'versement', nom: 'Vendeur payé', dit: 'La somme part au vendeur, le dossier suit la pièce.' },
+  { id: 'reserve', nom: 'Réservée', dit: 'La pièce n’est plus visible dans le catalogue.' },
+  { id: 'paiement', nom: 'Paiement reçu', dit: 'La somme est bloquée chez le prestataire de paiement jusqu’à l’accord de l’acheteur.' },
+  { id: 'enlevement', nom: 'Enlevée', dit: 'Un coursier assuré est passé chez le vendeur.' },
+  { id: 'expertise', nom: 'Contrôlée', dit: 'Un expert compare la pièce à sa fiche et signe son rapport.' },
+  { id: 'livraison', nom: 'Livrée', dit: 'L’acheteur a 72 heures pour donner son accord ou signaler un écart.' },
+  { id: 'versement', nom: 'Vendeur payé', dit: 'Le virement est parti.' },
 ];
 
-export const euros = (n) => `${Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f')}\u00a0€`;
+export const euros = (n) => `${Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0€`;

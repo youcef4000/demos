@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" color="#cdb07a" viewBox="-128 -128 256 256" role="img" aria-label="Dévolu"><rect x="-128" y="-128" width="256" height="256" fill="#24121a"/>
-
-<g class="battant-g"><clipPath id="s1g"><path d="M-28.8 -91.6A96 96 0 0 0 -4.8 95.9Z"/></clipPath><g clip-path="url(#s1g)">
-<path fill="#24121a" d="M-28.8 -91.6A96 96 0 0 0 -4.8 95.9Z"/>
-<path d="M-28.8 -91.6A96 96 0 0 0 -4.8 95.9Z" fill="none" stroke="currentColor" stroke-width="38.400000000000006"/></g></g><g class="battant-d"><clipPath id="s1d"><path d="M28.8 -91.6A96 96 0 0 1 4.8 95.9Z"/></clipPath><g clip-path="url(#s1d)">
-<path fill="#24121a" d="M28.8 -91.6A96 96 0 0 1 4.8 95.9Z"/>
-<path d="M28.8 -91.6A96 96 0 0 1 4.8 95.9Z" fill="none" stroke="currentColor" stroke-width="38.400000000000006"/></g></g>
-<g class="pierre" transform="translate(0 -66) rotate(32) scale(1.9)">
-<path fill="#f6f1ea" d="M0-13L5-5L4 6L0 13L-4 6L-5-5Z"/>
-<path stroke="#8f8088" stroke-width=".5" d="M0-13V-6M5-5L0-6L-5-5M0-6L2.4 3L0 13L-2.4 3ZM4 6L2.4 3H-2.4L-4 6" fill="none"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="#1f4a38"/><g transform="translate(155 845)" color="#f3cdcf"><path fill="currentColor" d="M648 -349Q648 -254 614 -176Q580 -98 519 -54Q480 -26 429.5 -13Q379 0 306 0H40V-8L122 -16V-674L40 -682V-690H306Q442 -690 519 -637Q580 -594 614 -519Q648 -444 648 -349ZM552 -354Q552 -443 534.5 -511Q517 -579 483 -619Q455 -652 414 -665Q373 -678 297 -678H199V-12H297Q377 -12 417 -25Q457 -38 483 -71Q515 -112 533.5 -187.5Q552 -263 552 -354Z"/><path class="accent" fill="currentColor" d="M272 -206C309.5 -332.0 330.8 -446.0 385.0 -494.0C407.2 -515.0 447.9 -509.0 459.0 -476.0C462.7 -446.0 387.2 -332.0 280.9 -200.0Z"/></g></svg>

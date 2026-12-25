@@ -1,136 +1,109 @@
-// Accueil, offres, ventes et pièces du membre.
+// Accueil du membre, suivi d'une vente ou d'un achat, offres.
 import { etat, garde, piece, vente, aMoi, ouvreVente, avance } from '../js/magasin.js';
-import { commission, ETAPES, TARIF, TIROIRS, ETATS, euros, vigilance, indiceProvenance } from '../js/regles.js';
-import { $, $$, esc, src, dateC, depuis, pastille, dit, fenetre } from '../js/commun.js';
-import { cachet } from '../js/sceau.js';
-import { rafraichit } from './app.js';
-import { niche } from './cabinet.js';
-import { icone } from './icones.js';
+import { commission, ETAPES, TARIF, documents, euros } from '../js/regles.js';
+import { CONSEIL } from '../js/donnees.js';
+import { $, esc, src, dateC, depuis, dit, fenetre, s } from '../js/commun.js';
+import { vignette } from '../js/vues.js';
+import { rafraichit, va } from './app.js';
 
-const H = 36e5;
-const net = (prix) => commission(prix).net;
-export const offresATraiter = () => etat().offres.filter((o) => o.sens === 'recue' && o.statut === 'attente' && piece(o.piece)?.statut === 'cabinet');
-const mini = (p) => `<img class="mini" src="${src(p.photos[0] || 'sac', true)}" alt="" width="74" height="92" loading="lazy">`;
-const reste = (depart, heures) => { const h = Math.max(0, heures - (Date.now() - new Date(depart)) / H); return h < 1 ? 'moins d’une heure' : `${Math.round(h)} h`; };
+const H = 36e5, net = (prix) => commission(prix).net;
+export const reste = (depart, heures) => { const h = Math.max(0, heures - (Date.now() - new Date(depart)) / H); return h < 1 ? 'moins d’une heure' : `${Math.round(h)} h`; };
+export const offresATraiter = () => etat().offres.filter((o) => piece(o.piece)?.statut === 'vente' && ((o.sens === 'recue' && o.statut === 'attente') || (o.sens === 'envoyee' && o.statut === 'contre')));
+export const encours = (v) => v.etape < ETAPES.length - 1 && !v.clos;
 
-/** Ce que le membre a à faire, du plus pressé au moins pressé. */
+/** Ce que le membre doit faire, du plus pressé au moins pressé. */
 export function actions() {
-  const e = etat(), l = [];
-  offresATraiter().forEach((o) => { const p = piece(o.piece); l.push({ p, urgence: 1, titre: `${euros(o.montant)} pour votre ${p.titre.toLowerCase()}`, dit: `Membre ${o.de}, ${o.ville}. Vous toucheriez ${euros(net(o.montant))}.`, delai: `Répondez dans les ${reste(o.date, 24)}`, lien: '#offres', bouton: 'Répondre' }); });
-  Object.entries(e.reserves).forEach(([i, t]) => { const p = piece(i); if (p?.statut === 'reservee') l.push({ p, urgence: 0, titre: `${p.titre} vous attend`, dit: 'Réservée à votre numéro.', delai: `Encore ${reste(t, TARIF.reserve)}`, lien: `#piece-${i}`, bouton: 'Décider' }); });
-  e.ventes.forEach((v) => {
-    const p = piece(v.piece); if (!p || v.litige) return;
-    if (v.role === 'vendeur' && v.etape === 1 && !v.creneau) l.push({ p, vente: v, urgence: 2, titre: `${p.titre} : le paiement est là`, dit: `${euros(v.prix)} gardés par le prestataire de paiement. Choisissez l’heure du coursier.`, delai: '', lien: `#vente-${v.id}`, bouton: 'Fixer l’enlèvement' });
-    if (v.role === 'acheteur' && v.etape === 4) l.push({ p, vente: v, urgence: 1, titre: `${p.titre} : tout est conforme ?`, dit: 'La pièce est chez vous. Comparez-la à son dossier.', delai: `Encore ${reste(v.dates[4], TARIF.accord)}`, lien: `#vente-${v.id}`, bouton: 'Donner mon accord' });
+  const l = [];
+  offresATraiter().forEach((o) => { const p = piece(o.piece); l.push(o.sens === 'recue'
+    ? { p, urgence: 1, titre: `Offre de ${euros(o.montant)}`, dit: `Pour votre ${p.titre.toLowerCase()}. Vous recevriez ${euros(net(o.montant))}. Il reste ${reste(o.date, 24)} pour répondre.`, lien: '#ventes', bouton: 'Répondre' }
+    : { p, vente: { role: 'acheteur' }, urgence: 1, titre: `Le vendeur propose ${euros(o.contre)}`, dit: `Pour ${p.titre.toLowerCase()}. Vous aviez proposé ${euros(o.montant)}.`, lien: '#achats', bouton: 'Répondre' }); });
+  etat().ventes.forEach((v) => {
+    const p = piece(v.piece); if (!p || v.litige || v.clos) return;
+    if (v.role === 'vendeur' && v.etape === 1 && !v.creneau) l.push({ p, vente: v, urgence: 2, titre: 'Paiement reçu', dit: `${p.titre} est vendue ${euros(v.prix)}. Choisissez quand le coursier passe.`, lien: `#suivi-${v.id}`, bouton: 'Choisir un horaire' });
+    if (v.role === 'acheteur' && v.etape === 4) l.push({ p, vente: v, urgence: 0, titre: 'Votre achat est livré', dit: `${p.titre}. Vérifiez la pièce : il vous reste ${reste(v.dates[4], TARIF.accord)}.`, lien: `#suivi-${v.id}`, bouton: 'Vérifier' });
   });
-  e.pieces.filter((p) => aMoi(p) && p.statut === 'completer').forEach((p) => l.push({ p, urgence: 3, titre: `${p.titre} : le bureau a une question`, dit: p.motif || 'Il manque un élément au dossier.', delai: '', lien: `#piece-${p.id}`, bouton: 'Compléter' }));
+  etat().pieces.filter((p) => aMoi(p) && p.statut === 'completer').forEach((p) => l.push({ p, urgence: 3, titre: 'Il manque une information', dit: `${p.titre} : ${p.motif || 'votre conseiller a une question.'}`, lien: `#vendre-${p.id}`, bouton: 'Répondre' }));
   return l.sort((a, b) => a.urgence - b.urgence);
 }
 
-const crans = (v) => `<ol class="etapes" aria-hidden="true">${ETAPES.map((_, i) => `<li class="${i <= v.etape ? 'fait' : ''}"></li>`).join('')}</ol>`;
-const ligneVente = (v) => { const p = piece(v.piece); return `<li><a class="ligne-v" href="#vente-${v.id}">${mini(p)}<span><b>${esc(p.titre)}</b><br><span class="doux">${v.role === 'vendeur' ? 'Vous vendez à' : 'Vous achetez à'} ${esc(v.avec.numero)}</span></span><span class="prix">${euros(v.role === 'vendeur' ? net(v.prix) : v.prix)}</span><span class="crans">${crans(v)}${v.clos || (v.litige ? 'Écart signalé' : ETAPES[v.etape].nom)}</span></a></li>`; };
+export const barre = (v) => `<span class="avance" aria-hidden="true">${ETAPES.map((_, i) => `<i class="${i <= v.etape ? 'ok' : ''}"></i>`).join('')}</span>`;
+export const nomEtape = (v) => (v.clos || (v.litige ? 'Écart signalé' : ETAPES[v.etape].nom));
+export const cellule = (p, lien) => `<a class="q t${p.fond || 6}" href="${lien}"><img src="${src(p.photos[0], true)}" alt="" width="72" height="84" loading="lazy"><span><b>${esc(p.titre)}</b><span class="doux">${esc(p.maison)}</span></span></a>`;
+/** Tableau des ventes ou des achats en cours. */
+export const tableau = (l) => `<table class="tab"><thead><tr><th>Pièce</th><th>Où en est-on</th><th class="n">${l[0].role === 'vendeur' ? 'Vous recevez' : 'Prix payé'}</th></tr></thead><tbody>${l.map((v) => `<tr><td>${cellule(piece(v.piece), `#suivi-${v.id}`)}</td><td>${nomEtape(v)}${barre(v)}</td><td class="n">${euros(v.role === 'vendeur' ? net(v.prix) : v.prix)}</td></tr>`).join('')}</tbody></table>`;
 
 export function vueAccueil(z) {
-  const e = etat(), h = new Date().getHours(), miennes = e.pieces.filter(aMoi), enVente = miennes.filter((p) => p.statut === 'cabinet'), a = actions();
-  const vend = e.ventes.filter((v) => v.role === 'vendeur' && !v.litige), garde_ = vend.filter((v) => v.etape >= 1 && v.etape < 5), verse = vend.filter((v) => v.etape === 5);
-  const somme = (l, f) => l.reduce((s, x) => s + f(x), 0), cours = e.ventes.filter((v) => v.etape < 5 && !v.clos);
-  const neufs = e.pieces.filter((p) => p.statut === 'cabinet' && !aMoi(p)).sort((x, y) => new Date(y.publie) - new Date(x.publie)).slice(0, 4);
-  z.innerHTML = `<div class="entete"><div><h1>${h < 5 || h >= 18 ? 'Bonsoir' : 'Bonjour'}${e.moi.prenom ? `, ${esc(e.moi.prenom)}` : ''}.</h1><p>Membre ${esc(e.moi.numero)}, ${esc(e.moi.ville)}. ${a.length ? `${a.length === 1 ? 'Une chose demande' : `${['', '', 'Deux', 'Trois', 'Quatre', 'Cinq'][a.length] || a.length} choses demandent`} votre avis.` : 'Rien ne vous attend aujourd’hui.'}</p></div></div>
-${a.length ? `<section aria-label="À faire"><ul class="registre agir">${a.map((x) => `<li>${mini(x.p)}<div><b>${esc(x.titre)}</b><span class="doux">${esc(x.dit)}</span>${x.delai ? ` <span class="delai">${x.delai}</span>` : ''}</div><a class="bouton petit ${x === a[0] ? '' : 'fin'}" href="${x.lien}">${x.bouton}</a></li>`).join('')}</ul></section>` : `<div class="vide"><div class="cachet-v">${cachet(e.moi.numero)}</div><p>Déposez une pièce, ou regardez ce que les autres ont laissé au cabinet.</p><div class="rang"><a class="bouton petit" href="#deposer">Déposer une pièce</a><a class="bouton fin petit" href="#cabinet">Ouvrir le cabinet</a></div></div>`}
-<section class="bloc"><h2>Vos comptes</h2><div class="comptes">
-<a href="#pieces"><b>${euros(somme(enVente, (p) => p.prix))}</b><small>${enVente.length ? `En vente, ${enVente.length} pièce${enVente.length > 1 ? 's' : ''}` : 'En vente, aucune pièce'}</small></a>
-<a href="#ventes"><b>${euros(somme(garde_, (v) => net(v.prix)))}</b><small>Gardés pour vous jusqu’à l’accord de l’acheteur</small></a>
-<a href="#ventes"><b>${euros(somme(verse, (v) => net(v.prix)))}</b><small>Déjà versés sur votre compte</small></a>
-<a href="#coffre"><b>${euros(somme(e.coffre, (c) => Number(c.valeur) || 0))}</b><small>Dans votre coffre, ${e.coffre.length} pièce${e.coffre.length > 1 ? 's' : ''}</small></a></div></section>
-${cours.length ? `<section class="bloc"><div class="t"><h2>En chemin</h2><a class="lien" href="#ventes">Tout le suivi</a></div><ul class="registre">${cours.map(ligneVente).join('')}</ul></section>` : ''}
-<section class="bloc"><div class="t"><h2>Entrées au cabinet</h2><a class="lien" href="#cabinet">Tout voir</a></div><div class="grille">${neufs.map(niche).join('')}</div></section>`;
+  const e = etat(), a = actions(), miennes = e.pieces.filter(aMoi), enVente = miennes.filter((p) => p.statut === 'vente'), cours = e.ventes.filter(encours), vend = cours.filter((v) => v.role === 'vendeur'), ach = cours.filter((v) => v.role === 'acheteur'), somme = (l, f) => l.reduce((t, x) => t + f(x), 0);
+  const neuves = e.pieces.filter((p) => p.statut === 'vente' && !aMoi(p)).sort((x, y) => new Date(y.publie) - new Date(x.publie)).slice(0, 4);
+  const neuf = !miennes.length && !e.ventes.length && !e.offres.length;
+  z.innerHTML = `<div class="page"><h1>Bonjour${e.moi.prenom ? ` ${esc(e.moi.prenom)}` : ''}</h1><p>${a.length ? `${s(a.length, 'chose')} à faire aujourd’hui.` : neuf ? 'Votre accès est ouvert.' : 'Rien à faire aujourd’hui.'}</p></div>
+${a.length ? `<ul class="afaire" aria-label="À faire">${a.map((x) => `<li class="t${x.p.fond || 6}"><img src="${src(x.p.photos[0], true)}" alt="" width="240" height="300"><div><h2>${esc(x.titre)}</h2><p>${esc(x.dit)}</p><a class="b petit" href="${x.lien}">${x.bouton}</a></div></li>`).join('')}</ul>` : ''}
+${neuf ? `<ul class="afaire"><li class="t2"><img src="${src('montre-gousset', true)}" alt="" width="240" height="300"><div><h2>Vendre une première pièce</h2><p>Trois photos, le ticket et un prix. ${CONSEIL.prenom} s’occupe du reste.</p><a class="b petit" href="#vendre">Commencer</a></div></li><li class="t3"><img src="${src('escarpins-noeud', true)}" alt="" width="240" height="300"><div><h2>Trouver une pièce précise</h2><p>Dites à ${CONSEIL.prenom} ce que vous cherchez : maison, modèle, taille, budget.</p><a class="b petit" href="#messages">Écrire à ${CONSEIL.prenom}</a></div></li></ul>` : `<div class="sommes"><a href="#ventes"><b>${euros(somme(vend, (v) => net(v.prix)))}</b><span>À recevoir de vos ventes</span></a><a href="#ventes"><b>${euros(somme(enVente, (p) => p.prix))}</b><span>${enVente.length ? `${s(enVente.length, 'pièce')} en vente` : 'Aucune pièce en vente'}</span></a><a href="#achats"><b>${ach.length}</b><span>${ach.length > 1 ? 'Achats' : 'Achat'} en cours</span></a></div>`}
+<section class="sec"><div class="titre"><h2>Nouvelles pièces</h2><a class="l" href="#catalogue">Voir le catalogue</a></div><ul class="grille">${neuves.map((p) => vignette(p, { lien: `#piece-${p.id}`, fav: e.favoris.includes(p.id), cache: p.discrete && !e.devoiles.includes(p.id) })).join('')}</ul></section>
+${vend.length ? `<section class="sec"><div class="titre"><h2>Vos ventes en cours</h2><a class="l" href="#ventes">Toutes mes ventes</a></div>${tableau(vend)}</section>` : ''}
+${ach.length ? `<section class="sec"><div class="titre"><h2>Vos achats en cours</h2><a class="l" href="#achats">Tous mes achats</a></div>${tableau(ach)}</section>` : ''}
+<section class="sec conseil"><div><h2>${CONSEIL.prenom}, ${CONSEIL.role}</h2><p>Une estimation, une pièce que vous cherchez, un rendez-vous à déplacer : écrivez-lui. ${CONSEIL.heures}.</p></div><a class="b" href="#messages">Écrire à ${CONSEIL.prenom}</a></section>`;
 }
 
-export function vuePieces(z) {
-  const NOMS = { completer: 'À compléter', expertise: 'À l’expertise', cabinet: 'Au cabinet', reservee: 'Réservée par un membre', vendue: 'Vendue', retiree: 'Retirée', refusee: 'Refusée' };
-  const l = etat().pieces.filter(aMoi);
-  z.innerHTML = `<div class="entete"><div><h1>Mes pièces</h1><p>Ce que vous avez confié au cercle, et où chaque pièce en est.</p></div><a class="bouton petit" href="#deposer">Déposer une pièce</a></div>
-${l.length ? `<ul class="registre">${Object.keys(NOMS).flatMap((k) => l.filter((p) => p.statut === k)).map((p) => { const v = etat().ventes.find((x) => x.piece === p.id && x.role === 'vendeur'); return `<li><a class="ligne-v" href="${v ? `#vente-${v.id}` : `#piece-${p.id}`}">${mini(p)}<span><b>${esc(p.titre)}</b><br><span class="doux">${esc(p.maison)}</span></span><span class="prix">${euros(v ? v.prix : p.prix)}</span><span class="crans">${NOMS[p.statut]}${p.voilee ? ', voilée' : ''}. Dossier à ${indiceProvenance(p.categorie, p.docs).indice} sur 100${p.statut === 'cabinet' ? `. Vous toucheriez ${euros(net(p.prix))}` : ''}</span></a></li>`; }).join('')}</ul>` : `<div class="vide"><div class="cachet-v">${cachet('vide')}</div><p>Vous n’avez encore rien confié. Comptez cinq minutes, avec le ticket de caisse à portée de main.</p><a class="bouton petit" href="#deposer">Déposer une pièce</a></div>`}`;
-}
+/* ─── Suivi ─── */
+const ARGENT = { vendeur: ['L’acheteur va régler.', 'L’argent est bloqué chez le prestataire de paiement. Il vous sera versé après l’accord de l’acheteur.', '', '', '', 'Le virement est parti vers votre compte.'], acheteur: ['En attente de votre règlement.', 'Votre argent est bloqué chez le prestataire de paiement. Le vendeur n’est payé qu’après votre accord.', '', '', '', 'Le vendeur est payé, l’achat est terminé.'] };
+const argent = (v) => (v.clos ? v.clos + '.' : v.litige ? 'Le paiement reste bloqué pendant que l’expert revoit la pièce.' : ARGENT[v.role][v.etape] || ARGENT[v.role][1]);
+const jourPlus = (n) => { const d = new Date(Date.now() + n * 864e5); return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); };
 
-export function vueOffres(z) {
-  const e = etat(), recues = e.offres.filter((o) => o.sens === 'recue' && piece(o.piece)), faites = e.offres.filter((o) => o.sens === 'envoyee' && piece(o.piece));
-  const ETAT = { attente: 'En attente', acceptee: 'Acceptée', refusee: 'Refusée', contre: 'Contre-proposition', close: 'Close, la pièce est partie' };
-  const carte = (o) => {
-    const p = piece(o.piece), ecart = Math.round((1 - o.montant / p.prix) * 100), c = commission(o.montant), vive = o.statut === 'attente' || o.statut === 'contre';
-    const boutons = !vive ? '' : o.sens === 'recue'
-      ? (o.statut === 'attente' ? '<button class="bouton petit" data-oui>Accepter</button><button class="bouton fin petit" data-contre>Contre-proposer</button><button class="lien" data-non>Refuser</button>' : `<p class="doux">Vous avez proposé ${euros(o.contre)}. Le membre ${esc(o.de)} a 24 heures.</p>`)
-      : (o.statut === 'contre' ? `<button class="bouton petit" data-prends>Accepter ${euros(o.contre)}</button><button class="lien" data-retire>Laisser passer</button>` : '<button class="lien" data-retire>Retirer mon offre</button>');
-    return `<li class="offre" data-id="${o.id}"><a href="#piece-${p.id}">${mini(p)}</a><div><b>${esc(p.titre)}</b>, ${esc(p.maison)}<div class="montants"><b>${euros(o.statut === 'contre' ? o.contre : o.montant)}</b><span class="doux">Prix demandé ${euros(p.prix)}${ecart > 0 ? `, soit ${ecart} % de moins` : ''}</span></div>
-${o.sens === 'recue' ? `<p>Vous toucheriez ${euros(c.net)}, commission de ${euros(c.commission)} déduite.</p><p class="doux">Membre ${esc(o.de)}, ${esc(o.ville)}, ${depuis(o.date)}</p>` : `<p class="doux">${ETAT[o.statut]}, ${depuis(o.date)}</p>`}${o.mot ? `<p style="margin-top:8px">« ${esc(o.mot)} »</p>` : ''}
-${vive ? `<div class="rang">${boutons}</div>` : o.sens === 'recue' ? `<p class="doux" style="margin-top:8px">${ETAT[o.statut]}</p>` : ''}</div>
-${(o.sens === 'envoyee' && o.statut === 'attente') || (o.sens === 'recue' && o.statut === 'contre') ? `<div class="demo-bloc" style="grid-column:1/-1"><p>Démonstration : jouez la réponse de l’autre membre.</p><button class="lien" data-jeu="oui">Accepter</button>${o.sens === 'envoyee' ? '<button class="lien" data-jeu="contre">Contre-proposer</button>' : ''}<button class="lien" data-jeu="non">Refuser</button></div>` : ''}</li>`;
-  };
-  z.innerHTML = `<div class="entete"><div><h1>Offres</h1><p>Vingt-quatre heures pour répondre. En dessous de ${Math.round(TARIF.offreMin * 100)} % du prix demandé, une offre ne vous est même pas transmise.</p></div></div>
-<section><h2>Reçues</h2>${recues.length ? `<ul class="registre" style="margin-top:14px">${recues.map(carte).join('')}</ul>` : '<p class="doux" style="margin-top:10px">Aucune offre pour l’instant.</p>'}</section>
-<section class="bloc"><h2>Envoyées</h2>${faites.length ? `<ul class="registre" style="margin-top:14px">${faites.map(carte).join('')}</ul>` : '<p class="doux">Vous n’avez fait aucune offre. Sur une pièce négociable, le bouton se trouve sous le prix.</p>'}</section>`;
-  z.onclick = (ev) => {
-    const li = ev.target.closest('.offre'), b = ev.target.closest('button'); if (!li || !b) return;
-    const o = e.offres.find((x) => x.id === li.dataset.id), p = piece(o.piece);
-    if (p.statut !== 'cabinet' && !(p.statut === 'reservee' && e.reserves[p.id])) { o.statut = 'close'; garde(); return rafraichit('Cette pièce n’est plus au cabinet.'); }
-    const achete = (prix) => { ouvreVente(p, { role: 'acheteur', prix, avec: { numero: p.vendeur.numero, ville: p.vendeur.ville } }); };
-    const vend = (prix) => { ouvreVente(p, { role: 'vendeur', prix, avec: { numero: o.de, ville: o.ville } }); };
-    if ('oui' in b.dataset) { o.statut = 'acceptee'; vend(o.montant); return rafraichit('Offre acceptée. L’acheteur vient de régler, choisissez l’heure du coursier.'); }
-    if ('prends' in b.dataset) { o.statut = 'acceptee'; achete(o.contre); return rafraichit('C’est à vous. Le vendeur prépare l’enlèvement.'); }
-    if ('non' in b.dataset) { o.statut = 'refusee'; garde(); return rafraichit('Offre refusée, avec les formes.'); }
-    if ('retire' in b.dataset) { e.offres.splice(e.offres.indexOf(o), 1); garde(); return rafraichit('Offre retirée.'); }
-    if ('contre' in b.dataset) return contre(o, p);
-    if (b.dataset.jeu === 'oui') { o.statut = 'acceptee'; o.sens === 'recue' ? vend(o.contre) : achete(o.montant); return rafraichit('L’autre membre accepte. Le suivi commence.'); }
-    if (b.dataset.jeu === 'contre') { o.statut = 'contre'; o.contre = Math.round((o.montant + p.prix) / 20) * 10; garde(); return rafraichit(`Le vendeur propose ${euros(o.contre)}.`); }
-    if (b.dataset.jeu === 'non') { o.statut = 'refusee'; garde(); return rafraichit('L’autre membre décline.'); }
-  };
-}
-
-function contre(o, p) {
-  const milieu = Math.round((o.montant + p.prix) / 20) * 10;
-  const d = fenetre('Votre contre-proposition', `<p class="aide">Entre ${euros(o.montant)} et ${euros(p.prix)}.</p><form class="pile" data-f novalidate><div class="champ"><label for="cp">Montant en euros</label><input type="number" id="cp" min="${o.montant + 1}" max="${p.prix}" step="1" value="${milieu}" inputmode="numeric"></div><p id="cp-net"></p><p class="erreur" role="alert"></p><button class="bouton">Envoyer</button></form>`);
-  const maj = () => { $('#cp-net', d).textContent = `Vous toucheriez ${euros(net($('#cp', d).value))}.`; }; maj();
-  $('#cp', d).oninput = maj;
-  $('[data-f]', d).onsubmit = (e) => { e.preventDefault(); const n = Math.round(Number($('#cp', d).value)); if (!(n > o.montant && n <= p.prix)) { $('.erreur', d).textContent = `Choisissez un montant entre ${euros(o.montant + 1)} et ${euros(p.prix)}.`; return; } o.statut = 'contre'; o.contre = n; garde(); d.close(); rafraichit('Contre-proposition envoyée.'); };
-}
-
-export function vueVentes(z) {
-  const e = etat(), cours = e.ventes.filter((v) => v.etape < 5 && !v.clos), finies = e.ventes.filter((v) => v.etape >= 5 || v.clos);
-  z.innerHTML = `<div class="entete"><div><h1>Ventes et achats</h1><p>À tout moment, vous savez où est la pièce et où est l’argent.</p></div></div>
-${cours.length ? `<ul class="registre">${cours.map(ligneVente).join('')}</ul>` : `<div class="vide"><div class="cachet-v">${cachet('route')}</div><p>Rien en chemin. Quand une vente est conclue, son suivi s’ouvre ici.</p><a class="bouton petit" href="#cabinet">Ouvrir le cabinet</a></div>`}
-${finies.length ? `<section class="bloc"><h2>Terminées</h2><ul class="registre">${finies.map(ligneVente).join('')}</ul></section>` : ''}`;
-}
-
-// Où est la pièce, où est l'argent, à chaque étape
-const PIECE = [0, 0, 1, 2, 3, 3], ARGENT = [0, 1, 1, 1, 1, 2];
-const LIEUX = { piece: ['Vendeur', 'Coursier', 'Expert', 'Acheteur'], argent: ['Acheteur', 'Gardé en attente', 'Vendeur'] };
-const piste = (nom, lieux, i) => `<div class="piste"><p><b>${nom}</b><span class="doux">${lieux[i]}</span></p><div class="rail" style="--x:${(i / (lieux.length - 1)) * 100}%">${lieux.map((_, k) => `<i style="left:${(k / (lieux.length - 1)) * 100}%"></i>`).join('')}<div class="la">${cachet(nom)}</div></div><div class="lieux" aria-hidden="true">${lieux.map((l) => `<span>${l}</span>`).join('')}</div></div>`;
-
-export function vueVente(z, i) {
+export function vueSuivi(z, i) {
   const v = vente(i), p = v && piece(v.piece);
-  if (!p) { z.innerHTML = '<div class="vide"><p>Ce suivi n’existe plus.</p><a class="bouton petit" href="#ventes">Voir les ventes</a></div>'; return; }
+  if (!p) { z.innerHTML = '<div class="page"><h1>Ce suivi n’existe pas</h1><p style="margin-bottom:24px">Il a peut-être été effacé avec les données de démonstration.</p><a class="b" href="#accueil">Retour à l’accueil</a></div>'; return; }
   const vend = v.role === 'vendeur', c = commission(v.prix);
-  const geste = v.clos ? `<div class="note"><b>${esc(v.clos)}</b>Le bureau a tranché : l’écart est confirmé, l’acheteur est remboursé et la pièce repart chez le vendeur.</div>` : v.litige ? `<div class="note"><b>Écart signalé</b>${esc(v.litige)} Le paiement reste gardé, le bureau vous appelle dans la journée.</div>`
-    : vend && v.etape === 1 ? (v.creneau ? `<div class="note"><b>Enlèvement fixé</b>${esc(v.creneau)}. Préparez la pièce avec tous les éléments du dossier.</div>` : '<button class="bouton" data-creneau>Choisir l’heure du coursier</button>')
-      : !vend && v.etape === 4 ? '<div class="rang"><button class="bouton" data-accord>La pièce est conforme</button><button class="bouton fin" data-ecart>Signaler un écart</button></div>' : '';
-  z.innerHTML = `<a class="lien revenir" href="#ventes">${icone('retour')}Toutes les ventes</a><div class="fiche"><div class="f-texte"><div><h1>${esc(p.titre)}</h1><p class="doux">${esc(p.maison)}. ${vend ? 'Vous vendez à' : 'Vous achetez à'} Membre ${esc(v.avec.numero)}, ${esc(v.avec.ville)}</p></div>
-<div class="pistes">${piste('La pièce', LIEUX.piece, PIECE[v.etape])}${piste('L’argent', LIEUX.argent, ARGENT[v.etape])}</div>${geste}
-<div class="decompte"><dl><div><dt>Prix convenu</dt><dd>${euros(v.prix)}</dd></div>${vend ? `<div><dt>Commission Dévolu</dt><dd>${euros(c.commission)}</dd></div><div class="net"><dt>${v.etape === 5 ? 'Versé sur votre compte' : 'Vous toucherez'}</dt><dd>${euros(c.net)}</dd></div>` : `<div><dt>Coursier assuré et expertise</dt><dd>Compris</dd></div><div class="net"><dt>${v.etape === 5 ? 'Réglé' : 'Gardé jusqu’à votre accord'}</dt><dd>${euros(v.prix)}</dd></div>`}</dl></div>
-${vigilance({ ...p, prix: v.prix }) ? '<p class="aide">Vente de plus de 10 000 € pour une montre, un bijou ou une pièce d’orfèvrerie : la pièce d’identité des deux membres est contrôlée avant l’enlèvement.</p>' : ''}
-${v.etape < 5 && !v.litige ? '<div class="demo-bloc"><p>Démonstration : les coursiers et les experts n’existent pas encore.</p><button class="lien" data-avance>Passer à l’étape suivante</button></div>' : ''}</div>
-<div><h2 style="margin-bottom:20px">Le journal</h2><ol class="journal">${ETAPES.map((s, k) => `<li class="${k < v.etape || v.etape === 5 ? 'fait' : k === v.etape ? 'ici' : ''}" ${k === v.etape ? 'aria-current="step"' : ''}><span class="pt">${k < v.etape || v.etape === 5 ? '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 6.5l2.8 2.8L10 3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>' : ''}</span><div><b>${s.nom}</b><p>${v.dates[k] ? `${dateC(v.dates[k])}. ` : ''}${s.dit}</p></div></li>`).join('')}</ol><a class="lien" href="#piece-${p.id}">Rouvrir le dossier de la pièce</a></div></div>`;
-  z.onclick = (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    if ('avance' in b.dataset) { if (v.role === 'vendeur' && v.etape === 1 && !v.creneau) v.creneau = 'Demain, entre 10 h et 12 h'; avance(v); rafraichit(`${ETAPES[v.etape].nom}.`); }
-    if ('accord' in b.dataset) { avance(v); rafraichit('Merci. Le vendeur est payé et le dossier de la pièce est à vous.'); }
-    if ('creneau' in b.dataset) {
-      const jours = [1, 2, 3].map((n) => new Date(Date.now() + n * 864e5).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
-      const d = fenetre('Quand passe le coursier ?', `<form class="pile" data-f novalidate><div class="choix larges">${jours.flatMap((j) => ['entre 10 h et 12 h', 'entre 16 h et 18 h'].map((h) => `<label><input type="radio" name="q" value="${j}, ${h}"><span>${j[0].toUpperCase() + j.slice(1)}</span><small>${h}</small></label>`)).join('')}</div><p class="aide">Le coursier photographie la pièce devant vous, la scelle et vous remet un reçu. Elle est assurée à sa valeur de vente dès ce moment.</p><button class="bouton">Confirmer</button></form>`);
-      $('[data-f]', d).onsubmit = (x) => { x.preventDefault(); const q = $(':checked', d)?.value; if (!q) return dit('Choisissez un créneau.'); v.creneau = q[0].toUpperCase() + q.slice(1); garde(); d.close(); rafraichit('Enlèvement fixé.'); };
-    }
+  const encart = v.clos || v.litige ? `<div class="encart t2"><h2>${v.clos || 'Écart signalé'}</h2><p>${v.litige ? `« ${esc(v.litige)} » Votre conseiller vous répond sous 24 heures.` : 'La vente est close.'}</p></div>`
+    : vend && v.etape === 1 ? `<div class="encart t2"><h2>${v.creneau ? 'Coursier prévu' : 'Quand le coursier peut-il passer ?'}</h2>${v.creneau ? `<p>${esc(v.creneau)}. Il apporte l’emballage : préparez la pièce et ses papiers.</p><div><button class="l" data-creneau="">Changer d’horaire</button></div>` : `<div class="rang">${[[1, '10 h à 12 h'], [2, '14 h à 16 h'], [3, '9 h à 11 h']].map(([n, h]) => { const t = `${jourPlus(n)}, ${h}`; return `<button class="b vide petit" data-creneau="${t.replace(/^./, (x) => x.toUpperCase())}">${t}</button>`; }).join('')}</div>`}</div>`
+    : !vend && v.etape === 4 ? `<div class="encart t2"><h2>La pièce correspond-elle à sa fiche ?</h2><p>Comparez l’état, le numéro et les papiers. Il vous reste ${reste(v.dates[4], TARIF.accord)}.</p><div class="rang"><button class="b" data-accord>Oui, tout est conforme</button><button class="l" data-ecart>Signaler un écart</button></div></div>` : '';
+  z.innerHTML = `<nav class="chemin" aria-label="Où vous êtes"><a href="#${vend ? 'ventes' : 'achats'}">${vend ? 'Mes ventes' : 'Mes achats'}</a><span>${esc(p.titre)}</span></nav>
+<div class="suivi t${p.fond || 6}"><div><div class="vue"><img src="${src(p.photos[0])}" alt="${esc(p.titre)}"></div>
+<dl class="faits" style="margin-top:20px"><div><dt>${vend ? 'Prix de vente' : 'Prix payé'}</dt><dd>${euros(v.prix)}</dd></div>${vend ? `<div><dt>Commission</dt><dd>${euros(c.commission)}</dd></div><div><dt>Vous recevez</dt><dd><b>${euros(c.net)}</b></dd></div>` : ''}<div><dt>${vend ? 'Acheteur' : 'Vendeur'}</dt><dd>Membre à ${esc(v.avec.ville)}</dd></div></dl></div>
+<div><h1 style="font-size:clamp(30px,2.8vw,40px)">${esc(p.titre)}</h1><p style="margin:8px 0 30px" class="doux">${argent(v)}</p>${encart}
+<ol class="etapes">${ETAPES.map((x, n) => `<li class="${n <= v.etape ? 'ok' : ''}" ${n === v.etape ? 'aria-current="step"' : ''}>${v.dates[n] && n <= v.etape ? `<time>${dateC(v.dates[n])}</time>` : ''}<b>${x.nom}</b>${n === v.etape ? `<p>${!vend && n === 4 ? 'Vous avez 72 heures pour donner votre accord ou signaler un écart.' : x.dit}</p>` : ''}</li>`).join('')}</ol>
+<div class="rang">${v.etape >= 3 ? '<button class="l" data-rapport>Voir le rapport de l’expert</button>' : ''}<a class="l" href="#messages">Écrire à ${CONSEIL.prenom}</a>${!vend && v.etape === 5 ? `<a class="l" href="#vendre-${p.id}">Revendre cette pièce</a>` : ''}</div>
+${encours(v) && !v.litige && !(v.role === 'acheteur' && v.etape === 4) ? '<div class="essai"><span>Démonstration</span><button class="l" data-avance>Passer à l’étape suivante</button></div>' : ''}</div></div>`;
+  z.onclick = (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if ('creneau' in b.dataset) { v.creneau = b.dataset.creneau; garde(); return rafraichit(v.creneau ? 'Horaire confirmé.' : ''); }
+    if ('avance' in b.dataset) { if (v.etape === 1 && vend) v.creneau ||= 'Horaire fixé par votre conseiller'; avance(v); return rafraichit(`Étape suivante : ${ETAPES[v.etape].nom.toLowerCase()}.`); }
+    if ('accord' in b.dataset) { avance(v); return rafraichit('Merci. Le vendeur est payé.'); }
+    if ('rapport' in b.dataset) return rapport(p, v);
     if ('ecart' in b.dataset) {
-      const d = fenetre('Qu’est-ce qui ne va pas ?', '<form class="pile" data-f novalidate><div class="champ"><label for="ec">Décrivez l’écart avec le dossier</label><textarea id="ec" maxlength="400"></textarea><small>Le paiement reste gardé. La pièce repart chez l’expert, et vous êtes remboursé si l’écart est confirmé.</small></div><button class="bouton">Envoyer au bureau</button></form>');
-      $('[data-f]', d).onsubmit = (x) => { x.preventDefault(); const t = $('#ec', d).value.trim(); if (!t) return $('#ec', d).focus(); v.litige = t; garde(); d.close(); rafraichit('Le bureau est prévenu. Rien ne sera versé.'); };
+      const d = fenetre('Signaler un écart', `<form class="pile" data-f novalidate><p>Le paiement reste bloqué. L’expert revoit la pièce et votre conseiller vous répond sous 24 heures.</p><div class="champ"><label for="ec">Qu’est-ce qui ne correspond pas à la fiche ?</label><textarea id="ec" maxlength="400"></textarea></div><p class="erreur" role="alert"></p><button class="b">Envoyer</button></form>`);
+      $('[data-f]', d).onsubmit = (f) => { f.preventDefault(); const t = $('#ec', d).value.trim(); if (!t) { $('.erreur', d).textContent = 'Décrivez l’écart en une phrase.'; return; } v.litige = t; garde(); d.close(); rafraichit('Écart signalé.'); };
     }
   };
+}
+const rapport = (p, v) => fenetre('Rapport de l’expert', `<p class="doux" style="margin-bottom:16px">${dateC(v.dates[3] || Date.now())}. Exemple de démonstration.</p><dl class="faits"><div><dt>Pièce</dt><dd>${esc(p.maison)}, ${esc(p.titre.toLowerCase())}</dd></div><div><dt>Matière</dt><dd>Conforme : ${esc(p.matiere.toLowerCase())}</dd></div><div><dt>Marquage</dt><dd>Lisible et cohérent avec l’année ${esc(p.annee.toLowerCase())}</dd></div><div><dt>État</dt><dd>${esc(p.defauts)}</dd></div><div><dt>Papiers</dt><dd>${documents(p.categorie).filter((d) => p.docs.includes(d.id)).map((d) => d.nom.split(',')[0].toLowerCase()).join(', ').replace(/^./, (c) => c.toUpperCase())}</dd></div><div><dt>Conclusion</dt><dd><b>Conforme à la fiche</b></dd></div></dl>`);
+
+/* ─── Offres ─── */
+const ETAT = { attente: 'En attente de réponse', acceptee: 'Acceptée', refusee: 'Refusée', contre: 'Contre-proposition', close: 'Terminée, la pièce n’est plus en vente' };
+export const listeOffres = (l) => `<ul class="afaire offres">${l.map((o) => {
+  const p = piece(o.piece), recue = o.sens === 'recue', vive = ['attente', 'contre'].includes(o.statut) && p.statut === 'vente', m = o.statut === 'contre' ? o.contre : o.montant;
+  return `<li class="t${p.fond || 6} offre" data-offre="${o.id}"><img src="${src(p.photos[0], true)}" alt="" width="240" height="300"><div><h3>${euros(m)}</h3><p><a href="#piece-${p.id}">${esc(p.titre)}</a>, prix demandé ${euros(p.prix)}.${recue ? ` Vous recevriez ${euros(net(m))}.` : ''}</p>${o.mot ? `<p>« ${esc(o.mot)} »</p>` : ''}<p class="doux">${recue ? `Membre à ${esc(o.ville)}, ` : `${ETAT[o.statut]}, `}${depuis(o.date)}</p>
+${!vive ? (recue ? `<p>${ETAT[o.statut]}</p>` : '') : recue ? (o.statut === 'attente' ? '<div class="rang"><button class="b petit" data-oui>Accepter</button><button class="l" data-contre>Proposer un autre prix</button><button class="l" data-non>Refuser</button></div>' : '<p>Votre proposition est envoyée.</p>') : o.statut === 'contre' ? `<div class="rang"><button class="b petit" data-prends>Acheter à ${euros(o.contre)}</button><button class="l" data-retire>Refuser</button></div>` : '<div class="rang"><button class="l" data-retire>Retirer mon offre</button></div>'}
+${vive && ((!recue && o.statut === 'attente') || (recue && o.statut === 'contre')) ? `<div class="essai" style="margin-top:4px;padding:10px 12px"><span>Démonstration, réponse de l’autre membre</span><button class="l" data-jeu="oui">Accepte</button>${recue ? '' : '<button class="l" data-jeu="contre">Propose un prix</button>'}<button class="l" data-jeu="non">Refuse</button></div>` : ''}</div></li>`;
+}).join('')}</ul>`;
+
+export function brancheOffres(z) {
+  z.addEventListener('click', (ev) => {
+    const li = ev.target.closest('[data-offre]'), b = ev.target.closest('button'); if (!li || !b) return;
+    const e = etat(), o = e.offres.find((x) => x.id === li.dataset.offre), p = piece(o.piece), d = b.dataset;
+    const conclut = (role, prix) => { o.statut = 'acceptee'; const v = ouvreVente(p, { role, prix, avec: role === 'acheteur' ? { numero: p.vendeur.numero, ville: p.vendeur.ville } : { numero: o.de, ville: o.ville } }); va(`#suivi-${v.id}`, role === 'acheteur' ? 'Achat confirmé.' : 'Offre acceptée. L’acheteur a réglé.'); };
+    if ('oui' in d) return conclut('vendeur', o.montant);
+    if ('prends' in d) return conclut('acheteur', o.contre);
+    if ('non' in d) { o.statut = 'refusee'; garde(); return rafraichit('Offre refusée.'); }
+    if ('retire' in d) { e.offres.splice(e.offres.indexOf(o), 1); garde(); return rafraichit('Offre retirée.'); }
+    if ('contre' in d) return autrePrix(o, p);
+    if (d.jeu === 'oui') return o.sens === 'recue' ? conclut('vendeur', o.contre) : conclut('acheteur', o.montant);
+    if (d.jeu === 'contre') { o.statut = 'contre'; o.contre = Math.round((o.montant + p.prix) / 20) * 10; garde(); return rafraichit(`Le vendeur propose ${euros(o.contre)}.`); }
+    if (d.jeu === 'non') { o.statut = 'refusee'; garde(); return rafraichit('L’autre membre refuse.'); }
+  });
+}
+function autrePrix(o, p) {
+  const d = fenetre('Proposer un autre prix', `<form class="pile" data-f novalidate><p>Offre reçue : ${euros(o.montant)}. Prix demandé : ${euros(p.prix)}.</p><div class="champ"><label for="cp">Votre prix, en euros</label><input type="number" id="cp" min="${o.montant + 1}" max="${p.prix}" value="${Math.round((o.montant + p.prix) / 20) * 10}" inputmode="numeric"></div><p id="cp-net"></p><p class="erreur" role="alert"></p><button class="b">Envoyer</button></form>`);
+  const maj = () => { $('#cp-net', d).textContent = `Vous recevriez ${euros(net($('#cp', d).value))}.`; }; maj(); $('#cp', d).oninput = maj;
+  $('[data-f]', d).onsubmit = (e) => { e.preventDefault(); const n = Math.round(Number($('#cp', d).value)); if (!(n > o.montant && n <= p.prix)) { $('.erreur', d).textContent = `Indiquez un prix entre ${euros(o.montant + 1)} et ${euros(p.prix)}.`; return; } o.statut = 'contre'; o.contre = n; garde(); d.close(); rafraichit('Proposition envoyée.'); };
 }

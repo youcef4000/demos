@@ -1,4 +1,0 @@
-Antic Didone (Santiago Orozco), Pinyon Script (Nicole Fally), Ysabeau Office (Christian Thalmann)
-SIL Open Font License 1.1 : https://openfontlicense.org. Fichiers issus de Fontsource.
-Les lettres du nom « Dévolu » (js/sceau.js) sont retaillées à partir d'Antic Didone.
-GSAP 3.13 et ScrollTrigger (vendor/) : licence « Standard no charge », https://gsap.com/standard-license

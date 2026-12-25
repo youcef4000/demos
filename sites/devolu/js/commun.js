@@ -1,18 +1,15 @@
-// Petits outils partagés par la candidature, l'espace membre et le bureau.
-import { documents, indiceProvenance } from './regles.js';
-import { cachet } from './sceau.js';
-
+// Petits outils partagés par toutes les pages.
+const IMG = new URL('../img/p/', import.meta.url).href;
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-export const src = (p, petit) => (String(p).startsWith('data:image/') ? p : `../img/pieces/${encodeURIComponent(p)}${petit && !/-\d$/.test(p) ? '-p' : ''}.webp`);
-export const lettres = (n, f) => (n === 1 && f ? 'une' : ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six'][n] || String(n));
-export const maj1 = (t) => t[0].toUpperCase() + t.slice(1);
+export const src = (p, petit) => (String(p).startsWith('data:image/') ? p : `${IMG}${encodeURIComponent(p)}${petit && !/-[23]$/.test(p) ? '-p' : ''}.webp`);
 export const dateC = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 export const depuis = (d) => { const h = (Date.now() - new Date(d)) / 36e5; return h < 1 ? 'à l’instant' : h < 24 ? `il y a ${Math.round(h)} h` : h < 48 ? 'hier' : `il y a ${Math.round(h / 24)} jours`; };
+export const s = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
-/** Pastille d'indice : cachet de la pièce et note de son dossier. */
-export const pastille = (p) => { const i = indiceProvenance(p.categorie, p.docs); return `<span class="pastille" title="Indice de provenance : ${i.indice} sur 100">${cachet(p.id)}<b>${i.indice}</b></span>`; };
+const T = { cherche: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>', coeur: '<path d="M12 20.5C5.5 15.8 3 12.6 3 9.1 3 6.3 5.1 4.4 7.5 4.4c1.9 0 3.5 1 4.5 2.9 1-1.9 2.6-2.9 4.5-2.9 2.4 0 4.5 1.9 4.5 4.7 0 3.5-2.5 6.7-9 11.4z"/>', message: '<path d="M3.5 5h17v12h-9L6.5 21v-4h-3z"/>', compte: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.4 3.8-6.6 8-6.6s7.4 2.2 8 6.6"/>', ferme: '<path d="M5 5l14 14M19 5L5 19"/>', coche: '<path d="M4 12.5l5 5L20 6.5"/>', plus: '<path d="M12 4v16M4 12h16"/>', photo: '<path d="M3 7.5h4.5L9 5h6l1.500 2.500H21V19H3z"/><circle cx="12" cy="13" r="3.600"/>', grille: '<path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/>', cadenas: '<path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/>', filtre: '<path d="M3 7h18M6.500 12h11M10 17h4"/>', camion: '<path d="M2.500 6h12v11h-12zM14.500 10H19l2.500 3.500V17h-7z"/><circle cx="7" cy="18" r="1.800"/><circle cx="17.500" cy="18" r="1.800"/>' };
+export const icone = (n) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">${T[n]}</svg>`;
 
 let minuterie;
 export function dit(texte) {
@@ -22,11 +19,14 @@ export function dit(texte) {
   clearTimeout(minuterie); minuterie = setTimeout(() => z.classList.remove('vu'), 4200);
 }
 
+// Un message d'erreur disparaît dès que la personne corrige
+document.addEventListener('input', (e) => { const f = e.target.closest?.('form')?.querySelector('.erreur'); if (f) f.textContent = ''; });
+
 /** Fenêtre de dialogue. `corps` est du HTML déjà échappé. Renvoie l'élément <dialog>. */
 export function fenetre(titre, corps, classe = '') {
   const d = document.createElement('dialog');
-  d.className = `fenetre ${classe}`;
-  d.innerHTML = `<form method="dialog" class="f-ferme"><button aria-label="Fermer"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></button></form><h2>${esc(titre)}</h2><div class="f-corps">${corps}</div>`;
+  d.className = `fenetre ${classe}`; d.setAttribute('aria-label', titre);
+  d.innerHTML = `<form method="dialog" class="f-ferme"><button aria-label="Fermer">${icone('ferme')}</button></form><h2>${esc(titre)}</h2>${corps}`;
   document.body.append(d);
   d.addEventListener('close', () => d.remove());
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
@@ -49,7 +49,7 @@ export async function photo(fichier, cote = 900, qualite = 0.74) {
   } finally { URL.revokeObjectURL(u); }
 }
 
-/** Un ticket inventé, pour essayer le masquage sans fournir le sien. */
+/** Un ticket inventé, pour essayer sans fournir le sien. */
 export function ticketExemple(maison = 'Maison d’exemple', prix = '6 900,00') {
   const c = document.createElement('canvas'); c.width = 560; c.height = 820;
   const x = c.getContext('2d'); x.fillStyle = '#f7f4ee'; x.fillRect(0, 0, 560, 820); x.fillStyle = '#2b1c22'; x.textAlign = 'center';
@@ -65,13 +65,13 @@ export function ticketExemple(maison = 'Maison d’exemple', prix = '6 900,00') 
 /** Masquage : on trace des rectangles, ils sont gravés dans l'image avant qu'elle ne soit gardée. */
 export function masque(image) {
   return new Promise((fini) => {
-    const d = fenetre('Masquez ce qui vous regarde', `<p class="aide">Passez le doigt ou la souris sur votre nom, votre téléphone et votre carte. Ce qui est caché ici l’est pour tout le monde, bureau compris.</p>
+    const d = fenetre('Masquez vos informations personnelles', `<p class="aide">Tracez un rectangle sur votre nom, votre téléphone et votre numéro de carte. Ces zones sont effacées de la photo avant l’envoi.</p>
 <canvas class="toile" tabindex="0" aria-label="Document à masquer : tracez un rectangle sur chaque zone à cacher"></canvas>
-<div class="rang"><button type="button" class="bouton fin petit" data-m="annule">Annuler le dernier</button><button type="button" class="bouton petit" data-m="valide">Garder ainsi</button></div>`, 'large');
+<div class="rang"><button type="button" class="b vide petit" data-m="annule">Annuler le dernier</button><button type="button" class="b petit" data-m="valide">Valider</button></div>`, 'large');
     const c = $('canvas', d), x = c.getContext('2d'), rects = [];
     let en = null, rendu = null;
     const i = new Image();
-    const dessine = () => { x.drawImage(i, 0, 0); x.fillStyle = '#1b1015'; [...rects, ...(en ? [en] : [])].forEach((r) => x.fillRect(r.x, r.y, r.l, r.h)); };
+    const dessine = () => { x.drawImage(i, 0, 0); x.fillStyle = '#1d1d1d'; [...rects, ...(en ? [en] : [])].forEach((r) => x.fillRect(r.x, r.y, r.l, r.h)); };
     i.onload = () => { c.width = i.naturalWidth; c.height = i.naturalHeight; dessine(); };
     i.src = image;
     const pos = (e) => { const b = c.getBoundingClientRect(); return [(e.clientX - b.left) * c.width / b.width, (e.clientY - b.top) * c.height / b.height]; };
@@ -85,28 +85,6 @@ export function masque(image) {
     d.addEventListener('close', () => fini(rendu));
   });
 }
-
-/** Lignes du dossier à réunir : une case par document, une photo pour les papiers. */
-export const lignesDossier = (p) => documents(p.categorie).map((d) => {
-  const a = p.docs?.includes(d.id), f = p.fichiers?.[d.id];
-  return `<li class="doc ${a ? 'acquis' : ''}"><label><input type="checkbox" data-doc="${d.id}" ${a ? 'checked' : ''}><span><b>${d.nom}</b><small>${d.aide}</small></span></label>
-<div class="d-act">${f ? `<img src="${f}" alt="Votre document, zones masquées">` : ''}<label class="lien d-photo"><input type="file" accept="image/*" data-fichier="${d.id}" class="vh"><span>${f ? 'Remplacer' : 'Ajouter la photo'}</span></label>${d.id === 'ticket' && !f ? `<button type="button" class="lien" data-exemple="${d.id}">Essayer avec un ticket inventé</button>` : ''}</div></li>`;
-}).join('');
-
-/** Branche une liste `lignesDossier`. `apres` est appelé après chaque changement. */
-export function brancheDossier(zone, p, apres) {
-  p.docs ||= []; p.fichiers ||= {};
-  const pose = async (doc, image) => { const m = await masque(image); if (!m) return; p.fichiers[doc] = m; if (!p.docs.includes(doc)) p.docs.push(doc); apres(); };
-  zone.addEventListener('change', async (e) => {
-    const t = e.target;
-    if (t.dataset.doc) { p.docs = t.checked ? [...new Set([...p.docs, t.dataset.doc])] : p.docs.filter((x) => x !== t.dataset.doc); if (!t.checked) delete p.fichiers[t.dataset.doc]; apres(); }
-    if (t.dataset.fichier && t.files[0]) { try { await pose(t.dataset.fichier, await photo(t.files[0], 760)); } catch (x) { dit(x.message); } t.value = ''; }
-  });
-  zone.addEventListener('click', (e) => { const b = e.target.closest('[data-exemple]'); if (b) pose(b.dataset.exemple, ticketExemple(p.maison || undefined)); });
-}
-
-/** Jauge du dossier. */
-export const jauge = (p) => { const i = indiceProvenance(p.categorie, p.docs); return `<div class="jauge" role="img" aria-label="Indice de provenance ${i.indice} sur 100"><div class="j-cachet">${cachet(p.id || p.titre || 'dossier')}</div><p><strong>${i.indice}</strong> sur 100</p><p>${i.mention}</p><i style="--v:${i.indice}%"></i></div>`; };
 
 /** Espaces insécables devant ? ! : ; et » dans tout ce qui s'affiche (typographie française). */
 const lie = (n) => {

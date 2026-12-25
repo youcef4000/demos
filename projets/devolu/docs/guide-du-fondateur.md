@@ -1,4 +1,4 @@
-# Tenir le cercle Dévolu
+# Ouvrir Dévolu : le guide du propriétaire
 
 Recherches faites en décembre 2026. Les tarifs, les seuils et les délais sont des propositions : ils se changent dans `sites/devolu/js/regles.js`.
 
@@ -6,22 +6,22 @@ Recherches faites en décembre 2026. Les tarifs, les seuils et les délais sont 
 
 **Réponse courte : bouche-à-oreille d'abord, avec un barème écrit.** Le bouche-à-oreille amène les bonnes personnes. Le barème vous évite de choisir à la tête, et vous protège si quelqu'un conteste un refus.
 
-1. **Trente à cinquante personnes que vous connaissez.** Appelez-les une par une. Demandez deux pièces à chacune. Le cabinet ouvre plein, et les premières ventes se font entre gens qui se font confiance. Première année offerte.
+1. **Trente à cinquante personnes que vous connaissez.** Appelez-les une par une. Demandez deux pièces à chacune. Le catalogue ouvre plein, et les premières ventes se font entre gens qui se font confiance. Première année offerte.
 2. **Leurs invités.** Trois invitations par membre et par an. Celui qui invite répond de son invité pendant six mois.
-3. **Les candidatures en ligne.** À ouvrir en dernier, quand le cabinet peut les accueillir.
+3. **Les candidatures en ligne.** À ouvrir en dernier, quand le catalogue est assez fourni.
 
 ### Le barème, sur 100
 
 | Critère | Points | Comment on note |
 |---|---|---|
 | Parrainage | 30 | un parrain confirmé : 22, deux : 30 |
-| Pièce de candidature | 30 | complétude du dossier : ticket, certificat, numéro, boîte |
+| Première pièce | 30 | complétude du dossier : ticket, certificat, numéro, boîte |
 | Entretien | 25 | cinq questions identiques pour tous, de 0 à 5 |
 | Intention | 15 | trois questions, de 0 à 5 |
 
 70 et plus : on admet. De 50 à 69 : on appelle. Moins de 50 : liste d'attente. Les questions sont dans le bureau (`comite/`).
 
-Quatre vérifications ne se négocient pas : majorité, identité, une preuve d'achat, la charte signée. Une personne décide toujours ; si elle passe outre le barème, elle écrit pourquoi.
+Quatre vérifications ne se négocient pas : majorité, identité, une preuve d'achat, les règles acceptées. Une personne décide toujours ; si elle passe outre le barème, elle écrit pourquoi.
 
 ### Ne demandez pas la fortune
 
