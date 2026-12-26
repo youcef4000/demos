@@ -30,7 +30,7 @@ MOT = f'<svg role="img" aria-label="Dévolu" viewBox="0 -790 {n(X + ml - 90)} 80
 SIGNE = f'<svg aria-hidden="true" viewBox="0 -700 {n(dl)} 700">{signe}</svg>'
 if len(sys.argv) > 2:
     h = '<meta charset=utf8><style>body{margin:0;display:grid;grid-template-columns:repeat(2,1fr);width:1500px;font-size:0}div{padding:44px;display:grid;gap:34px;align-content:start}svg{display:block}.a svg{height:74px}.b svg{height:26px}.c svg{height:150px}.d svg{height:20px}</style>'
-    for f, c, a in (('#E8D9BC', '#1B2B47', '#B08C57'), ('#1B2B47', '#E8D9BC', '#E6CB95')): h += f'<div style="background:{f};color:{c}"><style>[data-a="{a}{f}"] .accent{{color:{a}}}</style><span class=a data-a="{a}{f}">{MOT}</span><span class=b data-a="{a}{f}">{MOT}</span><span class=c data-a="{a}{f}">{SIGNE}</span><span class=d data-a="{a}{f}">{SIGNE}</span></div>'
+    for f, c, a in (('#ECD8AB', '#0A1B5E', '#B8893D'), ('#0A1B5E', '#ECD8AB', '#EFCD84')): h += f'<div style="background:{f};color:{c}"><style>[data-a="{a}{f}"] .accent{{color:{a}}}</style><span class=a data-a="{a}{f}">{MOT}</span><span class=b data-a="{a}{f}">{MOT}</span><span class=c data-a="{a}{f}">{SIGNE}</span><span class=d data-a="{a}{f}">{SIGNE}</span></div>'
     pathlib.Path(sys.argv[2]).write_text(h); sys.exit()
 (site / 'js/logo.js').write_text(f"// Le nom et le signe, tracés en courbes par projets/devolu/outils/logo.py : un D plein, traversé par une vague.\nexport const MOT = '{MOT}';\nexport const D = '{SIGNE}';\n")
 for p in site.rglob('*.html'):

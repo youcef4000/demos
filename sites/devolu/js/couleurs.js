@@ -1,12 +1,12 @@
-// Essai : bleu nuit et or, en deux dosages. « or » ouvre le site sur un fond doré, « bleu » sur un fond bleu nuit ; le reste ne change pas.
-// Quand le choix est fait, la vitrine garde son fond et ce fichier disparaît.
+// Essai : le bleu roi en deux tons, « profond » et « vif » (les valeurs sont en haut de css/style.css). L'or est le même.
+// Quand le choix est fait, il ne reste qu'un bleu dans css/style.css et ce fichier disparaît.
 (() => {
-  const M = { or: 'Fond doré', bleu: 'Fond bleu' };
+  const M = { profond: 'Bleu roi foncé', vif: 'Bleu roi vif' };
   const racine = document.documentElement, CLE = 'devolu.couleurs', lit = () => { try { return localStorage.getItem(CLE); } catch { return null; } };
   const adresse = new URLSearchParams(location.search), demande = adresse.get('couleurs');
   racine.dataset.matiere = adresse.get('matiere') || 'or'; // or, verre ou halo : le fond, voir js/fond.js
-  let ici = M[demande] ? demande : M[lit()] ? lit() : 'or';
-  const pose = (k) => { ici = k; racine.dataset.couleurs = k; try { localStorage.setItem(CLE, k); } catch { /* mémoire indisponible */ } document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(racine).getPropertyValue('--clair').trim() || '#e8d9bc'); racine.dispatchEvent(new CustomEvent('couleurs', { detail: k })); };
+  let ici = M[demande] ? demande : M[lit()] ? lit() : 'profond';
+  const pose = (k) => { ici = k; racine.dataset.couleurs = k; try { localStorage.setItem(CLE, k); } catch { /* mémoire indisponible */ } document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(racine).getPropertyValue('--fonce').trim() || '#0a1b5e'); racine.dispatchEvent(new CustomEvent('couleurs', { detail: k })); };
   pose(ici);
   addEventListener('DOMContentLoaded', () => {
     const z = document.createElement('div'); z.className = 'essais'; z.setAttribute('role', 'group'); z.setAttribute('aria-label', 'Essayer d’autres couleurs');
