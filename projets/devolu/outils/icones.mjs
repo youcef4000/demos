@@ -6,19 +6,23 @@ import { readFile, writeFile } from 'node:fs/promises';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv[2] || 'http://localhost:8000/devolu/', img = fileURLToPath(new URL('../../../sites/devolu/img/', import.meta.url));
 const source = await readFile(new URL('../../../sites/devolu/js/logo.js', import.meta.url), 'utf8');
-const D = source.match(/D = '(.*?)';/s)[1], CHARBON = '#171719', CREME = '#f2eadd', ORANGE = '#ff552e';
-// Le D crème sur charbon, une lame dans la couleur rare
-await writeFile(`${img}icone.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="${CHARBON}"/><g transform="translate(199 850)" color="${CREME}">${D.replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/class="accent" fill="currentColor"/g, `fill="${ORANGE}"`)}</g></svg>\n`);
-const nav = await chromium.launch(), page = await nav.newPage({ viewport: { width: 1200, height: 630 } });
-await page.goto(`${base}mentions/index.html`);
+const D = source.match(/D = '(.*?)';/s)[1], TAUPE = '#5e4b42', NUDE = '#f2e4da', ROSE = '#e0a48f';
+// Le D nude sur taupe, sa vague en or rose
+await writeFile(`${img}icone.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="${TAUPE}"/><g transform="translate(199 850)" color="${NUDE}">${D.replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/class="accent" fill="currentColor"/g, `fill="${ROSE}"`)}</g></svg>\n`);
+const nav = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }), page = await nav.newPage({ viewport: { width: 1200, height: 630 } });
+await page.addInitScript('window.fondForce = true');
 const pose = (html) => page.evaluate(async (h) => { const { MOT } = await import('../js/logo.js'); document.body.style.cssText = 'margin:0;overflow:hidden;background:#fff'; document.body.innerHTML = h.replace('{mot}', MOT); await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode())); }, html);
-await pose(`<style>.og{position:fixed;inset:0;overflow:hidden;color:${CREME};background:repeating-linear-gradient(90deg,rgb(255 255 255/.07) 0 1px,transparent 1px 26px,rgb(0 0 0/.22) 34px),radial-gradient(420px 520px at 840px 320px,${ORANGE},rgb(255 85 46/.5) 46%,transparent),${CHARBON}}.og svg{height:74px;width:auto;display:block}.og .accent{color:${ORANGE}}</style>
-<div class="og"><b style="position:absolute;left:470px;top:-26px;font:600 380px/1 Hanken;letter-spacing:-.055em">Sac</b><img src="../img/p/sac-cognac.webp" style="position:absolute;height:610px;left:590px;top:48px">
-<div style="position:absolute;left:64px;top:60px">{mot}</div><p style="position:absolute;left:64px;bottom:56px;margin:0;font:500 46px/1.12 Hanken;letter-spacing:-.035em;width:430px">Pièces de luxe d’occasion, entre membres</p></div>`);
+// L'image de partage reprend la vitrine : la vraie page, sans ses boutons, avec le fond en or liquide
+await page.goto(`${base}index.html?matiere=or`);
+await page.waitForSelector('.fond-vif', { state: 'attached' });
+await page.addStyleTag({ content: `.demo,nav,.matieres,.h-index,.h-fiche,.h-texte,header{visibility:hidden!important}*{animation:none!important}` });
+await page.evaluate(async () => { const { MOT } = await import('./js/logo.js'); const d = document.createElement('div'); d.innerHTML = `<div style="position:fixed;left:64px;bottom:78px;z-index:99"><div class="marque">${MOT}</div><p style="margin:22px 0 0;font:500 31px/1.18 Hanken;letter-spacing:-.03em;width:212px">Pièces de luxe d’occasion, entre membres</p></div>`; document.body.append(d); d.querySelector('svg').style.height = '78px'; });
+await page.waitForTimeout(1800);
 await page.screenshot({ path: `${img}og.jpg`, type: 'jpeg', quality: 88 });
+await page.goto(`${base}mentions/index.html`);
 for (const [n, t, part] of [['icone-180', 180, 100], ['icone-192', 192, 100], ['icone-512', 512, 100], ['icone-masque', 512, 84]]) {
   await page.setViewportSize({ width: t, height: t });
-  await pose(`<div style="position:fixed;inset:0;background:${CHARBON};display:grid;place-items:center"><img src="../img/icone.svg" style="width:${part}%"></div>`);
+  await pose(`<div style="position:fixed;inset:0;background:${TAUPE};display:grid;place-items:center"><img src="../img/icone.svg" style="width:${part}%"></div>`);
   await page.screenshot({ path: `${img}${n}.png` });
 }
 await nav.close();

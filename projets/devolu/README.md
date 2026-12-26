@@ -10,8 +10,8 @@ Vente de pièces de luxe d'occasion entre membres. Le site est dans `sites/devol
 | `app/` | le membre : accueil, catalogue, vendre, ventes, achats, favoris, messages, compte |
 | `comite/` | le propriétaire : personnes à valider, invitations, pièces à vérifier, ventes en cours |
 
-Le thème : du verre cannelé, une grande lettre nette (Hanken Grotesk) et trois couleurs. Une claire, une foncée, et une troisième, rare, gardée pour ce qui compte : le bouton principal, la somme à recevoir, la lumière derrière la pièce.
-Trois mariages sont à l'essai, à comparer avec les pastilles du site ou par l'adresse : `?couleurs=nude`, `?couleurs=rouge`, `?couleurs=orange`. Pourquoi ces choix : `docs/etude-luxe.md`.
+Le thème : des surfaces parfaitement lisses, une grande lettre nette (Hanken Grotesk) et trois couleurs choisies par le propriétaire : nude, taupe et or rose. L'or rose est gardé pour ce qui compte : le bouton principal, la somme à recevoir, la lumière derrière la pièce. Ni plis, ni rainures, ni satin.
+Trois matières sont à l'essai pour le fond, à comparer avec les pastilles du site ou par l'adresse : `?matiere=or` (or rose liquide, conseillée), `?matiere=verre` (billes de verre), `?matiere=halo` (disque de lumière). Pourquoi ces choix : `docs/etude-luxe.md`.
 
 ## Entrer : sur invitation seulement
 
@@ -24,7 +24,7 @@ Il n'y a pas d'inscription libre, et un test le vérifie. Deux portes :
 
 - **Tarifs, seuils, critères, papiers par catégorie** : `js/regles.js`, et nulle part ailleurs.
 - **Pièces, membres et demandes d'exemple** : `js/donnees.js` (maisons inventées ; le deuxième champ vaut 1 pour un fond clair, 2 pour un fond foncé ; `MOTS`, `ARRIVEES` et `PUBLIQUES` choisissent les pièces montrées à tous).
-- **Couleurs, verre et caractères** : le haut de `css/style.css`. Le fond en verre cannelé est dans `js/verre.js` et prend les mêmes couleurs. Quand le mariage sera choisi : garder un seul bloc `[data-mariage]` et retirer `js/mariages.js`.
+- **Couleurs, verre et caractères** : le haut de `css/style.css`. Le fond est dans `js/fond.js` et prend les mêmes couleurs. Quand la matière sera choisie : n'en garder qu'une dans `MATIERES` et retirer `js/matieres.js`.
 - **Mouvements** (défilement, reflets, rangées à faire glisser, passage d'une page à l'autre) : `js/fluide.js`. Si l'appareil est lent ou demande moins d'animations, un dégradé fixe prend le relais.
 - **Logo** : `outils/logo.py` le trace et l'écrit dans `js/logo.js` et dans les pages.
 - **Une nouvelle pièce** : détourer la photo, puis `python3 outils/pieces.py`.
