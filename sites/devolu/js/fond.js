@@ -15,20 +15,20 @@ const FIN = `
 void main(){float a=r.x/r.y,b=0.;vec2 u=vec2(v.x*a,v.y),d=u-vec2(o.x*a,o.y);float e=length(d)+.0001,w=sin(e*15.-o.z*7.)*exp(-abs(e-o.z*.85)*4.5)*exp(-o.z*1.35)*step(0.,o.z);u+=d/e*w*.03;
  for(int j=0;j<6;j++)b=max(b,z[j].z*smoothstep(-1.4/r.y,1.4/r.y,min(v.y-z[j].x,z[j].y-v.y)));
  vec3 c=scene(u,vec2(l.x*a,l.y),a,b);gl_FragColor=vec4(c+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)*.008,1.);}`;
-/** Les trois matières à l'essai. */
+/** Les matières possibles : attribut data-matiere de la page. */
 const MATIERES = {
-  // Un ruban d'or rose en fusion, bombé et parfaitement lisse, qui reflète une pièce claire.
+  // Un ruban de métal en fusion, bombé et parfaitement lisse, qui reflète une pièce claire.
   or: `
 float axe(float x,float t,float k0){return mix((r.x<r.y*.9?.33:.46)-.92*smoothstep(-.42,1.45,x)+.045*sin(x*3.6+t),(r.x<r.y*.9?-.12:.06)+.85*x+.35*x*x+.02*sin(x*5.+t),k0);}
 vec3 goutte(vec2 q,vec2 e,float R){vec2 w=q-e;float x=.98*exp(-dot(w,w)/R);return vec3(-2.*w/R*x,x);}
 vec3 champ(vec2 q,float t,float k0){float x=q.x,c=axe(x,t,k0),s=(axe(x+.02,t,k0)-c)/.02,R=mix(.088+.085*smoothstep(-.55,.95,x)+.014*sin(x*3.4-t*.8),.098+.014*sin(x*5.-t),k0),n=1./sqrt(1.+s*s),d=(q.y-c)*n,f=exp(-d*d/(R*R));
  return vec3(-2.*d/(R*R)*f*n*vec2(-s,1.),f)+step(k0,.5)*(goutte(q,vec2(.80+.012*sin(t),.16+.02*cos(t*.8)),.0040)+goutte(q,vec2(.61+.01*cos(t),-.385+.015*sin(t*.9)),.0016));}
-vec3 reflet(vec3 n){vec3 q=2.*n.z*n-vec3(0.,0.,1.);float y=q.y*.5+.5,x=q.x*.5+.5;vec3 s=mix(B,C,.42)*.86,h=mix(C,vec3(1.,.90,.84),.50),w=vec3(1.,.97,.945);
+vec3 reflet(vec3 n){vec3 q=2.*n.z*n-vec3(0.,0.,1.);float y=q.y*.5+.5,x=q.x*.5+.5;vec3 s=mix(B,C,.42)*.86,w=mix(A,vec3(1.),.78),h=mix(C,w,.52);
  vec3 c=mix(s,C,smoothstep(.0,.30,y));c=mix(c,h,smoothstep(.26,.56,y));c=mix(c,mix(s,C,.35),.62*exp(-pow((y-.40-.10*(x-.5))/.085,2.)));c=mix(c,w,smoothstep(.58,.80,y));return mix(c,h,smoothstep(.88,1.,y)*.55);}
 vec3 scene(vec2 u,vec2 m,float a,float b){vec3 c=mur(u,b);float s=l.z/.5,k0=smoothstep(.85,.45,l.w),t=T*.22;vec2 q=(u-m)/s-(p-.5)*vec2(.05,.03);
  float g=exp(-dot(q,q)*8.);c=mix(c,mix(mix(A,vec3(1.),.75),mix(B,C,.55),b),g*.8*l.w);
  vec3 K=champ(q,t,k0);vec2 G=K.xy;float F=K.z,I=.62;
- float D=(I-F)/(length(G)+1e-3);c*=1.-mix(.13,.30,b)*vec3(.72,1.,1.06)*exp(-max(D,0.)*13.);
+ float D=(I-F)/(length(G)+1e-3);c*=1.-mix(.15,.30,b)*(1.-B*.4)*exp(-max(D,0.)*13.);
  float H=sqrt(max(F-I,1e-4));vec3 n=normalize(vec3(-G.x,G.y,0.)/(2.*H)*.062+vec3(0.,0.,1.));
  n.xy+=.13*vec2(sin(q.x*3.1+q.y*2.+t*1.2),cos(q.y*3.4-q.x*1.6-t));n=normalize(n);
  vec3 M=reflet(n);M=mix(M,M*.90,b);
@@ -40,13 +40,13 @@ vec3 scene(vec2 u,vec2 m,float a,float b){float s=l.z/.5;vec3 c=fondu(u,m,s,b);
  for(int i=0;i<5;i++){float f=float(i),t=T*.19+f*2.1;vec2 e=i==0?mix(vec2(.50,-.19),vec2(.16,-.12),smoothstep(.85,.45,l.w)):i==1?vec2(a>1.?-.80:mix(-.47,-.80,smoothstep(.85,.45,l.w)),a>1.?-.20:.16):i==2?vec2(.30,.33):i==3?vec2(-.33,-.33):vec2(.74,.17);float R=(i==0?.205:i==1?(a>1.?.10:.15):i==2?.075:i==3?.06:.10)*s;e=m+e*s+vec2(.018*sin(t),.022*cos(t*.8))-(p-.5)*(.03+.012*f);
   vec2 w=u-e;float L=length(w)/R;c*=1.-.13*exp(-pow(max(0.,length(w-vec2(.02,.05)*s)/R-.92)*3.4,2.))*step(1.,L);if(L<1.03){float n=sqrt(max(0.,1.-L*L)),F=pow(1.-n,3.);vec2 y=e-w*(1.25-.75*n);vec3 x=fondu(y,m,s,b);
    x=mix(x,mix(A,vec3(1.),.8),mix(.30,.10,b));x=mix(x,mix(C,B,.25*b),F*.62);
-   x+=vec3(1.,.95,.92)*(.85*smoothstep(.30,.0,length((w/R-vec2(-.36,-.50))*vec2(1.,1.7)))*.8+.55*smoothstep(.16,.0,abs(L-.90))*smoothstep(.15,.95,dot(w/R,vec2(.55,.83)))+.28*smoothstep(.10,.0,abs(L-.95))*smoothstep(.2,1.,dot(w/R,vec2(-.6,-.8))));
+   x+=mix(A,vec3(1.),.6)*(.85*smoothstep(.30,.0,length((w/R-vec2(-.36,-.50))*vec2(1.,1.7)))*.8+.55*smoothstep(.16,.0,abs(L-.90))*smoothstep(.15,.95,dot(w/R,vec2(.55,.83)))+.28*smoothstep(.10,.0,abs(L-.95))*smoothstep(.2,1.,dot(w/R,vec2(-.6,-.8))));
    c=mix(c,x,smoothstep(1.,1.-3./r.y/R,L));}}
  return c;}`,
   // Un disque de lumière, net d'un côté et fondu de l'autre. Rien d'autre.
   halo: `
 vec3 scene(vec2 u,vec2 m,float a,float b){float s=l.z/.5,R=.43*s*(1.+.012*sin(T*.4));vec2 q=u-m+vec2(0.,.02*s)-(p-.5)*vec2(.03,.02);float L=length(q),f=.5+.5*sin(atan(q.y,q.x)+.9+T*.05);
- vec3 c=mur(u,b),x=mix(mix(vec3(1.),A,.35),C,smoothstep(-.55,1.05,q.y/R+.18*sin(T*.13)));x=mix(x,mix(C,vec3(1.,.86,.78),.30),.35*smoothstep(.9,.0,L/R));x=mix(x,mix(B,x,.80),b);
+ vec3 c=mur(u,b),x=mix(mix(vec3(1.),A,.35),C,smoothstep(-.55,1.05,q.y/R+.18*sin(T*.13)));x=mix(x,mix(C,vec3(1.),.35),.35*smoothstep(.9,.0,L/R));x=mix(x,mix(B,x,.80),b);
  c=mix(c,mix(C,A,.25),exp(-max(0.,L-R)*mix(7.,5.,b)/s)*mix(.34,.55,b)*l.w);
  float g=mix(.005,.16*s,f*f);return mix(c,x,smoothstep(R+g*.35,R-g,L)*min(1.,l.w*1.15));}`,
 };
@@ -68,7 +68,7 @@ function monte() {
   document.body.prepend(toile); taille(); addEventListener('resize', taille, { passive: true }); addEventListener('scroll', reveille, { passive: true });
   if (!doigt) addEventListener('pointermove', (e) => { vers = [e.clientX / innerWidth, e.clientY / innerHeight]; reveille(); }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) reveille(); });
-  racine.addEventListener('matiere', () => { prend(); lit(); reveille(); });
+  racine.addEventListener('couleurs', () => { prend(); lit(); reveille(); });
   new MutationObserver(reveille).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-fonce'] });
   reveille(); dessine(performance.now()); racine.classList.add('fond-vif');
 }

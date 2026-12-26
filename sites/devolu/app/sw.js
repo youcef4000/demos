@@ -1,5 +1,5 @@
 // Le service worker du dossier app/ : garde la page de l'espace membre pour l'ouvrir même sans réseau. Le réseau passe toujours en premier.
-const CACHE = 'devolu-6';
+const CACHE = 'devolu-7';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('devolu-') && n !== CACHE).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

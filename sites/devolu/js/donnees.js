@@ -44,9 +44,9 @@ export const PIECES = L.map(([id, fond, categorie, maison, titre, matiere, coule
 PIECES.push({ id: 'a-verifier', fond: 1, categorie: 'sacs', maison: 'Hestrange', titre: 'Sac Régente 25', matiere: 'Veau box', couleur: 'Noir', teinte: 'noir', annee: '2020', mesures: '25 × 19 × 11 cm', etat: 'tresbon', docs: ['ticket', 'boite', 'serie'], prix: 4900, vendeur: V[76], soumis: il(1), defauts: 'Angles légèrement frottés.', mot: '', photos: ['sac-regente', 'sac-regente-2', 'sac-regente-3'], negociable: true, discrete: false, statut: 'verification' });
 
 // Les pièces montrées hors du catalogue : la vitrine de l'accueil (avec le grand mot écrit derrière), les arrivées, et celles dont la fiche est publique.
-export const MOTS = { 'sac-cognac': 'Sac', solitaire: 'Bague', 'montre-fine': 'Montre', 'escarpins-velours': 'Talons', fauteuil: 'Fauteuil' };
+export const MOTS = { 'montre-fine': 'Montre', 'sac-cognac': 'Sac', 'lunettes-noires': 'Lunettes', solitaire: 'Bague', fauteuil: 'Fauteuil' };
 export const VITRINE = Object.keys(MOTS);
-export const ARRIVEES = ['sac-regente', 'bague-ovale', 'escarpins-noirs', 'lunettes-ecaille', 'trench', 'vase-lune', 'bottines', 'montre-fine'];
+export const ARRIVEES = ['sac-reporter', 'bague-ovale', 'veste-marine', 'lunettes-ecaille', 'trench', 'vase-lune', 'escarpins-noirs', 'sac-regente'];
 export const PUBLIQUES = [...VITRINE, ...ARRIVEES, 'montre-meridienne'];
 
 export const OFFRES = [

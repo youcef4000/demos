@@ -11,8 +11,7 @@ const ARRIVEES = D.ARRIVEES.map(P);
 
 /* ─── La vitrine ─── */
 const hero = $('#vitrine'), scene = $('#h-scene'), index = $('#h-index'), pause = $('#h-pause'), mot = $('#h-mot');
-const depart = Math.max(0, D.VITRINE.indexOf('solitaire')); // la pièce qui ouvre la page
-let ici = depart, joue = !calme, debut = ici;
+let ici = 0, joue = !calme, debut = ici;
 scene.innerHTML = VITRINE.map((p, n) => `<img src="${src(p.photos[0])}" alt="${n === ici ? esc(p.titre) : ''}" width="960" height="1200" draggable="false" ${n === ici ? 'class="ici" fetchpriority="high"' : 'loading="lazy"'}>`).join('');
 $('ol', index).innerHTML = VITRINE.map((p, n) => `<li><button type="button" data-n="${n}"><span>${esc(p.titre)}</span></button></li>`).join('');
 const images = $$('img', scene), carte = $('#h-fiche');
