@@ -9,7 +9,7 @@ precision highp float;
 precision mediump float;
 #endif
 varying vec2 v;uniform vec2 r,p;uniform float T,k;uniform vec3 z[6],o,A,B,C;uniform vec4 l;
-vec3 mur(vec2 u,float b){float n=.5+.26*sin(u.x*2.1+T*.11+u.y*1.3)+.2*sin(u.x*1.3-T*.08-u.y*2.2);vec3 j=mix(mix(A,C,.10),mix(A,vec3(1.),.62),smoothstep(.1,.95,n)),s=mix(B*.80,mix(B,A,.10),smoothstep(.1,.95,n));return mix(j,s,b);}
+vec3 mur(vec2 u,float b){float n=.5+.26*sin(u.x*2.1+T*.11+u.y*1.3)+.2*sin(u.x*1.3-T*.08-u.y*2.2);float q=(u.x*.42+u.y-.78+.10*sin(T*.07))/.34;vec3 j=mix(mix(A,C,.34),mix(A,vec3(1.),.42),clamp(smoothstep(.1,.95,n)*.62+.50*exp(-q*q),0.,1.)),s=mix(B*.80,mix(B,A,.10),smoothstep(.1,.95,n));return mix(j,s,b);}
 `;
 const FIN = `
 void main(){float a=r.x/r.y,b=0.;vec2 u=vec2(v.x*a,v.y),d=u-vec2(o.x*a,o.y);float e=length(d)+.0001,w=sin(e*15.-o.z*7.)*exp(-abs(e-o.z*.85)*4.5)*exp(-o.z*1.35)*step(0.,o.z);u+=d/e*w*.03;
@@ -23,7 +23,7 @@ float axe(float x,float t,float k0){return mix((r.x<r.y*.9?.33:.46)-.92*smoothst
 vec3 goutte(vec2 q,vec2 e,float R){vec2 w=q-e;float x=.98*exp(-dot(w,w)/R);return vec3(-2.*w/R*x,x);}
 vec3 champ(vec2 q,float t,float k0){float x=q.x,c=axe(x,t,k0),s=(axe(x+.02,t,k0)-c)/.02,R=mix(.088+.085*smoothstep(-.55,.95,x)+.014*sin(x*3.4-t*.8),.098+.014*sin(x*5.-t),k0),n=1./sqrt(1.+s*s),d=(q.y-c)*n,f=exp(-d*d/(R*R));
  return vec3(-2.*d/(R*R)*f*n*vec2(-s,1.),f)+step(k0,.5)*(goutte(q,vec2(.80+.012*sin(t),.16+.02*cos(t*.8)),.0040)+goutte(q,vec2(.61+.01*cos(t),-.385+.015*sin(t*.9)),.0016));}
-vec3 reflet(vec3 n){vec3 q=2.*n.z*n-vec3(0.,0.,1.);float y=q.y*.5+.5,x=q.x*.5+.5;vec3 s=mix(B,C,.42)*.86,w=mix(A,vec3(1.),.78),h=mix(C,w,.52);
+vec3 reflet(vec3 n){vec3 q=2.*n.z*n-vec3(0.,0.,1.);float y=q.y*.5+.5,x=q.x*.5+.5;vec3 s=mix(C*C*.86,B,.22),w=mix(A,vec3(1.),.78),h=mix(C,w,.52);
  vec3 c=mix(s,C,smoothstep(.0,.30,y));c=mix(c,h,smoothstep(.26,.56,y));c=mix(c,mix(s,C,.35),.62*exp(-pow((y-.40-.10*(x-.5))/.085,2.)));c=mix(c,w,smoothstep(.58,.80,y));return mix(c,h,smoothstep(.88,1.,y)*.55);}
 vec3 scene(vec2 u,vec2 m,float a,float b){vec3 c=mur(u,b);float s=l.z/.5,k0=smoothstep(.85,.45,l.w),t=T*.22;vec2 q=(u-m)/s-(p-.5)*vec2(.05,.03);
  float g=exp(-dot(q,q)*8.);c=mix(c,mix(mix(A,vec3(1.),.75),mix(B,C,.55),b),g*.8*l.w);

@@ -9,7 +9,7 @@
 .rail nav{position:relative;display:grid;gap:3px}.rail nav a{position:relative;z-index:1;display:flex;align-items:center;gap:14px;height:50px;padding:0 16px;border-radius:99px;text-decoration:none;font-weight:500;letter-spacing:-.01em;transition:color .45s}.rail nav a svg{width:20px;height:20px;flex:none}
 .rail nav a[aria-current]{color:var(--clair)}@media(hover:hover){.rail nav a:not([aria-current]):hover{background:var(--champ)}}
 .pastille{position:absolute;left:0;top:0;z-index:0;border-radius:99px;background:var(--fonce);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rare) 28%,transparent),inset 0 1px 0 rgb(255 226 206/.3),0 12px 22px -12px color-mix(in srgb,var(--fonce) 62%,transparent);transition:transform .75s var(--lent),width .75s var(--lent),height .75s var(--lent)}
-.puce{margin-left:auto;min-width:23px;height:23px;padding:0 6px;border-radius:12px;background:var(--rare);color:var(--sur-bouton);font-size:14px;line-height:23px;text-align:center;font-weight:500}
+.puce{margin-left:auto;min-width:23px;height:23px;padding:0 6px;border-radius:12px;background:var(--rare);color:var(--sur-or);font-size:14px;line-height:23px;text-align:center;font-weight:500}
 .moi{margin-top:auto;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px;border-radius:22px;text-decoration:none;line-height:1.3}.moi i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:500 18px/1 Hanken,sans-serif;letter-spacing:-.025em;color:var(--clair);background:var(--fonce);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--rare)}.moi[aria-current],.moi:hover{background:var(--champ)}.moi small{display:block;color:var(--doux);font-size:15px}
 .rail .demo{padding:14px 14px 0;text-align:left;font-size:13.5px;line-height:1.4}
 .tete,.onglets-bas{display:none}
@@ -28,7 +28,7 @@
 /* Chiffres du compte */
 .sommes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(12px,1.5vw,24px);margin-top:clamp(12px,1.5vw,24px)}.sommes a{position:relative;display:flex;flex-direction:column;min-height:172px;padding:clamp(22px,2vw,32px);border-radius:30px;text-decoration:none;overflow:hidden;background:var(--verre);box-shadow:inset 0 1.5px 0 var(--bord),inset 0 0 0 1px color-mix(in srgb,var(--bord) 52%,transparent),0 30px 60px -36px var(--ombre)}
 .sommes b{order:2;margin-top:auto;font-weight:500;font-size:clamp(34px,3.2vw,52px);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.sommes span{position:relative;font-weight:500;color:var(--doux)}.sommes b{position:relative}
-.sommes a:first-child{background:radial-gradient(80% 150% at 92% 0%,rgb(255 255 255/.62),transparent 62%),var(--bouton);color:var(--sur-bouton);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.5),inset 0 0 0 1px rgb(255 255 255/.2),0 30px 54px -34px color-mix(in srgb,var(--rare) 80%,#000)}.sommes a:first-child span{color:inherit}
+.sommes a:first-child{background:radial-gradient(80% 150% at 92% 0%,rgb(255 255 255/.62),transparent 62%),var(--or);color:var(--sur-or);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.5),inset 0 0 0 1px rgb(255 255 255/.2),0 30px 54px -34px color-mix(in srgb,var(--rare) 80%,#000)}.sommes a:first-child span{color:inherit}
 
 /* Tableaux de pièces */
 .tabl{padding:14px clamp(18px,2.2vw,34px)}.tab{width:100%;border-collapse:collapse}.tab th{text-align:left;font-weight:400;color:var(--doux);padding:12px 16px 12px 0}.tab td{padding:15px 16px 15px 0;border-top:1px solid var(--filet);vertical-align:middle}

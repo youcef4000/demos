@@ -6,14 +6,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv[2] || 'http://localhost:8000/devolu/', img = fileURLToPath(new URL('../../../sites/devolu/img/', import.meta.url));
 const source = await readFile(new URL('../../../sites/devolu/js/logo.js', import.meta.url), 'utf8');
-const D = source.match(/D = '(.*?)';/s)[1], NUIT = '#26313f', CLAIR = '#edecea', METAL = '#d2ba99';
+const D = source.match(/D = '(.*?)';/s)[1], NUIT = '#1b2b47', CLAIR = '#f4e7ca', METAL = '#c3a169';
 // Le D clair sur bleu nuit, sa vague en métal
 await writeFile(`${img}icone.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="${NUIT}"/><g transform="translate(199 850)" color="${CLAIR}">${D.replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/class="accent" fill="currentColor"/g, `fill="${METAL}"`)}</g></svg>\n`);
 const nav = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }), page = await nav.newPage({ viewport: { width: 1200, height: 630 } });
 await page.addInitScript('window.fondForce = true');
 const pose = (html) => page.evaluate(async (h) => { const { MOT } = await import('../js/logo.js'); document.body.style.cssText = 'margin:0;overflow:hidden;background:#fff'; document.body.innerHTML = h.replace('{mot}', MOT); await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode())); }, html);
 // L'image de partage reprend la vitrine : la vraie page, sans ses boutons, avec le fond en métal liquide
-await page.goto(`${base}index.html?couleurs=nuit`);
+await page.goto(`${base}index.html?couleurs=or`);
 await page.waitForSelector('.fond-vif', { state: 'attached' });
 await page.addStyleTag({ content: `.demo,nav,.essais,.h-index,.h-fiche,.h-texte,header{visibility:hidden!important}*{animation:none!important}` });
 await page.evaluate(async () => { const { MOT } = await import('./js/logo.js'); const d = document.createElement('div'); d.innerHTML = `<div style="position:fixed;left:64px;bottom:78px;z-index:99"><div class="marque">${MOT}</div><p style="margin:22px 0 0;font:500 31px/1.18 Hanken;letter-spacing:-.03em;width:212px">Pièces de luxe d’occasion, entre membres</p></div>`; document.body.append(d); d.querySelector('svg').style.height = '78px'; });

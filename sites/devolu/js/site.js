@@ -11,6 +11,7 @@ const ARRIVEES = D.ARRIVEES.map(P);
 
 /* ─── La vitrine ─── */
 const hero = $('#vitrine'), scene = $('#h-scene'), index = $('#h-index'), pause = $('#h-pause'), mot = $('#h-mot');
+const ambiance = () => { const b = document.documentElement.dataset.couleurs === 'bleu'; hero.dataset.fonce = b ? 1 : 0; hero.classList.toggle('nuit', b); }; ambiance(); document.documentElement.addEventListener('couleurs', ambiance);
 let ici = 0, joue = !calme, debut = ici;
 scene.innerHTML = VITRINE.map((p, n) => `<img src="${src(p.photos[0])}" alt="${n === ici ? esc(p.titre) : ''}" width="960" height="1200" draggable="false" ${n === ici ? 'class="ici" fetchpriority="high"' : 'loading="lazy"'}>`).join('');
 $('ol', index).innerHTML = VITRINE.map((p, n) => `<li><button type="button" data-n="${n}"><span>${esc(p.titre)}</span></button></li>`).join('');

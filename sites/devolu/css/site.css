@@ -2,7 +2,7 @@
 /* La vitrine : une pièce à la fois, devant son nom écrit en très grand, éclairée par la couleur rare */
 .hero{position:relative;margin-top:-108px;padding:108px 0 26px;min-height:100vh;min-height:max(100svh,660px);display:grid;grid-template-rows:1fr auto;gap:20px;overflow:clip;isolation:isolate}
 .h-mot{position:absolute;left:0;right:0;top:clamp(96px,13vh,150px);z-index:-1;text-align:center;font-weight:600;font-size:min(48vh,calc(158vw/var(--l,6)));line-height:.86;letter-spacing:-.055em;white-space:nowrap;user-select:none;overflow:clip;overflow-clip-margin:.1em;padding-bottom:.16em}
-.h-mot{color:var(--fonce)}
+.h-mot{color:var(--plaque)}.nuit .h-mot{filter:drop-shadow(0 14px 26px rgb(6 12 26/.55))}.nuit .h-mot span{padding-inline:.09em;margin-inline:-.09em;background:linear-gradient(180deg,#f6ebd3 18%,#d9bd8a 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .h-mot span{display:inline-block;transition:translate .9s var(--lent),opacity .5s}.h-mot .entre{translate:0 46%;opacity:0;transition:none}.h-mot .part{position:absolute;left:0;right:0;translate:0 -30%;opacity:0}
 .h-scene{position:absolute;left:0;right:0;top:12vh;bottom:4vh;touch-action:pan-y;cursor:grab;user-select:none}.h-scene:active{cursor:grabbing}
 .h-scene img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;aspect-ratio:4/5;object-fit:contain;opacity:0;pointer-events:none;translate:calc(-50% + var(--px,0px) + var(--d,0px)) var(--py,0px);transform:translateX(22%) scale(.86);transition:opacity .6s var(--lent),transform 1.15s var(--lent)}
