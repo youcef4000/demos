@@ -64,6 +64,8 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   `sites/kitabor/` : boutique de livres numériques ; pages, images et fichiers chiffrés générés par
   `projets/produits-digitaux/outils/kitabor/` (`couvertures.py`, `fabrique.py`, `images.js`) ; les textes payants et les clés restent
   dans le Drive du propriétaire, jamais dans le dépôt (voir `projets/produits-digitaux/kitabor.md`).
+  `sites/audit/` : adresse courte de l'audit de site payant ; elle ne fait que renvoyer vers la plateforme Brain & Co (dépôt `Automation`,
+  `server/src/audit/`). Ne pas la supprimer : les publications y renvoient.
 
 ## Hooked Academy (à part)
 
