@@ -64,7 +64,7 @@ T = {
  'fn.i.sub': ('Tu apprends à produire images, vidéos et voix avec l’IA : des leçons de 2 minutes en darija, puis des ateliers pas à pas sur ordinateur.', 'Learn to create images, videos and voices with AI: 2-minute lessons in Darija, then step-by-step workshops on your computer.', 'تتعلم إنتاج الصور والفيديوهات والأصوات بالذكاء الاصطناعي: دروس من دقيقتين بالدارجة، ثم ورشات خطوة بخطوة على الحاسوب.'),
  'fn.i.learn.t': ('Tu\u00a0écris. L’IA\u00a0produit. Tu\u00a0vends.', 'You write. AI produces. You sell.', 'تكتب. الذكاء الاصطناعي ينتج. تبيع.'),
  'fn.i.l1t': ('Des images pro', 'Pro images', 'صور احترافية'),
- 'fn.i.l1x': ('Packshots et mises en situation, sans studio.', 'Packshots and lifestyle scenes, no studio needed.', 'صور المنتج ووضعيات الاستعمال، بلا استوديو.'),
+ 'fn.i.l1x': ('Ta photo au téléphone devient un visuel pro, sans studio.', 'Your phone photo becomes a pro visual, no studio needed.', 'صورتك بالهاتف تصبح صورة احترافية، بلا استوديو.'),
  'fn.i.l2t': ('Des vidéos qui bougent', 'Videos that move', 'فيديوهات تتحرك'),
  'fn.i.l2x': ('Animer ton produit et maîtriser les mouvements de caméra.', 'Animate your product and master camera moves.', 'حرّك منتجك وتحكّم في حركات الكاميرا.'),
  'fn.i.l3t': ('UGC, voix et clients', 'UGC, voice and clients', 'UGC، أصوات وزبائن'),
@@ -78,4 +78,8 @@ T = {
  'fn.fact.pc': ('Ateliers sur ordinateur', 'Computer workshops', 'ورشات على الحاسوب'),
  'fn.f.phone': ('Vérifie ton numéro WhatsApp : 10 chiffres qui commencent par 05, 06 ou 07.', 'Check your WhatsApp number: 10 digits starting with 05, 06 or 07.', 'تحقق من رقم واتساب: 10 أرقام تبدأ بـ 05 أو 06 أو 07.'),
  'fn.f.phone.h': ('Numéro algérien : 05, 06 ou 07, puis 8 chiffres', 'Algerian number: 05, 06 or 07, then 8 digits', 'رقم جزائري: 05 أو 06 أو 07، ثم 8 أرقام'),
+ 'fn.i.o1a': ('Photo au téléphone', 'Phone photo', 'صورة بالهاتف'),
+ 'fn.i.o1b': ('Avec l’IA', 'With AI', 'بالذكاء الاصطناعي'),
+ 'fn.i.o2': ('Vidéo IA', 'AI video', 'فيديو بالذكاء الاصطناعي'),
+ 'fn.i.o3': ('Voix off IA', 'AI voice-over', 'تعليق صوتي بالذكاء الاصطناعي'),
 }

@@ -43,12 +43,16 @@ def page(v):
     arrow = ic('arrow', 'ic ic--dir')
 
     if ia:
-        cards = [('gen-parfum', R('ia/img/gen-parfum.webp'), 576, 720, 'l1'), ('gen-basket', R('ia/img/gen-basket.webp'), 576, 720, 'l2'), ('ia5-l1', R('assets/img/lecons/ia5-l1.webp'), 1280, 720, 'l3')]
+        # repères par-dessus l'image (textes traduits, rien n'est écrit dans l'image)
+        o1 = f'<span class="cv cv--split" aria-hidden="true"><b data-i18n="fn.i.o1a">{fr("fn.i.o1a")}</b><b data-i18n="fn.i.o1b">{fr("fn.i.o1b")}</b></span>'
+        o2 = f'<span class="cv cv--play" aria-hidden="true"><i></i></span><span class="cv cv--tag" aria-hidden="true"><b data-i18n="fn.i.o2">{fr("fn.i.o2")}</b></span>'
+        o3 = f'<span class="cv cv--tag cv--voice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b data-i18n="fn.i.o3">{fr("fn.i.o3")}</b></span>'
+        cards = [('avant-apres', R('assets/img/cartes/ia-avant-apres.webp'), 880, 1100, 'l1', o1), ('video', R('assets/img/cartes/ia-video.webp'), 880, 1100, 'l2', o2), ('ugc', R('assets/img/cartes/ia-ugc.webp'), 880, 1100, 'l3', o3)]
     else:
-        cards = [('createur', R('assets/img/cartes/createur-ugc.webp?v=2'), 880, 1100, 'l1'), ('l5-packshot', R('assets/img/exemples/l5-packshot.webp'), 1100, 828, 'l2'), ('couv-creative', R('assets/img/couv-creative-960.webp'), 960, 540, 'l3')]
+        cards = [('createur', R('assets/img/cartes/createur-ugc.webp?v=2'), 880, 1100, 'l1', ''), ('l5-packshot', R('assets/img/exemples/l5-packshot.webp'), 1100, 828, 'l2', ''), ('couv-creative', R('assets/img/couv-creative-960.webp'), 960, 540, 'l3', '')]
     cards_html = '\n'.join(
-        f'''        <li class="card" data-r><img src="{src}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"><div class="card-t">{txt('h3', f'{p}.{k}t')}{txt('p', f'{p}.{k}x')}</div></li>'''
-        for (_, src, w, h, k) in cards)
+        f'''        <li class="card" data-r><img src="{src}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">{ov}<div class="card-t">{txt('h3', f'{p}.{k}t')}{txt('p', f'{p}.{k}x')}</div></li>'''
+        for (_, src, w, h, k, ov) in cards)
 
     bullets = '\n'.join(f'          <li data-r>{ic("check")}{txt("span", k)}</li>' for k in ['fn.b1', 'fn.b2', 'fn.b3', 'fn.b4'])
     if ia:
