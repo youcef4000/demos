@@ -142,7 +142,7 @@ form.addEventListener('submit', (e) => {
   }
   err.textContent = '';
   if (sending) return;
-  // Sans les 4 réponses (ne devrait pas arriver : le formulaire reste verrouillé), le questionnaire d'abord
+  // Sans les réponses du questionnaire (ne devrait pas arriver : le formulaire reste verrouillé), le questionnaire d'abord
   const q = quiz.answers();
   if (!q) return quiz.open();
   const data = Object.fromEntries(new FormData(form).entries());

@@ -22,7 +22,7 @@ T = {
  'fn.price.note': ('Prix en dinars algériens (DA). Aucun paiement en ligne.', 'Prices in Algerian dinars (DZD). No online payment.', 'الأسعار بالدينار الجزائري (دج). لا دفع عبر الإنترنت.'),
  'fn.join.k': ('Inscription', 'Sign-up', 'التسجيل'),
  'fn.join.t': ('Réserve ta place.', 'Book your seat.', 'احجز مقعدك.'),
- 'fn.join.x': ('4 questions, puis tes coordonnées. L’équipe te rappelle sur WhatsApp.', '4 questions, then your details. The team calls you back on WhatsApp.', '4 أسئلة، ثم معلوماتك. الفريق يعاود الاتصال بك على واتساب.'),
+ 'fn.join.x': ('3 questions, puis tes coordonnées. L’équipe te rappelle sur WhatsApp.', '3 questions, then your details. The team calls you back on WhatsApp.', '3 أسئلة، ثم معلوماتك. الفريق يعاود الاتصال بك على واتساب.'),
  'fn.s1': ('Tu réserves', 'You book', 'تحجز'),
  'fn.s1x': ('30 secondes, 0 DA.', '30 seconds, 0 DZD.', '30 ثانية، 0 دج.'),
  'fn.s2': ('L’équipe t’appelle', 'The team calls you', 'الفريق يتصل بك'),

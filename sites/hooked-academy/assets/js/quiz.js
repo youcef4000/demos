@@ -1,26 +1,28 @@
-// Questionnaire avant l'inscription (landing / et /ia/) : 4 écrans, une question par écran, réponses en gros
-// boutons à un tap, progression 1/4 → 4/4 et bouton retour. Il s'ouvre au clic sur un bouton de réservation
+// Questionnaire avant l'inscription (landing / et /ia/) : 3 écrans, une question par écran, réponses en gros
+// boutons à un tap, progression 1/3 → 3/3 et bouton retour. Il s'ouvre au clic sur un bouton de réservation
 // (« Réserve ta place », « Réserver cette formule »… : tout lien vers #inscription) ; le formulaire reste verrouillé
-// tant que les 4 réponses ne sont pas données (un bouton « Commencer » ouvre le questionnaire).
+// tant que les 3 réponses ne sont pas données (un bouton « Commencer » ouvre le questionnaire).
 // Textes : assets/js/i18n/common.js (clés qz.*). Pixel Meta : QuizStart à l'affichage de la question 1.
-// Règle de qualification (même règle dans server/plateforme.js) : non qualifiée si simple curiosité, pas encore prêt(e)
-// ou pas de budget.
+// Règle de qualification (même règle dans server/plateforme.js) : non qualifiée si pas encore prêt(e) ou pas de
+// budget (et simple curiosité, pour l'ancien questionnaire).
 //
 //   const quiz = mountQuiz({ form, hide: [...éléments du formulaire], onDone: () => … });
-//   quiz.answers()   → { q_activite, q_objectif, q_delai, q_budget } (ou null tant que ce n'est pas fini)
+//   quiz.answers()   → { q_activite, q_delai, q_budget } (ou null tant que ce n'est pas fini)
 //   quiz.open({ pre: { q_activite: 'agence' } })   → ouvre sur la question 1 (réponse pré-surlignée)
 //   quiz.finish()    → après une inscription envoyée
 import { t, lang, isRTL } from './i18n.js';
 import './i18n/common.js';
 import { trackQuizStart } from './suivi.js';
 
+// Décembre 2026 : 3 questions de 3 réponses courtes (les débutants se perdaient dans 4 questions et 15 réponses) :
+// le profil, quand commencer, le budget. Les libellés sont les clés qz.n1… ; les anciens (qz.q1…, avec la question
+// « objectif ») restent pour afficher les inscriptions d'avant dans l'espace équipe.
 export const QUESTIONS = [
-  { k: 'q_activite', q: 'qz.q1', opts: ['ecommercant', 'freelance', 'createur', 'agence', 'debutant'] },
-  { k: 'q_objectif', q: 'qz.q2', opts: ['ventes', 'services', 'contenu', 'curiosite'] },
-  { k: 'q_delai', q: 'qz.q3', opts: ['semaine', 'mois', 'plus_tard'] },
-  { k: 'q_budget', q: 'qz.q4', x: 'qz.q4.x', opts: ['oui', 'oui_appel', 'non'] },
+  { k: 'q_activite', q: 'qz.n1', opts: ['ecommercant', 'freelance', 'debutant'] },
+  { k: 'q_delai', q: 'qz.n2', opts: ['semaine', 'mois', 'plus_tard'] },
+  { k: 'q_budget', q: 'qz.n3', x: 'qz.n3.x', opts: ['oui', 'oui_appel', 'non'] },
 ];
-/** Qualifiée sauf : simple curiosité (Q2), pas encore (Q3), pas de budget (Q4). */
+/** Qualifiée sauf : pas encore (« Plus tard »), pas de budget ; et, dans l'ancien questionnaire, simple curiosité. */
 export const qualifies = (a) => !(a.q_objectif === 'curiosite' || a.q_delai === 'plus_tard' || a.q_budget === 'non');
 
 // Numéro WhatsApp de l'écran « non qualifiée »
@@ -183,7 +185,7 @@ export function mountQuiz({ form, hide = [], onDone = () => {} }) {
       () => {
         busy = false;
         if (i < QUESTIONS.length - 1) return go(i + 1);
-        // Les 4 réponses : le formulaire s'ouvre
+        // Toutes les réponses : le formulaire s'ouvre
         ss.set(ans);
         sync();
         close(true);
