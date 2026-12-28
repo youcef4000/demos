@@ -45,7 +45,7 @@ def page(v):
     if ia:
         cards = [('gen-parfum', R('ia/img/gen-parfum.webp'), 576, 720, 'l1'), ('gen-basket', R('ia/img/gen-basket.webp'), 576, 720, 'l2'), ('ia5-l1', R('assets/img/lecons/ia5-l1.webp'), 1280, 720, 'l3')]
     else:
-        cards = [('l1-face', R('assets/img/exemples/l1-face.webp'), 1100, 828, 'l1'), ('l5-packshot', R('assets/img/exemples/l5-packshot.webp'), 1100, 828, 'l2'), ('couv-creative', R('assets/img/couv-creative-960.webp'), 960, 540, 'l3')]
+        cards = [('createur', R('assets/img/cartes/createur-ugc.webp'), 880, 1100, 'l1'), ('l5-packshot', R('assets/img/exemples/l5-packshot.webp'), 1100, 828, 'l2'), ('couv-creative', R('assets/img/couv-creative-960.webp'), 960, 540, 'l3')]
     cards_html = '\n'.join(
         f'''        <li class="card" data-r><img src="{src}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"><div class="card-t">{txt('h3', f'{p}.{k}t')}{txt('p', f'{p}.{k}x')}</div></li>'''
         for (_, src, w, h, k) in cards)
@@ -237,7 +237,7 @@ def page(v):
           <legend data-i18n="fn.f.legend">Réserve ta place en 30 secondes</legend>
           <div class="row2">
             <label class="fld"><span data-i18n="fn.f.name">Nom et prénom</span><input name="name" autocomplete="name" required minlength="2" placeholder="Ex. : Amina Benali" data-i18n-attr="placeholder:fn.f.name.ph"></label>
-            <label class="fld"><span>WhatsApp</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05 50 00 00 00" pattern="[\\d\\s+().\\-]{{8,}}" dir="ltr"></label>
+            <label class="fld"><span>WhatsApp</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="0X XX XX XX XX" dir="ltr" aria-describedby="ph-h"><small class="fld-h" id="ph-h" data-i18n="fn.f.phone.h">{fr('fn.f.phone.h')}</small></label>
           </div>
           <label class="fld"><span data-i18n="fn.f.wilaya">Wilaya</span><select name="wilaya" required autocomplete="address-level1"><option value="" disabled selected data-i18n="fn.f.wilaya.ph">Choisis ta wilaya</option></select></label>
           <div class="fld">

@@ -76,4 +76,6 @@ T = {
  'fn.i.app2': ('Le Studio de prompts de l’espace étudiant, sur ordinateur', 'The Prompt Studio in the student space, on a computer', 'استوديو البرومبتات في فضاء الطالب، على الحاسوب'),
  'fn.i.other': ('Découvrir la Formation Créative', 'Discover the Creative Course', 'اكتشف تكوين الكرياتيف'),
  'fn.fact.pc': ('Ateliers sur ordinateur', 'Computer workshops', 'ورشات على الحاسوب'),
+ 'fn.f.phone': ('Vérifie ton numéro WhatsApp : 10 chiffres qui commencent par 05, 06 ou 07.', 'Check your WhatsApp number: 10 digits starting with 05, 06 or 07.', 'تحقق من رقم واتساب: 10 أرقام تبدأ بـ 05 أو 06 أو 07.'),
+ 'fn.f.phone.h': ('Numéro algérien : 05, 06 ou 07, puis 8 chiffres', 'Algerian number: 05, 06 or 07, then 8 digits', 'رقم جزائري: 05 أو 06 أو 07، ثم 8 أرقام'),
 }

@@ -14,6 +14,7 @@ import { addApplication, settings } from './store.js';
 import { mountQuiz, nonQualifiedHTML, qualifies } from './quiz.js';
 import { waLink, armWhatsApp } from './confirmer.js';
 import { wilayaOptions, wilayaName } from '../../data/wilayas.js';
+import { mobileDZ } from '../../data/telephone.js';
 import { OFFRES } from '../../data/offres.js';
 import { DEV_OPEN } from '../../data/sites-apps.js';
 import { initPWA } from './pwa.js';
@@ -109,6 +110,15 @@ const quiz = mountQuiz({
   },
 });
 
+// Le numéro est vérifié dès qu'on quitte le champ (l'indication dessous passe en rouge s'il est faux)
+form.elements.phone.addEventListener('blur', (e) => {
+  const v = e.target.value.trim();
+  if (v) e.target.setAttribute('aria-invalid', String(!mobileDZ(v)));
+});
+form.elements.phone.addEventListener('input', (e) => {
+  if (e.target.getAttribute('aria-invalid') === 'true' && mobileDZ(e.target.value)) e.target.setAttribute('aria-invalid', 'false');
+});
+
 let sending = false;
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -117,14 +127,16 @@ form.addEventListener('submit', (e) => {
   const bad = [];
   const mark = (el, ok) => (el.setAttribute('aria-invalid', String(!ok)), ok || bad.push(el));
   mark(f.name, f.name.value.trim().length >= 2);
-  mark(f.phone, /^[\d\s+().-]{8,}$/.test(f.phone.value.trim()) && f.phone.value.replace(/\D/g, '').length >= 9);
+  // Numéro WhatsApp : un mobile algérien réel (data/telephone.js, même règle sur le serveur)
+  const phoneOk = !!mobileDZ(f.phone.value);
+  mark(f.phone, phoneOk);
   mark(f.wilaya, /^\d{2}$/.test(f.wilaya.value));
   // Formule : aucune n'est cochée d'avance (sauf ?plan= ou le bouton d'une carte de prix)
   if (!$('input[name="formation"]:checked', form)) bad.push($('input[name="formation"]:not(:disabled)', form));
   if (f.email.value.trim()) mark(f.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()));
   const ok = f.ok.checked;
   if (bad.length || !ok) {
-    err.textContent = t(bad.length ? 'fn.f.bad' : 'fn.f.check');
+    err.textContent = t(!phoneOk ? 'fn.f.phone' : bad.length ? 'fn.f.bad' : 'fn.f.check');
     (bad[0] || f.ok).focus();
     return;
   }
@@ -156,6 +168,13 @@ form.addEventListener('submit', (e) => {
       }
     })
     .catch((e2) => {
+      // Numéro refusé par le serveur : on le dit, sans proposer WhatsApp
+      if (e2?.status === 400 && e2?.code === 'phone') {
+        f.phone.setAttribute('aria-invalid', 'true');
+        err.textContent = t('fn.f.phone');
+        f.phone.focus();
+        return;
+      }
       // Serveur injoignable ou trop d'envois : la demande part sur WhatsApp, rien n'est perdu
       const wa = String(settings().whatsapp || '').replace(/\D/g, '');
       const msg = t('fn.f.waMsg', { name: data.name || '', phone: data.phone || '', pack: formule(data.formation) });

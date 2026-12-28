@@ -1,4 +1,4 @@
-// Nombres de leçons et de modules écrits dans le HTML des pages publiques (landing et /ia/).
+// Nombres de leçons écrits dans le HTML des pages publiques (landing et /ia/).
 // La source est le programme (data/programme.js, sans le module de bienvenue) : les pages recalculent les nombres
 // au chargement, et ce script écrit les mêmes valeurs dans le HTML, pour que rien ne reste vide (« — », « 0 »)
 // avant le JavaScript ou quand il ne tourne pas (navigateur intégré de Facebook / Instagram, aperçu d'un lien).
@@ -25,19 +25,16 @@ const nM = (n) => `${n} ${n > 1 ? 'modules' : 'module'}`;
 // Remplacement entre les deux groupes du motif (fonction : un chiffre collé à « $1 » ne serait pas lu comme un groupe)
 const w = (text) => (_, a, b) => `${a}${text}${b}`;
 
-// [fichier, motif, remplacement] : le texte français de départ, identique à ce qu'écrit le JavaScript
+// [fichier, motif, remplacement] : le texte français de départ, identique à ce qu'écrit le JavaScript.
+// Pages simplifiées (tools/hooked-academy/pages-simples) : « N leçons » de la formation de la page, en haut, avec le
+// nombre aussi dans data-lessons (repli des cartes de prix quand le catalogue ne répond pas).
+const lessonsTag = (track) => [
+  new RegExp(`(<span class="js-lessons" data-track="${track}" data-lessons=")\\d*(">)[^<]*(</span>)`),
+  (_, a, b, c) => `${a}${C[track].lessons}${b}${nL(C[track].lessons)}${c}`,
+];
 const RULES = [
-  ...TRACKS.map((t) => ['index.html', new RegExp(`(<span class="duo-n" id="duo-n-${t.id}">)[^<]*(</span>)`), w(t.id === 'dev' && !DEV_OPEN ? 'Bientôt disponible' : `${nL(C[t.id].lessons)} · ${nM(C[t.id].mods)} · projet final`)]),
-  ['index.html', /(id="coach-lessons">)[^<]*(<)/, w(`${ALL.lessons}`)],
-  ['index.html', /(<h3 id="count-t">)[^<]*(<\/h3>)/, w(`${nL(ALL.lessons)}, ${nM(ALL.mods)}, un projet final par formation`)],
-  ...[
-    ['ia-lessons', C.ia.lessons],
-    ['ia-mods', C.ia.mods],
-    ['crea-lessons', C.creative.lessons],
-    ['crea-mods', C.creative.mods],
-    ['dev-lessons', C.dev.lessons],
-    ['dev-mods', C.dev.mods],
-  ].map(([k, n]) => ['ia/index.html', new RegExp(`(data-count="${k}">)[^<]*(<)`, 'g'), w(`${n}`)]),
+  ['index.html', ...lessonsTag('creative')],
+  ['ia/index.html', ...lessonsTag('ia')],
 ];
 
 const check = process.argv.includes('--check');
