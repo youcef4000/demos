@@ -205,7 +205,9 @@ Promise.all([import('./tarifs.js'), catalogue]).then(([{ mountTarifs }]) =>
 /* Questions : celles de l'équipe (faq.js, data/faq.json), quatre seulement --------------------------------------- */
 import('./faq.js').then((FAQ) =>
   FAQ.ready().then(() => {
-    const ids = V === 'ia' ? ['debutant', 'outils', 'paiement', 'acces'] : ['debutant', 'ordi', 'paiement', 'acces'];
+    // « Faut-il un ordinateur ? » n'est pas affichée : sa réponse en ligne (gardée par le serveur) disait « non » ; le
+    // texte de base (data/faq.json) est corrigé, l'équipe met à jour celui de son espace
+    const ids = V === 'ia' ? ['debutant', 'outils', 'paiement', 'acces'] : ['debutant', 'paiement', 'acces', 'certificat'];
     const all = FAQ.list();
     const items = ids.map((id) => all.find((x) => x.id === id)).filter(Boolean);
     if (!items.length) return;

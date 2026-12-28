@@ -52,9 +52,11 @@ def page(v):
 
     bullets = '\n'.join(f'          <li data-r>{ic("check")}{txt("span", k)}</li>' for k in ['fn.b1', 'fn.b2', 'fn.b3', 'fn.b4'])
     if ia:
-        media = f'''      <div class="phones" data-r aria-hidden="false">
-        <figure class="phone phone--a" style="margin:0"><img src="{R('ia/img/app-lecon.webp')}" alt="{fr('fn.i.app1')}" data-i18n-attr="alt:fn.i.app1" width="780" height="1688" loading="lazy" decoding="async"></figure>
-        <figure class="phone phone--b" style="margin:0"><img src="{R('ia/img/app-prompts.webp')}" alt="{fr('fn.i.app2')}" data-i18n-attr="alt:fn.i.app2" width="780" height="1688" loading="lazy" decoding="async"></figure>
+        # deux fenêtres d'ordinateur : une leçon, puis le Studio de prompts (captures réelles, compte de démonstration)
+        bar = '<span class="win-bar" aria-hidden="true"><i></i><i></i><i></i></span>'
+        media = f'''      <div class="wins" data-r>
+        <figure class="win win--a">{bar}<img src="{R('assets/img/espace/ordi-lecon.webp')}" srcset="{R('assets/img/espace/ordi-lecon-600.webp')} 600w, {R('assets/img/espace/ordi-lecon.webp')} 1200w" sizes="(min-width: 900px) 420px, 70vw" alt="{fr('fn.i.app1')}" data-i18n-attr="alt:fn.i.app1" width="1200" height="1062" loading="lazy" decoding="async"></figure>
+        <figure class="win win--b">{bar}<img src="{R('assets/img/espace/ordi-prompts.webp')}" srcset="{R('assets/img/espace/ordi-prompts-800.webp')} 800w, {R('assets/img/espace/ordi-prompts.webp')} 1600w" sizes="(min-width: 900px) 600px, 88vw" alt="{fr('fn.i.app2')}" data-i18n-attr="alt:fn.i.app2" width="1600" height="900" loading="lazy" decoding="async"></figure>
       </div>'''
     else:
         media = f'''      <figure class="lv" data-r>
@@ -75,7 +77,7 @@ def page(v):
     order = ['ia', 'creative'] if ia else ['creative', 'ia']
     radios_html = '\n'.join('              ' + radios[k].replace('{req}', ' required' if i == 0 else '') for i, k in enumerate(order))
 
-    faq_ids = ['debutant', 'outils', 'paiement', 'acces'] if ia else ['debutant', 'ordi', 'paiement', 'acces']
+    faq_ids = ['debutant', 'outils', 'paiement', 'acces'] if ia else ['debutant', 'paiement', 'acces', 'certificat']
     faq_html = '\n'.join(f'''        <details><summary><span>{E(FAQ[i]['q']['fr'])}</span><i aria-hidden="true"></i></summary><p>{E(FAQ[i]['a']['fr'])}</p></details>''' for i in faq_ids)
     singles = [('ia', 'Formation IA', '25&#8239;000&nbsp;DA'), ('creative', 'Formation Créative', '20&#8239;000&nbsp;DA')]
     if not ia: singles.reverse()
@@ -168,8 +170,8 @@ def page(v):
     <ul class="facts" data-h style="--i:6">
       <li>{ic('check')}<span class="js-lessons" data-track="{track}" data-lessons="{n_lessons}">{n_lessons} leçons</span></li>
       <li>{ic('check')}<span data-i18n="fn.fact.darija">{fr('fn.fact.darija')}</span></li>
+      <li>{ic('check')}<span data-i18n="fn.fact.pc">{fr('fn.fact.pc')}</span></li>
       <li>{ic('check')}<span data-i18n="fn.fact.year">{fr('fn.fact.year')}</span></li>
-      <li>{ic('check')}<span data-i18n="fn.fact.cert">{fr('fn.fact.cert')}</span></li>
     </ul>
   </section>
 

@@ -688,46 +688,59 @@ html[lang='ar'] .card h3 {
   font-size: 13.5px;
   color: var(--dim);
 }
-/* deux écrans de téléphone (IA) */
-.phones {
+/* deux fenêtres d'ordinateur (IA) : une leçon, puis le Studio de prompts par-dessus */
+.wins {
   position: relative;
-  /* même disposition en arabe : les deux écrans se croisent vers le centre */
+  /* même disposition en arabe : la seconde fenêtre descend vers la droite */
   direction: ltr;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  width: min(100%, 460px);
+  width: min(100%, 660px);
   margin-inline: auto;
-  padding: 10px 0 30px;
+  padding-bottom: 4%;
 }
-.phone {
+.win {
   position: relative;
+  margin: 0;
   overflow: hidden;
-  border-radius: 30px;
-  background: #000;
-  box-shadow: 0 0 0 6px #17151d, 0 0 0 7px rgb(255 255 255 / 0.14), 0 40px 80px -30px rgb(0 0 0 / 0.9);
+  border-radius: 14px;
+  background: #0d0c12;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 40px 80px -30px rgb(0 0 0 / 0.9);
 }
-.phone img {
+.win-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 12px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.win-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.24);
+}
+.win img {
   width: 100%;
-  aspect-ratio: 780 / 1450;
-  object-fit: cover;
-  object-position: top;
 }
-.phone--a {
+.win--a {
+  width: 64%;
+  transform: rotate(-2deg);
+}
+.win--b {
   z-index: 1;
-  transform: rotate(-6deg) translate(12%, 4%);
+  width: 88%;
+  margin: -24% 0 0 auto;
+  transform: rotate(1.5deg);
 }
-.phone--b {
-  transform: rotate(5deg) translate(-10%, 14%);
-}
-.phones::before {
+.wins::before {
   content: '';
   position: absolute;
-  inset: 18% 10%;
+  inset: 16% 8%;
   border-radius: 50%;
   background: linear-gradient(90deg, var(--acc), var(--acc2));
-  filter: blur(60px);
-  opacity: 0.45;
+  filter: blur(64px);
+  opacity: 0.42;
 }
 @media (min-width: 900px) {
   .les {
@@ -1269,24 +1282,24 @@ html[lang='ar'] .tf[data-theme='glass'] {
       scale: 1;
     }
   }
-  .phone--a {
-    animation: fn-tilt-a linear both;
+  .win--a {
+    animation: fn-win-a linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 60%;
+    animation-range: entry 0% cover 55%;
   }
-  .phone--b {
-    animation: fn-tilt-b linear both;
+  .win--b {
+    animation: fn-win-b linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 60%;
+    animation-range: entry 0% cover 55%;
   }
-  @keyframes fn-tilt-a {
+  @keyframes fn-win-a {
     from {
-      transform: rotate(0deg) translate(30%, 18%);
+      transform: rotate(0deg) translate(6%, 10%);
     }
   }
-  @keyframes fn-tilt-b {
+  @keyframes fn-win-b {
     from {
-      transform: rotate(0deg) translate(-30%, 30%);
+      transform: rotate(0deg) translate(-6%, 22%);
     }
   }
 }
