@@ -1,180 +1,143 @@
 <!doctype html>
-<html lang="fr" data-theme="auto">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Veille — plus jamais prélevé par surprise</title>
-<meta name="description" content="Veille retrouve tes abonnements, même ceux que tu as oubliés, et te prévient avant chaque prélèvement, avec un bouton pour garder et un pour résilier.">
-<meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="referrer" content="no-referrer">
+<title>Veille : plus jamais prélevé par surprise</title>
+<meta name="description" content="Veille retrouve tes abonnements, même ceux que tu as oubliés, et te rappelle chaque prélèvement à temps pour dire non. Gratuit pour commencer, sans compte et sans accès à ta banque.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://demos.bornzstudio.com/veille/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Veille">
-<meta property="og:title" content="Veille — plus jamais prélevé par surprise">
-<meta property="og:description" content="Retrouve tes abonnements en une minute, même les oubliés. Une alerte avant chaque prélèvement, avec « Je garde » ou « Résilier ».">
+<meta property="og:title" content="Veille : plus jamais prélevé par surprise">
+<meta property="og:description" content="Retrouve tes abonnements en une minute, même les oubliés, et reçois un rappel avant chaque prélèvement.">
 <meta property="og:url" content="https://demos.bornzstudio.com/veille/">
 <meta property="og:image" content="https://demos.bornzstudio.com/veille/img/apercu.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="L'application Veille : les abonnements des 30 prochains jours en orbite autour d'une lune">
+<meta property="og:image:alt" content="L'application Veille sur un téléphone, sous une lune presque pleine">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f2fa">
-<meta name="color-scheme" content="light dark">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Veille">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#15132f">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icone-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,400..600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..600,100&display=swap">
-<link rel="stylesheet" href="app.css">
-<script type="module" src="js/app.js"></script>
+<link rel="stylesheet" href="app/polices/polices.css">
+<link rel="stylesheet" href="site.css">
+<script type="module" src="site.js"></script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
 
-<div class="eclosion" id="eclosion" aria-hidden="true">
-  <svg class="logo-anime" viewBox="0 0 64 64">
-    <path class="la-anneau" d="M48.96 21.4A20 20 0 1 1 32.7 12.01" pathLength="1"/>
-    <circle class="la-point" cx="42" cy="14.68" r="3.6"/>
-    <circle class="la-ombre" cx="32" cy="32" r="11"/>
-    <path class="la-lune" d="M32 21A11 11 0 0 1 32 43A7.04 11 0 0 1 32 21Z"/>
-  </svg>
-  <span class="eclosion-nom">veille</span>
-</div>
+<header class="haut">
+  <a class="marque" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M48.96 21.4A20 20 0 1 1 32.7 12.01" fill="none" stroke="#b7b1ff" stroke-width="5.5" stroke-linecap="round"/><circle cx="42" cy="14.68" r="3.6" fill="#ffaa88"/><circle cx="32" cy="32" r="11" fill="#fff" fill-opacity=".14"/><path d="M32 21A11 11 0 0 1 32 43A7.04 11 0 0 1 32 21Z" fill="#ffe2a0"/></svg>veille</a>
+  <nav aria-label="Pages"><a href="#prix">Prix</a><a href="#questions">Questions</a><a class="haut-app" href="app/">Ouvrir l’appli</a></nav>
+</header>
 
-<div class="decor" aria-hidden="true"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
-
-<aside class="cote">
-  <div class="cote-marque"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><span>veille</span></div>
-  <p class="cote-titre">Plus jamais prélevé <em>par surprise.</em></p>
-  <ul class="cote-liste">
-    <li><b>Le Radar</b> retrouve les abonnements oubliés : cartes à reconnaître, relevé bancaire, SMS, boîte mail.</li>
-    <li><b>Chaque abonnement est une lune</b> qui se remplit jusqu'au jour du prélèvement.</li>
-    <li><b>Chaque alerte est une décision</b> : je garde, ou je résilie, en deux touches.</li>
-  </ul>
-  <p class="cote-note">Démo interactive · pensée pour le téléphone. Données d'exemple fictives, enregistrées seulement dans ce navigateur.</p>
-</aside>
-
-<div class="app">
-  <div class="defile" id="defile">
-    <header class="barre-haut">
-      <a class="marque" href="#aujourdhui" aria-label="Veille, accueil">
-        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-        <span class="marque-nom">veille</span>
-      </a>
-      <button class="rond-btn rond-btn-s" type="button" data-act="journal" aria-label="Alertes">
-        <svg class="ico" aria-hidden="true"><use href="#i-cloche"/></svg>
-        <span class="pastille-num" id="badge-journal" hidden></span>
-      </button>
-    </header>
-
-    <main id="contenu" class="vues">
-      <section class="vue" data-vue="aujourdhui" aria-label="Aujourd'hui"></section>
-      <section class="vue" data-vue="abonnements" aria-label="Abonnements" hidden></section>
-      <section class="vue" data-vue="calendrier" aria-label="Calendrier" hidden></section>
-      <section class="vue" data-vue="moi" aria-label="Moi" hidden></section>
-    </main>
+<main id="contenu">
+<section class="hero">
+  <div class="hero-txt">
+    <h1>Plus jamais prélevé par surprise.</h1>
+    <p>Veille retrouve tes abonnements, même ceux que tu as oubliés. Elle te rappelle chaque prélèvement assez tôt pour dire non.</p>
+    <div class="hero-act">
+      <a class="btn btn-lune" href="app/" data-app>Trouver mes abonnements</a>
+      <small>Gratuit pour commencer. Sans compte, sans accès à ta banque.</small>
+    </div>
   </div>
 
-  <nav class="onglets" aria-label="Navigation">
-    <a href="#aujourdhui" data-onglet="aujourdhui"><svg class="ico" aria-hidden="true"><use href="#i-ciel"/></svg><span>Aujourd'hui</span></a>
-    <a href="#abonnements" data-onglet="abonnements"><svg class="ico" aria-hidden="true"><use href="#i-liste"/></svg><span>Abonnements</span></a>
-    <button class="onglet-plus" type="button" data-act="ajout" aria-label="Ajouter un abonnement"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
-    <a href="#calendrier" data-onglet="calendrier"><svg class="ico" aria-hidden="true"><use href="#i-calendrier"/></svg><span>Calendrier</span></a>
-    <a href="#moi" data-onglet="moi"><svg class="ico" aria-hidden="true"><use href="#i-moi"/></svg><span>Moi</span></a>
-  </nav>
+  <figure class="ciel">
+    <!-- La lune se remplit jusqu'au jour du prélèvement : l'idée de l'application en un dessin -->
+    <svg class="arc" viewBox="0 0 1200 520" role="img" aria-label="Une lune se remplit de jour en jour. Trois jours avant qu'elle soit pleine, Veille te prévient.">
+      <defs><radialGradient id="lueur"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient></defs>
+      <path class="arc-ligne" d="M40 470C260 130 760 20 1160 150"/>
+      <g id="lunes"></g>
+    </svg>
+    <div class="tel tel-hero"><img src="img/jour.webp" width="780" height="1688" alt="L'écran d'accueil de Veille : les 11 prélèvements des 30 prochains jours tournent autour d'une lune, 217,97 € vont partir." fetchpriority="high"></div>
+  </figure>
+</section>
 
-  <div id="calques"></div>
-  <div class="toasts" id="toasts" aria-live="polite"></div>
-</div>
+<section class="calcul" aria-labelledby="t-calcul">
+  <div class="calcul-g">
+    <h2 id="t-calcul">Touche ce que tu payes.</h2>
+    <div class="services" id="services" role="group" aria-label="Abonnements courants"></div>
+    <p class="mini">Prix courants en France, relevés en décembre 2026. Dans l’application, tu mets les tiens.</p>
+  </div>
+  <div class="calcul-d" aria-live="polite">
+    <p class="total"><b id="total">0 €</b><span>par an</span></p>
+    <p id="total-sous">Et ce ne sont que ceux dont tu te souviens.</p>
+    <a class="btn btn-nuit" id="calcul-app" href="app/" data-app>Retrouver les autres</a>
+  </div>
+</section>
 
-<noscript><p class="sans-js">Veille a besoin de JavaScript pour fonctionner.</p></noscript>
+<section class="fait">
+  <p><b>81 € par mois.</b> C’est ce que payent, en moyenne, les 13 % de Français qui gardent des abonnements ou des assurances dont ils n’ont plus l’utilité.</p>
+  <small>Source : Indice des dépenses contraintes, lesfurets et CSA Research, 2026, <a href="https://www.economiematin.fr/abonnements-oublies-81-euros-economies-budget-2027" rel="noopener">cité par Économie Matin</a>.</small>
+</section>
 
-<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="g-app" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34307A"/><stop offset=".55" stop-color="#1E1B4A"/><stop offset="1" stop-color="#110F26"/></linearGradient>
-    <radialGradient id="g-app-lueur" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8E86FF" stop-opacity=".55"/><stop offset="1" stop-color="#8E86FF" stop-opacity="0"/></radialGradient>
-  </defs>
-  <!-- Logo : l'anneau du cycle, le point juste avant qu'il se referme (la veille), la lune presque pleine -->
-  <symbol id="logo" viewBox="0 0 64 64">
-    <path d="M48.96 21.4A20 20 0 1 1 32.7 12.01" fill="none" style="stroke:var(--logo-anneau)" stroke-width="5.5" stroke-linecap="round"/>
-    <circle cx="42" cy="14.68" r="3.6" style="fill:var(--logo-point)"/>
-    <circle cx="32" cy="32" r="11" style="fill:var(--logo-ombre)"/>
-    <path d="M32 21A11 11 0 0 1 32 43A7.04 11 0 0 1 32 21Z" style="fill:var(--logo-lune)"/>
-  </symbol>
-  <symbol id="logo-app" viewBox="0 0 64 64">
-    <rect width="64" height="64" rx="15" fill="url(#g-app)"/>
-    <circle cx="32" cy="32" r="26" fill="url(#g-app-lueur)"/>
-    <path d="M48.96 21.4A20 20 0 1 1 32.7 12.01" fill="none" stroke="#D6D2FF" stroke-width="5.5" stroke-linecap="round"/>
-    <circle cx="42" cy="14.68" r="3.6" fill="#FFB08A"/>
-    <circle cx="32" cy="32" r="11" fill="#FFFFFF" fill-opacity=".14"/>
-    <path d="M32 21A11 11 0 0 1 32 43A7.04 11 0 0 1 32 21Z" fill="#FFE7A3"/>
-  </symbol>
+<section class="etapes" aria-label="Comment ça marche">
+  <article>
+    <div class="tel"><img src="img/radar.webp" width="780" height="1688" loading="lazy" alt="Le Radar : une carte Netflix à garder ou à écarter."></div>
+    <div><h2>Reconnais, au lieu de te souvenir</h2>
+    <p>Le Radar te montre 33 cartes : oui, non, je ne sais plus. Ajoute ton relevé bancaire en fichier CSV et il repère les paiements qui reviennent. Le relevé est lu dans ton téléphone, il n’est jamais envoyé.</p></div>
+  </article>
+  <article>
+    <div class="tel"><img src="img/decider.webp" width="780" height="1688" loading="lazy" alt="La liste À décider : Netflix, Canva et Basic-Fit, avec les boutons Je garde et Résilier."></div>
+    <div><h2>Décide avant, pas après</h2>
+    <p>Trois jours avant et la veille, un rappel sonne dans l’agenda de ton téléphone. Une seule question : tu gardes, ou tu résilies ? Les essais gratuits sont surveillés comme le reste.</p></div>
+  </article>
+  <article>
+    <div class="tel"><img src="img/resilier.webp" width="780" height="1688" loading="lazy" alt="Le guide pour résilier Netflix : ouvrir le compte, annuler, garder une preuve."></div>
+    <div><h2>Résilie sans chercher la page</h2>
+    <p>Veille ouvre la bonne page quand le service en a une, te dit où cliquer, et te prépare l’e-mail si personne ne répond. C’est toi qui appuies : elle ne résilie jamais à ta place.</p></div>
+  </article>
+</section>
 
-  <symbol id="i-ciel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7a5 5 0 0 1 0 10 3.3 5 0 0 0 0-10z" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-liste" viewBox="0 0 24 24"><path d="M9.5 6.5h10.5M9.5 12h10.5M9.5 17.5h10.5"/><circle cx="5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="5" cy="17.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-moi" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="14.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r=".9" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M10 15.2c0-1.4.9-2.4 2-2.4s2 1 2 2.4v1.3l.8 1h-5.6l.8-1z"/></symbol>
-  <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
-  <symbol id="i-antenne" viewBox="0 0 24 24"><path d="M12 12v8.5"/><circle cx="12" cy="10" r="2"/><path d="M8.2 6.3a5.3 5.3 0 0 0 0 7.4M15.8 6.3a5.3 5.3 0 0 1 0 7.4M5.4 3.6a9.2 9.2 0 0 0 0 12.8M18.6 3.6a9.2 9.2 0 0 1 0 12.8"/></symbol>
-  <symbol id="i-banque" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10.5v7.5M9.8 10.5v7.5M14.2 10.5v7.5M18.5 10.5v7.5M3.5 20.5h17"/></symbol>
-  <symbol id="i-bouclier" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.4c0 4.4-3 8-7 9.4-4-1.4-7-5-7-9.4V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
-  <symbol id="i-bulle" viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.4A8.4 8.4 0 1 1 20.5 11.6z"/></symbol>
-  <symbol id="i-cadeau" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8C10.5 4.5 6 4 6 6.5S10 8 12 8zm0 0c1.5-3.5 6-4 6-1.5S14 8 12 8z"/></symbol>
-  <symbol id="i-cadenas" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
-  <symbol id="i-carte" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
-  <symbol id="i-chapeau" viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c3 2.3 8 2.3 11 0v-4.5M21.5 9.5v5"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
-  <symbol id="i-droite" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
-  <symbol id="i-gauche" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
-  <symbol id="i-ciseaux" viewBox="0 0 24 24"><circle cx="6.5" cy="7" r="2.8"/><circle cx="6.5" cy="17" r="2.8"/><path d="M8.8 8.6 20 17.5M8.8 15.4 20 6.5"/></symbol>
-  <symbol id="i-coeur" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></symbol>
-  <symbol id="i-coller" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2.5"/><path d="M9 3.5h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></symbol>
-  <symbol id="i-copier" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
-  <symbol id="i-crayon" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/><path d="m13.5 7 3.5 3.5"/></symbol>
-  <symbol id="i-croix" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
-  <symbol id="i-doigt" viewBox="0 0 24 24"><path d="M9.5 11V5.8a1.6 1.6 0 0 1 3.2 0V11l4.6 1.1a2 2 0 0 1 1.5 2.3l-.8 4.3a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-1.6-.8L6 15.8a1.5 1.5 0 0 1 2.3-1.9l1.2 1.3"/></symbol>
-  <symbol id="i-ecran" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 20.5h7M12 17v3.5"/></symbol>
-  <symbol id="i-envoyer" viewBox="0 0 24 24"><path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 14.5V18A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-3.5"/></symbol>
-  <symbol id="i-telecharger" viewBox="0 0 24 24"><path d="M12 4v11.5M7.5 11l4.5 4.5 4.5-4.5"/><path d="M4.5 14.5V18A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-3.5"/></symbol>
-  <symbol id="i-etincelle" viewBox="0 0 24 24"><path d="M11 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5z"/><path d="M18.5 15c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z"/></symbol>
-  <symbol id="i-externe" viewBox="0 0 24 24"><path d="M13.5 4.5h6v6M19.5 4.5 11 13"/><path d="M18 14v3.5a3 3 0 0 1-3 3H7.5a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3H11"/></symbol>
-  <symbol id="i-fichier" viewBox="0 0 24 24"><path d="M14 3.5H7.5A2.5 2.5 0 0 0 5 6v12a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18V8.5z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
-  <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></symbol>
-  <symbol id="i-retour" viewBox="0 0 24 24"><path d="M9 14 4.5 9.5 9 5"/><path d="M4.5 9.5H15a5 5 0 0 1 0 10h-3"/></symbol>
-  <symbol id="i-grille" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
-  <symbol id="i-groupe" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="16.8" cy="9.5" r="2.6"/><path d="M15.8 14.2a4.6 4.6 0 0 1 5 4.6"/></symbol>
-  <symbol id="i-hausse" viewBox="0 0 24 24"><path d="M3.5 17 9.5 11l4 4 7-7.5"/><path d="M15 7.5h5.5V13"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-livre" viewBox="0 0 24 24"><path d="M12 6.5c-2-1.6-4.6-2-8-1.8v13.6c3.4-.2 6 .2 8 1.8 2-1.6 4.6-2 8-1.8V4.7c-3.4-.2-6 .2-8 1.8zM12 6.5v13.6"/></symbol>
-  <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
-  <symbol id="i-lune" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
-  <symbol id="i-manette" viewBox="0 0 24 24"><path d="M7 7.5h10a4.5 4.5 0 0 1 4.4 5.4l-.8 3.9a2.3 2.3 0 0 1-4 1L15 16H9l-1.6 1.8a2.3 2.3 0 0 1-4-1l-.8-3.9A4.5 4.5 0 0 1 7 7.5z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="17" cy="13" r=".9" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
-  <symbol id="i-nuage" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18.5z"/></symbol>
-  <symbol id="i-oeil" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
-  <symbol id="i-point" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-portefeuille" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v2.5"/><rect x="4" y="7.5" width="16.5" height="12" rx="2.5"/><path d="M16 13.5h4.5"/><circle cx="16" cy="13.5" r=".9" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-poubelle" viewBox="0 0 24 24"><path d="M4.5 7h15M10 4h4M6.5 7l.9 11.6a2 2 0 0 0 2 1.9h5.2a2 2 0 0 0 2-1.9L17.5 7"/></symbol>
-  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18 6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-rotation" viewBox="0 0 24 24"><path d="M19.5 9A8 8 0 0 0 5 7.5M4.5 15A8 8 0 0 0 19 16.5"/><path d="M19.5 4.5V9H15M4.5 19.5V15H9"/></symbol>
-  <symbol id="i-sablier" viewBox="0 0 24 24"><path d="M7 3.5h10M7 20.5h10M8 3.5v3.2a4 4 0 0 0 1.6 3.2L12 12l2.4-2.1A4 4 0 0 0 16 6.7V3.5M8 20.5v-3.2a4 4 0 0 1 1.6-3.2L12 12l2.4 2.1a4 4 0 0 1 1.6 3.2v3.2"/></symbol>
-  <symbol id="i-sac" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
-  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17h-1A.5.5 0 0 1 4 16.5z"/><circle cx="8.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-telephone" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.8"/><path d="M10.5 18h3"/></symbol>
-  <symbol id="i-tri" viewBox="0 0 24 24"><path d="M7 4.5v15M3.5 16 7 19.5l3.5-3.5M17 19.5v-15M13.5 8 17 4.5 20.5 8"/></symbol>
-  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9.5a13.5 13.5 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9 16.4a4.5 4.5 0 0 1 6 0"/><circle cx="12" cy="19.3" r="1" fill="currentColor" stroke="none"/></symbol>
-</svg>
+<section class="prive">
+  <h2>Veille ne voit pas ton compte en banque.</h2>
+  <ul>
+    <li><b>Aucun accès bancaire</b>Veille ne se connecte pas à ta banque et ne connaît pas ta carte.</li>
+    <li><b>Aucun compte</b>Pas d’e-mail, pas de mot de passe. Tu ouvres, tu t’en sers.</li>
+    <li><b>Aucun mouchard</b>Tes abonnements restent dans ton navigateur. Ni publicité, ni pistage.</li>
+  </ul>
+</section>
+
+<section class="prix" id="prix">
+  <h2>Un seul paiement. Pas un abonnement de plus.</h2>
+  <div class="offres">
+    <div class="offre-g">
+      <h3>Gratuit</h3>
+      <p class="px">0 €</p>
+      <ul><li>Le Radar, sans limite</li><li>Ton budget au mois et à l’année</li><li>Le calendrier des prélèvements</li><li>Le guide pour résilier</li><li>Des rappels pour 3 abonnements</li></ul>
+      <a class="btn btn-clair" href="app/" data-app>Commencer</a>
+    </div>
+    <div class="offre-v">
+      <h3>Veille à vie</h3>
+      <p class="px">19 € <span>une seule fois</span></p>
+      <ul><li><b>Des rappels pour tous tes abonnements</b></li><li>Le tri du mois : garder, revoir ou couper</li><li>Le mode rotation : une plateforme vidéo à la fois</li><li>Le même code sur tous tes appareils</li><li>Tout ce qui est gratuit</li></ul>
+      <a class="btn btn-lune" id="acheter" href="https://buy.stripe.com/7sY7sMfyLaz10uR0BMbEA08">Acheter Veille à vie</a>
+      <small>Paiement par Stripe. Remboursé sous 14 jours sur simple message.</small>
+    </div>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Est-ce que ça marche sur mon téléphone ?</summary><p>Oui, sur iPhone, Android et ordinateur, dans le navigateur. Tu peux l’ajouter à l’écran d’accueil : elle s’ouvre alors comme une application, même sans réseau. Elle n’est pas sur l’App Store ni sur Google Play.</p></details>
+    <details><summary>Comment arrivent les rappels ?</summary><p>Par l’agenda de ton téléphone. Sur iPhone, un seul fichier ajoute tous les rappels. Sur Android, un bouton les ajoute un par un à Google Agenda, trois jours avant chaque prélèvement. Ils sonnent même si Veille est fermée. Des notifications existent aussi, mais le téléphone décide du moment : l’agenda est plus sûr.</p></details>
+    <details><summary>Je suis en Belgique ou en Suisse, ça change quoi ?</summary><p>Rien d’important. Tu choisis ta monnaie, le franc suisse compris. Les prix proposés d’office sont ceux de la France : tu les corriges en une touche.</p></details>
+    <details><summary>Que se passe-t-il après le paiement ?</summary><p>Une page s’ouvre et débloque Veille sur ton appareil. Elle te donne aussi un code pour tes autres appareils. Ce code figure sur ta facture.</p></details>
+    <details><summary>Et si je change de téléphone ?</summary><p>Dans l’onglet Moi, tu sauvegardes tes abonnements dans un fichier. Tu l’ouvres sur le nouveau téléphone, tu entres ton code, et tout est là. Sans sauvegarde, nous ne pouvons pas retrouver ta liste : nous ne l’avons jamais eue.</p></details>
+    <details><summary>« À vie », ça veut dire quoi ?</summary><p>Un paiement, aucune date de fin, et les améliorations de Veille comprises. L’application fonctionne sur ton appareil, pas sur nos serveurs.</p></details>
+    <details><summary>Comment être remboursé ?</summary><p>Écris-nous dans les 14 jours, sans donner de raison. Le montant revient sur la carte utilisée. <a href="https://wa.me/213558678038" rel="noopener">Nous écrire sur WhatsApp</a></p></details>
+  </div>
+</section>
+</main>
+
+<footer class="bas">
+  <div class="bas-appel"><h2>Le prochain prélèvement, tu le verras venir.</h2><a class="btn btn-lune" href="app/" data-app>Trouver mes abonnements</a></div>
+  <p>Veille est éditée par BORNZ LTD, Londres. <a href="mentions/">Mentions, conditions et données</a> <a href="https://wa.me/213558678038" rel="noopener">Contact</a><br>Les noms des services appartiennent à leurs propriétaires. Veille n’est liée à aucun d’eux. Les écrans montrent un exemple inventé.</p>
+</footer>
 </body>
 </html>

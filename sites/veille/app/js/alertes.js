@@ -2,8 +2,8 @@
 // Sans serveur, deux canaux marchent vraiment : les notifications (à l'ouverture de l'appli, et en arrière-plan
 // sur Android quand l'appli est installée) et l'agenda du téléphone, qui sonne même appli fermée.
 
-import { etat, enregistrer, infos, actifs, delais, alertesDues, marquerNotifiee } from './etat.js';
-import { argent, quand, iso, plusJours, aujourdhui, libelleCycle, dateLongue, dateCourte, dateJour, versDate } from './outils.js';
+import { etat, enregistrer, infos, suivis, delais, alertesDues, marquerNotifiee } from './etat.js';
+import { argent, quand, iso, plusJours, aujourdhui, libelleCycle, dateLongue, dateCourte, dateJour, versDate, echeance } from './outils.js';
 import { service } from './catalogue.js';
 
 const CACHE = 'veille-donnees';
@@ -101,7 +101,7 @@ const ecrireVues = () => ecrireCache(URL_VUES, etat.notifiees);
 export async function synchroniser() {
   const t = aujourdhui();
   const liste = [];
-  for (const a of actifs()) {
+  for (const a of suivis()) {
     const i = infos(a);
     if (!i.prochaine) continue;
     for (const d of [...delais(a), 0]) {
@@ -138,7 +138,14 @@ function plier(ligne) {
   return out.join('\r\n');
 }
 
-export function fichierAgenda(abos = actifs()) {
+/** Répétition d'un prélèvement. Le 29, 30 ou 31 : les mois trop courts prennent leur dernier jour, au lieu d'être sautés. */
+function repetition(cycle, jour) {
+  const freq = { j: 'DAILY', s: 'WEEKLY', m: 'MONTHLY', a: 'YEARLY' }[cycle.u];
+  const fin = cycle.u === 'm' && jour > 28 ? `;BYMONTHDAY=${Array.from({ length: jour - 27 }, (_, k) => 28 + k).join(',')};BYSETPOS=-1` : '';
+  return `RRULE:FREQ=${freq};INTERVAL=${cycle.n}${fin}`;
+}
+
+export function fichierAgenda(abos = suivis()) {
   const h = etat.profil.heure ?? 9;
   const maintenant = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Veille//Abonnements//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Veille · prélèvements'];
@@ -154,9 +161,7 @@ export function fichierAgenda(abos = actifs()) {
       `DESCRIPTION:${icsTexte(`${essai ? "Fin de l'essai gratuit" : 'Prélèvement'} ${a.nom}${montant ? ` de ${montant}` : ''} (${libelleCycle(a.cycle)}).\nPour résilier : ${lienCompte(a)}\nRappel créé par Veille.`)}`,
       'TRANSP:TRANSPARENT', 'CATEGORIES:Abonnements');
     if (!essai) {
-      const freq = { j: 'DAILY', s: 'WEEKLY', m: 'MONTHLY', a: 'YEARLY' }[a.cycle.u];
-      const jour = i.prochaine.getDate();
-      L.push(`RRULE:FREQ=${freq};INTERVAL=${a.cycle.n}${a.cycle.u === 'm' && jour === 31 ? ';BYMONTHDAY=-1' : ''}`);
+      L.push(repetition(a.cycle, a.ancre ? versDate(a.ancre).getDate() : i.prochaine.getDate()));
     }
     for (const d of delais(a)) {
       const heures = d * 24 - h;
@@ -167,6 +172,33 @@ export function fichierAgenda(abos = actifs()) {
   }
   L.push('END:VCALENDAR');
   return L.map(plier).join('\r\n') + '\r\n';
+}
+
+/**
+ * Google Agenda (Android) n'ouvre pas bien les fichiers d'agenda : un lien par abonnement, avec le rappel déjà écrit.
+ * L'événement est posé le jour où il faut décider (3 jours avant si ce délai est choisi), pas le jour du prélèvement.
+ */
+export function lienGoogleAgenda(a) {
+  const h = etat.profil.heure ?? 9;
+  const essai = a.statut === 'essai';
+  const d = delais(a);
+  const avant = d.includes(3) ? 3 : Math.max(...d);
+  const t = aujourdhui();
+  let p = infos(a).prochaine;
+  if (!essai) for (let k = 0; k < 60 && plusJours(p, -avant) <= t; k++) p = echeance(iso(p), a.cycle, plusJours(p, 1)).date;
+  let jour = plusJours(p, -avant);
+  if (jour < t) jour = t;
+  if (!essai && a.cycle.u === 'm' && jour.getDate() > 28) jour = plusJours(jour, 28 - jour.getDate());
+  const hh = (n) => `${icsDate(jour)}T${String(n).padStart(2, '0')}`;
+  const montant = a.montant != null ? ` (${argent(a.montant, a.devise)})` : '';
+  const quoi = essai ? `Fin de l'essai ${a.nom}${montant}` : `${a.nom}${montant} : prélèvement ${avant === 0 ? "aujourd'hui" : avant === 1 ? 'demain' : `dans ${avant} jours`}`;
+  const u = new URL('https://calendar.google.com/calendar/render');
+  u.searchParams.set('action', 'TEMPLATE');
+  u.searchParams.set('text', `${quoi}. Tu le gardes ?`);
+  u.searchParams.set('dates', `${hh(h)}0000/${hh(h)}1500`);
+  u.searchParams.set('details', `Pour résilier : ${lienCompte(a)}\nRappel créé par Veille.`);
+  if (!essai) u.searchParams.set('recur', repetition(a.cycle, 1));
+  return u.href;
 }
 
 /* ---------- Liens qui marchent tout de suite ---------- */

@@ -1,7 +1,7 @@
 // Les quatre onglets : Aujourd'hui, Abonnements, Calendrier, Moi.
 
 import {
-  etat, infos, totaux, prochaines, aDecider, conseils, economies, prochainePaie, estActif, deviseP, delais,
+  etat, infos, totaux, prochaines, aDecider, conseils, economies, prochainePaie, estActif, deviseP, delais, estSuivi,
 } from './etat.js';
 import {
   esc, argent, argentParts, quand, dateCourte, dateLongue, dateJour, moisAnnee, libelleCycle, pluriel, salutation,
@@ -10,6 +10,8 @@ import {
 import { tuile, lune, orbite, couleur } from './svg.js';
 import { service, CATEGORIES } from './catalogue.js';
 import { notifPossible } from './alertes.js';
+import { bandeSuivi, blocAcces } from './offre.js';
+import { aVie } from './acces.js';
 
 const ico = (id, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 export { ico };
@@ -25,7 +27,7 @@ function bandeauExemple() {
   if (!etat.exemple) return '';
   return `<div class="bandeau-exemple">
     ${ico('i-info')}
-    <p><b>Profil d'exemple.</b> Léa et ses abonnements sont fictifs : touche à tout, rien n'est envoyé.</p>
+    <p><b>Exemple.</b> Léa et ses abonnements sont inventés : touche à tout.</p>
     <button class="lien-fort" data-act="commencer-vrai">Utiliser les miens</button>
   </div>`;
 }
@@ -87,7 +89,8 @@ export function vueAujourdhui() {
     <section class="bloc" aria-labelledby="t-decider">
       <div class="bloc-tete"><h2 id="t-decider">À décider</h2>${decisions.length ? `<span class="compte">${decisions.length}</span>` : ''}</div>
       ${decisions.length ? `<div class="decisions">${decisions.map(({ a, i }, k) => carteDecision(a, i, k)).join('')}</div>` : `
-      <div class="calme apparait">${lune(0.35, { taille: 44 })}<div><b>Rien à décider cette semaine.</b><p>On te prévient ${texteDelais(etat.profil.alertes)} chaque prélèvement.</p></div></div>`}
+      <div class="calme apparait">${lune(0.35, { taille: 44 })}<div><b>Rien à décider cette semaine.</b><p>On te prévient ${texteDelais(etat.profil.alertes)} chaque prélèvement${aVie() || etat.exemple ? '' : ' surveillé'}.</p></div></div>`}
+      ${bandeSuivi()}
     </section>
 
     ${cons.length ? `
@@ -106,8 +109,8 @@ export function vueAujourdhui() {
     <section class="appel-radar apparait">
       <div class="ar-onde" aria-hidden="true"><span></span><span></span><span></span>${ico('i-radar')}</div>
       <div class="ar-txt">
-        <h2>Il en manque sûrement un.</h2>
-        <p>${etat.radarFait ? `Dernier Radar ${quand(ecart(t, versDate(etat.radarFait)))}.` : 'La plupart des gens en oublient 2 ou 3.'} Relevé, boîte mail, stores : une minute pour vérifier.</p>
+        <h2>Il en manque un ?</h2>
+        <p>${etat.radarFait ? `Dernier Radar ${quand(ecart(t, versDate(etat.radarFait)))}.` : ''} Relevé, boîte mail, stores : une minute pour vérifier.</p>
       </div>
       <button class="btn-verre" data-act="radar">Radar</button>
     </section>
@@ -278,6 +281,7 @@ function ligne(a, i, k) {
     droite = `<span class="etiquette-verif">à vérifier</span>`;
     sous = a.montant == null ? 'Montant et date à retrouver' : 'Date à retrouver';
   } else {
+    if (i.prochaine && !estSuivi(a)) sous += ' · sans rappel';
     droite = `<b>${a.montant != null ? argent(a.montant, a.devise) : '—'}</b><small class="${i.jours != null && i.jours <= 3 ? 'proche' : ''}">${a.statut === 'essai' ? `essai · ${quand(i.jours)}` : i.jours != null ? quand(i.jours) : 'date ?'}</small>`;
   }
   return `<button class="ligne apparait-l" style="--i:${Math.min(k, 14)}" data-act="fiche" data-id="${a.id}">
@@ -374,7 +378,7 @@ export function vueCalendrier() {
     ${detailJour}
     <button class="btn-carte" data-act="agenda">
       <span class="bc-ico">${ico('i-agenda')}</span>
-      <span><b>Mettre tous les rappels dans mon agenda</b><small>Un fichier pour iPhone, Android ou Outlook. Il sonne ${texteDelais(etat.profil.alertes)} chaque prélèvement, même si Veille est fermée.</small></span>
+      <span><b>Mettre tous les rappels dans mon agenda</b><small>iPhone, Android ou Outlook. Il sonne ${texteDelais(etat.profil.alertes)} chaque prélèvement, même si Veille est fermée.</small></span>
     </button>
   `;
 }
@@ -397,9 +401,11 @@ export function vueMoi() {
       <label class="profil-nom"><span class="sr">Ton prénom</span>
         <input id="m-prenom" type="text" value="${esc(p.prenom)}" placeholder="Ton prénom" autocomplete="given-name" maxlength="30">
       </label>
-      <p class="profil-sous">${pluriel(nbActifs, 'abonnement')} sous bonne veille</p>
-      <p class="profil-prive">${ico('i-cadenas', 'ico-s')} Pas de compte, pas de serveur : tout reste sur ce téléphone.</p>
+      <p class="profil-sous">${pluriel(nbActifs, 'abonnement')}</p>
+      <p class="profil-prive">${ico('i-cadenas', 'ico-s')} Pas de compte : tes abonnements restent sur ce téléphone.</p>
     </section>
+
+    ${blocAcces()}
 
     <section class="reglages apparait">
       <h2>Quand te prévenir</h2>
@@ -415,21 +421,15 @@ export function vueMoi() {
     <section class="reglages apparait">
       <h2>Comment te prévenir</h2>
       <div class="canal">
-        <span class="canal-ico">${ico('i-cloche')}</span>
-        <span class="canal-txt"><b>Notifications</b><small>${etatNotif}${notif === 'granted' ? ' · avec « Je garde » et « Résilier » dans la notification' : ''}</small></span>
-        ${notif === 'granted' ? `<button class="btn-mini" data-act="tester-notif">Tester</button>` : notif === 'default' ? `<button class="btn-mini btn-mini-plein" data-act="activer-notif">Activer</button>` : ''}
+        <span class="canal-ico">${ico('i-agenda')}</span>
+        <span class="canal-txt"><b>Agenda du téléphone</b><small>Le plus sûr : il sonne même si Veille est fermée.</small></span>
+        <button class="btn-mini btn-mini-plein" data-act="agenda">Ajouter</button>
       </div>
       <div class="canal">
-        <span class="canal-ico">${ico('i-agenda')}</span>
-        <span class="canal-txt"><b>Agenda du téléphone</b><small>Les rappels sonnent même si Veille est fermée.</small></span>
-        <button class="btn-mini" data-act="agenda">Ajouter</button>
+        <span class="canal-ico">${ico('i-cloche')}</span>
+        <span class="canal-txt"><b>Notifications</b><small>${etatNotif}. Elles arrivent quand tu ouvres Veille, et parfois en arrière-plan sur Android si l’appli est installée.</small></span>
+        ${notif === 'granted' ? `<button class="btn-mini" data-act="tester-notif">Tester</button>` : notif === 'default' ? `<button class="btn-mini" data-act="activer-notif">Activer</button>` : ''}
       </div>
-      ${[['i-mail', 'E-mail', 'Un récapitulatif le lundi, et chaque alerte.'], ['i-bulle', 'WhatsApp', 'L’alerte arrive là où tu lis vraiment tes messages.'], ['i-sms', 'SMS', 'Pour les téléphones sans internet.']].map(([i, n, s]) => `
-      <div class="canal est-futur">
-        <span class="canal-ico">${ico(i)}</span>
-        <span class="canal-txt"><b>${n}</b><small>${s}</small></span>
-        <span class="etiquette-futur">version complète</span>
-      </div>`).join('')}
       <button class="btn-lien" data-act="apercu-notif">${ico('i-oeil', 'ico-s')} Voir à quoi ressemble une alerte</button>
     </section>
 
@@ -461,6 +461,7 @@ export function vueMoi() {
 
     <section class="reglages apparait">
       <h2>Tes données</h2>
+      <p class="aide">Elles ne sont que dans ce navigateur. Garde une sauvegarde : c’est elle qui te suit si tu changes de téléphone.</p>
       <div class="grille-btn">
         <button class="btn-mini" data-act="sauver">${ico('i-telecharger', 'ico-s')} Sauvegarder</button>
         <label class="btn-mini">${ico('i-envoyer', 'ico-s')} Restaurer<input type="file" id="m-restaurer" accept="application/json,.json" hidden></label>
@@ -475,26 +476,7 @@ export function vueMoi() {
       <button class="btn-mini btn-mini-plein" data-act="installer" id="btn-installer" hidden>Installer maintenant</button>
     </section>
 
-    <section class="apropos apparait">
-      <h2>Cette démo</h2>
-      <div class="apropos-col">
-        <h3>${ico('i-check', 'ico-s')} Marche déjà</h3>
-        <ul>
-          <li>Radar : cartes à reconnaître, relevé CSV analysé dans le téléphone, SMS et e-mails collés</li>
-          <li>Phrases libres (« netflix 13,49 le 5 »), essais gratuits, frais partagés</li>
-          <li>Notifications avec boutons, agenda avec rappels, sauvegarde, hors-ligne</li>
-        </ul>
-      </div>
-      <div class="apropos-col futur">
-        <h3>${ico('i-etincelle', 'ico-s')} Version complète</h3>
-        <ul>
-          <li>Connexion bancaire sécurisée (DSP2 en Europe) : détection automatique chaque jour</li>
-          <li>Lecture des reçus dans la boîte mail (accès en lecture seule, sur accord)</li>
-          <li>Alertes par e-mail, WhatsApp et SMS ; compte et synchronisation entre appareils</li>
-        </ul>
-      </div>
-    </section>
-    <p class="pied">Veille · démo conçue par Bornz Studio</p>
+    <p class="pied"><a href="../mentions/" target="_blank" rel="noopener">Conditions et confidentialité</a> · <a href="https://wa.me/213558678038" target="_blank" rel="noopener">Une question ?</a><br>Veille est éditée par BORNZ LTD</p>
   `;
 }
 

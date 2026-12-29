@@ -5,6 +5,7 @@ import {
   aujourdhui, iso, versDate, plusJours, ecart, echeance, echeancesEntre, parAn, uid, argent, dateCourte, dateJour, libelleCycle, pluriel,
 } from './outils.js';
 import { service, profilExemple } from './catalogue.js';
+import { aVie, GRATUITS } from './acces.js';
 
 const CLE = 'veille:v1';
 
@@ -18,6 +19,7 @@ const vide = () => ({
   exemple: false,
   accueilVu: false,
   radarFait: null,
+  suivis: [], // version gratuite : les abonnements qui ont des rappels
   revue: null, // { mois: 'AAAA-MM', faite: true }
   theme: 'auto',
 });
@@ -150,10 +152,34 @@ export function aDecider() {
     .sort((x, y) => (y.a.aCouper ? 1 : 0) - (x.a.aCouper ? 1 : 0) || (x.i.jours ?? 999) - (y.i.jours ?? 999));
 }
 
+/**
+ * Les abonnements qui ont des rappels. Veille à vie (ou profil d'exemple) : tous.
+ * Version gratuite : 3, choisis par l'utilisateur ; les places libres vont aux plus chers dont la date est connue.
+ */
+export function suivis() {
+  const liste = actifs();
+  if (aVie() || etat.exemple) return liste;
+  const dates = liste.filter((a) => infos(a).prochaine);
+  const choix = (etat.suivis || []).map((id) => dates.find((a) => a.id === id)).filter(Boolean).slice(0, GRATUITS);
+  for (const a of [...dates].sort((x, y) => infos(y).annuel - infos(x).annuel)) {
+    if (choix.length >= GRATUITS) break;
+    if (!choix.includes(a)) choix.push(a);
+  }
+  const ids = choix.map((a) => a.id);
+  if (ids.join() !== (etat.suivis || []).join()) { etat.suivis = ids; enregistrer({ silencieux: true }); }
+  return choix;
+}
+export const estSuivi = (a) => suivis().some((x) => x.id === a.id);
+/** Version gratuite : surveiller celui-ci à la place du dernier choisi. */
+export function suivre(id) {
+  const ids = suivis().map((a) => a.id).filter((x) => x !== id);
+  etat.suivis = [id, ...ids].slice(0, GRATUITS);
+}
+
 /** Alertes à envoyer maintenant (une seule fois chacune). */
 export function alertesDues() {
   const out = [];
-  for (const a of actifs()) {
+  for (const a of suivis()) {
     const i = infos(a);
     if (!i.prochaine) continue;
     if (etat.decisions[a.id] === iso(i.prochaine)) continue;
