@@ -1,28 +1,51 @@
 {
-  "maj": "2026-12-24",
-  "taux": {
-    "eur_dza": 285,
-    "usd_dza": 270
-  },
-  "objectif_net_mensuel_dza": 1000000,
-  "budget_test_jour_eur": 55,
+  "maj": "2026-12-30",
+  "budget_test_jour_eur": 0,
   "produits": [
     {
-      "slug": "kitabor",
-      "nom": "Kitabor : livres numériques pratiques en français (adaptés de la licence Entrepedia)",
+      "slug": "veille",
+      "nom": "Veille : l'application qui retrouve les abonnements et prévient avant chaque prélèvement",
       "marche": [
-        "eu",
-        "dz"
+        "eu"
       ],
       "prix": {
-        "eu": "12 € le livre, 39 € les six (à valider)",
-        "dz": "1 500 DA le livre, 4 900 DA les six (à valider)"
+        "eu": "19 € une seule fois (gratuit avec 3 rappels)"
       },
       "score": null,
-      "statut": "en ligne le 24/12, lien privé, commande par WhatsApp (attend la relecture et l'accord du propriétaire pour Stripe)",
+      "statut": "en vente depuis le 30/12 ; vidéo 1 prête, pas encore publiée",
       "campagne": null,
-      "echeance": "Aucune : produit permanent",
-      "notes": "Remplace Septain, jugé trop compliqué. Concept, licence, ajout d'un livre et livraison : projets/produits-digitaux/kitabor.md. Textes et clés dans le Drive, jamais dans le dépôt."
+      "echeance": "Produit permanent ; janvier est le mois où l'on refait ses comptes",
+      "notes": "Page sites/veille/, application sites/veille/app/. Pas de compte client : Stripe garde l'e-mail, un code débloque tous les appareils. Prix à ajuster après les premières visites."
+    },
+    {
+      "slug": "planner-ramadan",
+      "nom": "Planner Ramadan 2027 FR/AR",
+      "marche": [
+        "eu"
+      ],
+      "prix": {
+        "eu": "9 €"
+      },
+      "score": 24,
+      "statut": "en vente, page refaite pour l'Europe le 30/12 (images étirées corrigées) ; vidéo 1 prête, pas encore publiée",
+      "campagne": "en pause depuis le 29/12 (0 € dépensé)",
+      "echeance": "Ramadan ~8/02/2027 : pic d'achat de mi-janvier à la 1re semaine",
+      "notes": "Vidéos sans musique : une partie du public n'en écoute pas pendant le Ramadan. Publier surtout du 10/01 au 8/02."
+    },
+    {
+      "slug": "budget-2027",
+      "nom": "Budget & Objectifs 2027 (Google Sheets)",
+      "marche": [
+        "eu"
+      ],
+      "prix": {
+        "eu": "12 €"
+      },
+      "score": 23,
+      "statut": "en vente, vidéo à faire",
+      "campagne": "en pause depuis le 29/12 (0 € dépensé)",
+      "echeance": "Nouvel an : pic du 26/12 au 15/01",
+      "notes": "Livraison = copie du modèle Google Sheets (lien /copy). Le prix barré (17 €) et la date limite ont été retirés le 30/12 : 17 € n'a jamais été demandé."
     },
     {
       "slug": "cette-nuit-la",
@@ -36,10 +59,25 @@
         "cadeau_complet": "19 €"
       },
       "score": 27,
-      "statut": "en ligne le 23/12, sans publicité (attend l'accord du propriétaire)",
+      "statut": "en vente, vidéo à faire pour la Saint-Valentin (français, puis anglais pour les États-Unis)",
       "campagne": null,
       "echeance": "24 et 25/12 : cadeaux de dernière minute ; puis 20/01 au 14/02 : Saint-Valentin",
       "notes": "Étude et plan : projets/produits-digitaux/cette-nuit-la.md. Tout est automatique : paiement Stripe, puis fichiers fabriqués dans le navigateur."
+    },
+    {
+      "slug": "kitabor",
+      "nom": "Kitabor : livres numériques pratiques en français (adaptés de la licence Entrepedia)",
+      "marche": [
+        "eu"
+      ],
+      "prix": {
+        "eu": "12 € le livre, 39 € les six (à valider)"
+      },
+      "score": null,
+      "statut": "en ligne le 24/12, lien privé, commande par WhatsApp (attend la relecture et l'accord du propriétaire pour Stripe)",
+      "campagne": null,
+      "echeance": "Aucune : produit permanent",
+      "notes": "Remplace Septain, jugé trop compliqué. Concept, licence, ajout d'un livre et livraison : projets/produits-digitaux/kitabor.md. Textes et clés dans le Drive, jamais dans le dépôt."
     },
     {
       "slug": "kit-campus-france",
@@ -51,108 +89,52 @@
         "dz": "2 900 DA (4 900 DA après le 15/12)"
       },
       "score": 26,
-      "statut": "actif (lancé le 02/12, diffusion à partir du 03/12 00:00)",
-      "campagne": "PD · Kit Campus France 2027 · DZ · Trafic",
-      "budget_jour_eur": 15,
+      "statut": "arrêté le 29/12 (marché algérien abandonné)",
+      "campagne": "en pause depuis le 29/12 (0 € dépensé)",
       "echeance": "Date limite Campus France ~22/12 : à pousser fort jusqu'au 20/12",
       "notes": "Mention obligatoire : guide indépendant, non affilié à Campus France."
-    },
-    {
-      "slug": "planner-ramadan",
-      "nom": "Planner Ramadan 2027 FR/AR",
-      "marche": [
-        "dz",
-        "eu"
-      ],
-      "prix": {
-        "dz": "1 500 DA",
-        "eu": "9 € (12 € plus tard)"
-      },
-      "score": 24,
-      "statut": "actif (lancé le 02/12, diffusion à partir du 03/12 00:00)",
-      "campagne": [
-        "PD · Planner Ramadan 2027 · DZ · Trafic (10 €/j)",
-        "PD · Planner Ramadan 2027 · EU (FR/BE) · Trafic (15 €/j)"
-      ],
-      "echeance": "Ramadan ~8/02/2027 : pic d'achat de mi-janvier à la 1re semaine",
-      "notes": "Démarrer petit en décembre (apprentissage), monter le budget à partir du 10/01."
-    },
-    {
-      "slug": "budget-2027",
-      "nom": "Budget & Objectifs 2027 (Google Sheets)",
-      "marche": [
-        "eu"
-      ],
-      "prix": {
-        "eu": "12 € (17 € après le 31/12)"
-      },
-      "score": 23,
-      "statut": "actif (lancé le 02/12, diffusion à partir du 03/12 00:00)",
-      "campagne": "PD · Budget 2027 Sheets · EU (FR/BE/CH) · Trafic",
-      "budget_jour_eur": 15,
-      "echeance": "Nouvel an : pic du 26/12 au 15/01",
-      "notes": "Livraison = copie du modèle Google Sheets (lien /copy)."
     }
   ],
   "idees": [
     {
-      "nom": "Kit TCF (Campus France / Canada) : plan 30 jours + sujets d'expression",
-      "marche": [
-        "dz"
-      ],
-      "score": 24,
-      "pourquoi": "TCF exigé pour Campus France et le Canada, forte recherche, complète le kit Campus France (bundle)."
-    },
-    {
-      "nom": "Planning de révision BAC 2027 + fiches méthode",
-      "marche": [
-        "dz"
-      ],
-      "score": 23,
-      "pourquoi": "Très grand public (lycéens + parents), les révisions démarrent en janvier."
-    },
-    {
       "nom": "Cahier d'activités Aïd el-Fitr pour enfants (FR/AR)",
       "marche": [
-        "dz",
         "eu"
       ],
       "score": 21,
-      "pourquoi": "Suite naturelle du planner Ramadan, vente croisée vers les mêmes acheteurs."
+      "pourquoi": "Suite naturelle du planner Ramadan, vente croisée vers les mêmes acheteurs.",
+      "a_revoir": "Note faite pour l'Algérie : à refaire pour l'Europe avant de lancer."
     },
     {
       "nom": "Recettes Ramadan algériennes en PDF (chorba, bourek, qalb el louz)",
       "marche": [
-        "dz",
         "eu"
       ],
       "score": 20,
-      "pourquoi": "Bundle avec le planner, attire la diaspora ; concurrence gratuite élevée."
-    },
-    {
-      "nom": "Kit CV + lettre format canadien (Entrée express / études)",
-      "marche": [
-        "dz"
-      ],
-      "score": 20,
-      "pourquoi": "Demande forte, mais sujet immigration : formuler sans promesse de résultat."
+      "pourquoi": "Bundle avec le planner, attire la diaspora ; concurrence gratuite élevée.",
+      "a_revoir": "Note faite pour l'Algérie : à refaire pour l'Europe avant de lancer."
     },
     {
       "nom": "Planificateur de mariage algérien (budget, trousseau, invités)",
       "marche": [
-        "dz",
         "eu"
       ],
       "score": 19,
-      "pourquoi": "Bon panier, saison qui commence au printemps : à préparer pour mars."
+      "pourquoi": "Bon panier, saison qui commence au printemps : à préparer pour mars.",
+      "a_revoir": "Note faite pour l'Algérie : à refaire pour l'Europe avant de lancer."
     }
   ],
   "a_faire_proprietaire": [
-    "Stripe : Paramètres > E-mails clients > activer « Paiements réussis » pour que la facture avec le lien parte automatiquement.",
-    "Algérie : pour un accès immédiat aussi en DZ, ouvrir un compte Chargily Pay (CIB / Edahabia) ; BaridiMob/CCP reste une vérification manuelle du reçu.",
-    "Créer une Page Facebook dédiée si les produits marchent (aujourd'hui : page Bornz-Studio)."
+    "Stripe : Paramètres > E-mails clients > activer « Paiements réussis », pour que la facture avec le lien d'accès parte seule.",
+    "TikTok @bornzstudio : mettre https://demos.bornzstudio.com/veille/?s=bio dans la bio.",
+    "Demander au comptable comment BORNZ LTD doit déclarer la TVA sur les ventes numériques aux particuliers de l'Union européenne (guichet OSS)."
   ],
   "stripe": {
+    "veille": {
+      "lien": "https://buy.stripe.com/7sY7sMfyLaz10uR0BMbEA08",
+      "prix": "19 €",
+      "livraison": "automatique : redirection vers /veille/merci/ avec la clé + lien dans le pied de la facture Stripe"
+    },
     "planner-ramadan": {
       "lien": "https://buy.stripe.com/00wdRa5Ybaz11yV5W6bEA03",
       "prix": "9 €",
@@ -163,7 +145,6 @@
       "prix": "12 €",
       "livraison": "automatique : redirection vers /budget-2027/merci/ + lien dans la facture Stripe envoyée par e-mail"
     },
-    "a_prevoir": "Au 01/01/2027 : nouveau prix Stripe 17 € pour Budget 2027 et lien à remplacer dans sites/budget-2027/index.html ; prix Ramadan EU à 12 € à décider.",
     "cette-nuit-la": {
       "liens": {
         "affiche": "https://buy.stripe.com/5kQdRagCP8qTdhD4S2bEA04",
@@ -172,10 +153,15 @@
       "livraison": "automatique : redirection vers /cette-nuit-la/merci/ avec la clé de l'offre + lien dans le pied de la facture Stripe"
     }
   },
-  "whatsapp_auto": "Écarté pour l'instant (02/12) : pas d'envoi automatique sur WhatsApp. Les MCP WhatsApp non officiels (whatsmeow) relient le numéro existant, exigent une machine allumée en permanence et risquent un bannissement du numéro de commande. Voie officielle plus tard : WhatsApp Business Platform (Cloud API) + webhook Stripe sur un petit serveur.",
   "studio": {
     "app": "https://claude.ai/artifact/Fy6wrjwJhND4dBBZ1WnTtL",
     "lanceur": "https://demos.bornzstudio.com/studio-produits/",
     "note": "Données de pilotage (ventes, règles, agents, file de tâches) dans la base privée du Studio, pas dans le dépôt."
-  }
+  },
+  "cap": "Depuis le 29/12/2026 : Europe francophone d'abord (France, Belgique, Suisse), puis États-Unis. Paiement Stripe seulement (BORNZ LTD). Vidéos TikTok gratuites d'abord, publicité seulement quand un produit se vend. Plus de marché algérien.",
+  "idees_ecartees": [
+    "Kit TCF (Campus France / Canada) : plan 30 jours + sujets d'expression",
+    "Planning de révision BAC 2027 + fiches méthode",
+    "Kit CV + lettre format canadien (Entrée express / études)"
+  ]
 }
