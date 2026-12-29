@@ -242,7 +242,7 @@ function checkBadges(st) {
   // Plusieurs badges d'un coup (les nouveaux badges, la première fois) : un seul message
   const won = Object.entries(rules).filter(([k, ok]) => ok && S.BADGES[k] && S.awardBadge(st.id, k)).map(([k]) => k);
   if (won.length > 2) {
-    setTimeout(() => toast(`${icon('trophy', { size: 20 })} ${t('el.badges.many', { n: won.length, names: `<b>${won.map((k) => esc(t(`badge.${k}`))).join(', ')}</b>` })}`, 4200), 900);
+    setTimeout(() => toast(`${icon('trophy', { size: 20 })} <span>${t('el.badges.many', { n: won.length, names: `<b>${won.map((k) => esc(t(`badge.${k}`))).join(', ')}</b>` })}</span>`, 4200), 900);
     return;
   }
   won.forEach((k, i) => setTimeout(() => toast(`${icon(S.BADGES[k].icon, { size: 20 })} ${t('app.toast.badge', { name: `<b>${esc(t(`badge.${k}`))}</b>` })}`, 3600), 900 + i * 700));
