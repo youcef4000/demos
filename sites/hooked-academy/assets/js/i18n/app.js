@@ -327,6 +327,10 @@ add({
 
     'app.track.switch': 'Choisir la formation',
     'app.track.again': 'Revoir depuis le début',
+    'app.trk.sk.l': 'Ce que tu vas savoir faire',
+    'app.trk.sk.creative': 'Hooks qui arrêtent le scroll|Scripts qui vendent|Tournage|Montage CapCut|Visuels Canva|Pubs UGC',
+    'app.trk.sk.ia': 'Prompting|Images IA|Vidéos IA|Voix IA|UGC IA|Trouver des clients',
+    'app.trk.sk.dev': 'Vibe coding|Design|Base de données|Paiement en ligne|Mise en ligne|Premier client',
     'app.track.start': 'Commencer',
     'app.track.end.k': 'Fin de la formation',
     'app.track.end.link': 'Retour à la {track}',
@@ -834,6 +838,10 @@ add({
 
     'app.track.switch': 'Choose a course',
     'app.track.again': 'Watch again from the start',
+    'app.trk.sk.l': 'What you’ll be able to do',
+    'app.trk.sk.creative': 'Scroll-stopping hooks|Scripts that sell|Shooting|CapCut editing|Canva visuals|UGC ads',
+    'app.trk.sk.ia': 'Prompting|AI images|AI videos|AI voice|AI UGC|Finding clients',
+    'app.trk.sk.dev': 'Vibe coding|Design|Database|Online payments|Going live|First client',
     'app.track.start': 'Start',
     'app.track.end.k': 'End of the course',
     'app.track.end.link': 'Back to the {track}',
@@ -1341,6 +1349,10 @@ add({
 
     'app.track.switch': 'اختر التكوين',
     'app.track.again': 'أعد المشاهدة من البداية',
+    'app.trk.sk.l': 'واش راح تعرف تدير',
+    'app.trk.sk.creative': 'هوكات توقف التمرير|سكريبتات تبيع|التصوير|المونتاج بـ CapCut|تصاميم Canva|إعلانات UGC',
+    'app.trk.sk.ia': 'البرومبت|صور بالذكاء الاصطناعي|فيديوهات بالذكاء الاصطناعي|أصوات بالذكاء الاصطناعي|UGC بالذكاء الاصطناعي|إيجاد العملاء',
+    'app.trk.sk.dev': 'Vibe coding|التصميم|قاعدة البيانات|الدفع الإلكتروني|النشر على الإنترنت|أول عميل',
     'app.track.start': 'ابدأ',
     'app.track.end.k': 'نهاية التكوين',
     'app.track.end.link': 'العودة إلى {track}',

@@ -4,7 +4,7 @@ export default {
   "modules": {
     "m7": {
       "title": "Hands-on workshop: your ad from A to Z",
-      "pitch": "From finding ads that work to publishing your own: every step, with your phone, CapCut and Canva."
+      "pitch": "From finding ads that work to publishing your own: every step, with CapCut and Canva."
     }
   },
   "lessons": {

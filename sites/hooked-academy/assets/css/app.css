@@ -2727,21 +2727,40 @@ html[lang='ar'] .card-k {
     linear-gradient(170deg, #17151c, #0c0b10);
   box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.28), 0 40px 90px -50px rgb(var(--acc-rgb) / 0.6);
 }
-.trk-code {
-  position: absolute;
+/* L'image de la formation : en haut sur téléphone, à droite (fondue dans la carte) sur ordinateur */
+.trk-vis {
+  position: relative;
   z-index: -1;
-  inset-inline-end: -0.03em;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 125%;
-  font-size: clamp(170px, 30vw, 340px);
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 2px rgb(var(--acc-rgb) / 0.17);
-  pointer-events: none;
+  margin: -28px -20px -8px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.trk-vis img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Ce que l'élève saura faire : des puces sous la description */
+.trk-sk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trk-sk li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--acc-2);
+  background: rgb(var(--acc-rgb) / 0.12);
+  box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.3);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 .trk-hb {
   display: grid;
@@ -2852,7 +2871,42 @@ html[lang='ar'] .card-k {
   .trk-h {
     grid-template-columns: 1fr auto;
     align-items: end;
+    min-height: 420px;
     padding: 40px;
+  }
+  .trk-vis {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 64%;
+    margin: 0;
+    aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(to left, #000 45%, transparent);
+    mask-image: linear-gradient(to left, #000 45%, transparent);
+  }
+  [dir='rtl'] .trk-vis {
+    -webkit-mask-image: linear-gradient(to right, #000 45%, transparent);
+    mask-image: linear-gradient(to right, #000 45%, transparent);
+  }
+  .trk-hb {
+    max-width: 600px;
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
+  }
+  /* Les chiffres de la formation sur un panneau de verre, par-dessus l'image */
+  .trk-ring,
+  .trk-demo {
+    padding: 16px 20px;
+    border-radius: 24px;
+    background: rgb(9 8 13 / 0.58);
+    box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.25);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  :root[data-theme='light'] :is(.trk-ring, .trk-demo) {
+    background: rgb(255 253 248 / 0.78);
+  }
+  :root[data-theme='light'] .trk-hb {
+    text-shadow: none;
   }
 }
 .trk-end {
@@ -4544,18 +4598,21 @@ a.lc:focus-visible .lc-go,
   inset: 0;
   background: linear-gradient(180deg, transparent 45%, rgb(12 11 16 / 0.85));
 }
-.cc-code {
+.cc-ic {
   position: absolute;
   z-index: 1;
-  inset-inline-start: 18px;
-  bottom: 10px;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 125%;
-  font-size: 44px;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--acc);
+  inset-inline-start: 14px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: var(--acc);
+  background: rgb(7 6 10 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .cc-lock {
   position: absolute;

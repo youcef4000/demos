@@ -26,7 +26,7 @@ import { MASQUE_LECONS } from './hooked-lab-lecons.js';
  * Chaque formation a son identité (couleur, icône), sa progression et sa fin.
  */
 const TRACKS_0 = [
-  { id: 'creative', code: 'M', title: 'Formation Créative', ar: 'تكوين الكرياتيف', color: '#e0be55', icon: 'film', pitch: 'Comprendre ce qui fait vendre une publicité, et la produire avec ton téléphone, CapCut et Canva.' },
+  { id: 'creative', code: 'M', title: 'Formation Créative', ar: 'تكوين الكرياتيف', color: '#e0be55', icon: 'film', pitch: 'Comprendre ce qui fait vendre une publicité, puis l’écrire, la tourner et la monter avec CapCut et Canva.' },
   { id: 'ia', code: 'IA', title: 'Formation IA', ar: 'تكوين الذكاء الاصطناعي', color: '#c8b6ff', icon: 'sparkles', pitch: 'Prompting, images et vidéos IA, voix, UGC, cinématique — puis analyser, vendre et signer tes clients.' },
   { id: 'dev', code: 'D', title: 'Formation Sites & Apps', ar: 'تكوين المواقع والتطبيقات', color: '#5fd3b3', icon: 'layout', pitch: 'Créer, sécuriser, publier et vendre des sites et des applications en dirigeant l’IA (vibe coding), sans écrire de code, de zéro au premier client.' },
 ];
@@ -2264,7 +2264,7 @@ const MODULES_1 = [
     ar: 'ورشة تطبيقية',
     color: '#e8956b',
     icon: 'scissors',
-    pitch: 'De la recherche des pubs qui marchent jusqu’à ta pub publiée : chaque étape, avec ton téléphone, CapCut et Canva.',
+    pitch: 'De la recherche des pubs qui marchent jusqu’à ta pub publiée : chaque étape, avec CapCut et Canva.',
     lessons: [
       {
         id: 'm7-l1',

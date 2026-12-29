@@ -694,8 +694,8 @@ function productCard(tr, P, demo) {
         : `<a class="prod-next" href="#/lecon/${P.next.id}"><span><small>${t(P.resume ? 'app.home.resume' : P.done ? 'app.home.continue' : 'app.home.start')}</small><b>${bdi(modCode(P.next.module))} · ${esc(P.next.title)}</b></span><span class="prod-go">${arrow(18)}</span></a>`;
   return `<section class="prod cc${own ? '' : ' is-lock'}" data-track="${tr.id}" aria-labelledby="prod-${tr.id}">
     <a class="cc-img" href="#/parcours/${tr.id}" tabindex="-1" aria-hidden="true">
-      <span class="lc-ph">${icon(tr.icon, { size: 46 })}</span>${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" ${THUMB_ERR}>` : ''}
-      <span class="cc-code">${esc(tr.code)}</span>
+      <span class="lc-ph">${icon(tr.icon, { size: 46 })}</span>${cover ? `<img src="${cover}" srcset="${coverSet(tr.id)}" sizes="(min-width: 900px) 30vw, 100vw" alt="" loading="lazy" decoding="async" ${THUMB_ERR}>` : ''}
+      <span class="cc-ic" aria-hidden="true">${icon(tr.icon, { size: 20 })}</span>
       ${own ? '' : `<span class="cc-lock">${icon(later ? 'clock' : 'lock', { size: 22 })}</span>`}
     </a>
     <div class="cc-b">
@@ -917,7 +917,10 @@ function endCard(trackId) {
 // Image de la leçon (sans texte, donc la même en FR, EN et AR) ; couverture propre à chaque formation
 // Les trois formations ont leurs images (assets/img/lecons/<id>.webp, tools/hooked-academy/images-lecons-prompts.json)
 const thumb = (l) => `../assets/img/lecons/${l.id}.webp`;
-const coverOf = (track) => `../assets/img/couv-${track}.webp`;
+// Couvertures des formations (?v= : à changer quand l'image change, le navigateur la garde un an)
+const COVER_V = { creative: 1, ia: 2, dev: 1 };
+const coverOf = (track, w) => `../assets/img/couv-${track}${w ? `-${w}` : ''}.webp?v=${COVER_V[track] || 1}`;
+const coverSet = (track) => `${coverOf(track, 640)} 640w, ${coverOf(track, 960)} 960w, ${coverOf(track)} 1280w`;
 // Si l'image manque, on retombe sur la capture de la vidéo animée, puis sur l'icône du module.
 // (Un écouteur commun : la politique de sécurité de la page bloque les attributs onerror.)
 const THUMB_ERR = 'data-fb';
@@ -1090,12 +1093,16 @@ function viewTrack(trackId) {
     `<div class="trk">
       ${trackSwitch(trackId, PP, demo)}
       <header class="trk-h">
-        <span class="trk-code" aria-hidden="true">${esc(tr.code)}</span>
+        <div class="trk-vis" aria-hidden="true"><img src="${coverOf(trackId)}" srcset="${coverSet(trackId)}" sizes="(min-width: 900px) 60vw, 100vw" alt="" decoding="async" fetchpriority="high"></div>
         <div class="trk-hb">
           <p class="card-k">${icon(tr.icon, { size: 14 })} ${bdi(rangeOf(trackId))} · ${t('app.n.modules', { n: mods.filter((m) => !m.intro).length })} · ${t('app.n.lessons', { n: P.total })}</p>
           <h1>${trName(trackId)}</h1>
           ${!AR && tr.ar ? `<p class="trk-ar ar" lang="ar">${esc(tr.ar)}</p>` : ''}
           <p class="trk-p">${esc(tr.pitch)}</p>
+          <ul class="trk-sk" aria-label="${esc(t('app.trk.sk.l'))}">${t(`app.trk.sk.${trackId}`)
+            .split('|')
+            .map((x) => `<li>${esc(x)}</li>`)
+            .join('')}</ul>
           <div class="trk-act">${cta}</div>
         </div>
         ${
