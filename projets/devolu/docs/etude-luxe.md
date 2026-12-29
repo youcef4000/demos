@@ -55,8 +55,8 @@ L'institut Baymard a testé sept grands sites de luxe : accueil et fiches produi
 
 | Constat | Décision |
 |---|---|
-| La pièce détourée sur un fond uni | Chaque pièce est posée sur un satin, champagne ou bordeaux, choisi pour la faire ressortir. Il la suit partout, du catalogue au tableau de bord |
-| Une seule couleur de marque | Le bordeaux, sur champagne, avec un fil d'or. Rien d'autre : la couleur vient des pièces |
+| La pièce détourée sur un fond uni | Chaque pièce est posée sur un fond lisse, doré clair ou bleu roi, choisi pour la faire ressortir. Il la suit partout, du catalogue au tableau de bord |
+| Une seule couleur de marque | Le bleu roi, avec l'or. Rien d'autre : la couleur vient des pièces |
 | Le prix tout compris lève le premier obstacle | Un seul prix affiché, contrôle et livraison compris |
 | L'offre est le chemin des pièces chères | « Acheter » d'abord, « Faire une offre » juste dessous, avec trois montants proposés |
 | Un conseiller de confiance | Un interlocuteur nommé, qui prépare la fiche et répond |
@@ -72,5 +72,5 @@ Retiré de la première version : le tableau de bord sombre, les animations au d
 
 - Net-a-Porter, Cartier, Rebag, Brunello Cucinelli, Collector Square, Watchfinder, Chrono24 et le site de The RealReal refusent les visites automatiques ; Christie's et Loro Piana n'ont pas répondu. Leurs pages n'ont pas été vues. Les chiffres cités viennent de la presse et des comptes publiés.
 - Un site bien fait accompagne une vente, il ne la crée pas : ces maisons vendent d'abord par leur stock, leur nom et leurs vendeurs.
-- Le fond blanc des grands sites n'a pas été repris : le propriétaire voulait une sensation de luxe plus forte. Le satin et le verre sont un choix de marque, pas un résultat d'étude. Montrez le site à dix personnes de votre cible avant l'ouverture.
+- Le fond blanc des grands sites n'a pas été repris : le propriétaire voulait une sensation de luxe plus forte. L'or, le bleu roi et le verre sont un choix de marque, pas un résultat d'étude. Montrez le site à dix personnes de votre cible avant l'ouverture.
 - L'étude de Baymard date de 2021 ; elle peut avoir vieilli.

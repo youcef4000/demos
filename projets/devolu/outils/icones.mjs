@@ -13,9 +13,9 @@ const nav = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-uns
 await page.addInitScript('window.fondForce = true');
 const pose = (html) => page.evaluate(async (h) => { const { MOT } = await import('../js/logo.js'); document.body.style.cssText = 'margin:0;overflow:hidden;background:#fff'; document.body.innerHTML = h.replace('{mot}', MOT); await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode())); }, html);
 // L'image de partage reprend la vitrine : la vraie page, sans ses boutons, avec le fond en métal liquide
-await page.goto(`${base}index.html?couleurs=profond`);
+await page.goto(`${base}index.html`);
 await page.waitForSelector('.fond-vif', { state: 'attached' });
-await page.addStyleTag({ content: `.demo,nav,.essais,.h-index,.h-fiche,.h-texte,header{visibility:hidden!important}*{animation:none!important}` });
+await page.addStyleTag({ content: `.demo,nav,.h-index,.h-fiche,.h-texte,header{visibility:hidden!important}*{animation:none!important}` });
 await page.evaluate(async () => { const { MOT } = await import('./js/logo.js'); const d = document.createElement('div'); d.innerHTML = `<div class="nuit" style="position:fixed;left:64px;bottom:78px;z-index:99"><div class="marque">${MOT}</div><p style="margin:22px 0 0;font:500 31px/1.18 Hanken;letter-spacing:-.03em;width:212px">Pièces de luxe d’occasion, entre membres</p></div>`; document.body.append(d); d.querySelector('svg').style.height = '78px'; });
 await page.waitForTimeout(1800);
 await page.screenshot({ path: `${img}og.jpg`, type: 'jpeg', quality: 88 });
