@@ -1,10 +1,11 @@
 // Bureau : invitations, personnes à valider, pièces à vérifier, ventes en cours. C'est l'écran du propriétaire.
 import { etat, garde, code, lien, prepareCompte, piece, avance } from '../js/magasin.js';
 import { avis, CONSEILS, SEUILS, PORTES, GRILLES, CONTROLES, sommeGrille, CATEGORIES, ETATS, documents, indiceProvenance, euros, commission, vigilance, ETAPES, TARIF, manqueCoordonnees, etatCode } from '../js/regles.js';
-import { $, $$, esc, src, dateC, depuis, dit, fenetre, icone, s } from '../js/commun.js';
+import { $, $$, affichage, esc, src, dateC, depuis, dit, fenetre, icone, s } from '../js/commun.js';
 import { enHaut, pastille } from '../js/fluide.js';
 import { barre, fond } from '../js/vues.js';
 
+affichage();
 const e = etat, nom = (c) => `${c.prenom} ${c.nom}`;
 const attente = () => e().candidatures.filter((c) => ['attente', 'entretien', 'liste'].includes(c.statut));
 const aLire = () => e().pieces.filter((p) => p.statut === 'verification');

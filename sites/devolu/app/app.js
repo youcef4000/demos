@@ -1,7 +1,7 @@
 // Espace membre : connexion, en-tête et passage d'une page à l'autre.
 import { MOT } from '../js/logo.js';
 import { etat, garde, lisCode, devenir } from '../js/magasin.js';
-import { $, $$, esc, dit, icone, src } from '../js/commun.js';
+import { $, $$, affichage, esc, dit, icone, src } from '../js/commun.js';
 import { enHaut, glissiere, passe, pastille } from '../js/fluide.js';
 import { vueAccueil, vueSuivi, actions, offresATraiter } from './suivi.js';
 import { vueCatalogue, vuePiece, vueFavoris, vueAchats } from './acheter.js';
@@ -13,7 +13,7 @@ const racine = $('#app');
 const DEMO = '<p class="demo">Site de démonstration : pièces, membres et prix d’exemple.</p>';
 
 function porte() {
-  document.body.classList.remove('avec-bas');
+  document.body.classList.remove('avec-bas'); affichage(false);
   const exemple = etat().moi.numero === '0147';
   racine.innerHTML = `${DEMO}<main class="porte"><img src="${src('sac-regente')}" alt="" width="960" height="1200"><form novalidate class="verre"><a class="marque" href="../index.html" aria-label="Dévolu, retour au site">${MOT}</a><h1>Se connecter</h1>
 <div class="champ"><label for="code">Code d’accès</label><input id="code" type="text" placeholder="DV-0000" maxlength="9" autocapitalize="characters" autocomplete="off"><p class="erreur" role="alert"></p></div>
@@ -33,8 +33,9 @@ function porte() {
 function ossature() {
   document.body.classList.add('avec-bas');
   racine.innerHTML = `<header class="tete"><a class="marque" href="#accueil" aria-label="Dévolu, accueil">${MOT}</a><div class="outils" id="outils"></div></header>
-<div class="coque"><aside class="rail verre"><a class="marque" href="#accueil" aria-label="Dévolu, accueil">${MOT}</a><nav aria-label="Espace membre" id="menu"></nav><div id="moi" style="display:contents"></div>${DEMO}</aside>
+<div class="coque"><aside class="rail verre"><a class="marque" href="#accueil" aria-label="Dévolu, accueil">${MOT}</a><nav aria-label="Espace membre" id="menu"></nav><div class="pied-rail"><button type="button" class="bascule" data-affichage></button><div id="moi" style="display:contents"></div>${DEMO}</div></aside>
 <main id="vue" tabindex="-1" class="app"></main></div><nav class="onglets-bas" aria-label="Espace membre" id="bas"></nav>`;
+  affichage();
 }
 
 const puce = (n) => (n ? `<span class="puce" aria-label="${n} à traiter">${n}</span>` : '');
@@ -45,7 +46,7 @@ export function menus() {
   const n = (k, i, nom, nb = 0) => l(k, `${icone(i)}<span>${nom}</span>${puce(nb)}`), m = etat().moi;
   $('#menu').innerHTML = n('accueil', 'grille', 'Accueil') + n('catalogue', 'cherche', 'Catalogue') + n('vendre', 'plus', 'Vendre') + n('ventes', 'etiquette', 'Mes ventes', ventes) + n('achats', 'sac', 'Mes achats', achats) + n('favoris', 'coeur', 'Favoris') + n('messages', 'message', 'Messages', lus);
   $('#moi').innerHTML = l('compte', `<i aria-hidden="true">${esc((m.prenom || 'M')[0])}</i><span>${esc(m.prenom || 'Mon compte')}<small>Mon compte</small></span>`, 'moi');
-  $('#outils').innerHTML = l('achats', `${icone('sac')}<span class="vh">Mes achats</span>`) + l('favoris', `${icone('coeur')}<span class="vh">Favoris</span>`);
+  $('#outils').innerHTML = l('achats', `${icone('sac')}<span class="vh">Mes achats</span>`) + l('favoris', `${icone('coeur')}<span class="vh">Favoris</span>`) + '<button type="button" data-affichage></button>'; affichage();
   $('#bas').innerHTML = n('accueil', 'grille', 'Accueil', a.length) + n('catalogue', 'cherche', 'Catalogue') + n('vendre', 'plus', 'Vendre') + n('messages', 'message', 'Messages', lus) + n('compte', 'compte', 'Compte');
   pastille($('#menu'), 'menu'); pastille($('#bas'), 'bas');
 }

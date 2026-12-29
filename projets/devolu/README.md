@@ -10,7 +10,10 @@ Vente de pièces de luxe d'occasion entre membres. Le site est dans `sites/devol
 | `app/` | le membre : accueil, catalogue, vendre, ventes, achats, favoris, messages, compte |
 | `comite/` | le propriétaire : personnes à valider, invitations, pièces à vérifier, ventes en cours |
 
-Le thème : deux couleurs, le bleu roi et l'or. La page d'accueil s'ouvre sur un bleu roi profond, avec le mot, le bouton et un ruban de métal liquide en or. La barre du haut et le menu du tableau de bord sont bleu roi, avec des textes dorés et un fin liseré d'or ; le reste des pages a un fond doré, pour que le tableau de bord reste clair. L'or est un dégradé satiné choisi par le propriétaire : bronze `#6B4E2E`, or `#D4B06A` et `#E6C67A`, champagne `#F9E7B7`. Jamais jaune, jamais de paillettes. L'icône reprend ce dégradé sur le bleu roi (`outils/icones.mjs`). Surfaces lisses, une grande lettre nette (Hanken Grotesk). Ni plis, ni satin, ni rose, ni ivoire : le site s'adresse autant aux hommes qu'aux femmes, dans ses couleurs comme dans les pièces montrées en vitrine.
+Le thème : un noir profond et de l'or. L'or est un métal (`#A8801D`, `#E0BE55`, `#F2DFA0`, `#C9A227`, jetons `--or` et `--titre-or` dans `css/style.css`) posé en petites touches : les gestes, la fin d'un titre, un filet, la lumière derrière une pièce. Le fond reste noir (`#07060A`) ; `js/fond.js` y fait monter une poussière d'or qui s'allume autour de la pièce montrée.
+Chaque pièce est posée dans sa lumière : dorée pour le cuir et la couleur, noire pour l'or, les pierres et la céramique (`fond: 2` dans `js/donnees.js`).
+L'espace membre et le bureau s'ouvrent en clair (gris perle, verre blanc, menu noir), parce que le propriétaire avait trouvé un premier tableau de bord trop sombre. Un bouton « Affichage noir » les passe dans le noir du site ; le choix est gardé sur l'appareil (`js/affichage.js`, clé `devolu.affichage`).
+À ne pas refaire : de l'or ou du crème en fond de page (« on dirait du lait », « c'est pas beau »), bleu roi, ruban de métal liquide, plis, rose, étoiles à quatre branches. L'icône est un D en or sur noir (`outils/icones.mjs`). Une seule lettre, nette (Hanken Grotesk). Le site s'adresse autant aux hommes qu'aux femmes.
 Pourquoi ces choix : `docs/etude-luxe.md`.
 
 ## Entrer : sur invitation seulement
