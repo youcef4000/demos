@@ -20,6 +20,8 @@ import * as FAQ from './faq.js';
 import { mountAssistant } from './assistant.js';
 import { getTheme, setTheme } from './theme.js';
 import { initPWA, installable } from './pwa.js';
+// L'élan : bloc « Aujourd'hui », révision du jour, fin de leçon, rappel, passage de niveau (assets/js/elan.js)
+import * as E from './elan.js';
 import { OUTILS, CATS as TOOL_CATS, BUDGETS, CHECKED as TOOLS_CHECKED } from '../../data/outils.js';
 // Studio de prompts : ses modèles (data/prompts.js) sont réservés aux comptes connectés, chargés après la connexion
 const PS = COURS.role ? await Promise.all([import('../../data/prompts.js'), import('./prompt-studio.js')]).catch(() => null) : null;
@@ -152,6 +154,18 @@ function refreshMe() {
   me = S.currentStudent();
   return me;
 }
+/**
+ * Après un gain d'XP : le nom du nouveau niveau si l'élève vient d'en changer (sinon ''). Sans `inSheet`, la fenêtre
+ * de passage de niveau s'ouvre ; avec, c'est la fenêtre de fin de leçon qui l'annonce.
+ */
+function levelCheck(before, inSheet = false) {
+  if (!me || S.isDemo(me)) return '';
+  const a = S.level(before).i;
+  const b = S.level(me.progress.xp).i;
+  if (b <= a) return '';
+  if (!inSheet) setTimeout(() => E.levelUp(t(`level.${b}`)), 900);
+  return t(`level.${b}`);
+}
 
 /* ------------------------------------------------------------------ */
 /* Progression : une par formation                                    */
@@ -201,6 +215,8 @@ function checkBadges(st) {
   const L = st.progress.lessons;
   const modDone = (id) => !!MODULES.find((m) => m.id === id)?.lessons.every((l) => L[l.id]?.done);
   const all = LESSONS.length > 0 && LESSONS.every((l) => L[l.id]?.done);
+  const doneN = LESSONS.filter((l) => L[l.id]?.done).length;
+  const exN = Object.values(L).filter((x) => x.todoDone).length;
   const rules = {
     'premier-pas': LESSONS.some((l) => L[l.id]?.done),
     fondations: modDone('m1'),
@@ -211,14 +227,25 @@ function checkBadges(st) {
     ia: modDone('ia2') && modDone('ia3'),
     closer: modDone('ia8'),
     diplome: all,
+    serie3: S.streak(st.progress.days) >= 3,
+    serie7: S.streak(st.progress.days) >= 7,
+    serie14: S.streak(st.progress.days) >= 14,
+    serie30: S.streak(st.progress.days) >= 30,
+    l10: doneN >= 10,
+    l25: doneN >= 25,
+    l50: doneN >= 50,
+    exos5: exN >= 5,
+    exos20: exN >= 20,
+    parfait5: Object.values(L).filter((x) => x.quiz === 1).length >= 5,
+    memoire: E.reviewDays() >= 7,
   };
-  let delay = 900;
-  Object.entries(rules).forEach(([k, ok]) => {
-    if (ok && S.BADGES[k] && S.awardBadge(st.id, k)) {
-      setTimeout(() => toast(`${icon(S.BADGES[k].icon, { size: 20 })} ${t('app.toast.badge', { name: `<b>${esc(t(`badge.${k}`))}</b>` })}`, 3600), delay);
-      delay += 700;
-    }
-  });
+  // Plusieurs badges d'un coup (les nouveaux badges, la première fois) : un seul message
+  const won = Object.entries(rules).filter(([k, ok]) => ok && S.BADGES[k] && S.awardBadge(st.id, k)).map(([k]) => k);
+  if (won.length > 2) {
+    setTimeout(() => toast(`${icon('trophy', { size: 20 })} ${t('el.badges.many', { n: won.length, names: `<b>${won.map((k) => esc(t(`badge.${k}`))).join(', ')}</b>` })}`, 4200), 900);
+    return;
+  }
+  won.forEach((k, i) => setTimeout(() => toast(`${icon(S.BADGES[k].icon, { size: 20 })} ${t('app.toast.badge', { name: `<b>${esc(t(`badge.${k}`))}</b>` })}`, 3600), 900 + i * 700));
 }
 
 /* ------------------------------------------------------------------ */
@@ -688,6 +715,9 @@ function viewHome() {
   const PP = progressAll(me);
   setTitle(t('app.title.home'));
   if (demo) return viewHomeDemo(PP);
+  // Les badges déjà mérités (séries, paliers) arrivent dès l'accueil, sans attendre la prochaine leçon
+  checkBadges(me);
+  refreshMe();
   const lv = S.level(me.progress.xp);
   let heroT = lastTrack();
   if (notOwned(heroT) || soon(heroT)) heroT = TRACKS.find((x) => !notOwned(x.id) && !soon(x.id))?.id || heroT;
@@ -720,6 +750,8 @@ function viewHome() {
           <div class="lvl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(lv.pct * 100)}" aria-label="${esc(t(`level.${lv.i}`))}"><i id="lvl-i" style="transform:scaleX(${lv.pct})"></i></div>
         </div>
       </section>
+
+      ${E.todayCard(me, todayCtx(heroT, hero))}
 
       ${contCard(hero)}
 
@@ -768,6 +800,24 @@ function viewHome() {
     </div>`,
   );
   $$('[data-c]').forEach((e) => countUp(e, +e.dataset.c));
+  E.bindToday($('.el-today'), {
+    rerender: viewHome,
+    toast,
+    review: () =>
+      E.openReview(me, {
+        next: hero.complete ? null : hero.next,
+        onXP: (n) => {
+          const before = me.progress.xp;
+          gainXP(n);
+          levelCheck(before);
+        },
+        onEnd: () => {
+          checkBadges(me);
+          refreshMe();
+          if (!location.hash || location.hash === '#/') viewHome();
+        },
+      }),
+  });
   const g = G();
   if (g) {
     g.fromTo('#lvl-i', { scaleX: 0 }, { scaleX: lv.pct, duration: 1.4, ease: 'expo.out', delay: 0.2 });
@@ -775,6 +825,23 @@ function viewHome() {
     g.from('.cc-img img', { scale: 1.08, duration: 1.4, ease: 'expo.out', delay: 0.2, clearProps: 'transform' });
   }
   stop.push(livePreview($('#cont-stage'), hero.next.id, { from: 0, to: 9 }));
+}
+
+/** Ce que le bloc « Aujourd'hui » montre : la leçon à suivre, la formation en cours, la dernière leçon pour l'exercice. */
+function todayCtx(heroT, hero) {
+  const L = me.progress.lessons;
+  const next = !hero.complete && hero.next && S.canAccess(me, hero.next.id) ? hero.next : null;
+  // L'exercice : la dernière leçon terminée dont la to-do n'est pas faite (sinon la dernière terminée)
+  const doneL = LESSONS.filter((l) => L[l.id]?.done && (l.todo || []).length).sort((a, b) => String(L[b.id].at || '').localeCompare(String(L[a.id].at || '')));
+  const ex = doneL.find((l) => !L[l.id].todoDone) || null;
+  return {
+    next,
+    nextTag: next ? lessonTag(next, next.module) : '',
+    nextDur: next ? durOf(next) : '',
+    track: notOwned(heroT) || soon(heroT) ? '' : trName(heroT),
+    left: hero.total - hero.done,
+    lastDone: ex?.id || '',
+  };
 }
 
 /** Carte d'accueil du studio de prompts. */
@@ -851,8 +918,19 @@ function endCard(trackId) {
 // Les trois formations ont leurs images (assets/img/lecons/<id>.webp, tools/hooked-academy/images-lecons-prompts.json)
 const thumb = (l) => `../assets/img/lecons/${l.id}.webp`;
 const coverOf = (track) => `../assets/img/couv-${track}.webp`;
-// Si l'image manque, on retombe sur la capture de la vidéo animée, puis sur l'icône du module
-const THUMB_ERR = `onerror="this.src.includes('/lecons/')?(this.src=this.src.replace(/assets\\/img\\/lecons\\/(.+)\\.webp$/,'video/vignettes/$1.jpg')):this.remove()"`;
+// Si l'image manque, on retombe sur la capture de la vidéo animée, puis sur l'icône du module.
+// (Un écouteur commun : la politique de sécurité de la page bloque les attributs onerror.)
+const THUMB_ERR = 'data-fb';
+document.addEventListener(
+  'error',
+  (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-fb')) return;
+    if (img.src.includes('/lecons/')) img.src = img.src.replace(/assets\/img\/lecons\/(.+)\.webp$/, 'video/vignettes/$1.jpg');
+    else img.remove();
+  },
+  true,
+);
 const introOf = (l) => l.scenes?.[0]?.sub || l.key?.[0] || '';
 const lessonTag = (l, m) => (m.intro && !l.n ? lessonN(0) : `${modCode(m)} · ${lessonN(l.n)}`);
 /** Formation hors du pack de l'étudiant (ou accès d'un an terminé). */
@@ -957,19 +1035,21 @@ function moduleHTML(m, P, demo) {
   const d = m.lessons.filter((l) => L[l.id]?.done).length;
   const pct = m.lessons.length ? d / m.lessons.length : 0;
   const lockedAll = !openHere.length;
-  return `<section class="cmod${lockedAll ? ' is-locked' : ''}" style="--c:${m.color}" id="mod-${m.id}" aria-label="${esc(`${modCode(m)} · ${m.title}`)}">
-    <header class="cmod-h">
+  // Parcours compact : seul le module en cours est ouvert (démo : ceux qui ont des leçons ouvertes)
+  const open = demo ? openHere.length > 0 : P.next?.module?.id === m.id && !P.complete;
+  return `<details class="cmod${lockedAll ? ' is-locked' : ''}" style="--c:${m.color}" id="mod-${m.id}" aria-label="${esc(`${modCode(m)} · ${m.title}`)}"${open ? ' open' : ''}>
+    <summary class="cmod-h">
       <span class="cmod-n">${esc(modCode(m))}</span>
       <div class="cmod-ht">
         <h2>${esc(m.title)}${m.level === 'avance' ? ` <span class="cmod-lv">${t('app.lc.advanced')}</span>` : ''}</h2>
         <p>${m.ar && !AR ? `<span class="ar" lang="ar">${esc(m.ar)}</span><span class="dot" aria-hidden="true">·</span>` : ''}<span>${t('app.n.lessons', { n: m.lessons.length })}</span>${demo ? '' : `<span class="dot" aria-hidden="true">·</span><span>${t('app.map.done', { d: num(d), n: num(m.lessons.length) })}</span>`}</p>
         ${m.pitch ? `<p class="cmod-p">${esc(m.pitch)}</p>` : ''}
       </div>
-      ${lockedAll ? `<span class="lock-tag">${icon('lock', { size: 13 })} ${S.isDemo(me) ? t('app.lock.members') : t('app.pack.notIn')}</span>` : !demo && d === m.lessons.length ? `<span class="done-tag">${icon('check', { size: 14, stroke: 2.6 })}</span>` : ''}
-    </header>
+      <span class="cmod-end">${lockedAll ? `<span class="lock-tag">${icon('lock', { size: 13 })} ${S.isDemo(me) ? t('app.lock.members') : t('app.pack.notIn')}</span>` : !demo && d === m.lessons.length ? `<span class="done-tag">${icon('check', { size: 14, stroke: 2.6 })}</span>` : ''}<span class="cmod-chev" aria-hidden="true">${icon('arrow', { size: 16, cls: 'i-down' })}</span></span>
+    </summary>
     ${demo ? '' : `<div class="cmod-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct * 100)}" aria-label="${esc(modCode(m))}"><i style="width:${(pct * 100).toFixed(1)}%"></i></div>`}
     <div class="lc-g" role="list">${m.lessons.map((l) => lessonCard(l, m, P)).join('')}</div>
-  </section>`;
+  </details>`;
 }
 
 /** Bandeau d'une formation qui n'est pas dans le pack de l'étudiant (ou dont l'accès est terminé). */
@@ -1433,9 +1513,45 @@ function viewLesson(id) {
     bindTabs('atl', renderPanel, 'quiz');
     bindTabs('lt', renderPanel, 'ess');
   } else bindTabs('lt', renderPanel, 'ess');
+  // Venue de l'accueil (« L'exercice ») : l'onglet demandé s'ouvre
+  {
+    const want = E.takeTab();
+    const tab = want && $(`#lt [data-tab="${want}"]`);
+    if (tab) {
+      tab.click();
+      setTimeout(() => $('#lt')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 300);
+    }
+  }
+  // Fin de leçon : la fenêtre « leçon terminée » (une fois par visite), avec la suivante et l'exercice
+  let endShown = false;
+  let endPending = null;
+  const showEnd = (gained, levelUp = '') => {
+    if (endShown) return;
+    endShown = true;
+    refreshMe();
+    const nx = next && S.canAccess(me, next.id) ? next : null;
+    E.lessonEnd({
+      gained,
+      levelUp,
+      st: me,
+      next: nx,
+      nextTag: nx ? lessonTag(nx, nx.module) : '',
+      nextDur: nx ? durOf(nx) : '',
+      hasEx: !!(l.todo || []).length && !me.progress.lessons[l.id]?.todoDone,
+      trackDone: trackProgress(me, track.id).complete,
+      trackTitle: t(`app.end.${track.id}.title`),
+      onExercise: () => {
+        const tab = $('#lt [data-tab="ex"]');
+        tab?.click();
+        $('#lt')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      },
+      onNext: () => nx && (location.hash = `#/lecon/${nx.id}`),
+    });
+  };
 
   const markDone = (auto = false) => {
     if (me.progress.lessons[l.id]?.done) return;
+    const before = me.progress.xp;
     const r = S.recordLesson(me.id, l.id, { done: true });
     refreshMe();
     const btn = $('#mark');
@@ -1452,6 +1568,10 @@ function viewLesson(id) {
     if (tp.complete) setTimeout(() => toast(`${icon('trophy', { size: 20 })} <span><b>${t(`app.end.${track.id}.title`)}</b></span>`, 4200), 1200);
     checkBadges(me);
     refreshMe();
+    const up = levelCheck(before, true);
+    // Fin manuelle : la fenêtre tout de suite ; fin automatique (90 % de la vidéo) : à la fin de la vidéo
+    if (auto) endPending = { g: r.gained, up };
+    else setTimeout(() => showEnd(r.gained, up), 700);
   };
   $('#mark').addEventListener('click', () => markDone());
 
@@ -1460,6 +1580,7 @@ function viewLesson(id) {
     vid.addEventListener('timeupdate', () => {
       if (vid.duration && vid.currentTime / vid.duration > 0.9) markDone(true);
     });
+    vid.addEventListener('ended', () => endPending && showEnd(endPending.g, endPending.up));
   }
   // Atelier : un chapitre touché amène la vidéo à son début ; le chapitre en cours reste en surbrillance
   const chaps = $$('.ls-wk-ch button');
@@ -1495,6 +1616,7 @@ function viewLesson(id) {
     if (!d || d.type !== 'ha-player' || d.id !== l.id) return;
     if (d.event === 'time') saveWatched(d.t);
     if (d.event === 'ended' || (d.event === 'time' && d.duration && d.t / d.duration > 0.9)) markDone(true);
+    if (d.event === 'ended' && endPending) showEnd(endPending.g, endPending.up);
   };
   addEventListener('message', onMsg);
   stop.push(() => removeEventListener('message', onMsg));
@@ -1535,6 +1657,10 @@ function bindTodo(panel, l) {
       if (x) x.textContent = num(me.progress.xp);
       burst(t('app.burst.xp', { n: num(r.gained) }));
       toast(`${icon('trophy', { size: 18 })} ${t('app.todo.done', { xp: `<b>+${num(r.gained)} XP</b>` })}`);
+      E.note('ex');
+      checkBadges(me);
+      refreshMe();
+      levelCheck(me.progress.xp - r.gained);
     }
   });
 }
@@ -1585,8 +1711,11 @@ function renderQuiz(panel, l) {
         answered++;
         if (answered === qs.length) {
           const score = good / qs.length;
+          const before = me.progress.xp;
           const r = S.recordLesson(me.id, l.id, { quiz: score });
           refreshMe();
+          levelCheck(before);
+          checkBadges(me);
           const xv = $('#xp-v');
           if (xv) xv.textContent = num(me.progress.xp);
           $('#qz-end', panel).innerHTML = `<div class="qz-score">${ring(score, { size: 58, sw: 11, track: l.module.track, label: `<b class="qz-sc">${num(good)}/${num(qs.length)}</b>` })}<div class="qz-msg"><b>${t(score === 1 ? 'app.quiz.perfect' : score >= 0.5 ? 'app.quiz.good' : 'app.quiz.retry')}</b>${r.gained > 0 ? `<span class="qz-xp">+${num(r.gained)} XP</span>` : ''}</div><button class="b b--s" type="button" id="qz-re">${icon('repeat', { size: 15 })} ${t('app.quiz.again')}</button></div>`;

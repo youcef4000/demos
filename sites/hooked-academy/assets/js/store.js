@@ -448,4 +448,16 @@ export const BADGES = {
   ia: { name: 'Créateur IA', desc: 'Images et vidéos IA terminées', icon: 'sparkles' },
   closer: { name: 'Closer', desc: 'Module Acquisition terminé', icon: 'handshake' },
   diplome: { name: 'Diplômé', desc: 'Toute la formation terminée', icon: 'trophy' },
+  // Décembre 2026 (assets/js/elan.js) : séries, paliers de leçons, exercices, quiz parfaits, révisions
+  serie3: { name: 'Élan', desc: '3 jours d’affilée', icon: 'fire' },
+  serie7: { name: 'Une semaine', desc: '7 jours d’affilée', icon: 'fire' },
+  serie14: { name: 'Régulier', desc: '14 jours d’affilée', icon: 'fire' },
+  serie30: { name: 'Inarrêtable', desc: '30 jours d’affilée', icon: 'fire' },
+  l10: { name: 'Dix leçons', desc: '10 leçons terminées', icon: 'play' },
+  l25: { name: 'Vingt-cinq', desc: '25 leçons terminées', icon: 'play' },
+  l50: { name: 'Cinquante', desc: '50 leçons terminées', icon: 'star' },
+  exos5: { name: 'Pratiquant', desc: '5 exercices terminés', icon: 'pen' },
+  exos20: { name: 'Bosseur', desc: '20 exercices terminés', icon: 'pen' },
+  parfait5: { name: 'Précis', desc: '5 quiz à 100 %', icon: 'target' },
+  memoire: { name: 'Mémoire', desc: '7 révisions du jour', icon: 'brain' },
 };
