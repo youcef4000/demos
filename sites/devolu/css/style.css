@@ -1,21 +1,21 @@
 /* Dévolu. Deux couleurs, le bleu roi et l'or. Des surfaces lisses, une seule famille de lettres. */
 @font-face{font-family:Hanken;src:url(../fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
 
-/* Deux couleurs : l'or, en clair (--clair) et en profond (--rare), et le bleu roi (--fonce). Les autres en découlent, pour rester lisibles. */
-:root{--clair:#ecd8ab;--fonce:#0a1b5e;--rare:#b8893d;--rare-texte:#5c410f;--rare-nuit:#efcd84;--or:linear-gradient(165deg,#f9e8bd,#e2bd6e 50%,#bd8f42);--sur-or:#0a1748;--bouton:linear-gradient(170deg,color-mix(in srgb,var(--fonce) 80%,#4f74ff),var(--fonce) 88%);--sur-bouton:#f9e8bd;
- --barre:linear-gradient(150deg,color-mix(in srgb,color-mix(in srgb,var(--fonce) 90%,#1f4bff) 95%,transparent),color-mix(in srgb,color-mix(in srgb,var(--fonce) 84%,#000) 95%,transparent));--lisere:inset 0 0 0 1px rgb(226 189 110/.5),inset 0 1.5px 0 rgb(249 232 189/.55)}
+/* Deux couleurs : le bleu roi (--fonce) et l'or, un dégradé de métal satiné qui va du bronze (--bronze) à l'or (--metal) puis au champagne (--clair). Le reste en découle, pour rester lisible. */
+:root{--clair:#f9e7b7;--metal:#d4b06a;--bronze:#6b4e2e;--fonce:#0a1b5e;--rare:#a07a40;--rare-texte:#5f4526;--rare-nuit:#e6c67a;--or:linear-gradient(172deg,#f9e7b7 6%,#e6c67a 62%,#d4b06a);--sur-or:#0a1748;--bouton:linear-gradient(170deg,color-mix(in srgb,var(--fonce) 80%,#4f74ff),var(--fonce) 88%);--sur-bouton:#f9e7b7;
+ --barre:linear-gradient(150deg,color-mix(in srgb,color-mix(in srgb,var(--fonce) 90%,#1f4bff) 95%,transparent),color-mix(in srgb,color-mix(in srgb,var(--fonce) 84%,#000) 95%,transparent));--lisere:inset 0 0 0 1px rgb(230 198 122/.5),inset 0 1.5px 0 rgb(249 231 183/.6)}
 :root{
  --encre:color-mix(in srgb,var(--fonce) 84%,#000);--doux:var(--fonce);--filet:color-mix(in srgb,var(--fonce) 16%,transparent);--plaque:var(--fonce);--sur:var(--clair);--accent:var(--rare-texte);
- --verre:linear-gradient(140deg,rgb(255 249 233/.92),rgb(252 238 204/.70) 55%,rgb(254 244 219/.84));--bord:rgb(255 248 226/.95);--or-fin:0 0 0 1px rgb(176 128 50/.30);--ombre:color-mix(in srgb,var(--fonce) 38%,transparent);--champ:rgb(255 255 255/.62);--plein:rgb(255 255 255/.94);
+ --verre:linear-gradient(140deg,rgb(255 248 226/.92),rgb(252 236 194/.68) 55%,rgb(254 243 211/.84));--bord:rgb(255 248 226/.95);--or-fin:0 0 0 1px rgb(138 106 58/.32);--ombre:color-mix(in srgb,var(--fonce) 38%,transparent);--champ:rgb(255 255 255/.62);--plein:rgb(255 255 255/.94);
  --lent:cubic-bezier(.22,.8,.2,1);
 }
-.nuit,.vedette,.haut,.rail,.onglets-bas,.t2 .vue,.vue.t2,.fenetre.photo.t2{--bouton:var(--or);--sur-bouton:var(--sur-or);--encre:var(--clair);--doux:color-mix(in srgb,var(--clair) 97%,var(--fonce));--filet:color-mix(in srgb,var(--clair) 20%,transparent);--plaque:var(--clair);--sur:var(--fonce);--accent:var(--rare-nuit);--verre:linear-gradient(140deg,rgb(255 255 255/.12),rgb(255 255 255/.02) 50%,rgb(255 255 255/.07)),color-mix(in srgb,color-mix(in srgb,var(--fonce) 82%,#000) 90%,transparent);--bord:rgb(238 205 135/.55);--or-fin:0 0 #0000;--ombre:rgb(2 6 28/.6);--champ:rgb(255 255 255/.09);color:var(--encre)}
+.nuit,.vedette,.haut,.rail,.onglets-bas,.t2 .vue,.vue.t2,.fenetre.photo.t2{--rare:var(--metal);--bouton:var(--or);--sur-bouton:var(--sur-or);--encre:var(--clair);--doux:color-mix(in srgb,var(--clair) 97%,var(--fonce));--filet:color-mix(in srgb,var(--clair) 20%,transparent);--plaque:var(--clair);--sur:var(--fonce);--accent:var(--rare-nuit);--verre:linear-gradient(140deg,rgb(255 255 255/.12),rgb(255 255 255/.02) 50%,rgb(255 255 255/.07)),color-mix(in srgb,color-mix(in srgb,var(--fonce) 82%,#000) 90%,transparent);--bord:rgb(230 198 122/.55);--or-fin:0 0 #0000;--ombre:rgb(2 6 28/.6);--champ:rgb(255 255 255/.09);color:var(--encre)}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:110px;overflow-x:clip;background:var(--clair)}
 body{margin:0;min-height:100vh;color:var(--encre);font:400 17px/1.5 Hanken,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative}
 .fond,body::before{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-2;pointer-events:none}
-body::before{content:"";background:radial-gradient(60% 70% at 92% 0%,color-mix(in srgb,var(--rare) 34%,transparent),transparent 72%),linear-gradient(118deg,#f0dfb6,#dfc182 34%,#f6e9c8 52%,#dbba78)}
+body::before{content:"";background:radial-gradient(60% 70% at 92% 0%,color-mix(in srgb,var(--rare) 34%,transparent),transparent 72%),linear-gradient(118deg,#f0d79c,#dcb972 34%,#f9e7b7 54%,#d4b06a)}
 [data-fonce]{position:relative}[data-fonce]::before{content:"";position:absolute;inset:0 -100vw;z-index:-1;background:radial-gradient(34vw 60% at 68% 40%,color-mix(in srgb,var(--rare) 70%,transparent),transparent 74%),var(--fonce);opacity:0;transition:opacity .9s var(--lent);pointer-events:none}[data-fonce="1"]::before{opacity:1}
 .fond-vif body::before,.fond-vif [data-fonce]::before{display:none}
 [data-fonce]{transition:color .7s var(--lent)}

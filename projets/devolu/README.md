@@ -10,7 +10,7 @@ Vente de pièces de luxe d'occasion entre membres. Le site est dans `sites/devol
 | `app/` | le membre : accueil, catalogue, vendre, ventes, achats, favoris, messages, compte |
 | `comite/` | le propriétaire : personnes à valider, invitations, pièces à vérifier, ventes en cours |
 
-Le thème : deux couleurs, le bleu roi et l'or. La page d'accueil s'ouvre sur un bleu roi profond, avec le mot, le bouton et un ruban de métal liquide en or. La barre du haut et le menu du tableau de bord sont bleu roi, avec des textes dorés et un fin liseré d'or ; le reste des pages a un fond doré, pour que le tableau de bord reste clair. L'or est satiné, avec des reflets : jamais jaune, jamais de paillettes. Surfaces lisses, une grande lettre nette (Hanken Grotesk). Ni plis, ni satin, ni rose, ni ivoire : le site s'adresse autant aux hommes qu'aux femmes, dans ses couleurs comme dans les pièces montrées en vitrine.
+Le thème : deux couleurs, le bleu roi et l'or. La page d'accueil s'ouvre sur un bleu roi profond, avec le mot, le bouton et un ruban de métal liquide en or. La barre du haut et le menu du tableau de bord sont bleu roi, avec des textes dorés et un fin liseré d'or ; le reste des pages a un fond doré, pour que le tableau de bord reste clair. L'or est un dégradé satiné choisi par le propriétaire : bronze `#6B4E2E`, or `#D4B06A` et `#E6C67A`, champagne `#F9E7B7`. Jamais jaune, jamais de paillettes. L'icône reprend ce dégradé sur le bleu roi (`outils/icones.mjs`). Surfaces lisses, une grande lettre nette (Hanken Grotesk). Ni plis, ni satin, ni rose, ni ivoire : le site s'adresse autant aux hommes qu'aux femmes, dans ses couleurs comme dans les pièces montrées en vitrine.
 Pourquoi ces choix : `docs/etude-luxe.md`.
 
 ## Entrer : sur invitation seulement
