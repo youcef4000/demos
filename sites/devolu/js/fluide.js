@@ -13,7 +13,7 @@ export const enHaut = (y = 0) => { if (lenis) { lenis.resize(); lenis.scrollTo(y
 new MutationObserver(() => { if (document.querySelector('dialog[open]')) lenis?.stop(); else lenis?.start(); }).observe(document.body, { childList: true });
 
 /* Le reflet du verre suit le curseur */
-if (souris && !calme) addEventListener('pointermove', (e) => { const v = e.target.closest?.('.verre, .vue, .b'); if (!v) return; const b = v.getBoundingClientRect(); v.style.setProperty('--x', `${e.clientX - b.left}px`); v.style.setProperty('--y', `${e.clientY - b.top}px`); v.style.setProperty('--k', ((e.clientX - b.left) / b.width).toFixed(3)); }, { passive: true });
+if (souris && !calme) addEventListener('pointermove', (e) => { const v = e.target.closest?.('.carton, .verre, .vue, .b'); if (!v) return; const b = v.getBoundingClientRect(); v.style.setProperty('--x', `${e.clientX - b.left}px`); v.style.setProperty('--y', `${e.clientY - b.top}px`); v.style.setProperty('--k', ((e.clientX - b.left) / b.width).toFixed(3)); v.style.setProperty('--kv', ((e.clientY - b.top) / b.height).toFixed(3)); }, { passive: true });
 
 /* Une rangée qu'on tire à la souris et qui continue sur son élan */
 export function glissiere(z) {
