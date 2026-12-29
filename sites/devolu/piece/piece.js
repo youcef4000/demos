@@ -11,7 +11,7 @@ function montre() {
   if (!p) { n.innerHTML = '<div class="bloc"><h1>Cette pièce n’est pas publique</h1><p style="margin:16px 0 26px">Elle est peut-être vendue, ou réservée aux membres.</p><a class="b" href="../index.html#pieces">Voir les pièces en vente</a></div>'; return; }
   document.title = `${p.titre}, ${p.maison}`;
   const autres = PIECES.filter((x) => x.id !== i && PUBLIQUES.includes(x.id)).sort((a, b) => (b.categorie === p.categorie) - (a.categorie === p.categorie)).slice(0, 8);
-  n.innerHTML = fiche(p, { chemin: `<a href="../index.html#pieces">Pièces</a><span>${CATEGORIES[p.categorie].nom}</span>`, actions: `<div class="actions"><a class="b plein" href="../app/index.html#piece-${p.id}">Se connecter pour acheter</a><a class="b vide plein" href="../candidature/index.html">Demander un accès</a><p class="aide">L’achat est réservé aux membres. La demande d’accès prend trois minutes.</p></div>` })
+  n.innerHTML = fiche(p, { chemin: `<a href="../index.html#pieces">Pièces</a><span>${CATEGORIES[p.categorie].nom}</span>`, actions: `<div class="actions"><a class="b plein" href="../app/index.html#piece-${p.id}">Se connecter pour acheter</a><a class="b vide plein" href="../invitation/index.html">J’ai une invitation</a><p class="aide">L’achat est réservé aux membres. On devient membre sur invitation.</p></div>` })
     + rangee('À voir aussi', autres.map((x) => vignette(x, { lien: `#${x.id}` })));
   brancheGalerie(n, p); glissiere($('.rangee', n)); enHaut();
 }

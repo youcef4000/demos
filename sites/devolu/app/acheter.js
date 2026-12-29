@@ -8,7 +8,7 @@ import { pastille } from '../js/fluide.js';
 import { rafraichit, va } from './app.js';
 import { listeOffres, brancheOffres, tableau, encours } from './suivi.js';
 
-const TEINTES = { rouge: 'Rouge', rose: 'Rose', or: 'Or', argent: 'Argent', blanc: 'Blanc', vert: 'Vert', bleu: 'Bleu', violet: 'Violet', noir: 'Noir' };
+const TEINTES = { rouge: 'Rouge', rose: 'Rose', orange: 'Orange', or: 'Or', argent: 'Argent', blanc: 'Blanc', beige: 'Beige', gris: 'Gris', marron: 'Marron', vert: 'Vert', bleu: 'Bleu', violet: 'Violet', noir: 'Noir' };
 const PRIX = { '': ['Tous les prix', () => true], a: ['Moins de 2 000 €', (p) => p < 2000], b: ['2 000 à 10 000 €', (p) => p >= 2000 && p <= 10000], c: ['Plus de 10 000 €', (p) => p > 10000] };
 const TRIS = { neuf: ['Plus récentes', (a, b) => new Date(b.publie) - new Date(a.publie)], bas: ['Prix croissant', (a, b) => a.prix - b.prix], haut: ['Prix décroissant', (a, b) => b.prix - a.prix] };
 const F = { q: '', cat: '', maison: '', etat: '', teinte: '', prix: '', tri: 'neuf' };
@@ -20,7 +20,7 @@ export function vueCatalogue(z, arg) {
   if (arg && CATEGORIES[arg]) Object.assign(F, { q: '', cat: arg, maison: '', etat: '', teinte: '', prix: '' });
   const tout = etat().pieces.filter((p) => p.statut === 'vente'), cats = Object.keys(CATEGORIES).filter((k) => tout.some((p) => p.categorie === k)), maisons = [...new Set(tout.map((p) => p.maison))].sort((a, b) => a.localeCompare(b, 'fr'));
   const choix = (nom, k, l) => `<div class="champ"><label class="vh" for="f-${k}">${nom}</label><select id="f-${k}" data-f="${k}">${l.map(([v, t]) => `<option value="${esc(v)}" ${F[k] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
-  z.innerHTML = `<div class="page"><h1 class="vh">Catalogue</h1><div class="recherche">${icone('cherche')}<label class="vh" for="q">Chercher une pièce</label><input type="search" id="q" value="${esc(F.q)}" placeholder="Sac bordeaux, montre en or, lampe…" autocomplete="off"><button type="button" data-vide aria-label="Effacer la recherche" hidden>${icone('ferme')}</button></div>
+  z.innerHTML = `<div class="page"><h1 class="vh">Catalogue</h1><div class="recherche">${icone('cherche')}<label class="vh" for="q">Chercher une pièce</label><input type="search" id="q" value="${esc(F.q)}" placeholder="Sac noir, montre en or, lampe…" autocomplete="off"><button type="button" data-vide aria-label="Effacer la recherche" hidden>${icone('ferme')}</button></div>
 <div class="cats" role="group" aria-label="Catégories"><button type="button" data-cat="">Tout</button>${cats.map((k) => `<button type="button" data-cat="${k}">${CATEGORIES[k].nom}</button>`).join('')}</div>
 <div class="filtres"><button type="button" class="b vide petit b-filtres" aria-expanded="false">${icone('filtre')}Filtrer et trier</button><div class="f-corps">${choix('Maison', 'maison', [['', 'Toutes les maisons'], ...maisons.map((m) => [m, m])])}${choix('État', 'etat', [['', 'Tous les états'], ...Object.entries(ETATS).map(([k, e]) => [k, e.nom])])}${choix('Prix', 'prix', Object.entries(PRIX).map(([k, [n]]) => [k, n]))}
 ${choix('Couleur', 'teinte', [['', 'Toutes les couleurs'], ...Object.entries(TEINTES).filter(([k]) => tout.some((p) => p.teinte === k))])}${choix('Trier', 'tri', Object.entries(TRIS).map(([k, [n]]) => [k, n]))}</div><span class="compte" role="status"></span></div></div>

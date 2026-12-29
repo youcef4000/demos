@@ -9,7 +9,8 @@ export const TARIF = {
   valeurMin: 500, // en dessous, la pièce n'est pas acceptée
   cotisation: 600, // par an, après l'année fondatrice offerte
   accord: 72, // heures données à l'acheteur après réception
-  invitations: 3, // par membre et par an
+  invitations: 3, // liens par membre et par an
+  validite: 30, // jours pendant lesquels un code d'entrée fonctionne
   offreMin: 0.7, // une offre plus basse n'est pas transmise au vendeur
 };
 
@@ -49,16 +50,16 @@ const D = {
 
 export const CATEGORIES = {
   sacs: { nom: 'Sacs', exemples: 'À main, pochettes, sacs du soir', docs: ['ticket', 'carte', 'serie', 'boite', 'housse', 'cadenas', 'entretien'], vues: ['Face', 'Dos', 'Dessous et angles', 'Intérieur', 'Fermoir', 'Numéro ou date'], mesures: 'Dimensions (cm)' },
-  montres: { nom: 'Montres', exemples: 'Montres-bracelets, montres de poche', docs: ['ticket', 'garantie', 'serie', 'boite', 'livret', 'revision', 'maillons'], vues: ['Cadran', 'Fond', 'Profil et couronne', 'Boucle', 'Numéro de série', 'Au poignet'], mesures: 'Diamètre (mm)' },
-  joaillerie: { nom: 'Bijoux', exemples: 'Bagues, colliers, broches, perles', docs: ['ticket', 'gemmo', 'carte', 'serie', 'boite', 'estimation', 'entretien'], vues: ['Face', 'Profil', 'Poinçon', 'Serti de près', 'Portée', 'Écrin'], mesures: 'Tour de doigt, longueur ou poids' },
-  vetements: { nom: 'Vêtements', exemples: 'Haute couture, tailleurs, manteaux', docs: ['ticket', 'etiquettes', 'etiquetteBoutique', 'housse', 'entretien', 'serie'], vues: ['Face', 'Dos', 'Étiquette', 'Doublure', 'Coutures', 'Détail'], mesures: 'Taille et mesures à plat' },
-  chaussures: { nom: 'Chaussures', exemples: 'Souliers, bottes, sandales du soir', docs: ['ticket', 'boite', 'housse', 'serie', 'entretien', 'etiquetteBoutique'], vues: ['Paire de face', 'Profil', 'Semelles', 'Talons', 'Intérieur', 'Pointure'], mesures: 'Pointure' },
+  montres: { nom: 'Montres', exemples: 'Mécaniques, automatiques, à quartz', docs: ['ticket', 'garantie', 'serie', 'boite', 'livret', 'revision', 'maillons'], vues: ['Cadran', 'Fond', 'Profil et couronne', 'Boucle', 'Numéro de série', 'Au poignet'], mesures: 'Diamètre (mm)' },
+  joaillerie: { nom: 'Bijoux', exemples: 'Bagues, colliers, bracelets, boucles', docs: ['ticket', 'gemmo', 'carte', 'serie', 'boite', 'estimation', 'entretien'], vues: ['Face', 'Profil', 'Poinçon', 'Serti de près', 'Portée', 'Écrin'], mesures: 'Tour de doigt, longueur ou poids' },
+  vetements: { nom: 'Vêtements', exemples: 'Manteaux, vestes, robes, tailleurs', docs: ['ticket', 'etiquettes', 'etiquetteBoutique', 'housse', 'entretien', 'serie'], vues: ['Face', 'Dos', 'Étiquette', 'Doublure', 'Coutures', 'Détail'], mesures: 'Taille et mesures à plat' },
+  chaussures: { nom: 'Chaussures', exemples: 'Escarpins, bottines, sandales, baskets', docs: ['ticket', 'boite', 'housse', 'serie', 'entretien', 'etiquetteBoutique'], vues: ['Paire de face', 'Profil', 'Semelles', 'Talons', 'Intérieur', 'Pointure'], mesures: 'Pointure' },
   accessoires: { nom: 'Accessoires', exemples: 'Foulards, ceintures, lunettes, cravates', docs: ['ticket', 'carte', 'boite', 'housse', 'serie', 'etiquettes'], vues: ['Vue générale', 'Détail', 'Marquage', 'Envers', 'Défauts', 'Boîte'], mesures: 'Taille ou dimensions' },
-  bagages: { nom: 'Bagages', exemples: 'Malles, valises, sacs de voyage', docs: ['ticket', 'serie', 'carte', 'cadenas', 'housse', 'entretien', 'origine'], vues: ['Fermé', 'Ouvert', 'Angles', 'Serrure', 'Marquage', 'Roues ou poignée'], mesures: 'Dimensions (cm)' },
+  bagages: { nom: 'Bagages', exemples: 'Valises, sacs de voyage, porte-documents', docs: ['ticket', 'serie', 'carte', 'cadenas', 'housse', 'entretien', 'origine'], vues: ['Fermé', 'Ouvert', 'Angles', 'Serrure', 'Marquage', 'Roues ou poignée'], mesures: 'Dimensions (cm)' },
   ecriture: { nom: 'Petits objets', exemples: 'Stylos, briquets, appareils photo', docs: ['ticket', 'garantie', 'serie', 'boite', 'livret', 'entretien'], vues: ['Vue générale', 'Plume ou mécanisme', 'Poinçon', 'Gravure', 'Défauts', 'Écrin'], mesures: 'Dimensions' },
   table: { nom: 'Arts de la table', exemples: 'Argenterie, porcelaine, cristal', docs: ['ticket', 'serie', 'carte', 'boite', 'origine', 'estimation'], vues: ['Ensemble', 'Poinçons', 'Dessous', 'Détail', 'Défauts', 'Coffret'], mesures: 'Nombre de pièces, dimensions, poids' },
-  art: { nom: 'Mobilier et objets', exemples: 'Tableaux, livres rares, luminaires', docs: ['ticket', 'carte', 'origine', 'estimation', 'serie', 'entretien'], vues: ['Vue générale', 'Signature', 'Dos ou dessous', 'Détail', 'Restaurations', 'En situation'], mesures: 'Dimensions (cm)' },
-  automobiles: { nom: 'Automobiles', exemples: 'Voitures de collection, bateaux', docs: ['immat', 'controle', 'entretien', 'ticket', 'livret', 'serie'], vues: ['Trois quarts avant', 'Trois quarts arrière', 'Habitacle', 'Compteur', 'Moteur', 'Plaque constructeur'], mesures: 'Année et kilométrage ou heures' },
+  art: { nom: 'Mobilier et objets', exemples: 'Fauteuils, lampes, vases, tableaux', docs: ['ticket', 'carte', 'origine', 'estimation', 'serie', 'entretien'], vues: ['Vue générale', 'Signature', 'Dos ou dessous', 'Détail', 'Restaurations', 'En situation'], mesures: 'Dimensions (cm)' },
+  automobiles: { nom: 'Automobiles', exemples: 'Voitures, motos, bateaux', docs: ['immat', 'controle', 'entretien', 'ticket', 'livret', 'serie'], vues: ['Trois quarts avant', 'Trois quarts arrière', 'Habitacle', 'Compteur', 'Moteur', 'Plaque constructeur'], mesures: 'Année et kilométrage ou heures' },
   autre: { nom: 'Autre', exemples: 'Instruments, jeux, objets de voyage', docs: ['ticket', 'carte', 'serie', 'boite', 'estimation', 'origine'], vues: ['Vue générale', 'Détail', 'Marquage', 'Envers', 'Défauts', 'Emballage'], mesures: 'Dimensions' },
 };
 
@@ -94,6 +95,26 @@ export function manquePourSoumettre(p) {
   if (!(Number(p.prix) >= TARIF.valeurMin)) m.push(`Un prix d’au moins ${TARIF.valeurMin} €`);
   return m;
 }
+
+/* ─── L'entrée : sur invitation seulement ─── */
+// Il n'y a pas d'inscription libre. Deux portes : le code que le propriétaire crée pour une personne nommée, ou le lien d'un membre, que le propriétaire valide.
+
+/** Les coordonnées d'une personne invitée sont-elles complètes ? Renvoie [champ, message], ou null si tout va bien. */
+export function manqueCoordonnees({ prenom = '', nom = '', tel = '', courriel = '' } = {}) {
+  if (!prenom.trim()) return ['prenom', 'Indiquez le prénom.'];
+  if (!nom.trim()) return ['nom', 'Indiquez le nom.'];
+  if (tel.replace(/\D/g, '').length < 8) return ['tel', 'Ce numéro de téléphone est incomplet.'];
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(courriel.trim())) return ['courriel', 'Cette adresse électronique est incomplète.'];
+  return null;
+}
+/** Où en est un code d'entrée : il sert une seule fois, à une seule personne, pendant un temps limité. */
+export function etatCode(a, maintenant = Date.now()) {
+  if (a.annule) return 'annule';
+  if (a.servi) return 'servi';
+  return maintenant - new Date(a.date) > TARIF.validite * 864e5 ? 'expire' : 'ouvert';
+}
+/** Ce qu'on montre d'une coordonnée à la personne qui tient le code : assez pour se reconnaître, pas assez pour l'apprendre. */
+export const voile = (t) => (t.includes('@') ? t.replace(/^(.).*(@.*)$/, '$1•••$2') : `se termine par ${t.replace(/\D/g, '').slice(-2)}`);
 
 /* ─── La sélection ─── */
 // On ne demande jamais le revenu, le patrimoine, l'origine ni un relevé de compte : la décision repose sur le parrain, la pièce et un appel.

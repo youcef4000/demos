@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TARIF, commission, vigilance, CATEGORIES, documents, indiceProvenance, manquePourSoumettre, avis, notesDepart, CRITERES, PORTES, euros } from '../../../sites/devolu/js/regles.js';
+import { TARIF, commission, vigilance, CATEGORIES, documents, indiceProvenance, manquePourSoumettre, avis, notesDepart, CRITERES, PORTES, euros, manqueCoordonnees, etatCode, voile } from '../../../sites/devolu/js/regles.js';
+
+import { readFileSync, readdirSync } from 'node:fs';
 
 const portesOk = Object.fromEntries(PORTES.map((p) => [p.id, true]));
 
@@ -73,3 +75,32 @@ test('un parrain non confirmé ne compte pas, et une note ne dépasse pas son ma
 });
 
 test('euros : espaces et symbole', () => assert.equal(euros(12400), '12\u00a0400\u00a0€'));
+
+test('entrée : un compte se prépare avec prénom, nom, téléphone et adresse complets', () => {
+  const p = { prenom: 'Lina', nom: 'Exemple', tel: '+33 6 00 00 00 00', courriel: 'lina@exemple.fr' };
+  assert.equal(manqueCoordonnees(p), null);
+  for (const [k, v] of [['prenom', ' '], ['nom', ''], ['tel', '06 00'], ['courriel', 'lina@exemple']]) assert.equal(manqueCoordonnees({ ...p, [k]: v })[0], k);
+  assert.equal(manqueCoordonnees()[0], 'prenom');
+});
+
+test('entrée : un code sert une fois, peut être annulé et expire', () => {
+  const j = 864e5, t = Date.UTC(2027, 0, 31), a = { date: new Date(t - 2 * j).toISOString() };
+  assert.equal(etatCode(a, t), 'ouvert');
+  assert.equal(etatCode({ ...a, servi: true }, t), 'servi');
+  assert.equal(etatCode({ ...a, annule: true }, t), 'annule');
+  assert.equal(etatCode({ date: new Date(t - (TARIF.validite + 1) * j).toISOString() }, t), 'expire');
+});
+
+test('entrée : la page du code ne révèle pas les coordonnées', () => {
+  assert.equal(voile('lina@exemple.fr'), 'l•••@exemple.fr');
+  assert.equal(voile('+33 6 12 34 56 24'), 'se termine par 24');
+});
+
+test('entrée : aucune page ne propose une inscription libre', () => {
+  const site = new URL('../../../sites/devolu/', import.meta.url);
+  for (const f of readdirSync(site, { recursive: true }).filter((x) => /\.(html|js)$/.test(x) && !x.startsWith('vendor'))) {
+    const t = readFileSync(new URL(f, site), 'utf8');
+    assert.ok(!/Demander un accès|S’inscrire|Créer mon compte/.test(t), f);
+    if (!f.startsWith('candidature')) assert.ok(!t.includes('candidature/index.html'), f);
+  }
+});
