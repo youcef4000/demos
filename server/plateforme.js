@@ -52,13 +52,16 @@ const DEMO_LOGIN = { email: 'demo@hooked.academy', code: 'DEMO-2026' };
 // exercices, ateliers, prompts, ressources). Ses fichiers (voix off, vidéo) restent refusés par le serveur.
 const LOCKED_KEEP = ['id', 'n', 'title', 'ar', 'audio', 'video', 'poster', 'clone', 'voice', 'screen', 'long', 'soon', 'prat', 'widget'];
 // Questionnaire avant le formulaire (assets/js/quiz.js) : une valeur par question
+// Questionnaire (assets/js/quiz.js) : 3 questions depuis décembre 2026 (profil, délai, budget). Les anciennes valeurs
+// du profil restent acceptées, et la question « objectif » de l'ancien questionnaire est gardée si elle arrive.
 const QUIZ = {
   q_activite: ['ecommercant', 'freelance', 'createur', 'agence', 'debutant'],
-  q_objectif: ['ventes', 'services', 'contenu', 'curiosite'],
   q_delai: ['semaine', 'mois', 'plus_tard'],
   q_budget: ['oui', 'oui_appel', 'non'],
 };
-// Non qualifiée : simple curiosité, pas encore prêt(e) ou pas de budget (même règle dans assets/js/quiz.js)
+const QUIZ_OBJECTIF = ['ventes', 'services', 'contenu', 'curiosite'];
+// Non qualifiée : pas encore prêt(e), pas de budget, ou simple curiosité (ancien questionnaire) ; même règle dans
+// assets/js/quiz.js
 const qualifies = (q) => !(q.q_objectif === 'curiosite' || q.q_delai === 'plus_tard' || q.q_budget === 'non');
 // Colonnes ajoutées à la table des inscriptions (NULL pour les inscriptions d'avant le questionnaire)
 const APP_COLUMNS = [['q_activite', 'TEXT'], ['q_objectif', 'TEXT'], ['q_delai', 'TEXT'], ['q_budget', 'TEXT'], ['qualifiee', 'BOOLEAN'], ['utm_source', 'TEXT'], ['utm_campaign', 'TEXT'], ['utm_content', 'TEXT'], ['event_id', 'TEXT'], ['fbp', 'TEXT'], ['fbc', 'TEXT'], ['ip', 'TEXT'], ['user_agent', 'TEXT'], ['event_source_url', 'TEXT'], ['meta_log', 'TEXT']];
@@ -213,6 +216,26 @@ const normPhone = (s) => {
   if (d.startsWith('00')) d = d.slice(2);
   if (d.startsWith('0')) d = `213${d.slice(1)}`;
   return d.length >= 8 && d.length <= 15 ? d : '';
+};
+/**
+ * Numéro WhatsApp d'une inscription : un mobile algérien réel (05, 06 ou 07 puis 8 chiffres ; +213, 00213 ou 213
+ * acceptés), rendu en 10 chiffres ; '' si faux. Refusé : six chiffres identiques à la suite, deux chiffres différents
+ * au plus, ou six chiffres qui se suivent (123456…), après 05, 06 ou 07. Même règle que
+ * sites/hooked-academy/data/telephone.js (le formulaire refuse avant l'envoi).
+ */
+const mobileDZ = (s) => {
+  let d = String(s ?? '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('213')) d = d.slice(3);
+  if (d.length === 9) d = `0${d}`;
+  if (!/^0[567]\d{8}$/.test(d)) return '';
+  const n = d.slice(2);
+  if (/(\d)\1{5}/.test(n) || new Set(n).size <= 2) return '';
+  for (let i = 0; i + 6 <= n.length; i++) {
+    const r = n.slice(i, i + 6);
+    if ('0123456789'.includes(r) || '9876543210'.includes(r)) return '';
+  }
+  return d;
 };
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const iso = (t = Date.now()) => new Date(t).toISOString();
@@ -974,14 +997,18 @@ export class Plateforme {
     // Champ piège invisible : un robot le remplit, on fait semblant d'accepter
     if (S(v.website, 200)) return json({ ok: true, id: rid('ins-', 12) });
     const name = S(v.name, 80);
-    const phone = S(v.phone, 30);
-    if (name.length < 2 || !normPhone(phone)) fail(400, 'fields');
+    if (name.length < 2) fail(400, 'fields');
+    // Numéro faux (trop court, 0550 00 00 00, 0612345678…) : refusé, la page le dit à la personne
+    const phone = mobileDZ(S(v.phone, 30));
+    if (!phone) fail(400, 'phone');
     // Wilaya obligatoire : numéro de 01 à 58 (sites/hooked-academy/data/wilayas.js)
     const ws = typeof v.wilaya === 'string' || typeof v.wilaya === 'number' ? String(v.wilaya).trim() : '';
     const wn = /^\d{1,2}$/.test(ws) ? Number(ws) : 0;
     if (wn < 1 || wn > 58) fail(400, 'wilaya');
-    // Questionnaire : les quatre réponses ensemble, ou aucune (ancienne page restée en cache)
-    const q = Object.keys(QUIZ).every((k) => QUIZ[k].includes(v[k])) ? Object.fromEntries(Object.keys(QUIZ).map((k) => [k, v[k]])) : null;
+    // Questionnaire : les trois réponses ensemble (et l'objectif d'une ancienne page), ou aucune (page restée en cache)
+    const q = Object.keys(QUIZ).every((k) => QUIZ[k].includes(v[k]))
+      ? { ...Object.fromEntries(Object.keys(QUIZ).map((k) => [k, v[k]])), ...(QUIZ_OBJECTIF.includes(v.q_objectif) ? { q_objectif: v.q_objectif } : {}) }
+      : null;
     const ok = q ? qualifies(q) : true;
     const status = ok ? 'nouvelle' : 'non_qualifiee';
     const app = {

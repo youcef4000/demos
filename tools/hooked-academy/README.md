@@ -10,6 +10,17 @@ Site : `sites/hooked-academy/` → https://hooked-academy.tech/
 | `/hooked-academy/admin/` | Espace équipe (code démo : `HOOKED-TEAM`) |
 | `/hooked-academy/motion/player.html?id=m2-l1` | Une leçon animée seule (plein écran) |
 
+## Les deux landings (décembre 2026)
+
+`/` (version Créative) et `/ia/` (version IA) sont des pages courtes, même structure : la vidéo de présentation d'abord,
+trois gestes, une leçon (Créative) ou l'espace étudiant sur ordinateur (IA), les prix, l'inscription, quatre questions.
+Elles sont générées par `tools/hooked-academy/pages-simples/` (voir son LISEZMOI) ; script et style communs
+`assets/js/funnel.js`, `assets/css/funnel.css`. Le message : leçons de 2 minutes en darija, puis ateliers pas à pas
+**sur ordinateur** (la formation ne se fait pas au téléphone, seules quelques étapes comme le tournage).
+Numéro WhatsApp : un mobile algérien réel (05, 06 ou 07 puis 8 chiffres), refusé sinon par la page et par le serveur
+(`data/telephone.js`, `mobileDZ` dans `server/plateforme.js`). Les fichiers des anciennes pages (`assets/js/landing.js`,
+`ia/ia.js`, leurs CSS et textes) restent dans le dépôt, inutilisés, pour revenir en arrière si besoin.
+
 ## Le circuit d'une inscription
 
 1. Le visiteur remplit le formulaire de la landing (nom, WhatsApp, e-mail, ville, profil, objectif).

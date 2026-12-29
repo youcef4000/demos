@@ -205,7 +205,8 @@ html.qz-on body {
 }
 .qz-bar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 5px;
 }
 .qz-bar i {

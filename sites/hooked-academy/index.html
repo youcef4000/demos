@@ -1,454 +1,151 @@
 <!doctype html>
-<html lang="fr" dir="ltr">
+<html lang="fr" dir="ltr" data-v="creative" data-meta="fn.c" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hooked Academy — une pub qui vend, ça se monte</title>
-<meta name="description" content="Deux formations, Créative et IA (Sites & Apps bientôt), en leçons animées de 2 minutes expliquées en darija : hook, vidéo, UGC, images et vidéos IA, sites et applications avec l’IA, jusqu’à tes premiers clients. Site de démonstration.">
-<meta name="theme-color" content="#0f0f0d">
+<title>Formation Créative — Hooked Academy · des pubs qui vendent, même si tu pars de zéro</title>
+<meta name="description" content="Formation Créative pour débutants : écrire, tourner et monter des publicités qui vendent, en leçons de 2 minutes expliquées en darija et en ateliers pas à pas sur ordinateur. Paiement à la livraison.">
+
+<meta name="theme-color" content="#0c0a08">
 <link rel="canonical" href="https://hooked-academy.tech/">
 <link rel="alternate" hreflang="fr" href="https://hooked-academy.tech/?lang=fr">
 <link rel="alternate" hreflang="en" href="https://hooked-academy.tech/?lang=en">
 <link rel="alternate" hreflang="ar" href="https://hooked-academy.tech/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://hooked-academy.tech/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:locale:alternate" content="en_GB">
-<meta property="og:locale:alternate" content="ar_DZ">
 <meta property="og:site_name" content="Hooked Academy">
 <meta property="og:url" content="https://hooked-academy.tech/">
-<meta property="og:title" content="Hooked Academy — une pub qui vend, ça se monte">
-<meta property="og:description" content="Formation Créative et Formation IA : leçons animées de 2 minutes, en darija, de ta première vidéo à tes premiers clients.">
+<meta property="og:title" content="Formation Créative — Des pubs qui vendent même si tu pars de zéro.">
+<meta property="og:description" content="Tu apprends à écrire, tourner et monter une publicité : des leçons de 2 minutes en darija, puis des ateliers pas à pas sur ordinateur.">
 <meta property="og:image" content="https://hooked-academy.tech/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hooked Academy — une pub qui vend, ça se monte">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hooked Academy — une pub qui vend, ça se monte">
-<meta name="twitter:description" content="Formation Créative et Formation IA, en leçons animées de 2 minutes, en darija.">
-<meta name="twitter:image" content="https://hooked-academy.tech/assets/img/og.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hooked Academy">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<!-- Polices servies par le site (mêmes fichiers que Google Fonts : latin, latin-ext, arabe) : ici celles du premier écran, seule la
-     police du titre est préchargée ; Courier Prime, Alexandria et Marhey arrivent après l’affichage (assets/css/polices-suite.css).
-     « Lettre ع », « Logo HA » et « Clap HA » : IBM Plex Sans Arabic et Permanent Marker réduites aux lettres du bouton ع, du logo
-     et du clap (1 à 8 Ko au lieu de 15 à 30), voir landing.css et assets/fonts/LISEZMOI.md -->
-<link rel="preload" href="assets/fonts/sofia-sans-xc-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:'Doto';font-style:normal;font-weight:700 900;font-display:swap;src:url(assets/fonts/doto-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Doto';font-style:normal;font-weight:700 900;font-display:swap;src:url(assets/fonts/doto-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/plex-arabic-400-arabic.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/plex-arabic-400-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/plex-arabic-400-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-arabic-500-arabic.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-arabic-500-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-arabic-500-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/plex-arabic-600-arabic.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/plex-arabic-600-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/plex-arabic-600-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-arabic-700-arabic.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-arabic-700-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-arabic-700-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/permanent-marker-400-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/sofia-sans-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/sofia-sans-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:600 900;font-display:swap;src:url(assets/fonts/sofia-sans-xc-latin-ext.woff2?v=1) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:600 900;font-display:swap;src:url(assets/fonts/sofia-sans-xc-latin.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Lettre ع';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-arabic-700-ain.woff2?v=1) format('woff2');unicode-range:U+0020,U+0639}
-@font-face{font-family:'Logo HA';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/plex-arabic-600-logo.woff2?v=1) format('woff2');unicode-range:U+0020,U+0041,U+0043-0045,U+0048,U+004B,U+004D,U+004F,U+0059}
-@font-face{font-family:'Logo HA';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-arabic-700-logo.woff2?v=1) format('woff2');unicode-range:U+0020,U+0041,U+0043-0045,U+0048,U+004B,U+004D,U+004F,U+0059}
-@font-face{font-family:'Clap HA';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/permanent-marker-400-clap.woff2?v=1) format('woff2');unicode-range:U+0020,U+002D,U+002E,U+0030,U+0031,U+0032,U+0033,U+0034,U+0035,U+0036,U+0037,U+0038,U+0039,U+0041,U+0044,U+0048,U+0049,U+0053,U+0054,U+0059,U+0061,U+0063,U+0064,U+0065,U+0067,U+0069,U+006A,U+006B,U+006D,U+006E,U+006F,U+0070,U+0072,U+0073,U+0074,U+0075,U+0079,U+2026}
-</style>
-<link rel="stylesheet" href="assets/css/brand.css">
-<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/funnel-early.js"></script>
+<link rel="stylesheet" href="assets/css/funnel.css">
 <link rel="stylesheet" href="assets/css/presentation.css">
+<link rel="stylesheet" href="assets/css/tarifs.css">
+<link rel="stylesheet" href="assets/css/quiz.css">
 <!-- Pixel Meta : servi par le serveur à partir de META_PIXEL_ID (vide sans ID) ; PageView à chaque page -->
 <script src="meta-pixel.js"></script>
 <!-- Écran vidéo d’arrivée (première visite, ?gate=0 pour le couper) : son style ici, son script au début du body -->
 <link rel="stylesheet" href="assets/css/gate.css">
-<script type="module" src="assets/js/landing.js"></script>
+<script type="module" src="assets/js/funnel.js"></script>
 </head>
-<body class="lp">
+<body>
 <script src="assets/js/gate.js"></script>
-<a class="skip" href="#inscription" data-i18n="skip">Aller à l’inscription</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="g-or" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="39"><stop offset="0" stop-color="#f2dfa0"/><stop offset="1" stop-color="#b08a24"/></linearGradient></defs>
+  <symbol id="i-mark" viewBox="0 0 48 48"><g fill="url(#g-or)"><rect x="8.5" y="9" width="5.5" height="30" rx="2.75"/><rect x="34" y="9" width="5.5" height="30" rx="2.75"/></g><path d="M19.4 29.2 24 18.8 28.6 29.2" fill="none" stroke="url(#g-or)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.7-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.3-4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+<a class="skip" href="#inscription" data-i18n="fn.skip">Aller à l’inscription</a>
 
-<!-- Bandeau : la couleur suit le plan affiché dessous (coupe franche) -->
-<header class="nav" id="nav" data-ton="encre">
-  <a class="ha-logo nav-logo" href="#top" id="nav-logo" aria-label="Hooked Academy" data-i18n-attr="aria-label:nav.top"><span class="ha-logo__pastille"><svg class="ha-mark " viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ha-or-nav" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="39"><stop offset="0" stop-color="#f2dfa0"/><stop offset="1" stop-color="#b08a24"/></linearGradient></defs><g fill="url(#ha-or-nav)"><rect class="ha-pilier" x="8.5" y="9" width="5.5" height="30" rx="2.75"/><rect class="ha-pilier" x="34" y="9" width="5.5" height="30" rx="2.75"/></g><g fill="none" stroke="url(#ha-or-nav)" stroke-width="5.5" stroke-linecap="round"><path class="ha-leg ha-leg--g" d="M19.4 29.2 24 18.8"/><path class="ha-leg ha-leg--d" d="M28.6 29.2 24 18.8"/></g></svg></span><span class="ha-logo__nom"><b>HOOKED</b><span>ACADEMY</span></span></a>
-  <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
-    <a href="#formations" data-i18n="nav.courses">Formations</a>
-    <a href="#lecon" data-i18n="nav.lesson">La leçon</a>
-    <a href="#parcours" data-i18n="nav.path">Parcours</a>
-    <a href="#hooked-lab" hidden>Hooked Lab</a><!-- masqué avec la section Hooked Lab -->
-    <a href="#tarifs" data-i18n="nav.price">Tarifs</a>
-    <a href="#faq" data-i18n="nav.faq">Questions</a>
-  </nav>
-  <div class="nav-end">
-    <div class="lsw" id="lsw" role="group" aria-label="Langue" data-i18n-attr="aria-label:lang.label">
-      <button type="button" data-lang="fr" lang="fr" aria-pressed="true" title="Français">FR</button>
-      <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
-      <button type="button" data-lang="ar" lang="ar" aria-pressed="false" title="العربية">ع</button>
-    </div>
-    <span class="nav-demo" data-i18n="nav.demo" title="Maquette de démonstration" data-i18n-attr="title:nav.demo.title">Démo</span>
-    <a class="nav-space" href="app/" data-i18n="nav.space">Espace étudiant</a>
-    <a class="bt bt--lime bt--s nav-cta" href="#inscription" data-i18n="nav.join">Réserver</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Hooked Academy, retour en haut" data-i18n-attr="aria-label:fn.top">
+    <span class="logo-p"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-mark"/></svg></span>
+    <span class="logo-n"><b>HOOKED</b><span>ACADEMY</span></span>
+  </a>
+  <div class="lsw" id="lsw" role="group" aria-label="Langue" data-i18n-attr="aria-label:fn.lang">
+    <button type="button" data-lang="fr" lang="fr" title="Français" aria-pressed="true">FR</button>
+    <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+    <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">ع</button>
   </div>
+  <a class="nav-space" href="app/" data-i18n="fn.nav.space">Espace étudiant</a>
+  <a class="bt nav-go" href="#inscription" data-i18n="fn.nav.join">Réserver</a>
 </header>
-
-<!-- Fenêtre « burn-in » : le plan en cours et le timecode de la page (2 minutes, comme une leçon) -->
-<div class="tc" id="tc" aria-hidden="true">
-  <span class="tc-plan"><b id="tc-n">01</b><span id="tc-name">Ouverture</span></span>
-  <span class="tc-time" id="tc-time">00:00:00:00</span>
-</div>
-
-<!-- Barre basse (téléphone) -->
-<div class="dock" id="dock">
-  <span class="dock-tc" aria-hidden="true"><b id="dock-n">01</b><span id="dock-time">00:00:00:00</span></span>
-  <a class="dock-space" href="app/" data-i18n="nav.space.short">Espace</a>
-  <a class="bt bt--lime dock-cta" href="#inscription" data-i18n="nav.join">Réserver</a>
-</div>
 
 <main id="top">
 
-  <!-- PLAN 01 · Ouverture : le clap ====================================== -->
-  <section class="sh hero" id="hero" data-ton="encre" data-plan="01" data-name="plan.hero">
-    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <p class="burn burn--tl" aria-hidden="true" id="clip-id">A001_C001</p>
-    <p class="burn burn--tr" aria-hidden="true" data-i18n="hero.fps">DÉMO · 25 I/S</p>
-
-    <div class="hero-in">
-      <div class="slate slate--noir" id="slate" role="group" aria-labelledby="hero-title">
-        <div class="sticks" aria-hidden="true">
-          <div class="clapper" id="clapper"></div>
-          <div class="clapper-base"></div>
-          <span class="hinge"><i></i><i></i></span>
+  <!-- 1 · La vidéo d'abord (presentation.js) ============================================================ -->
+  <section class="hero wrap" aria-labelledby="h1">
+    <p class="chip" data-h style="--i:0"><i aria-hidden="true"></i><span data-i18n="fn.c.chip">Formation Créative · pour débutants</span></p>
+    <h1 class="h1" id="h1"><span class="l" style="--i:1" data-i18n="fn.c.h1a">Des pubs qui vendent,</span> <span class="l g" style="--i:2" data-i18n="fn.c.h1b">même si tu pars de zéro.</span></h1>
+    <p class="sub" data-h style="--i:3" data-i18n="fn.c.sub">Tu apprends à écrire, tourner et monter une publicité : des leçons de 2 minutes en darija, puis des ateliers pas à pas sur ordinateur.</p>
+    <div class="vsl" data-h style="--i:4">
+      <figure class="pres" id="pres" data-pres data-dur="2:44">
+        <div class="pres-box">
+          <video class="pres-v" playsinline preload="none" poster="assets/img/presentation-960.webp" aria-label="Vidéo de présentation de Hooked Academy">
+            <source src="video/presentation-960.mp4" type="video/mp4" media="(max-width: 899px)">
+            <source src="video/presentation.mp4" type="video/mp4">
+          </video>
+          <button class="pres-play" type="button" aria-label="Regarde la présentation">
+            <span class="pres-pill"><span class="pres-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span class="pres-txt"><b class="pres-t">Regarde la présentation</b><small class="pres-s">2:44 · avec le son</small></span></span>
+          </button>
         </div>
-        <div class="slate-body">
-          <dl class="slate-row slate-row--top">
-            <div><dt data-i18n="slate.prod">Prod.</dt><dd><span class="tape">Hooked Academy</span></dd></div>
-            <div><dt data-i18n="slate.dir">Réal.</dt><dd data-i18n="slate.you">Toi</dd></div>
-          </dl>
-          <h1 class="hero-title" id="hero-title" data-i18n-html="hero.title">Une pub qui vend, <span class="nb">ça se monte.</span></h1>
-          <dl class="slate-row slate-row--bot">
-            <div><dt data-i18n="slate.scene">Scène</dt><dd>01</dd></div>
-            <div><dt data-i18n="slate.take">Prise</dt><dd id="take">01</dd></div>
-            <div><dt data-i18n="slate.date">Date</dt><dd id="slate-date">—</dd></div>
-            <div><dt data-i18n="slate.sound">Son</dt><dd data-i18n="slate.darija">Darija</dd></div>
-          </dl>
-        </div>
-        <button class="slate-hit" id="slate-hit" type="button" aria-label="Claquer le clap" data-i18n-attr="aria-label:slate.hit"></button>
-      </div>
-
-      <div class="hero-side">
-        <!-- Vidéo de présentation (assets/js/presentation.js) : la première chose qu'on voit -->
-        <figure class="pres pres--cut" id="pres" data-pres data-dur="2:44">
-          <div class="pres-box">
-            <video class="pres-v" playsinline preload="none" poster="assets/img/presentation-960.webp" aria-label="Vidéo de présentation de Hooked Academy">
-              <source src="video/presentation-960.mp4" type="video/mp4" media="(max-width: 899px)">
-              <source src="video/presentation.mp4" type="video/mp4">
-            </video>
-            <button class="pres-play" type="button" aria-label="Regarde la présentation">
-              <span class="pres-pill"><span class="pres-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span class="pres-txt"><b class="pres-t">Regarde la présentation</b><small class="pres-s">2:44 · avec le son</small></span></span>
-            </button>
-          </div>
-        </figure>
-        <div class="hero-cta">
-          <a class="bt bt--lime" href="#inscription" data-i18n="hero.cta">Réserver ma place</a>
-          <a class="bt bt--line" href="#lecon" data-i18n="hero.cta2">Voir une leçon</a>
-        </div>
-      </div>
+      </figure>
     </div>
-  </section>
-
-  <!-- PLAN 02 · Deux formations : champ / contrechamp ===================== -->
-  <section class="sh duo" id="formations" data-ton="duo" data-plan="02" data-name="plan.formations" aria-labelledby="duo-h">
-    <h2 class="sr-only" id="duo-h" data-i18n="duo.h">Deux formations, une méthode</h2>
-    <p class="duo-seam" aria-hidden="true"><span data-i18n="duo.seam">Deux formations · une méthode</span></p>
-    <article class="duo-p" data-track="creative" id="duo-creative">
-      <header class="duo-h">
-        <p class="duo-k"><span data-i18n="duo.k1">Formation 01</span><span class="duo-range" id="duo-range-creative"></span></p>
-        <h3 class="duo-t"><span class="duo-big" aria-hidden="true" data-i18n="duo.big1">Créative</span><span class="duo-name" data-i18n="track.creative">Formation Créative</span></h3>
-        <p class="duo-pitch" id="duo-pitch-creative"></p>
-        <figure class="duo-cov"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/couv-creative.webp" data-srcset="assets/img/couv-creative-640.webp 640w, assets/img/couv-creative-960.webp 960w, assets/img/couv-creative.webp 1280w" sizes="(min-width: 900px) 40vw, 92vw" alt="Couverture de la Formation Créative" width="1280" height="720" loading="lazy" decoding="async" data-i18n-attr="alt:duo.cov1"></figure>
-        <p class="duo-hint" data-i18n="duo.hint">Touche un module pour voir ses leçons.</p>
-      </header>
-      <ol class="duo-mods" id="duo-mods-creative"></ol>
-      <footer class="duo-f"><span class="duo-n" id="duo-n-creative">65 leçons · 12 modules · projet final</span><a class="duo-go" href="#parcours" data-i18n="duo.go">Voir le parcours</a></footer>
-    </article>
-    <article class="duo-p" data-track="ia" id="duo-ia">
-      <header class="duo-h">
-        <p class="duo-k"><span data-i18n="duo.k2">Formation 02</span><span class="duo-range" id="duo-range-ia"></span></p>
-        <h3 class="duo-t"><span class="duo-big" aria-hidden="true" data-i18n="duo.big2">IA</span><span class="duo-name" data-i18n="track.ia">Formation IA</span></h3>
-        <p class="duo-pitch" id="duo-pitch-ia"></p>
-        <figure class="duo-cov"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/couv-ia.webp" data-srcset="assets/img/couv-ia-640.webp 640w, assets/img/couv-ia-960.webp 960w, assets/img/couv-ia.webp 1280w" sizes="(min-width: 900px) 40vw, 92vw" alt="Couverture de la Formation IA" width="1280" height="720" loading="lazy" decoding="async" data-i18n-attr="alt:duo.cov2"></figure>
-        <p class="duo-hint" data-i18n="duo.hint">Touche un module pour voir ses leçons.</p>
-      </header>
-      <ol class="duo-mods" id="duo-mods-ia"></ol>
-      <footer class="duo-f"><span class="duo-n" id="duo-n-ia">62 leçons · 10 modules · projet final</span><a class="duo-go" href="#parcours" data-i18n="duo.go">Voir le parcours</a></footer>
-    </article>
-  </section>
-
-  <!-- PLAN 02 bis · Formation Sites & Apps (novembre 2026) : même panneau que les deux autres, fond menthe, à gauche
-       (ordre de lecture 01 · 02 / 03) ; à droite, le site se construit au défilement (assets/js/site-build.js) ===== -->
-  <link rel="stylesheet" href="assets/css/site-build.css">
-  <section class="sh duo duo--dev" id="formation-dev" data-ton="duo" data-plan="02" data-name="plan.dev" aria-labelledby="duo-t-dev">
-    <article class="duo-p" data-track="dev" id="duo-dev">
-      <header class="duo-h">
-        <p class="duo-k"><span data-i18n="duo.k3">Formation 03 · Bientôt disponible</span><span class="duo-range" id="duo-range-dev"></span></p>
-        <h3 class="duo-t" id="duo-t-dev"><span class="duo-big" aria-hidden="true" data-i18n="duo.big3">Sites & Apps</span><span class="duo-name" data-i18n="track.dev">Formation Sites & Apps</span></h3>
-        <p class="duo-pitch" id="duo-pitch-dev"></p>
-        <figure class="duo-cov"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/couv-dev.webp" data-srcset="assets/img/couv-dev-640.webp 640w, assets/img/couv-dev-960.webp 960w, assets/img/couv-dev.webp 1280w" sizes="(min-width: 900px) 40vw, 92vw" alt="Couverture de la Formation Sites & Apps" width="1280" height="720" loading="lazy" decoding="async" data-i18n-attr="alt:duo.cov3"></figure>
-        <p class="duo-hint" data-i18n="duo.hint">Touche un module pour voir ses leçons.</p>
-      </header>
-      <ol class="duo-mods" id="duo-mods-dev"></ol>
-      <footer class="duo-f"><span class="duo-n" id="duo-n-dev">Bientôt disponible</span><a class="duo-go" href="#tarifs" data-i18n="duo.go.dev" hidden>Voir le tarif</a></footer>
-    </article>
-    <p class="duo-seam" aria-hidden="true"><span data-i18n="duo.seam3">Du prompt · au site en ligne</span></p>
-    <aside class="dvb" id="dvb"></aside>
-  </section>
-
-  <!-- PLAN 03 · Le formateur : « réalisé par » ============================= -->
-  <!-- Masquée pour l'instant (à la demande de Youcef) : retirer hidden pour la remettre -->
-  <section hidden class="sh coach" id="formateur" data-ton="encre" data-plan="03" data-name="plan.formateur" aria-labelledby="coach-h">
-    <figure class="coach-ph">
-      <span class="coach-ring" aria-hidden="true"><i></i><i></i></span>
-      <img src="assets/img/formateur.webp" alt="Youcef N., formateur Hooked Academy" width="480" height="480" loading="lazy" decoding="async" data-i18n-attr="alt:coach.alt">
-      <figcaption class="burn ltr" aria-hidden="true">REC · 50 mm</figcaption>
-    </figure>
-    <div class="coach-copy">
-      <p class="lbl" data-i18n="coach.k">Ton formateur</p>
-      <h2 class="h2" id="coach-h" data-i18n-html="coach.h">Réalisé <span class="nb">par Youcef N.</span></h2>
-      <p class="lead" data-i18n="coach.x">Formateur spécialisé dans les créatives publicitaires pour les réseaux sociaux. Plus de 10&#8239;000 étudiants formés et plus de 20&#8239;000 créatives analysées : Hooked Academy réunit cette expérience en une méthode claire, découpée en leçons de 2 minutes, pour créer des publicités qui arrêtent le scroll et qui vendent.</p>
-      <dl class="coach-stats">
-        <div><dt class="coach-n ltr">+10 000</dt><dd data-i18n="coach.s1">étudiants formés</dd></div>
-        <div><dt class="coach-n ltr">+20 000</dt><dd data-i18n="coach.s2">créatives analysées</dd></div>
-        <div><dt class="coach-n ltr" id="coach-lessons">127</dt><dd data-i18n="coach.s3">leçons dans la méthode</dd></div>
-      </dl>
-      <p class="coach-sign"><span class="coach-sig" lang="fr">Youcef N.</span><span data-i18n="coach.role">formateur, Hooked Academy</span></p>
+    <div class="cta-zone" data-h style="--i:5">
+      <a class="bt bt--l" href="#inscription"><span data-i18n="fn.cta">Je réserve ma place</span><svg class="ic ic--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="cta-sub"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="fn.cta.sub">0 DA aujourd’hui · paiement à la livraison</span></p>
     </div>
+    <ul class="facts" data-h style="--i:6">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span class="js-lessons" data-track="creative" data-lessons="65">65 leçons</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fn.fact.darija">En darija</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fn.fact.pc">Ateliers sur ordinateur</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fn.fact.year">Accès 1 an</span></li>
+    </ul>
   </section>
 
-  <!-- PLAN 04 · La formation : la table de montage d'une vraie leçon ====== -->
-  <section class="sh lecon" id="lecon" data-ton="papier" data-plan="04" data-name="plan.lecon" aria-labelledby="lecon-h">
-    <header class="sec-h">
-      <p class="lbl" data-i18n="lecon.k">La formation</p>
-      <h2 class="h2 derush" id="lecon-h" data-i18n-html="lecon.h">Pensée pour être <span class="um" aria-hidden="true">euh…</span> finie, pas <span class="um" aria-hidden="true">pas…</span> abandonnée.</h2>
-    </header>
+  <!-- 2 · Trois gestes =================================================================================== -->
+  <section class="learn wrap" id="formation" aria-labelledby="learn-t">
+    <div class="learn-head" data-r>
+      <p class="k" data-i18n="fn.learn.k">Ce que tu vas savoir faire</p>
+      <h2 class="h2" data-i18n="fn.c.learn.t" id="learn-t">Tu écris. Tu filmes. Tu vends.</h2>
+    </div>
+    <ul class="cards" id="cards">
+        <li class="card" data-r><img src="assets/img/cartes/createur-ugc.webp?v=2" alt="" width="880" height="1100" loading="lazy" decoding="async"><div class="card-t"><h3 data-i18n="fn.c.l1t">Écrire la pub</h3><p data-i18n="fn.c.l1x">Hook, Body, CTA et les formules qui font acheter.</p></div></li>
+        <li class="card" data-r><img src="assets/img/exemples/l5-packshot.webp" alt="" width="1100" height="828" loading="lazy" decoding="async"><div class="card-t"><h3 data-i18n="fn.c.l2t">Filmer comme un pro</h3><p data-i18n="fn.c.l2x">Lumière, cadrage, son et UGC : des images qui inspirent confiance.</p></div></li>
+        <li class="card" data-r><img src="assets/img/couv-creative-960.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><div class="card-t"><h3 data-i18n="fn.c.l3t">Monter et publier</h3><p data-i18n="fn.c.l3x">Le montage sur ordinateur, avec CapCut et Canva, jusqu’à ta pub de 30 secondes.</p></div></li>
+    </ul>
+    <div class="dots" id="dots"></div>
+  </section>
 
-    <div class="edit">
-      <div class="edit-main">
-        <figure class="viewer" id="viewer">
-          <div class="viewer-screen">
-            <video id="lv" src="video/m1-l1.mp4" data-poster="video/m1-l1.webp" data-poster-s="video/m1-l1-960.webp" muted loop playsinline preload="none" aria-label="Extrait de la leçon 1" data-i18n-attr="aria-label:lecon.video"></video>
-            <button class="viewer-play" id="lv-play" type="button" aria-label="Lire l’extrait" data-i18n-attr="aria-label:lecon.play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
-            <button class="viewer-sound" id="lv-sound" type="button" aria-pressed="false"><span class="vs-ic" aria-hidden="true"></span><span id="lv-sound-t" data-i18n="lecon.sound">Son : voix en darija</span></button>
-          </div>
-          <figcaption class="viewer-burn">
-            <span class="burn" id="lv-title">M01 · L01</span>
-            <span class="burn" id="lv-tc" aria-hidden="true">00:00:00:00</span>
-          </figcaption>
-        </figure>
-        <p class="viewer-note" data-i18n="lecon.note">Extrait réel de la leçon 1 : vidéo animée, montée sur la voix du formateur.</p>
-
-        <div class="tl" id="tl" aria-hidden="true">
-          <div class="tl-ruler" id="tl-ruler"></div>
-          <div class="tl-track tl-track--v"><span class="tl-name" data-i18n="lecon.tv">Image</span><div class="tl-clips" id="tl-clips"></div></div>
-          <div class="tl-track tl-track--a"><span class="tl-name" data-i18n="lecon.ta">Voix · darija</span><div class="tl-wave" id="tl-wave"></div></div>
-          <div class="tl-limit"><span data-i18n="lecon.limit">2:00 — limite</span></div>
-          <i class="tl-head" id="tl-head"></i>
-        </div>
+  <!-- 3 · La leçon ======================================================================================== -->
+  <section class="les wrap" id="lecon" aria-labelledby="les-t">
+    <div class="les-copy">
+      <div data-r>
+        <p class="k" data-i18n="fn.c.les.k">La leçon</p>
+        <h2 class="h2" data-i18n="fn.c.les.t" id="les-t">Une leçon, c’est 2 minutes.</h2>
+        <p class="lead" data-i18n="fn.c.les.x">Une seule idée par leçon, animée et expliquée en darija, puis tu pratiques sur ton ordinateur, pas à pas. Ici, la toute première.</p>
       </div>
-
-      <ol class="notes" id="notes">
-        <li class="note note--time">
-          <span class="note-n">01</span>
-          <h3 data-i18n="lecon.n1.t">2 minutes max</h3>
-          <p data-i18n="lecon.n1.x">Une idée par leçon. Tu avances dans le bus, à la pause, avant de dormir.</p>
-        </li>
-        <li class="note note--dz">
-          <span class="note-n">02</span>
-          <h3><span data-i18n="lecon.n2.t">En darija</span> <span class="note-ar" lang="ar" dir="rtl">بالدارجة</span></h3>
-          <p data-i18n="lecon.n2.x">Expliqué comme on parle, avec les termes du métier en français.</p>
-        </li>
-        <li class="note note--quiz">
-          <span class="note-n">03</span>
-          <h3 data-i18n="lecon.n3.t">Quiz, schémas, exercices</h3>
-          <p data-i18n="lecon.n3.x">Chaque leçon se termine par un quiz et un exercice interactif.</p>
-          <div class="mq" id="mq">
-            <p class="mq-q" data-i18n="lecon.q">Que veut dire CTA ?</p>
-            <div class="mq-a">
-              <button type="button" data-ok="0" data-i18n="lecon.q.a">Content To Advertise</button>
-              <button type="button" data-ok="1">Call To Action</button>
-              <button type="button" data-ok="0" data-i18n="lecon.q.c">Clic Total Annonce</button>
-            </div>
-          </div>
-        </li>
-        <li class="note note--team">
-          <span class="note-n">04</span>
-          <h3 data-i18n="lecon.n4.t">Une vraie équipe derrière</h3>
-          <p data-i18n="lecon.n4.x">Ton inscription est traitée par l’équipe, ton projet final est relu et validé.</p>
-        </li>
-        <li class="note note--count">
-          <span class="note-n">05</span>
-          <h3 id="count-t">127 leçons, 22 modules, un projet final par formation</h3>
-          <p data-i18n="lecon.n5.x">Des bases de la créative jusqu’à la signature de tes premiers clients.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- PLAN 05 · L'espace étudiant : le retour vidéo ======================= -->
-  <section class="sh space" id="espace" data-ton="encre" data-plan="05" data-name="plan.espace" aria-labelledby="space-h">
-    <div class="space-copy">
-      <p class="lbl" data-i18n="space.k">L’espace étudiant</p>
-      <h2 class="h2" id="space-h" data-i18n-html="space.h">Ta progression, <span class="nb">visible chaque jour.</span></h2>
-      <p class="lead" data-i18n="space.x">Deux parcours séparés, série de jours, niveaux, badges, atelier IA avec quiz, PDF et prompts : tout est fait pour que tu reviennes demain.</p>
-      <div class="space-cta">
-        <a class="bt bt--lime" href="#lecon" data-i18n="hero.cta2">Voir une leçon</a>
-      </div>
-    </div>
-    <figure class="monitor" id="monitor" aria-label="Aperçu de l’espace étudiant (compte d’exemple)" data-i18n-attr="aria-label:space.mock">
-      <div class="monitor-top" aria-hidden="true"><span class="burn" data-i18n="space.burn">Retour · espace étudiant</span><span class="burn rec"><i></i>REC</span></div>
-      <div class="mock" aria-hidden="true">
-        <div class="mk-bar"><span class="mk-logo"></span><span class="mk-hi"><span data-i18n="space.hi">Salam</span><svg class="mk-sun" viewBox="0 0 48 48" width="16" height="16" aria-hidden="true"><path fill="none" stroke="#e0be55" stroke-width="4" stroke-linecap="round" d="M24 4.5v5M24 38.5v5M4.5 24h5M38.5 24h5M10.2 10.2l3.5 3.5M34.3 34.3l3.5 3.5M10.2 37.8l3.5-3.5M34.3 13.7l3.5-3.5"/><circle cx="24" cy="24" r="9.5" fill="#e0be55"/></svg></span><span class="mk-tag" data-i18n="space.sample">Compte d’exemple</span><span class="mk-xp">⚡ 760 XP</span></div>
-        <div class="mk-grid">
-          <div class="mk-c mk-prod" data-track="creative">
-            <span class="mk-ic"></span>
-            <b data-i18n="track.creative">Formation Créative</b>
-            <span class="mk-ring" style="--p:.35"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="16" class="fg"/></svg><em>35 %</em></span>
-            <span class="mk-next"><small data-i18n="space.next">Continuer</small><span>M02 · <span data-i18n="space.lesson1">Exemples de hooks</span></span></span>
-          </div>
-          <div class="mk-c mk-prod" data-track="ia">
-            <span class="mk-ic"></span>
-            <b data-i18n="track.ia">Formation IA</b>
-            <span class="mk-ring" style="--p:.12"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="16" class="fg"/></svg><em>12 %</em></span>
-            <span class="mk-next"><small data-i18n="space.next">Continuer</small><span>IA02 · <span data-i18n="space.lesson2">Le prompt image</span></span></span>
-          </div>
-          <div class="mk-c mk-streak"><b>🔥 4</b><span data-i18n="space.streak">jours d’affilée</span><span class="mk-days"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
-          <div class="mk-c mk-atl"><b data-i18n="space.atl">Atelier IA</b><span class="mk-tiles"><i data-i18n="space.t1">Quiz</i><i>PDF</i><i data-i18n="space.t3">Prompts</i><i data-i18n="space.t4">Ressources</i></span></div>
-          <div class="mk-c mk-bdg"><span class="mk-badges"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span data-i18n="space.badges">2 badges sur 9</span></div>
-        </div>
-      </div>
-    </figure>
-  </section>
-
-  <!-- PLAN 06 · Ton parcours : le travelling ============================ -->
-  <section class="sh path" id="parcours" data-ton="papier" data-plan="06" data-name="plan.parcours" aria-labelledby="path-h">
-    <div class="path-pin" id="path-pin">
-      <header class="sec-h path-head">
-        <p class="lbl" data-i18n="path.k">Ton parcours</p>
-        <h2 class="h2" id="path-h" data-i18n-html="path.h">De zéro à <span class="nb">tes premiers clients.</span></h2>
-      </header>
-      <div class="rails" id="rails">
-        <div class="rails-track" aria-hidden="true"><i class="rails-fill" id="rails-fill"></i></div>
-        <span class="dolly" id="dolly" aria-hidden="true"><svg viewBox="0 0 64 40"><rect x="6" y="8" width="40" height="18" rx="3"/><rect x="46" y="12" width="12" height="10" rx="2"/><circle cx="16" cy="32" r="5"/><circle cx="40" cy="32" r="5"/></svg></span>
-        <ol class="stations" id="stations">
-          <li class="st" data-part="p1">
-            <span class="st-k"><span data-i18n="path.part">Partie</span> 1</span>
-            <h3 data-i18n="path.p1.t">Les fondamentaux</h3>
-            <p data-i18n="path.p1.x">Créative, formats, outils, Hook · Body · CTA, AIDA, PAS, UGC, production dans CapCut et Canva.</p>
-            <ul class="chips" data-chips="p1"></ul>
-          </li>
-          <li class="st" data-part="p2">
-            <span class="st-k"><span data-i18n="path.part">Partie</span> 2</span>
-            <h3 data-i18n="path.p2.t">L’IA créative</h3>
-            <p data-i18n="path.p2.x">Prompting, images et vidéos IA, voix et sous-titres, UGC avec l’IA, cinématique.</p>
-            <ul class="chips" data-chips="p2"></ul>
-          </li>
-          <li class="st" data-part="p3">
-            <span class="st-k"><span data-i18n="path.part">Partie</span> 3</span>
-            <h3 data-i18n="path.p3.t">Vendre ton savoir-faire</h3>
-            <p data-i18n="path.p3.x">Mesurer, itérer, choisir ta niche, prospecter, signer.</p><!-- avec Hooked Lab : « Mesurer avec Hooked Lab, itérer… » -->
-            <ul class="chips" data-chips="p3"></ul>
-          </li>
-          <li class="st st--final" data-part="final">
-            <span class="st-k" data-i18n="path.final">Final</span>
-            <h3 data-i18n="path.f.t">Projet &amp; certificat</h3>
-            <p data-i18n="path.f.x">Une campagne complète, relue et validée par l’équipe.</p>
-            <ul class="chips" data-chips="final"></ul>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- PLAN 07 · Tu te reconnais ? : le casting ========================== -->
-  <section class="sh who" id="profils" data-ton="encre" data-plan="07" data-name="plan.profils" aria-labelledby="who-h">
-    <header class="sec-h who-head">
-      <p class="lbl" data-i18n="who.k">Pour qui</p>
-      <h2 class="h2" id="who-h" data-i18n="who.h">Tu te reconnais ?</h2>
-    </header>
-    <div class="script">
-      <p class="script-slug" data-i18n="who.slug">INT. TON TÉLÉPHONE — JOUR</p>
-      <ol class="roles">
-        <li class="role">
-          <h3 class="role-name" data-i18n="who.r1">L’e-commerçant·e</h3>
-          <p class="role-par" data-i18n="who.r1.p">(vend déjà, ses pubs coûtent cher)</p>
-          <p class="role-x" data-i18n="who.r1.x">Tu vends déjà et tes pubs coûtent cher : tu veux produire des créatives qui convertissent, toi-même.</p>
-          <button class="role-me" type="button" data-profil="ecommercant" data-i18n="who.me">C’est moi</button>
-        </li>
-        <li class="cut" aria-hidden="true" data-i18n="who.cut">Coupe franche :</li>
-        <li class="role">
-          <h3 class="role-name" data-i18n="who.r2">Le/la freelance, CM</h3>
-          <p class="role-par" data-i18n="who.r2.p">(veut vendre plus cher)</p>
-          <p class="role-x" data-i18n="who.r2.x">Tu veux ajouter les créatives IA à ton offre et facturer plus cher.</p>
-          <button class="role-me" type="button" data-profil="freelance" data-i18n="who.me">C’est moi</button>
-        </li>
-        <li class="cut" aria-hidden="true" data-i18n="who.cut">Coupe franche :</li>
-        <li class="role">
-          <h3 class="role-name" data-i18n="who.r3">Le/la débutant·e</h3>
-          <p class="role-par" data-i18n="who.r3.p">(part de zéro)</p>
-          <p class="role-x" data-i18n="who.r3.x">Tu pars de zéro : on commence par « c’est quoi une créative ? ».</p>
-          <button class="role-me" type="button" data-profil="debutant" data-i18n="who.me">C’est moi</button>
-        </li>
-        <li class="cut" aria-hidden="true" data-i18n="who.cut">Coupe franche :</li>
-        <li class="role">
-          <h3 class="role-name" data-i18n="who.r4">Le créateur, la créatrice</h3>
-          <p class="role-par" data-i18n="who.r4.p">(fait déjà du contenu)</p>
-          <p class="role-x" data-i18n="who.r4.x">Tu fais déjà du contenu et tu veux passer à l’UGC et au cinématique.</p>
-          <button class="role-me" type="button" data-profil="createur" data-i18n="who.me">C’est moi</button>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- PLAN 08 · Hooked Lab : retour labo ================================ -->
-  <!-- Masquée pour l'instant (à la demande de Youcef) : retirer hidden pour la remettre -->
-  <section hidden class="sh lab" id="hooked-lab" data-ton="citron" data-plan="08" data-name="plan.lab" aria-labelledby="lab-h">
-    <div class="lab-mark" id="lab-mark" aria-hidden="true"></div>
-    <div class="lab-copy">
-      <p class="lbl">Hooked Lab</p>
-      <h2 class="h2" id="lab-h" data-i18n-html="lab.h">Hooked Lab analyse les pubs qui marchent. <span class="nb">L’Academy t’apprend à les créer.</span></h2>
-      <p class="lead" data-i18n="lab.x">Hooked Lab décortique une publicité en quelques minutes : script, séquences, hook noté, angles marketing, pack de lancement. Dans l’Academy, tu t’en sers pour analyser, comprendre, puis produire tes propres créatives.</p>
-      <ul class="lab-chips">
-        <li data-i18n="lab.c1">Script reconstitué</li>
-        <li data-i18n="lab.c2">Séquences clés</li>
-        <li data-i18n="lab.c3">Hook noté</li>
-        <li data-i18n="lab.c4">Angles marketing</li>
-        <li data-i18n="lab.c5">Mots-clés</li>
-        <li data-i18n="lab.c6">Pack de lancement</li>
+      <ul class="les-list">
+          <li data-r><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fn.b1">Leçons animées, expliquées en darija</span></li>
+          <li data-r><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fn.b2">Quiz, exercice et atelier pas à pas, sur ordinateur</span></li>
+          <li data-r><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fn.b3">Générateur de prompts inclus</span></li>
+          <li data-r><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fn.b4">Un certificat à la fin de la formation</span></li>
       </ul>
-      <a class="bt bt--ink" href="https://hooked-lab.com" target="_blank" rel="noopener" data-i18n="lab.go">Découvrir Hooked Lab ↗</a>
     </div>
+      <figure class="lv" data-r>
+        <div class="lv-box" id="lv-box">
+          <video id="lv" muted loop playsinline preload="none" poster="video/m1-l1-960.webp" aria-label="Extrait de la leçon 1" data-i18n-attr="aria-label:fn.les.label">
+            <source src="video/m1-l1.mp4" type="video/mp4">
+          </video>
+          <button class="lv-play" id="lv-play" type="button"><span><svg class="" aria-hidden="true"><use href="#i-play"/></svg></span><b data-i18n="fn.les.play">Regarder avec le son</b></button>
+        </div>
+        <figcaption data-i18n="fn.les.cap">Extrait de la leçon 1 · Formation Créative</figcaption>
+      </figure>
   </section>
 
-  <!-- PLAN 09 · Tarifs : trois cartes, le pack au centre ============== -->
-  <link rel="stylesheet" href="assets/css/tarifs.css">
-  <section class="sh tix" id="tarifs" data-ton="papier" data-plan="09" data-name="plan.tarifs" aria-labelledby="tix-h">
-    <header class="sec-h tix-head">
-      <p class="lbl" data-i18n="tix.k">Tarifs</p>
-      <h2 class="h2" id="tix-h" data-i18n-html="tix.h">Choisis ta séance. <span class="nb dim">Paie après l’appel.</span></h2>
-      <p class="lead" data-i18n="tix.lead">Une formation, ou les deux en pack à prix réduit. Un seul paiement, à la livraison : l’équipe t’appelle d’abord.</p>
-    </header>
-    <!-- Cartes (assets/js/tarifs.js, assets/css/tarifs.css) : une carte = un choix = un bouton, qui choisit la formule
-         du formulaire (data/offres.js). Sources et choix : formations/tarifs/README.md.
-         Contenu de secours, sans JavaScript : la liste des prix. -->
-    <div class="tf" id="offres" data-theme="cut">
+  <!-- 4 · Prix (tarifs.js, thème « glass ») ============================================================== -->
+  <section class="price wrap" id="tarifs" aria-labelledby="price-t">
+    <div class="price-head" data-r>
+      <p class="k" data-i18n="fn.price.k">Tarifs</p>
+      <h2 class="h2" data-i18n="fn.price.t" id="price-t">Tu paies à la livraison.</h2>
+      <p class="lead" data-i18n="fn.price.x">Une formation, ou les deux en pack à prix réduit. Accès d’un an ; l’équipe t’appelle d’abord.</p>
+    </div>
+    <div class="tf" id="offres" data-theme="glass">
       <ul class="tf-static">
         <li>Pack complet (Créative + IA) : 35&#8239;000&nbsp;DA</li>
         <li>Formation Créative : 20&#8239;000&nbsp;DA</li>
@@ -456,139 +153,96 @@
         <li>Formation Sites & Apps : bientôt disponible</li>
       </ul>
     </div>
-    <div class="tix-all">
-      <p class="tix-all-k burn" data-i18n="tix.all">Dans chaque formule</p>
-      <ul>
-        <li data-i18n="tix.all.1">Ton espace étudiant : progression, XP, badges</li>
-        <li data-i18n="tix.all.4">Un certificat à la fin de chaque formation</li>
-        <li data-i18n="tix.all.2">Voix en darija, textes à l’écran en français, anglais ou arabe</li>
-        <li data-i18n="tix.all.3">Tes questions à l’équipe sur WhatsApp</li>
-      </ul>
-      <p class="tix-note" data-i18n="tix.note">Prix en dinars algériens (DA), pour un an d’accès à la plateforme. Aucun paiement en ligne.</p>
-    </div>
-    <!-- Coûts des outils IA : data/outils.js (budgets, prix relevés, outils) -->
-    <!-- Masqué pour l'instant (à la demande de Youcef) : retirer hidden pour le remettre -->
-    <div class="tix-ai" aria-labelledby="tix-ai-h" hidden>
-      <p class="lbl" data-i18n="ai.k">Et les outils IA ?</p>
-      <h3 class="tix-ai-h" id="tix-ai-h" data-i18n="ai.h">Combien coûte l’IA pour commencer ?</h3>
-      <p class="tix-ai-x" data-i18n="ai.x">Tu n’as pas besoin de tout acheter. La formation te dit quel outil prendre, et quand.</p>
-      <ol class="tix-ai-row" id="tix-ai-row"></ol>
-      <p class="tix-note" id="tix-ai-note"></p>
-    </div>
+    <p class="price-note" data-i18n="fn.price.note">Prix en dinars algériens (DA). Aucun paiement en ligne.</p>
   </section>
 
-  <!-- PLAN 10 · Inscription : l'ardoise devient le formulaire ========== -->
-  <link rel="stylesheet" href="assets/css/quiz.css">
-  <section class="sh join" id="inscription" data-ton="encre" data-plan="10" data-name="plan.inscription" aria-labelledby="join-h">
-    <div class="join-copy">
-      <p class="lbl" data-i18n="join.k">Inscription</p>
-      <h2 class="h2" id="join-h" data-i18n-html="join.h">Réserve ta place. <span class="nb dim">L’équipe te rappelle.</span></h2>
-      <ol class="join-steps">
-        <li><b>1</b><div><strong data-i18n="join.s1">Tu remplis le formulaire</strong><span data-i18n="join.s1.x">30 secondes, sans paiement en ligne.</span></div></li>
-        <li><b>2</b><div><strong data-i18n="join.s2">L’équipe te contacte sur WhatsApp</strong><span data-i18n="join.s2.x">Ta formule, tes questions et le paiement à la livraison.</span></div></li>
-        <li><b>3</b><div><strong data-i18n="join.s3">Tu reçois ton accès</strong><span data-i18n="join.s3.x">Ton espace étudiant s’ouvre : module 1, leçon 1.</span></div></li>
-      </ol>
-    </div>
-
-    <div class="slate slate--form" id="fslate">
-      <div class="sticks" aria-hidden="true">
-        <div class="clapper" id="fclapper"></div>
-        <div class="clapper-base"></div>
-        <span class="hinge"><i></i><i></i></span>
+  <!-- 5 · Inscription (questionnaire de quiz.js, puis le formulaire ; même serveur, source « Landing ») ===== -->
+  <section class="join wrap" id="inscription" aria-labelledby="join-t">
+    <div class="join-in">
+      <div class="join-copy" data-r>
+        <p class="k" data-i18n="fn.join.k">Inscription</p>
+        <h2 class="h2" data-i18n="fn.join.t" id="join-t">Réserve ta place.</h2>
+        <p class="lead" data-i18n="fn.join.x">3 questions, puis tes coordonnées. L’équipe te rappelle sur WhatsApp.</p>
+        <ol class="steps">
+          <li><b>1</b><div><strong data-i18n="fn.s1">Tu réserves</strong><span data-i18n="fn.s1x">30 secondes, 0 DA.</span></div></li>
+          <li><b>2</b><div><strong data-i18n="fn.s2">L’équipe t’appelle</strong><span data-i18n="fn.s2x">Sur WhatsApp, pour tes questions.</span></div></li>
+          <li><b>3</b><div><strong data-i18n="fn.s3">Tu paies à la livraison</strong><span data-i18n="fn.s3x">Ton accès s’ouvre : leçon 1.</span></div></li>
+        </ol>
       </div>
-      <form class="slate-body form" id="form" novalidate>
-        <dl class="slate-row slate-row--top" aria-hidden="true">
-          <div><dt data-i18n="slate.prod">Prod.</dt><dd><span class="tape">Hooked Academy</span></dd></div>
-          <div><dt data-i18n="slate.scene">Scène</dt><dd data-i18n="join.scene">Inscription</dd></div>
-          <div><dt data-i18n="slate.take">Prise</dt><dd><span id="f-step">1</span></dd></div>
-        </dl>
-        <!-- Une seule prise : l'essentiel pour que l'équipe rappelle (ville, niveau, objectif : demandés sur WhatsApp) -->
-        <fieldset class="fs is-on" data-step="0">
-          <legend data-i18n="f.l.one">Réserve ta place en 30 secondes</legend>
-          <div class="fld-row">
-            <label class="fld"><span data-i18n="f.name">Nom et prénom</span><input name="name" autocomplete="name" required minlength="2" placeholder="Ex. : Amina Benali" data-i18n-attr="placeholder:f.name.ph"></label>
-            <label class="fld"><span>WhatsApp</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05 50 00 00 00" pattern="[\d\s+\(\)\.\-]{8,}" dir="ltr"></label>
+      <form class="form" id="form" novalidate data-r>
+        <fieldset class="form-in">
+          <legend data-i18n="fn.f.legend">Réserve ta place en 30 secondes</legend>
+          <div class="row2">
+            <label class="fld"><span data-i18n="fn.f.name">Nom et prénom</span><input name="name" autocomplete="name" required minlength="2" placeholder="Ex. : Amina Benali" data-i18n-attr="placeholder:fn.f.name.ph"></label>
+            <label class="fld"><span>WhatsApp</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="0X XX XX XX XX" dir="ltr" aria-describedby="ph-h"><small class="fld-h" id="ph-h" data-i18n="fn.f.phone.h">Numéro algérien : 05, 06 ou 07, puis 8 chiffres</small></label>
           </div>
-          <label class="fld"><span data-i18n="f.wilaya">Wilaya</span><select name="wilaya" required autocomplete="address-level1"><option value="" disabled selected data-i18n="f.wilaya.ph">Choisis ta wilaya</option></select></label>
+          <label class="fld"><span data-i18n="fn.f.wilaya">Wilaya</span><select name="wilaya" required autocomplete="address-level1"><option value="" disabled selected data-i18n="fn.f.wilaya.ph">Choisis ta wilaya</option></select></label>
           <div class="fld">
-            <span id="f-trk-l" data-i18n="f.track">Choisis ta formule · accès 1 an</span>
+            <span id="f-pack" data-i18n="fn.f.pack">Choisis ta formule · accès 1 an</span>
             <!-- Formules (data/offres.js) ; Sites & Apps « bientôt » tant qu'elle n'est pas ouverte (data/sites-apps.js) -->
-            <div class="seg seg--4" role="radiogroup" aria-labelledby="f-trk-l">
-              <label><input type="radio" name="formation" value="creative" required><span><b data-i18n="of.c.creative">Créative</b><small class="js-amt" data-offre="creative">20&#8239;000&nbsp;DA</small></span></label>
-              <label><input type="radio" name="formation" value="ia"><span><b data-i18n="of.c.ia">IA</b><small class="js-amt" data-offre="ia">25&#8239;000&nbsp;DA</small></span></label>
-              <label><input type="radio" name="formation" value="both"><span><b data-i18n="f.full">Pack complet</b><small data-i18n="f.full.x">Créative + IA</small><small class="js-amt" data-offre="both">35&#8239;000&nbsp;DA</small></span></label>
-              <label class="is-soon"><input type="radio" name="formation" value="dev" disabled><span><b data-i18n="of.c.dev">Sites & Apps</b><small data-i18n="f.soon">Bientôt</small></span></label>
+            <div class="seg" role="radiogroup" aria-labelledby="f-pack">
+              <label><input type="radio" name="formation" value="creative" required><span><b data-i18n="fn.f.crea">Formation Créative</b><small data-price-s="creative"></small></span></label>
+              <label><input type="radio" name="formation" value="ia"><span><b data-i18n="fn.f.ia">Formation IA</b><small data-price-s="ia"></small></span></label>
+              <label><input type="radio" name="formation" value="both"><span><b data-i18n="fn.f.full">Pack complet</b><small data-i18n="fn.f.full.x">Créative + IA</small><small data-price-s="both"></small></span></label>
+              <label class="is-soon"><input type="radio" name="formation" value="dev" disabled><span><b data-i18n="fn.f.dev">Formation Sites & Apps</b><small data-i18n="fn.f.soon">Bientôt</small></span></label>
             </div>
           </div>
-          <label class="fld"><span data-i18n-html="f.email.opt">E-mail <em>(facultatif)</em></span><input name="email" type="email" autocomplete="email" placeholder="toi@mail.com" dir="ltr" data-i18n-attr="placeholder:f.email.ph"></label>
+          <label class="fld"><span data-i18n-html="fn.f.email">E-mail <em>(facultatif)</em></span><input name="email" type="email" autocomplete="email" placeholder="toi@mail.com" dir="ltr" data-i18n-attr="placeholder:fn.f.email.ph"></label>
           <label class="hp" aria-hidden="true">Site web<input name="website" tabindex="-1" autocomplete="off"></label>
-          <label class="check"><input type="checkbox" name="ok" required><span data-i18n="f.ok">J’accepte d’être contacté·e par l’équipe Hooked Academy sur WhatsApp.</span></label>
+          <label class="check"><input type="checkbox" name="ok" required><span data-i18n="fn.f.ok">J’accepte d’être contacté·e par l’équipe Hooked Academy sur WhatsApp.</span></label>
+          <button class="bt bt--l form-go" type="submit"><span data-i18n="fn.f.send">Envoyer ma demande</span><svg class="ic ic--dir" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="form-err" id="form-err" role="alert"></p>
         </fieldset>
-        <div class="form-nav">
-          <button type="button" class="bt bt--line-ink bt--s" id="form-prev" hidden data-i18n="f.prev">Retour</button>
-          <button type="button" class="bt bt--ink" id="form-next">Continuer</button>
-        </div>
-        <p class="form-err" id="form-err" role="alert"></p>
         <div class="form-done" id="form-done" hidden tabindex="-1">
-          <div class="done-mark" id="done-mark"></div>
+          <span class="fd-ic"><svg class="" aria-hidden="true"><use href="#i-check"/></svg></span>
           <h3 id="done-t">🎉 Bravo, ton inscription est bien reçue !</h3>
-          <ol class="done-steps">
-            <li class="is-ok" data-i18n="f.done.s1">✅ Inscription</li>
-            <li class="is-now" aria-current="step" data-i18n="f.done.s2">② Confirmation sur WhatsApp (dernière étape)</li>
-            <li data-i18n="f.done.s3">③ Un court appel, et tu commences</li>
+          <ol class="fd-steps">
+            <li class="is-ok" data-i18n="fn.f.ds1">✅ Inscription</li>
+            <li class="is-now" aria-current="step" data-i18n="fn.f.ds2">② Confirmation sur WhatsApp (dernière étape)</li>
+            <li data-i18n="fn.f.ds3">③ Un court appel, et tu commences</li>
           </ol>
           <p id="done-x">Pour réserver ta place, confirme ton inscription sur WhatsApp. Le message est déjà écrit : appuie simplement sur Envoyer. Les inscriptions confirmées sur WhatsApp sont traitées en premier.</p>
-          <a class="done-wa" id="done-wa" href="https://wa.me/213784301814" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i18n="f.done.wa">Confirmer sur WhatsApp</span></a>
-          <p class="done-cod" data-i18n="f.done.cod">📦 Paiement à la livraison — tu ne paies rien aujourd’hui</p>
+          <a class="fd-wa" id="done-wa" href="https://wa.me/213784301814" target="_blank" rel="noopener"><svg class="" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="fn.f.dwa">Confirmer sur WhatsApp</span></a>
+          <p class="fd-cod" data-i18n="fn.f.dcod">📦 Paiement à la livraison — tu ne paies rien aujourd’hui</p>
         </div>
-        <!-- Inscription non qualifiée (questionnaire, assets/js/quiz.js) : merci, une leçon, WhatsApp -->
+        <!-- Inscription non qualifiée (quiz.js) : merci, une leçon, WhatsApp -->
         <div class="form-done form-nq" id="form-nq" hidden tabindex="-1"></div>
       </form>
     </div>
   </section>
 
-  <!-- PLAN 11 · Questions : le fichier de sous-titres ===================== -->
-  <section class="sh faq" id="faq" data-ton="papier" data-plan="11" data-name="plan.faq" aria-labelledby="faq-h">
-    <header class="sec-h faq-head">
-      <p class="lbl" data-i18n="faq.k">Questions</p>
-      <h2 class="h2" id="faq-h" data-i18n="faq.h">Avant de te lancer.</h2>
-      <p class="burn faq-file" aria-hidden="true" id="faq-file">questions_fr.srt</p>
-    </header>
-    <div class="srt" id="srt">
-      <details><summary><span class="srt-i" aria-hidden="true"><b>1</b><span>00:00:01,000 --&gt; 00:00:04,800</span></span><span data-i18n="faq.q1">Faut-il un ordinateur ?</span></summary><p data-i18n="faq.a1">Non. Les leçons se suivent sur téléphone et les trois outils de base (CapCut, Canva, ChatGPT) existent sur mobile, en version gratuite. Un ordinateur est plus confortable pour le montage avancé et la cinématique.</p></details>
-      <details><summary><span class="srt-i" aria-hidden="true"><b>2</b><span>00:00:05,000 --&gt; 00:00:08,200</span></span><span data-i18n="faq.q2">Je n’y connais rien, c’est pour moi ?</span></summary><p data-i18n="faq.a2">Oui. Le module 1 commence par « c’est quoi une créative ? ». Chaque leçon de cours dure 2 minutes au maximum et ne traite qu’une idée ; seuls les ateliers filmés à l’écran sont plus longs, pour refaire chaque geste avec le formateur.</p></details>
-      <details><summary><span class="srt-i" aria-hidden="true"><b>3</b><span>00:00:08,400 --&gt; 00:00:12,000</span></span><span data-i18n="faq.q3">Quelle formation choisir ?</span></summary><p data-i18n="faq.a3">La Formation Créative t’apprend ce qui fait vendre une pub et comment la produire avec ton téléphone, CapCut et Canva. La Formation IA t’apprend à produire avec l’IA (images, vidéos, voix, UGC), puis à vendre ce savoir-faire. La Formation Sites & Apps (créer, sécuriser et vendre des sites et des applications avec l’IA) sera bientôt disponible. Prends celle qui te sert, ou le pack complet : Créative + IA.</p></details>
-      <details><summary><span class="srt-i" aria-hidden="true"><b>4</b><span>00:00:12,200 --&gt; 00:00:15,600</span></span><span data-i18n="faq.q4">Les outils IA sont-ils payants ?</span></summary><p data-i18n="faq.a4">Plusieurs outils ont une version gratuite suffisante pour apprendre. Pour produire en volume, certains abonnements deviennent utiles : la formation t’explique lesquels choisir selon ton usage et ton budget.</p></details>
-      <!-- Hooked Lab pas encore ouvert (data/hooked-lab.js) : question cachée -->
-      <details hidden><summary><span class="srt-i" aria-hidden="true"><b>5</b><span>00:00:15,800 --&gt; 00:00:19,400</span></span><span data-i18n="faq.q5">Quel est le lien avec Hooked Lab ?</span></summary><p data-i18n="faq.a5">Hooked Lab est l’application d’analyse de créatives de la même équipe. Dans la formation, tu l’utilises pour décortiquer les publicités qui marchent avant de produire les tiennes.</p></details>
-      <details><summary><span class="srt-i" aria-hidden="true"><b>6</b><span>00:00:19,600 --&gt; 00:00:23,000</span></span><span data-i18n="faq.q6">Comment se passe le paiement ?</span></summary><p data-i18n="faq.a6">Aucun paiement sur le site. Après ton inscription, l’équipe te contacte sur WhatsApp pour confirmer ta formule (une formation au choix, le pack Créative + IA ou le pack complet). Paiement à la livraison : rien à payer avant. Ton accès est activé dès la validation.</p></details>
-      <details><summary><span class="srt-i" aria-hidden="true"><b>7</b><span>00:00:23,200 --&gt; 00:00:26,000</span></span><span data-i18n="faq.q7">Est-ce qu’il y a un certificat ?</span></summary><p data-i18n="faq.a7">Oui, un par formation : quand toutes ses leçons sont terminées, les quiz réussis et, pour la Formation IA, ton projet final validé par l’équipe.</p></details>
+  <!-- 6 · Quatre questions (faq.js : celles de l'équipe ; ici, le texte de base) ============================== -->
+  <section class="faq wrap" id="faq" aria-labelledby="faq-t">
+    <div class="faq-in">
+      <div data-r>
+        <p class="k" data-i18n="fn.faq.k">Questions</p>
+        <h2 class="h2" data-i18n="fn.faq.t" id="faq-t">Tes questions.</h2>
+      </div>
+      <div class="qa" id="qa">
+        <details><summary><span>Je n’y connais rien, c’est pour moi ?</span><i aria-hidden="true"></i></summary><p>Oui. Le module 1 commence par « c’est quoi une créative ? ». Chaque leçon de cours dure 2 minutes au maximum et ne traite qu’une idée ; seuls les ateliers filmés à l’écran sont plus longs, pour refaire chaque geste avec le formateur.</p></details>
+        <details><summary><span>Comment se passe le paiement ?</span><i aria-hidden="true"></i></summary><p>Aucun paiement sur le site. Après ton inscription, l’équipe te contacte sur WhatsApp pour confirmer ta formule (une formation au choix, le pack Créative + IA ou le pack complet, accès d’un an). Paiement à la livraison : rien à payer avant. Ton accès est activé dès la validation.</p></details>
+        <details><summary><span>Combien de temps dure mon accès ?</span><i aria-hidden="true"></i></summary><p>Ton accès dure un an à partir de la validation de ton inscription, pour la ou les formations de ton pack. La date de fin est affichée dans ton profil (« Mon pack »). Tu peux le renouveler auprès de l’équipe sur WhatsApp : ta progression est gardée.</p></details>
+        <details><summary><span>Est-ce qu’il y a un certificat ?</span><i aria-hidden="true"></i></summary><p>Oui, un par formation : quand toutes ses leçons sont terminées, les quiz réussis et ton projet final validé par l’équipe (une pub de 30 secondes pour la Formation Créative, le projet de la Formation IA).</p></details>
+      </div>
+      <a class="faq-more" id="faq-wa" href="https://wa.me/213558678038" target="_blank" rel="noopener"><svg class="" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="fn.faq.more">Une autre question ? Écris à l’équipe sur WhatsApp</span></a>
     </div>
   </section>
 </main>
 
-<!-- PLAN 12 · Générique ================================================ -->
-<footer class="sh foot" data-ton="encre" data-plan="12" data-name="plan.foot">
-  <div class="credits">
-    <dl>
-      <div hidden><dt data-i18n="foot.prod">Une production</dt><dd>Hooked Lab</dd></div><!-- caché tant que Hooked Lab n’est pas ouvert -->
-      <div><dt data-i18n="foot.dir">Réalisation</dt><dd data-i18n="slate.you">Toi</dd></div>
-      <div><dt data-i18n="foot.courses">Formations</dt><dd><span data-i18n="track.creative">Formation Créative</span> · <span data-i18n="track.ia">Formation IA</span> · <span data-i18n="track.dev">Formation Sites & Apps</span> <small data-i18n="f.soon.p">(bientôt)</small></dd></div>
-      <div><dt data-i18n="foot.voice">Voix</dt><dd data-i18n="foot.voice.x">Le formateur, en darija</dd></div>
-    </dl>
-    <nav class="foot-nav" aria-label="Liens" data-i18n-attr="aria-label:foot.links">
-      <a href="app/" data-i18n="nav.space">Espace étudiant</a>
-      <a href="admin/" data-i18n="foot.team">Espace équipe</a>
-      <a href="#inscription" data-i18n="join.k">Inscription</a>
-      <a href="https://hooked-lab.com" target="_blank" rel="noopener" hidden>Hooked Lab ↗</a><!-- caché tant que Hooked Lab n’est pas ouvert -->
-      <button class="foot-app" type="button" data-pwa-install hidden><span aria-hidden="true">⤓</span> <span data-i18n="pwa.install">Installer l’application</span></button>
+<footer class="foot">
+  <div class="foot-in wrap">
+    <a class="logo" href="#top" aria-label="Hooked Academy, retour en haut" data-i18n-attr="aria-label:fn.top">
+      <span class="logo-p"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-mark"/></svg></span>
+      <span class="logo-n"><b>HOOKED</b><span>ACADEMY</span></span>
+    </a>
+    <nav class="foot-l" aria-label="Hooked Academy">
+      <a href="ia/"><span data-i18n="fn.c.other">Découvrir la Formation IA</span></a>
+      <a href="app/" data-i18n="fn.nav.space">Espace étudiant</a>
     </nav>
-  </div>
-  <div class="foot-end">
-    <a class="ha-logo" href="#top" id="foot-logo" aria-label="Hooked Academy" data-i18n-attr="aria-label:nav.top"><span class="ha-logo__pastille"><svg class="ha-mark " viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ha-or-foot" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="39"><stop offset="0" stop-color="#f2dfa0"/><stop offset="1" stop-color="#b08a24"/></linearGradient></defs><g fill="url(#ha-or-foot)"><rect class="ha-pilier" x="8.5" y="9" width="5.5" height="30" rx="2.75"/><rect class="ha-pilier" x="34" y="9" width="5.5" height="30" rx="2.75"/></g><g fill="none" stroke="url(#ha-or-foot)" stroke-width="5.5" stroke-linecap="round"><path class="ha-leg ha-leg--g" d="M19.4 29.2 24 18.8"/><path class="ha-leg ha-leg--d" d="M28.6 29.2 24 18.8"/></g></svg></span><span class="ha-logo__nom"><b>HOOKED</b><span>ACADEMY</span></span></a>
-    <p class="foot-fin" data-i18n="foot.fin">Fin de la prise. À toi de monter la tienne.</p>
-    <p class="foot-note" data-i18n="foot.note">Site de démonstration. Les exemples de publicités, de produits et de comptes sont fictifs et présentés comme tels.</p>
+    <p class="foot-note" data-i18n="fn.foot.note">Visuels et exemples présentés à titre d’illustration. Captures : espace étudiant, compte de démonstration.</p>
   </div>
 </footer>
+
+<a class="bt dock" id="dock" href="#inscription"><span data-i18n="fn.dock">Réserver ma place</span><svg class="ic ic--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </body>
 </html>

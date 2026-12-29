@@ -236,6 +236,14 @@
       "city": "Algérie",
       "color": "#0a3fcb",
       "public": false
+    },
+    {
+      "slug": "audit",
+      "title": "Audit de site — adresse courte vers la page de vente",
+      "sector": "Service · audit de site",
+      "city": "Monde",
+      "color": "#7a5cff",
+      "public": false
     }
   ]
 }
