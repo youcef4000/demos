@@ -53,6 +53,7 @@
 .el-ring-w > b {
   position: absolute;
   inset: 0;
+  direction: ltr;
   display: grid;
   place-content: center;
   grid-auto-flow: column;
