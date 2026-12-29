@@ -22,6 +22,8 @@ import { getTheme, setTheme } from './theme.js';
 import { initPWA, installable } from './pwa.js';
 // L'élan : bloc « Aujourd'hui », révision du jour, fin de leçon, rappel, passage de niveau (assets/js/elan.js)
 import * as E from './elan.js';
+// Cartes de formation de l'accueil et leurs bannières animées (assets/js/cartes.js)
+import * as CF from './cartes.js';
 import { OUTILS, CATS as TOOL_CATS, BUDGETS, CHECKED as TOOLS_CHECKED } from '../../data/outils.js';
 // Studio de prompts : ses modèles (data/prompts.js) sont réservés aux comptes connectés, chargés après la connexion
 const PS = COURS.role ? await Promise.all([import('../../data/prompts.js'), import('./prompt-studio.js')]).catch(() => null) : null;
@@ -678,36 +680,28 @@ function contCard(P, { demo = false } = {}) {
   </a>`;
 }
 
-/** Carte de formation façon « classroom » : couverture, description, progression, accès. */
+/** Carte de formation de l'accueil (assets/js/cartes.js), selon l'accès de l'élève et son avancement. */
 function productCard(tr, P, demo) {
   const later = soon(tr.id);
   const own = !later && (demo || !notOwned(tr.id));
-  const cover = coverOf(tr.id);
-  const footer = later
-    ? `<div class="prod-end prod-soon">${icon('clock', { size: 20 })}<span><b>${t('app.soon.side')}</b><small>${t('app.soon.short')}</small></span></div>`
-    : demo
-    ? `<a class="prod-next" href="#/lecon/${P.open[0]?.id || P.next.id}"><span><small>${t('app.demo.openLesson')}</small><b>${bdi(modCode(P.open[0]?.module || P.next.module))} · ${esc((P.open[0] || P.next).title)}</b></span><span class="prod-go">${arrow(18)}</span></a>`
-    : !own
-      ? pvFooter(tr.id)
-      : P.complete
-        ? `<div class="prod-end">${icon('trophy', { size: 20 })}<span><b>${t(`app.end.${tr.id}.title`)}</b><small>${t(`app.end.${tr.id}.short`)}</small></span></div>`
-        : `<a class="prod-next" href="#/lecon/${P.next.id}"><span><small>${t(P.resume ? 'app.home.resume' : P.done ? 'app.home.continue' : 'app.home.start')}</small><b>${bdi(modCode(P.next.module))} · ${esc(P.next.title)}</b></span><span class="prod-go">${arrow(18)}</span></a>`;
-  return `<section class="prod cc${own ? '' : ' is-lock'}" data-track="${tr.id}" aria-labelledby="prod-${tr.id}">
-    <a class="cc-img" href="#/parcours/${tr.id}" tabindex="-1" aria-hidden="true">
-      <span class="lc-ph">${icon(tr.icon, { size: 46 })}</span>${cover ? `<img src="${cover}" srcset="${coverSet(tr.id)}" sizes="(min-width: 900px) 30vw, 100vw" alt="" loading="lazy" decoding="async" ${THUMB_ERR}>` : ''}
-      <span class="cc-ic" aria-hidden="true">${icon(tr.icon, { size: 20 })}</span>
-      ${own ? '' : `<span class="cc-lock">${icon(later ? 'clock' : 'lock', { size: 22 })}</span>`}
-    </a>
-    <div class="cc-b">
-      <a class="cc-h" href="#/parcours/${tr.id}">
-        <small>${bdi(rangeOf(tr.id))} · ${t('app.n.modules', { n: coreModulesOf(tr.id).length })} · ${t('app.n.lessons', { n: P.total })}</small>
-        <b id="prod-${tr.id}">${trName(tr.id)}</b>
-      </a>
-      <p class="prod-p">${esc(tr.pitch)}</p>
-      ${later ? '' : demo ? `<span class="chip chip--lock">${icon('lock', { size: 12 })} ${t('app.demo.chip')}</span>` : own ? `<div class="cc-prog"><span class="cc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(P.pct * 100)}" aria-label="${esc(trName(tr.id))}"><i style="width:${(P.pct * 100).toFixed(1)}%"></i></span><small>${pc(P.pct)} · ${t('app.map.done', { d: num(P.done), n: num(P.total) })}</small></div>` : ''}
-      ${footer}
-    </div>
-  </section>`;
+  const taille = [t('app.n.modules', { n: coreModulesOf(tr.id).length }), t('app.n.lessons', { n: P.total })].join(t('ct.sep'));
+  const o = { id: tr.id, titre: trName(tr.id), cover: coverOf(tr.id, 960), segs: P.mods.map((x) => (own && !demo ? x.pct : 0)), pct: '', ligne: taille, lock: !own };
+  if (later) return CF.carte({ ...o, act: { ic: 'clock', k: t('app.soon.side'), titre: t('app.soon.short') } });
+  if (demo) {
+    const l = P.open[0] || P.next;
+    return CF.carte({ ...o, ligne: `${t('app.n.lessons', { n: P.total })}${t('ct.sep')}${t('ct.demo', { n: num(P.open.length) })}`, segs: null, act: { href: `#/lecon/${l.id}`, img: thumb(l), ic: 'play', k: t('app.demo.openLesson'), titre: l.title } });
+  }
+  if (!own) {
+    // Pas dans le pack (ou accès terminé) : les vidéos offertes, puis ajouter la formation par WhatsApp
+    const exp = S.trackExpired(me, tr.id);
+    const pv = pvOf(tr.id);
+    const wa = waUpgrade(tr.id);
+    if (exp || !pv.next) return CF.carte({ ...o, act: { href: wa, ext: true, ic: exp ? 'lock' : 'gift', go: 'whatsapp', k: t(exp ? 'app.pack.expired.short' : 'app.pv.all'), titre: addLabel(tr.id) } });
+    const l = pv.next.lesson;
+    return CF.carte({ ...o, act: { href: `#/lecon/${l.id}`, img: thumb(l), ic: 'play', k: t('app.pv.card', { d: num(pv.d), n: num(pv.n) }), titre: l.title }, plus: { href: wa, texte: addLabel(tr.id) } });
+  }
+  if (P.complete) return CF.carte({ ...o, fini: true, pct: pc(1), ligne: t('ct.all', { n: num(P.total) }), act: { href: `#/lecon/${P.list[0].id}`, img: thumb(P.list[0]), ic: 'repeat', k: t('ct.done'), titre: t('app.track.again') } });
+  return CF.carte({ ...o, pct: pc(P.pct), ligne: t('ct.count', { d: num(P.done), n: num(P.total) }), act: { href: `#/lecon/${P.next.id}`, img: thumb(P.next), ic: 'play', k: t(P.resume ? 'app.home.resume' : P.done ? 'app.home.continue' : 'app.home.start'), titre: P.next.title } });
 }
 
 function viewHome() {
@@ -766,7 +760,7 @@ function viewHome() {
 
       <section class="prods" aria-labelledby="prods-h">
         <div class="sec-h"><div><h2 id="prods-h">${t('app.home.courses')}</h2><p>${t('app.home.courses.sub')}</p></div></div>
-        <div class="prods-g">${TRACKS.map((x) => productCard(x, PP[x.id], false)).join('')}</div>
+        <div class="kfs">${TRACKS.map((x) => productCard(x, PP[x.id], false)).join('')}</div>
       </section>
 
       <section class="card week-c">
@@ -822,9 +816,8 @@ function viewHome() {
   if (g) {
     g.fromTo('#lvl-i', { scaleX: 0 }, { scaleX: lv.pct, duration: 1.4, ease: 'expo.out', delay: 0.2 });
     g.from('.dash > *', { y: 30, autoAlpha: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'transform,opacity,visibility' });
-    g.from('.cc-img img', { scale: 1.08, duration: 1.4, ease: 'expo.out', delay: 0.2, clearProps: 'transform' });
   }
-  stop.push(livePreview($('#cont-stage'), hero.next.id, { from: 0, to: 9 }));
+  stop.push(livePreview($('#cont-stage'), hero.next.id, { from: 0, to: 9 }), CF.animer($('.kfs')));
 }
 
 /** Ce que le bloc « Aujourd'hui » montre : la leçon à suivre, la formation en cours, la dernière leçon pour l'exercice. */
@@ -870,13 +863,13 @@ function viewHomeDemo(PP) {
       ${studioCard()}
       <section class="prods" aria-labelledby="prods-h">
         <div class="sec-h"><div><h2 id="prods-h">${t('app.home.courses')}</h2><p>${t('app.demo.courses.sub')}</p></div></div>
-        <div class="prods-g">${TRACKS.map((x) => productCard(x, PP[x.id], true)).join('')}</div>
+        <div class="kfs">${TRACKS.map((x) => productCard(x, PP[x.id], true)).join('')}</div>
       </section>
     </div>`,
   );
   const g = G();
   if (g) g.from('.dash > *', { y: 30, autoAlpha: 0, duration: 0.8, ease: 'expo.out', stagger: 0.07, clearProps: 'transform,opacity,visibility' });
-  stop.push(livePreview($('#cont-stage'), hero.next.id, { from: 0, to: 9 }));
+  stop.push(livePreview($('#cont-stage'), hero.next.id, { from: 0, to: 9 }), CF.animer($('.kfs')));
 }
 
 function cohortOf(st) {
@@ -965,15 +958,6 @@ function pvOf(track) {
   const list = (S.PREVIEW[track] || []).map((id) => findLesson(id)).filter(Boolean);
   const d = list.filter((f) => seenL(f.lesson)).length;
   return { list, d, n: list.length, next: list.find((f) => !seenL(f.lesson)) || null };
-}
-/** Pied de la carte d'une formation hors du pack : la prochaine vidéo offerte, puis l'ajout au pack. */
-function pvFooter(track) {
-  const exp = S.trackExpired(me, track);
-  const pv = pvOf(track);
-  if (exp || !pv.next)
-    return `<a class="prod-next is-add" href="${waUpgrade(track)}" target="_blank" rel="noopener"><span><small>${exp ? t('app.pack.expired.short') : `${icon('gift', { size: 12 })} ${t('app.pv.all')}`}</small><b>${addLabel(track)}</b></span><span class="prod-go">${icon('whatsapp', { size: 18 })}</span></a>`;
-  return `<a class="prod-next is-pv" href="#/lecon/${pv.next.lesson.id}"><span><small>${icon('gift', { size: 12 })} ${t('app.pv.card', { d: num(pv.d), n: num(pv.n) })}</small><b>${bdi(modCode(pv.next.module))} · ${esc(pv.next.lesson.title)}</b></span><span class="prod-go">${icon('play', { size: 17 })}</span></a>
-      <a class="prod-add" href="${waUpgrade(track)}" target="_blank" rel="noopener">${icon('whatsapp', { size: 15 })} ${addLabel(track)}</a>`;
 }
 /** Bandeau d'une leçon regardée grâce à l'aperçu offert. */
 function pvBanner(l, track) {

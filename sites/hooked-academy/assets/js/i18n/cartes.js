@@ -1,0 +1,55 @@
+// Textes des cartes de formation de l'accueil (assets/js/cartes.js).
+// ct.dit.<formation> : ce que l'élève apprend, une phrase par image de la bannière (séparées par |, même ordre que
+// BANNIERE dans cartes.js). La phrase suit « Tu vas apprendre à » ou, formation finie, « Tu sais maintenant ».
+import { add } from '../i18n.js';
+
+add({
+  fr: {
+    'ct.k': 'Formation',
+    'ct.nom.creative': 'Créative',
+    'ct.nom.ia': 'IA',
+    'ct.nom.dev': 'Sites & Apps',
+    'ct.learn': 'Tu vas apprendre à',
+    'ct.know': 'Tu sais maintenant',
+    'ct.dit.creative': 'créer des pubs qui vendent|trouver le hook qui arrête le scroll|monter ta pub, du début à la fin|éclairer ton produit comme en studio|construire un funnel qui amène des ventes',
+    'ct.dit.ia': 'créer tes pubs avec l’IA|faire un visuel pro avec une simple photo|créer des voix off|monter les vidéos que l’IA génère|trouver tes premiers clients',
+    'ct.dit.dev': 'créer un site sans écrire de code|faire travailler l’IA pour toi|composer un design propre|protéger ton site|mettre ton site en ligne',
+    'ct.count': '{d} leçons sur {n}',
+    'ct.all': 'Les {n} leçons sont finies',
+    'ct.done': 'Formation terminée',
+    'ct.demo': '{n} ouvertes en démo',
+    'ct.sep': ', ',
+  },
+  en: {
+    'ct.k': 'Course',
+    'ct.nom.creative': 'Creative',
+    'ct.nom.ia': 'AI',
+    'ct.nom.dev': 'Sites & Apps',
+    'ct.learn': 'You’ll learn how to',
+    'ct.know': 'You now know how to',
+    'ct.dit.creative': 'make ads that sell|find the hook that stops the scroll|edit your ad from start to finish|light your product like in a studio|build a funnel that brings in sales',
+    'ct.dit.ia': 'make your ads with AI|turn a simple photo into a pro visual|create voice-overs|edit the videos AI generates|find your first clients',
+    'ct.dit.dev': 'build a site without writing code|put AI to work for you|create a clean design|protect your site|put your site online',
+    'ct.count': '{d} of {n} lessons',
+    'ct.all': 'All {n} lessons completed',
+    'ct.done': 'Course completed',
+    'ct.demo': '{n} open in the demo',
+    'ct.sep': ', ',
+  },
+  ar: {
+    'ct.k': 'تكوين',
+    'ct.nom.creative': 'الكرياتيف',
+    'ct.nom.ia': 'الذكاء الاصطناعي',
+    'ct.nom.dev': 'المواقع والتطبيقات',
+    'ct.learn': 'ستتعلّم كيف',
+    'ct.know': 'أصبحت تعرف كيف',
+    'ct.dit.creative': 'تصنع إعلانات تبيع|تجد الهوك الذي يوقف السكرول|تنجز مونتاج إعلانك من البداية إلى النهاية|تضيء منتجك كما في الاستوديو|تبني قمعًا (funnel) يجلب المبيعات',
+    'ct.dit.ia': 'تصنع إعلاناتك بالذكاء الاصطناعي|تحوّل صورة بسيطة إلى صورة احترافية|تنشئ التعليق الصوتي|تركّب الفيديوهات التي يولّدها الذكاء الاصطناعي|تجد عملاءك الأوائل',
+    'ct.dit.dev': 'تنشئ موقعًا دون كتابة كود|تجعل الذكاء الاصطناعي يعمل لصالحك|تصنع تصميمًا أنيقًا|تحمي موقعك|تنشر موقعك على الإنترنت',
+    'ct.count': '{d} من {n} درسًا',
+    'ct.all': 'أنهيت كل الدروس ({n})',
+    'ct.done': 'انتهى التكوين',
+    'ct.demo': '{n} مفتوحة في التجربة',
+    'ct.sep': '، ',
+  },
+});
