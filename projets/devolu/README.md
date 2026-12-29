@@ -10,9 +10,10 @@ Vente de pièces de luxe d'occasion entre membres. Le site est dans `sites/devol
 | `app/` | le membre : accueil, catalogue, vendre, ventes, achats, favoris, messages, compte |
 | `comite/` | le propriétaire : personnes à valider, invitations, pièces à vérifier, ventes en cours |
 
-Le thème : un mur d'or qui scintille, et le bleu roi. L'or est le dégradé choisi par le propriétaire, de `#8A6A3A` (en haut) à `#EBCB7A` (en bas), avec le milieu chaud `#BD8C48` relevé sur son image de référence (`--bronze`, `--laiton`, `--metal`, `--degrade` dans `css/style.css`). Il fait le fond de toutes les pages (`js/fond.js` : lumière en biais et paillettes qui s'allument au mouvement), les plaques et les grands titres sur fond bleu. Le bleu roi `#0A1B5E` écrit, encadre et porte les gestes : barre du haut, menu, boutons, sections foncées poudrées d'or.
-Chaque pièce est posée sur une plaque verticale : la maison en haut, dans le bronze ; le nom et le prix en bas, dans l'or. Bijoux et céramiques vont sur une plaque bleue (`fond: 2` dans `js/donnees.js`). Le tableau de bord suit la même idée : une plaque par chose à faire.
-À ne pas refaire : panneaux ou fonds crème, blancs ou ivoire (« on dirait du lait »), ruban de métal liquide, plis, rose, étoiles à quatre branches. L'icône est un D bleu roi gravé dans ce dégradé (`outils/icones.mjs`). Une seule lettre, nette (Hanken Grotesk). Le site s'adresse autant aux hommes qu'aux femmes.
+Le thème : un noir profond et de l'or. L'or est un métal (`#A8801D`, `#E0BE55`, `#F2DFA0`, `#C9A227`, jetons `--or` et `--titre-or` dans `css/style.css`) posé en petites touches : les gestes, la fin d'un titre, un filet, la lumière derrière une pièce. Le fond reste noir (`#07060A`) ; `js/fond.js` y fait monter une poussière d'or qui s'allume autour de la pièce montrée.
+Chaque pièce est posée dans sa lumière : dorée pour le cuir et la couleur, noire pour l'or, les pierres et la céramique (`fond: 2` dans `js/donnees.js`).
+L'espace membre et le bureau s'ouvrent en clair (gris perle, verre blanc, menu noir), parce que le propriétaire avait trouvé un premier tableau de bord trop sombre. Un bouton « Affichage noir » les passe dans le noir du site ; le choix est gardé sur l'appareil (`js/affichage.js`, clé `devolu.affichage`).
+À ne pas refaire : de l'or ou du crème en fond de page (« on dirait du lait », « c'est pas beau »), bleu roi, ruban de métal liquide, plis, rose, étoiles à quatre branches. L'icône est un D en or sur noir (`outils/icones.mjs`). Une seule lettre, nette (Hanken Grotesk). Le site s'adresse autant aux hommes qu'aux femmes.
 Pourquoi ces choix : `docs/etude-luxe.md`.
 
 ## Entrer : sur invitation seulement

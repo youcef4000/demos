@@ -3,7 +3,7 @@ import { esc, src, icone, dateC, s, fenetre, $, $$ } from './commun.js';
 import { CATEGORIES, ETAPES, ETATS, TARIF, documents, euros, vigilance } from './regles.js';
 import { D } from './logo.js';
 
-/** Deux fonds seulement : clair pour le cuir et la couleur, foncé pour l'or, les pierres et la céramique. */
+/** Deux lumières seulement : dorée pour le cuir et la couleur, noire pour l'or, les pierres et la céramique. */
 export const fond = (p) => (p?.fond === 2 ? 't2' : 't1');
 const voile = (p) => `<span class="discrete">${D}<b>Photos sur demande</b><span>${esc(CATEGORIES[p.categorie].nom)}</span></span>`;
 /** `fav` : vrai ou faux pour montrer le cœur, absent sur le site public. `cache` : les photos ne sont pas encore demandées. */
@@ -23,7 +23,7 @@ export const echelle = (etat) => `<ol class="echelle" aria-label="État : ${ETAT
 /** Fiche complète. `actions` : le HTML des boutons d'achat. */
 export function fiche(p, { actions = '', chemin = '', cache = p.discrete, voir = false }) {
   const v = p.vendeur, cat = CATEGORIES[p.categorie], t = fond(p);
-  return `<section class="salle ${t === 't2' ? 'nuit' : ''}" data-fonce="${t === 't2' ? 1 : 0}" data-plein><nav class="chemin" aria-label="Où vous êtes">${chemin}<span>${esc(p.titre)}</span></nav>
+  return `<section class="salle"><nav class="chemin" aria-label="Où vous êtes">${chemin}<span>${esc(p.titre)}</span></nav>
 <div class="fiche ${t}"><div class="galerie" tabindex="0" aria-label="Photos">${cache ? `<div class="vue">${voile(p)}</div>` : p.photos.map((x, i) => `<button type="button" class="vue" data-zoom="${i}"${i ? '' : ' data-lueur=".46"'} aria-label="Agrandir la photo ${i + 1}"><img src="${src(x)}" alt="${esc(p.titre)}${i ? `, détail ${i}` : ''}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></button>`).join('')}</div>
 <div class="achat verre"><div><h1>${esc(p.maison)}</h1><p>${esc(p.titre)}</p></div>
 <div><p class="grandprix">${euros(p.prix)}</p><p class="compris">Contrôle par un expert et livraison assurée compris</p></div>
