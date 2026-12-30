@@ -790,15 +790,17 @@ export class Plateforme {
    */
   async coursAccess(req) {
     const isOpen = (tr) => (this.cours?.trackOpen ? !!this.cours.trackOpen(tr) : true);
-    if (await this.session(req, 'admin')) return { role: 'admin', open: () => true };
+    if (await this.session(req, 'admin')) return { role: 'admin', open: () => true, doc: () => true };
     const s = await this.session(req, 'student');
     const st = s && this.student(s.sub);
     if (st && st.active) {
-      if (st.protected) return { role: 'student', open: () => true };
+      if (st.protected) return { role: 'student', open: () => true, doc: () => true };
       const tracks = this.tracksOf(st);
       const bought = untilOf(st);
       return {
         role: 'student',
+        // Documents de la page Ressources : « tous » pour qui a une formation en cours, sinon ceux de sa formation
+        doc: (tr) => (tr === 'tous' ? tracks.some(isOpen) : isOpen(tr) && tracks.includes(tr)),
         open: (id) => {
           const tr = trackOfLesson(id);
           if (!isOpen(tr)) return false;

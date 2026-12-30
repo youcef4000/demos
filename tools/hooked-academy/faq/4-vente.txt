@@ -1,4 +1,4 @@
-@ desir-client | vente | ia10-l1
+@ desir-client | vente
 K désir, besoin, motivation, pourquoi le client achète, client idéal, cible, persona, desire, target audience, why people buy, رغبة, الزبون المثالي, الجمهور, client cible
 F Comment savoir ce que mon client veut vraiment ?
 f Lis ce qu’il écrit déjà : les commentaires sous les pubs concurrentes, les avis, les messages que tu reçois. Note les mots qui reviennent. Puis termine cette phrase : « Mon client veut… ». Pas « une crème », mais « ne plus avoir honte de ses mains ». Une pub vise un seul désir : le hook, l’image et le script le servent tous les trois.
@@ -7,7 +7,7 @@ e Read what they already write: comments under competing ads, reviews, the messa
 A كيف أعرف ما يريده زبوني حقًا؟
 a اقرأ ما يكتبه أصلًا: التعليقات تحت إعلانات المنافسين، والآراء، والرسائل التي تصلك. سجّل الكلمات التي تتكرر. ثم أكمل هذه الجملة: «زبوني يريد…». ليس «كريمًا»، بل «ألا يخجل من يديه بعد اليوم». الإعلان يستهدف رغبة واحدة: الهوك والصورة والسكريبت كلها تخدمها.
 
-@ client-froid-chaud | vente | ia10-l2
+@ client-froid-chaud | vente
 K client froid, client chaud, public froid, niveau de conscience, awareness, cold audience, warm audience, جمهور بارد, جمهور ساخن, مستوى الوعي, client barid
 F Client froid, client chaud : qu’est-ce que ça change ?
 f Un client froid ne te connaît pas : parle d’abord de sa situation ou de son problème, puis présente le produit. Un client chaud te connaît déjà : va droit à l’offre, au prix et à la livraison. La même pub ne marche donc pas pour les deux. Quand tu débutes, commence par le public froid avec un hook sur le problème.
@@ -16,7 +16,7 @@ e A cold customer doesn’t know you: talk about their situation or problem firs
 A زبون بارد وزبون ساخن: ما الفرق؟
 a الزبون البارد لا يعرفك: تكلّم أولًا عن وضعه أو مشكلته، ثم قدّم المنتج. الزبون الساخن يعرفك: ادخل مباشرة في العرض والسعر والتوصيل. لذلك لا ينجح الإعلان نفسه مع الاثنين. عندما تبدأ، انطلق من الجمهور البارد بهوك عن المشكلة.
 
-@ marche-sature | vente | ia10-l3
+@ marche-sature | vente
 K marché saturé, trop de concurrence, concurrents, tout le monde vend, se démarquer, saturated market, competition, stand out, سوق مشبع, منافسة, منافسين, bezaf concurrence, kamel ybi3o
 F Tout le monde vend le même produit : comment me démarquer ?
 f Note d’abord ce que promettent tes concurrents. Si tous disent la même chose, ne le répète pas : montre comment ton produit marche, un détail que personne ne montre, ou parle à un groupe précis (« pour les mamans qui travaillent »). Soigne aussi ce qui rassure : délais, échange, réponse rapide. Un angle différent vaut mieux qu’une image plus belle.
@@ -25,7 +25,7 @@ e First note what your competitors promise. If they all say the same thing, don�
 A الجميع يبيع المنتج نفسه: كيف أتميّز؟
 a سجّل أولًا ما يعد به منافسوك. إذا قالوا جميعًا الشيء نفسه، فلا تكرّره: أظهر كيف يعمل منتجك، أو تفصيلًا لا يُظهره أحد، أو خاطب فئة محددة («للأمهات العاملات»). واعتنِ أيضًا بما يطمئن: آجال التوصيل، والاستبدال، والرد السريع. زاوية مختلفة أفضل من صورة أجمل.
 
-@ structure-script | vente | ia10-l4
+@ structure-script | vente
 K structures de script, témoignage, démonstration, comparaison, objection, quelle structure, script structures, demo, هيكل السكريبت, عرض, مقارنة, اعتراض
 F Quelle structure de script choisir pour mon produit ?
 f Regarde ton produit et la peur du client. L’effet se voit ? Fais une démonstration ou un avant / après. Il règle un souci ? Problème puis solution. Le client doute ? Réponds à son objection dès le début. Il hésite entre deux produits ? Compare sans citer de marque. Tu as de vrais clients ? Un témoignage, avec leur accord. Écris-en deux et teste-les.

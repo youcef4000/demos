@@ -210,9 +210,11 @@ const packed = new Map(); // fichier texte compressé, gardé en mémoire tant q
 // Contenu complet des cours (programme, scripts, voix, traductions) : lu par le serveur seulement (/api/cours)
 const RESERVED = /^\/data\/(programme(-[\w-]+)?\.js|hooked-lab-lecons\.js|narration\.js|voix-off\.js|videos-ecran\.js|i18n\/)/;
 // Réservés aux comptes connectés (élève, démo en cours, équipe) : modèles du studio de prompts, liste des ressources
-const MEMBERS = new Set(['/data/prompts.js', '/data/prompts-champs.js', '/data/prompts-textes.js', '/data/prompts-medias.js', '/ressources/manifest.json']);
+const MEMBERS = new Set(['/data/prompts.js', '/data/prompts-champs.js', '/data/prompts-textes.js', '/data/prompts-medias.js', '/data/documents.js', '/ressources/manifest.json']);
 // Ressources d'une leçon (fiches PDF, fichiers déposés) : seulement pour qui a la leçon
 const RES_RE = /^\/ressources\/((?:m|ia|dv)\d{1,2}-l\d{1,2})\//;
+// Documents de la page Ressources : pour les élèves (dossier « tous ») ou ceux de la formation ; jamais pour la démo
+const DOC_RE = /^\/ressources\/documents\/([^/]+)\//;
 // Fichiers versionnés (« ?v= » dans l'adresse) : gardés un an par le navigateur
 const VERSIONED = /^\?v=[\w.-]{1,40}$/;
 
@@ -228,7 +230,8 @@ async function serveFile(req, res, url, base) {
   } catch {
     return notFound(res, base);
   }
-  if (rel.includes('\0') || rel.split('/').some((p) => p === '..' || p.startsWith('.'))) return notFound(res, base);
+  // « // » : même fichier pour le disque, mais les règles d'accès ci-dessous ne le reconnaîtraient plus
+  if (rel.includes('\0') || rel.includes('//') || rel.split('/').some((p) => p === '..' || p.startsWith('.'))) return notFound(res, base);
   if (rel.endsWith('/')) rel += 'index.html';
   if (RESERVED.test(rel)) return notFound(res, base);
   let file = path.join(SITE, rel);
@@ -255,10 +258,11 @@ async function serveFile(req, res, url, base) {
   }
   // Fichiers des membres et ressources des leçons : selon la session (mêmes règles que /api/cours)
   const resLesson = rel.match(RES_RE)?.[1];
-  const members = MEMBERS.has(rel) || !!resLesson;
+  const docTrack = rel.match(DOC_RE)?.[1];
+  const members = MEMBERS.has(rel) || !!resLesson || !!docTrack;
   if (members) {
     const acc = await app.coursAccess(new Request(url, { headers: { cookie: req.headers.cookie || '' } }));
-    if (!acc || (resLesson && !acc.open(resLesson))) return forbid();
+    if (!acc || (resLesson && !acc.open(resLesson)) || (docTrack && !acc.doc?.(docTrack))) return forbid();
   }
   const ext = path.extname(file).slice(1).toLowerCase();
   const type = TYPES[ext] || 'application/octet-stream';

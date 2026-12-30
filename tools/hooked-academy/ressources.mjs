@@ -145,6 +145,9 @@ async function linkItems(file, abs) {
   return out;
 }
 
+// Résumé de la leçon (fiches-lecons.mjs) : le site l'affiche sous le titre de la vidéo, à part des vrais documents
+const RESUME = /^01-(fiche-de-la-leçon|lesson-sheet|ملخص-الدرس)\./;
+
 async function lessonItems(id) {
   const dir = path.join(DIR, id);
   const items = [];
@@ -188,7 +191,7 @@ async function lessonItems(id) {
       if (p) items.push({ kind: p.kind, title: p.title, ...common, path: at, size: st.size, text: p.text });
     } else {
       const kind = ext === 'pdf' ? 'pdf' : IMAGES.has(ext) ? 'image' : 'file';
-      items.push({ kind, title: titleOf(base), ...common, path: at, size: st.size });
+      items.push({ kind, title: titleOf(base), ...(kind === 'pdf' && RESUME.test(name.normalize('NFC')) ? { fiche: true } : {}), ...common, path: at, size: st.size });
     }
   }
   // PDF, prompts, liens, images, fichiers ; puis par nom (« 02 » avant « 10 ») ; les liens gardent leur ordre
@@ -204,7 +207,7 @@ const known = new Set(ids);
 const found = new Map();
 const top = await readdir(DIR, { withFileTypes: true }).catch(() => []);
 for (const e of top) {
-  if (e.name.startsWith('.') || !e.isDirectory()) continue; // LISEZMOI.md, manifest.json, .gitkeep…
+  if (e.name.startsWith('.') || !e.isDirectory() || e.name === 'documents') continue; // LISEZMOI.md, manifest.json, .gitkeep… ; documents/ a son index (data/documents.js)
   if (!known.has(e.name)) {
     warn(`ressources/${e.name}/ : ce n'est pas un identifiant de leçon (ex. m1-l1, ia2-l3), dossier ignoré`);
     continue;

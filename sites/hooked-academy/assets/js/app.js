@@ -27,6 +27,8 @@ import * as CF from './cartes.js';
 import { OUTILS, CATS as TOOL_CATS, BUDGETS, CHECKED as TOOLS_CHECKED } from '../../data/outils.js';
 // Studio de prompts : ses modèles (data/prompts.js) sont réservés aux comptes connectés, chargés après la connexion
 const PS = COURS.role ? await Promise.all([import('../../data/prompts.js'), import('./prompt-studio.js')]).catch(() => null) : null;
+// Documents de la page Ressources (data/documents.js) : réservés aux élèves, eux aussi
+const DOCS = COURS.role ? await import('../../data/documents.js').catch(() => null) : null;
 const LESSON_TEMPLATE = PS?.[0].LESSON_TEMPLATE || {};
 const PS_TPL = PS?.[0].byId || {};
 const viewStudio = PS?.[1].viewStudio;
@@ -1169,17 +1171,50 @@ function normItem(x, lessonId) {
   } else if (/^https?:\/\//i.test(String(x.url || ''))) href = x.url;
   if (kind !== 'prompt' && !href) return null;
   if (kind === 'prompt' && !x.text && !href) return null;
-  return { kind, title: String(x.title || x.file || '').trim() || t('app.file.untitled'), file: x.file || '', href, size: x.size, text: x.text || '', lessonId, team: true };
+  const it = { kind, title: String(x.title || x.file || '').trim() || t('app.file.untitled'), file: x.file || '', href, size: x.size, text: x.text || '', lessonId, team: true };
+  // Résumé du cours : il porte le nom de la vidéo, à l'écran et dans les téléchargements
+  if (x.fiche) {
+    const name = LESSONS.find((l) => l.id === lessonId)?.title || '';
+    Object.assign(it, { fiche: true, title: t('app.sum.of', { title: name }), save: fileName(t('app.sum.of', { title: name }), 'pdf') });
+  }
+  return it;
+}
+const fileName = (s, e) => `${String(s).replace(/[\\/:*?"<>|#%\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim()}.${e}`;
+/** Documents de la page Ressources ouverts à l'élève : ceux de ses formations en cours, et les communs. */
+const FORMATS = { pdf: 'PDF', docx: 'Word', xlsx: 'Excel', zip: 'ZIP' };
+function myDocs() {
+  const mine = TRACKS.filter((x) => S.hasTrack(me, x.id) && (trackOpen(x.id) || me.protected)).map((x) => x.id);
+  if (!DOCS || !mine.length) return [];
+  return DOCS.DOCUMENTS.filter((d) => d.t === 'tous' || mine.includes(d.t)).map((d) => {
+    const l = d.f[lang] ? lang : 'fr';
+    const files = d.f[l]
+      .map(([ex, path, size, pages]) => ({ ex, fmt: FORMATS[ex] || ex.toUpperCase(), href: `../${path}`, size, pages, save: fileName(d.n[lang] || d.n.fr, ex) }))
+      .sort((a, b) => (b.ex === 'pdf') - (a.ex === 'pdf'));
+    return { id: d.id, cat: d.cat, les: d.les || [], title: d.n[lang] || d.n.fr, desc: d.d[lang] || d.d.fr, files, thumb: d.v?.[l] ? `../${d.v[l]}` : '', fr: l !== lang, repris: !!d.repris };
+  });
 }
 function teamItems(lessonId) {
   // Fichiers du dépôt (manifeste) + ressources déposées depuis l'espace équipe (serveur, réservées aux membres)
   const server = (S.member().res?.[lessonId] || []).map((x) => ({ ...x, file: x.name || '', url: x.kind === 'link' ? x.url : siteUrl(x.url) }));
   const list = [...(Array.isArray(TEAM.lessons?.[lessonId]) ? TEAM.lessons[lessonId] : []), ...server];
+  // Résumé pas encore traduit : celui en français
+  const sum = list.some((x) => x?.fiche && x.lang === lang) ? lang : 'fr';
   return list
-    .filter((x) => x && (x.lang == null || x.lang === '' || x.lang === lang))
+    .filter((x) => x && (x.fiche ? x.lang === sum : x.lang == null || x.lang === '' || x.lang === lang))
     .map((x) => normItem(x, lessonId))
     .filter(Boolean);
 }
+/** Documents utiles à une leçon : une ligne par document, ses autres formats en boutons. */
+function lessonDocs(lessonId) {
+  return myDocs()
+    .filter((d) => !d.repris && d.les.includes(lessonId))
+    .map((d) => {
+      const [f, ...more] = d.files;
+      return { kind: f.ex === 'pdf' ? 'pdf' : 'file', title: d.title, file: '', note: d.desc, fmt: f.fmt, href: f.href, size: f.size, save: f.save, more };
+    });
+}
+const moreBtns = (it) => (it.more || []).map((f) => `<a class="b b--s" href="${esc(f.href)}" download="${esc(f.save)}">${icon('download', { size: 15 })} ${f.fmt}</a>`).join('');
+const fileInfo = (it) => [fmtSize(it.size), it.note ? esc(it.note) : it.file && !it.fiche ? `<bdi>${esc(it.file)}</bdi>` : ''].filter(Boolean).join(' · ');
 const ext = (it) => (String(it.file || it.href).split(/[?#]/)[0].split('.').pop() || '').slice(0, 4).toUpperCase();
 const host = (u) => {
   try {
@@ -1207,11 +1242,11 @@ function renderPdfs(panel, items) {
     .map(
       (it, i) => `<li class="file" data-kind="pdf">
         <span class="file-ic file-ic--pdf" aria-hidden="true">PDF</span>
-        <div class="file-b"><b>${esc(it.title)}</b><small>${[fmtSize(it.size), it.file ? `<bdi>${esc(it.file)}</bdi>` : ''].filter(Boolean).join(' · ')}</small></div>
+        <div class="file-b"><b>${esc(it.title)}</b><small>${fileInfo(it)}</small></div>
         <div class="file-a">
           ${canPrev ? `<button class="b b--s" type="button" data-prev="${i}" aria-expanded="false">${icon('eye', { size: 15 })} <span>${t('app.file.preview')}</span></button>` : ''}
           <a class="b b--s" href="${esc(it.href)}" target="_blank" rel="noopener">${t('app.file.open')}</a>
-          <a class="b b--s b--i" href="${esc(it.href)}" download aria-label="${esc(`${t('app.file.download')} : ${it.title}`)}" title="${esc(t('app.file.download'))}">${icon('download', { size: 16 })}</a>
+          <a class="b b--s b--i" href="${esc(it.href)}" download="${esc(it.save || '')}" aria-label="${esc(`${t('app.file.download')} : ${it.title}`)}" title="${esc(t('app.file.download'))}">${icon('download', { size: 16 })}</a>${moreBtns(it)}
         </div>
         <div class="file-prev" hidden></div>
       </li>`,
@@ -1259,12 +1294,14 @@ function renderFiles(panel, items, { withPdf = false } = {}) {
   const row = (it) => {
     const isLink = it.kind === 'link';
     return `<li class="file" data-kind="${it.kind}">
-      <span class="file-ic ${it.kind === 'pdf' ? 'file-ic--pdf' : ''}" aria-hidden="true">${isLink ? icon('link', { size: 18 }) : it.kind === 'pdf' ? 'PDF' : esc(ext(it) || '—')}</span>
-      <div class="file-b"><b>${esc(it.title)}</b><small>${isLink ? `<bdi>${esc(host(it.href))}</bdi>` : [fmtSize(it.size), it.file ? `<bdi>${esc(it.file)}</bdi>` : ''].filter(Boolean).join(' · ')}</small></div>
+      <span class="file-ic ${it.kind === 'pdf' ? 'file-ic--pdf' : ''}" aria-hidden="true">${isLink ? icon('link', { size: 18 }) : it.kind === 'pdf' ? 'PDF' : esc(it.fmt || ext(it) || '—')}</span>
+      <div class="file-b"><b>${esc(it.title)}</b><small>${isLink ? `<bdi>${esc(host(it.href))}</bdi>` : fileInfo(it)}</small></div>
       <div class="file-a">${
         isLink
           ? `<a class="b b--s" href="${esc(it.href)}" target="_blank" rel="noopener noreferrer">${t('app.file.visit')} ${icon('arrow', { size: 14, cls: 'i-ext' })}</a>`
-          : `<a class="b b--s" href="${esc(it.href)}" target="_blank" rel="noopener">${t('app.file.open')}</a><a class="b b--s b--i" href="${esc(it.href)}" download aria-label="${esc(`${t('app.file.download')} : ${it.title}`)}" title="${esc(t('app.file.download'))}">${icon('download', { size: 16 })}</a>`
+          : it.fmt && it.kind === 'file'
+            ? `<a class="b b--s" href="${esc(it.href)}" download="${esc(it.save || '')}">${icon('download', { size: 15 })} ${t('app.file.download')}</a>${moreBtns(it)}`
+            : `<a class="b b--s" href="${esc(it.href)}" target="_blank" rel="noopener">${t('app.file.open')}</a><a class="b b--s b--i" href="${esc(it.href)}" download="${esc(it.save || '')}" aria-label="${esc(`${t('app.file.download')} : ${it.title}`)}" title="${esc(t('app.file.download'))}">${icon('download', { size: 16 })}</a>${moreBtns(it)}`
       }</div>
     </li>`;
   };
@@ -1407,7 +1444,7 @@ function viewLesson(id) {
   refreshMe();
   const P = trackProgress(me, track.id);
   const isIA = track.id === 'ia';
-  const items = teamItems(l.id);
+  const items = [...teamItems(l.id), ...(shut ? [] : lessonDocs(l.id))];
   const pdfs = items.filter((x) => x.kind === 'pdf');
   const prompts = [...(l.res || []).map((r) => ({ kind: 'prompt', title: r.title, text: r.text, team: false })), ...items.filter((x) => x.kind === 'prompt')];
   const others = items.filter((x) => x.kind === 'link' || x.kind === 'image' || x.kind === 'file');
@@ -1786,12 +1823,22 @@ function viewRes() {
     enter('.ph-h, .lib-lock-c');
     return;
   }
+  const mine = (l) => S.hasTrack(me, l.module.track) && S.canAccess(me, l.id);
   const base = LIB.map(([cat, k]) => ({ cat, title: t(`app.lib.${k}.t`), text: t(`app.lib.${k}.x`) }));
-  const fromLessons = LESSONS.flatMap((l) => (l.res || []).map((r) => ({ cat: l.module.track, title: r.title, text: r.text, lesson: l })));
-  const teamAll = LESSONS.flatMap((l) => teamItems(l.id).map((it) => ({ ...it, lesson: l })));
+  // « Le prompt de la leçon » : sur cette page, il porte le titre de la leçon
+  const own = (r, l) => (r.title === t('app.prompt.of') ? l.title : r.title);
+  const fromLessons = LESSONS.filter(mine).flatMap((l) => (l.res || []).map((r) => ({ cat: l.module.track, title: own(r, l), text: r.text, lesson: l })));
+  const teamAll = LESSONS.filter(mine).flatMap((l) => teamItems(l.id).map((it) => ({ ...it, lesson: l })));
   const teamPrompts = teamAll.filter((x) => x.kind === 'prompt').map((x) => ({ cat: x.lesson.module.track, title: x.title, text: x.text, href: x.href, lesson: x.lesson, team: true }));
   const prompts = [...base, ...fromLessons, ...teamPrompts];
-  const docs = teamAll.filter((x) => x.kind !== 'prompt');
+  // Vrais documents : la bibliothèque (data/documents.js) et les fichiers déposés par l'équipe. Jamais de lien vers un site.
+  const docs = myDocs();
+  const known = new Set(docs.flatMap((d) => d.files.map((f) => f.href)));
+  const added = teamAll
+    .filter((x) => !x.fiche && ['pdf', 'image', 'file'].includes(x.kind) && !known.has(x.href))
+    .map((x) => ({ id: x.href, cat: 'equipe', title: x.title, desc: x.lesson.title, files: [{ ex: ext(x).toLowerCase(), fmt: ext(x) || t('app.res.files'), href: x.href, size: x.size, save: '' }], thumb: x.kind === 'image' ? x.href : '' }));
+  docs.push(...added);
+  const sums = teamAll.filter((x) => x.fiche);
   const cats = ['all', 'hooks', 'scripts', 'images', 'videos', 'clients', ...TRACKS.map((x) => x.id).filter((id) => prompts.some((p) => p.cat === id))];
   const catLabel = (c) => (c === 'all' ? t('app.lib.cat.all') : TRK[c] ? trName(c) : t(`app.lib.cat.${c}`));
   shell(
@@ -1799,8 +1846,9 @@ function viewRes() {
     `<div class="lib">
       <div class="ph-h"><div><h1>${t('app.lib.title')}</h1><p>${t('app.lib.lead')}</p></div><a class="b b--s" href="#/outils">${icon('sparkles', { size: 16 })} ${t('app.nav.tools')}</a></div>
       ${tabList('lib', [
-        { k: 'prompts', ic: 'chat', label: t('app.lib.tab.prompts'), count: prompts.length },
         { k: 'docs', ic: 'doc', label: t('app.lib.tab.docs'), count: docs.length },
+        { k: 'sums', ic: 'book', label: t('app.lib.tab.sums'), count: sums.length },
+        { k: 'prompts', ic: 'chat', label: t('app.lib.tab.prompts'), count: prompts.length },
       ], 'ls-tabs lib-tabs')}
       <div id="lib-panel" role="tabpanel" class="lib-panel" tabindex="-1"></div>
     </div>`,
@@ -1844,29 +1892,94 @@ function viewRes() {
     );
     draw();
   };
+  const norm = (x) => String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g, '');
+  const searchBox = (id, ph) => `<label class="search">${icon('search', { size: 18 })}<span class="sr-only">${t('app.lib.search')}</span><input class="in" id="${id}" type="search" placeholder="${esc(ph)}" autocomplete="off"></label>`;
+  // Documents : par rubrique ; élève Sites & Apps seulement : sa rubrique d'abord
+  const RUB = DOCS?.RUBRIQUES || {};
+  const order = Object.keys(RUB);
+  if (!S.hasTrack(me, 'creative') && !S.hasTrack(me, 'ia')) order.sort((a, b) => (b === 'sites') - (a === 'sites'));
+  const rubs = [...order, 'equipe'].filter((c) => docs.some((d) => d.cat === c));
+  const rubName = (c) => (c === 'all' ? t('app.lib.cat.all') : c === 'equipe' ? t('app.lib.docs.team') : RUB[c][lang] || RUB[c].fr);
+  const docCard = (d) => {
+    const f = d.files[0];
+    const see = f.ex === 'pdf' || d.cat === 'equipe';
+    const info = [d.files.map((x) => x.fmt).join(' + '), f.pages ? t('app.lib.pages', { n: f.pages }) : '', d.fr ? t('app.lib.docs.fr') : ''].filter(Boolean).map((x) => `<bdi>${esc(x)}</bdi>`).join(' · ');
+    // Une ligne de boutons : ouvrir le PDF, télécharger la version à remplir (ou le PDF s'il est seul)
+    const down = see && d.files.length > 1 ? d.files.slice(1) : d.files;
+    const go = see ? 'target="_blank" rel="noopener"' : `download="${esc(f.save)}"`;
+    return `<article class="card doc">
+      <a class="doc-v" href="${esc(f.href)}" ${go} tabindex="-1" aria-hidden="true">${d.thumb ? `<img src="${esc(d.thumb)}" alt="" loading="lazy" decoding="async">` : `<span>${esc(f.fmt)}</span>`}</a>
+      <div class="doc-b"><h3>${esc(d.title)}</h3><p>${esc(d.desc)}</p><small>${info}</small></div>
+      <div class="doc-a">${see ? `<a class="b b--s" href="${esc(f.href)}" ${go} aria-label="${esc(`${t('app.file.open')} : ${d.title}`)}">${icon('eye', { size: 15 })} ${t('app.file.open')}</a>` : ''}${down
+        .map((x) => `<a class="b b--s" href="${esc(x.href)}" download="${esc(x.save)}" aria-label="${esc(`${t('app.file.download')} : ${d.title} (${x.fmt})`)}">${icon('download', { size: 15 })} ${esc(x.fmt)}</a>`)
+        .join('')}</div>
+    </article>`;
+  };
+  let rub = 'all';
   const drawDocs = (panel) => {
     if (!docs.length) {
       panel.innerHTML = `<div class="card">${emptyState('doc', t('app.lib.docs.none.t'), t('app.lib.docs.none.x'))}</div>`;
       return;
     }
-    panel.innerHTML = TRACKS.map((tr) => {
-      const mine = docs.filter((d) => d.lesson.module.track === tr.id);
-      if (!mine.length) return '';
-      const byLesson = [...new Set(mine.map((d) => d.lesson.id))];
-      return `<section class="lib-trk" data-track="${tr.id}"><h2 class="sec-t">${icon(tr.icon, { size: 18 })} ${trName(tr.id)}</h2>${byLesson
-        .map((id) => {
-          const ls = mine.filter((d) => d.lesson.id === id);
-          const L0 = ls[0].lesson;
-          return `<div class="card lib-l"><p class="card-k"><a href="#/lecon/${id}">${bdi(lessonTag(L0, L0.module))} — ${esc(L0.title)}</a></p><div class="lib-l-b"></div></div>`;
-        })
-        .join('')}</section>`;
-    }).join('');
-    $$('.lib-l', panel).forEach((card, i) => {
-      const id = $('a', card).getAttribute('href').split('/').pop();
-      renderFiles($('.lib-l-b', card), docs.filter((d) => d.lesson.id === id), { withPdf: true });
-    });
+    panel.innerHTML = `<div class="lib-tools">${searchBox('dq', t('app.lib.docs.ph'))}
+        <div class="seg seg--fil" id="rubs" role="group" aria-label="${esc(t('app.lib.cats'))}">${['all', ...rubs].map((c) => `<button type="button" aria-pressed="${c === rub}" data-c="${c}">${esc(rubName(c))}</button>`).join('')}</div>
+      </div><div id="docs-l" class="docs-l" aria-live="polite"></div>`;
+    const draw = () => {
+      const s = norm($('#dq', panel).value.trim());
+      const list = docs.filter((d) => (rub === 'all' || d.cat === rub) && (!s || norm(`${d.title} ${d.desc} ${d.files.map((f) => f.fmt).join(' ')}`).includes(s)));
+      $('#docs-l', panel).innerHTML = list.length
+        ? rubs
+            .map((c) => [c, list.filter((d) => d.cat === c)])
+            .filter(([, l]) => l.length)
+            .map(([c, l]) => `<section><h2 class="sec-t">${esc(rubName(c))} <em>${num(l.length)}</em></h2><div class="docs">${l.map(docCard).join('')}</div></section>`)
+            .join('')
+        : emptyState('search', t('app.lib.none.t'), t('app.lib.none.x'));
+    };
+    $('#dq', panel).addEventListener('input', draw);
+    $$('#rubs button', panel).forEach((b) =>
+      b.addEventListener('click', () => {
+        rub = b.dataset.c;
+        $$('#rubs button', panel).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        draw();
+      }),
+    );
+    draw();
   };
-  bindTabs('lib', (k, panel) => (k === 'docs' ? drawDocs(panel) : drawPrompts(panel)), 'prompts');
+  // Résumés de cours : par formation et module, chacun au nom de sa vidéo
+  const drawSums = (panel) => {
+    if (!sums.length) {
+      panel.innerHTML = `<div class="card">${emptyState('book', t('app.lib.sums.none.t'), t('app.lib.sums.none.x'))}</div>`;
+      return;
+    }
+    panel.innerHTML = `<p class="muted lib-x">${t('app.lib.sums.x')}</p><div class="lib-tools">${searchBox('sq', t('app.lib.sums.ph'))}</div><div id="sums-l" class="sums-l"></div>`;
+    const trks = TRACKS.filter((tr) => sums.some((x) => x.lesson.module.track === tr.id));
+    const draw = () => {
+      const s = norm($('#sq', panel).value.trim());
+      const list = sums.filter((x) => !s || norm(`${x.lesson.title} ${x.lesson.module.title}`).includes(s));
+      let first = true;
+      $('#sums-l', panel).innerHTML = list.length
+        ? trks
+            .map((tr) => {
+              const mods = [...new Set(list.filter((x) => x.lesson.module.track === tr.id).map((x) => x.lesson.module))];
+              if (!mods.length) return '';
+              return `<section class="lib-trk" data-track="${tr.id}">${trks.length > 1 ? `<h2 class="sec-t">${icon(tr.icon, { size: 18 })} ${trName(tr.id)}</h2>` : ''}${mods
+                .map((m) => {
+                  const rows = list.filter((x) => x.lesson.module === m);
+                  const open = !!s || first;
+                  first = false;
+                  return `<details class="card sum-m"${open ? ' open' : ''}><summary><span><small>${m.intro ? '' : bdi(modName(m))}</small><b>${esc(m.title)}</b></span><em>${num(rows.length)}</em><i aria-hidden="true"></i></summary><ul>${rows
+                    .map((x) => `<li><a class="sum-t" href="${esc(x.href)}" target="_blank" rel="noopener"><span class="file-ic file-ic--pdf" aria-hidden="true">PDF</span><b>${esc(x.lesson.title)}</b></a><a class="b b--s b--i" href="${esc(x.href)}" download="${esc(x.save)}" aria-label="${esc(`${t('app.file.download')} : ${x.title}`)}" title="${esc(t('app.file.download'))}">${icon('download', { size: 16 })}</a></li>`)
+                    .join('')}</ul></details>`;
+                })
+                .join('')}</section>`;
+            })
+            .join('')
+        : emptyState('search', t('app.lib.none.t'), t('app.lib.none.x'));
+    };
+    $('#sq', panel).addEventListener('input', draw);
+    draw();
+  };
+  bindTabs('lib', (k, panel) => ({ docs: drawDocs, sums: drawSums, prompts: drawPrompts })[k](panel), 'docs');
   enter('.ph-h');
 }
 

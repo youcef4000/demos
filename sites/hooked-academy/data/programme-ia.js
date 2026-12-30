@@ -5,7 +5,7 @@
 // Les outils cités sont des exemples : ils changent vite, la méthode reste.
 
 import { leconEcran } from './videos-ecran.js';
-import { STRATEGIE, AJOUTS } from './programme-ia-ajouts.js';
+import { AJOUTS } from './programme-ia-ajouts.js';
 import { PROMPTS } from './programme-ia-prompts.js';
 
 export const MODULES_IA = [
@@ -1691,19 +1691,16 @@ export const MODULES_IA = [
   },
 ];
 
-// Ajouts de novembre 2026 (programme-ia-ajouts.js) : nouvelles leçons en fin de module, puis le module
-// « Stratégie de pub » avant l'UGC. Les numéros affichés (IA05, leçon 08…) suivent l'ordre ; les identifiants ne changent pas.
+// Ajouts de novembre 2026 (programme-ia-ajouts.js) : nouvelles leçons en fin de module. Les numéros affichés suivent
+// l'ordre ; les identifiants ne changent pas (d'où l'absence de « ia10 »).
+// Fin décembre 2026 : le module « Stratégie de pub » (ia10) est retiré à la demande du formateur, qui le fait en pratique avec
+// les étudiants. Son contenu reste dans programme-ia-ajouts.js (STRATEGIE) et data/i18n/<langue>/ia10.js.
 for (const m of MODULES_IA) {
   const add = AJOUTS[m.id];
   if (!add) continue;
   let n = Math.max(...m.lessons.map((l) => l.n || 0));
   m.lessons.push(...add.map((l) => ({ ...l, n: ++n })));
 }
-MODULES_IA.splice(
-  MODULES_IA.findIndex((m) => m.id === 'ia5'),
-  0,
-  { ...STRATEGIE, lessons: STRATEGIE.lessons.map((l, i) => ({ ...l, n: i + 1 })) },
-);
 MODULES_IA.forEach((m, i) => (m.n = i));
 
 // Au moins un prompt d'atelier par leçon : celui de programme-ia-prompts.js, sinon le prompt montré dans la vidéo.

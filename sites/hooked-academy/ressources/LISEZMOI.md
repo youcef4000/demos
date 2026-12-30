@@ -1,7 +1,9 @@
 # Ressources des leçons — mode d'emploi
 
 Les fichiers déposés ici apparaissent dans l'espace étudiant : dans la leçon (atelier des leçons IA,
-onglet Ressources des leçons créatives) et dans la page Ressources. L'équipe les retrouve dans
+onglet Ressources des leçons créatives). La page **Ressources** n'affiche que de vrais documents : la bibliothèque
+(`ressources/documents/`, voir plus bas) et les PDF, images et fichiers déposés ici, sans les liens. Les résumés de cours
+(`01-fiche-de-la-leçon…`) y ont leur propre onglet et portent le titre de la vidéo. L'équipe les retrouve dans
 **Admin → Ressources**.
 
 ## Où déposer
@@ -36,6 +38,13 @@ déposer les autres fichiers dans ce dossier.
 - **Taille** : 25 Mo au plus par fichier. Au-delà (vidéo…), le mettre sur Drive et ajouter son lien
   dans `liens.txt`.
 - **Retirer** une ressource : supprimer le fichier sur GitHub, la liste se met à jour toute seule.
+
+## La bibliothèque de documents
+
+`ressources/documents/<tous|creative|ia|dev>/<document>/` et `data/documents.js` sont générés par
+`tools/hooked-academy/documents/fabrique.py` : ne pas y déposer de fichier à la main (voir
+`tools/hooked-academy/README.md`). Un document à toi se dépose dans le dossier d'une leçon, ou depuis Admin → Ressources :
+il apparaît aussi dans la page Ressources.
 
 `manifest.json` ne se modifie pas à la main : il est régénéré par `tools/hooked-academy/ressources.mjs`.
 Comme tout le site, ces fichiers sont publics (accessibles à qui a le lien) : rien de confidentiel.

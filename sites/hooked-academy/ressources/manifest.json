@@ -1,10 +1,11 @@
 {
-  "generated": "2026-12-30T17:39:38.209Z",
+  "generated": "2026-12-30T23:37:29.729Z",
   "lessons": {
     "m0-l1": [
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m0-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -13,6 +14,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m0-l1/01-lesson-sheet.en.pdf",
@@ -21,6 +23,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m0-l1/01-ملخص-الدرس.ar.pdf",
@@ -43,6 +46,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m0-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -51,6 +55,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m0-l3/01-lesson-sheet.en.pdf",
@@ -59,6 +64,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m0-l3/01-ملخص-الدرس.ar.pdf",
@@ -81,6 +87,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m0-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -89,6 +96,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m0-l4/01-lesson-sheet.en.pdf",
@@ -97,6 +105,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m0-l4/01-ملخص-الدرس.ar.pdf",
@@ -119,6 +128,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m1-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -127,6 +137,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m1-l1/01-lesson-sheet.en.pdf",
@@ -135,6 +146,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m1-l1/01-ملخص-الدرس.ar.pdf",
@@ -157,6 +169,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m1-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -165,6 +178,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m1-l2/01-lesson-sheet.en.pdf",
@@ -173,6 +187,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m1-l2/01-ملخص-الدرس.ar.pdf",
@@ -213,6 +228,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m1-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -221,6 +237,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m1-l3/01-lesson-sheet.en.pdf",
@@ -229,6 +246,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m1-l3/01-ملخص-الدرس.ar.pdf",
@@ -251,6 +269,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m1-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -259,6 +278,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m1-l4/01-lesson-sheet.en.pdf",
@@ -267,6 +287,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m1-l4/01-ملخص-الدرس.ar.pdf",
@@ -289,6 +310,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m2-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -297,6 +319,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m2-l1/01-lesson-sheet.en.pdf",
@@ -305,6 +328,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m2-l1/01-ملخص-الدرس.ar.pdf",
@@ -327,6 +351,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m2-l11/01-fiche-de-la-leçon.fr.pdf",
@@ -335,6 +360,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m2-l11/01-lesson-sheet.en.pdf",
@@ -343,6 +369,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m2-l11/01-ملخص-الدرس.ar.pdf",
@@ -365,6 +392,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m2-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -373,6 +401,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m2-l3/01-lesson-sheet.en.pdf",
@@ -381,6 +410,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m2-l3/01-ملخص-الدرس.ar.pdf",
@@ -403,6 +433,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m2-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -411,6 +442,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m2-l4/01-lesson-sheet.en.pdf",
@@ -419,6 +451,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m2-l4/01-ملخص-الدرس.ar.pdf",
@@ -441,6 +474,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m2-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -449,6 +483,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m2-l5/01-lesson-sheet.en.pdf",
@@ -457,6 +492,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m2-l5/01-ملخص-الدرس.ar.pdf",
@@ -479,6 +515,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m2-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -487,6 +524,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m2-l6/01-lesson-sheet.en.pdf",
@@ -495,6 +533,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m2-l6/01-ملخص-الدرس.ar.pdf",
@@ -517,6 +556,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m2-l7/01-fiche-de-la-leçon.fr.pdf",
@@ -525,6 +565,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m2-l7/01-lesson-sheet.en.pdf",
@@ -533,6 +574,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m2-l7/01-ملخص-الدرس.ar.pdf",
@@ -555,6 +597,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m2-l8/01-fiche-de-la-leçon.fr.pdf",
@@ -563,6 +606,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m2-l8/01-lesson-sheet.en.pdf",
@@ -571,6 +615,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m2-l8/01-ملخص-الدرس.ar.pdf",
@@ -593,6 +638,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m2-l9/01-fiche-de-la-leçon.fr.pdf",
@@ -601,6 +647,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m2-l9/01-lesson-sheet.en.pdf",
@@ -609,6 +656,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m2-l9/01-ملخص-الدرس.ar.pdf",
@@ -631,6 +679,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m2-l10/01-fiche-de-la-leçon.fr.pdf",
@@ -639,6 +688,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m2-l10/01-lesson-sheet.en.pdf",
@@ -647,6 +697,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m2-l10/01-ملخص-الدرس.ar.pdf",
@@ -669,6 +720,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m3-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -677,6 +729,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m3-l1/01-lesson-sheet.en.pdf",
@@ -685,6 +738,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m3-l1/01-ملخص-الدرس.ar.pdf",
@@ -707,6 +761,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m3-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -715,6 +770,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m3-l2/01-lesson-sheet.en.pdf",
@@ -723,6 +779,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m3-l2/01-ملخص-الدرس.ar.pdf",
@@ -745,6 +802,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m3-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -753,6 +811,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m3-l3/01-lesson-sheet.en.pdf",
@@ -761,6 +820,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m3-l3/01-ملخص-الدرس.ar.pdf",
@@ -783,6 +843,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m3-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -791,6 +852,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m3-l4/01-lesson-sheet.en.pdf",
@@ -799,6 +861,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m3-l4/01-ملخص-الدرس.ar.pdf",
@@ -821,6 +884,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m3-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -829,6 +893,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m3-l5/01-lesson-sheet.en.pdf",
@@ -837,6 +902,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m3-l5/01-ملخص-الدرس.ar.pdf",
@@ -859,6 +925,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m3-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -867,6 +934,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m3-l6/01-lesson-sheet.en.pdf",
@@ -875,6 +943,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m3-l6/01-ملخص-الدرس.ar.pdf",
@@ -897,6 +966,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m4-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -905,6 +975,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m4-l1/01-lesson-sheet.en.pdf",
@@ -913,6 +984,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m4-l1/01-ملخص-الدرس.ar.pdf",
@@ -935,6 +1007,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m4-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -943,6 +1016,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m4-l2/01-lesson-sheet.en.pdf",
@@ -951,6 +1025,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m4-l2/01-ملخص-الدرس.ar.pdf",
@@ -973,6 +1048,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m4-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -981,6 +1057,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m4-l3/01-lesson-sheet.en.pdf",
@@ -989,6 +1066,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m4-l3/01-ملخص-الدرس.ar.pdf",
@@ -1011,6 +1089,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m6-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -1019,6 +1098,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m6-l1/01-lesson-sheet.en.pdf",
@@ -1051,6 +1131,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m6-l1/01-ملخص-الدرس.ar.pdf",
@@ -1073,6 +1154,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m6-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -1081,6 +1163,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m6-l2/01-lesson-sheet.en.pdf",
@@ -1089,6 +1172,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m6-l2/01-ملخص-الدرس.ar.pdf",
@@ -1111,6 +1195,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m6-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -1119,6 +1204,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m6-l3/01-lesson-sheet.en.pdf",
@@ -1127,6 +1213,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m6-l3/01-ملخص-الدرس.ar.pdf",
@@ -1149,6 +1236,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m6-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -1157,6 +1245,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m6-l4/01-lesson-sheet.en.pdf",
@@ -1165,6 +1254,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m6-l4/01-ملخص-الدرس.ar.pdf",
@@ -1187,6 +1277,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m5-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -1195,6 +1286,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m5-l1/01-lesson-sheet.en.pdf",
@@ -1203,6 +1295,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m5-l1/01-ملخص-الدرس.ar.pdf",
@@ -1225,6 +1318,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m5-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -1233,6 +1327,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m5-l2/01-lesson-sheet.en.pdf",
@@ -1241,6 +1336,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m5-l2/01-ملخص-الدرس.ar.pdf",
@@ -1263,6 +1359,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m5-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -1271,6 +1368,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m5-l3/01-lesson-sheet.en.pdf",
@@ -1279,6 +1377,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m5-l3/01-ملخص-الدرس.ar.pdf",
@@ -1301,6 +1400,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m7-l10/01-fiche-de-la-leçon.fr.pdf",
@@ -1309,6 +1409,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m7-l10/01-lesson-sheet.en.pdf",
@@ -1317,6 +1418,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m7-l10/01-ملخص-الدرس.ar.pdf",
@@ -1345,6 +1447,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m7-l11/01-fiche-de-la-leçon.fr.pdf",
@@ -1353,6 +1456,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m7-l11/01-lesson-sheet.en.pdf",
@@ -1361,6 +1465,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m7-l11/01-ملخص-الدرس.ar.pdf",
@@ -1383,6 +1488,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m7-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -1391,6 +1497,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m7-l2/01-lesson-sheet.en.pdf",
@@ -1399,6 +1506,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m7-l2/01-ملخص-الدرس.ar.pdf",
@@ -1421,6 +1529,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m7-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -1429,6 +1538,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m7-l3/01-lesson-sheet.en.pdf",
@@ -1437,6 +1547,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m7-l3/01-ملخص-الدرس.ar.pdf",
@@ -1459,6 +1570,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m7-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -1467,6 +1579,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m7-l4/01-lesson-sheet.en.pdf",
@@ -1475,6 +1588,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m7-l4/01-ملخص-الدرس.ar.pdf",
@@ -1497,6 +1611,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m7-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -1505,6 +1620,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m7-l5/01-lesson-sheet.en.pdf",
@@ -1513,6 +1629,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m7-l5/01-ملخص-الدرس.ar.pdf",
@@ -1535,6 +1652,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m7-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -1543,6 +1661,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m7-l6/01-lesson-sheet.en.pdf",
@@ -1551,6 +1670,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m7-l6/01-ملخص-الدرس.ar.pdf",
@@ -1573,6 +1693,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m7-l7/01-fiche-de-la-leçon.fr.pdf",
@@ -1581,6 +1702,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m7-l7/01-lesson-sheet.en.pdf",
@@ -1589,6 +1711,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m7-l7/01-ملخص-الدرس.ar.pdf",
@@ -1611,6 +1734,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m7-l9/01-fiche-de-la-leçon.fr.pdf",
@@ -1619,6 +1743,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m7-l9/01-lesson-sheet.en.pdf",
@@ -1627,6 +1752,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m7-l9/01-ملخص-الدرس.ar.pdf",
@@ -1649,6 +1775,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m8-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -1657,6 +1784,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m8-l1/01-lesson-sheet.en.pdf",
@@ -1665,6 +1793,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m8-l1/01-ملخص-الدرس.ar.pdf",
@@ -1681,6 +1810,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m8-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -1689,6 +1819,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m8-l2/01-lesson-sheet.en.pdf",
@@ -1697,6 +1828,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m8-l2/01-ملخص-الدرس.ar.pdf",
@@ -1713,6 +1845,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m8-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -1721,6 +1854,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m8-l3/01-lesson-sheet.en.pdf",
@@ -1729,6 +1863,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m8-l3/01-ملخص-الدرس.ar.pdf",
@@ -1757,6 +1892,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m8-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -1765,6 +1901,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m8-l4/01-lesson-sheet.en.pdf",
@@ -1773,6 +1910,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m8-l4/01-ملخص-الدرس.ar.pdf",
@@ -1789,6 +1927,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m8-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -1797,6 +1936,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m8-l5/01-lesson-sheet.en.pdf",
@@ -1805,6 +1945,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m8-l5/01-ملخص-الدرس.ar.pdf",
@@ -1821,6 +1962,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m9-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -1829,6 +1971,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m9-l1/01-lesson-sheet.en.pdf",
@@ -1837,6 +1980,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m9-l1/01-ملخص-الدرس.ar.pdf",
@@ -1853,6 +1997,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m9-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -1861,6 +2006,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m9-l2/01-lesson-sheet.en.pdf",
@@ -1869,6 +2015,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m9-l2/01-ملخص-الدرس.ar.pdf",
@@ -1885,6 +2032,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m9-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -1893,6 +2041,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m9-l3/01-lesson-sheet.en.pdf",
@@ -1901,6 +2050,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m9-l3/01-ملخص-الدرس.ar.pdf",
@@ -1917,6 +2067,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m9-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -1925,6 +2076,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m9-l4/01-lesson-sheet.en.pdf",
@@ -1933,6 +2085,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m9-l4/01-ملخص-الدرس.ar.pdf",
@@ -1949,6 +2102,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m9-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -1957,6 +2111,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m9-l5/01-lesson-sheet.en.pdf",
@@ -1965,6 +2120,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m9-l5/01-ملخص-الدرس.ar.pdf",
@@ -1981,6 +2137,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m10-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -1989,6 +2146,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m10-l1/01-lesson-sheet.en.pdf",
@@ -1997,6 +2155,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m10-l1/01-ملخص-الدرس.ar.pdf",
@@ -2019,6 +2178,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m10-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -2027,6 +2187,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m10-l2/01-lesson-sheet.en.pdf",
@@ -2035,6 +2196,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m10-l2/01-ملخص-الدرس.ar.pdf",
@@ -2057,6 +2219,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m10-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -2065,6 +2228,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m10-l3/01-lesson-sheet.en.pdf",
@@ -2073,6 +2237,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m10-l3/01-ملخص-الدرس.ar.pdf",
@@ -2095,6 +2260,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m10-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -2103,6 +2269,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m10-l4/01-lesson-sheet.en.pdf",
@@ -2111,6 +2278,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m10-l4/01-ملخص-الدرس.ar.pdf",
@@ -2133,6 +2301,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m10-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -2141,6 +2310,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m10-l5/01-lesson-sheet.en.pdf",
@@ -2149,6 +2319,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m10-l5/01-ملخص-الدرس.ar.pdf",
@@ -2171,6 +2342,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m11-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -2179,6 +2351,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m11-l1/01-lesson-sheet.en.pdf",
@@ -2187,6 +2360,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m11-l1/01-ملخص-الدرس.ar.pdf",
@@ -2209,6 +2383,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m11-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -2217,6 +2392,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m11-l2/01-lesson-sheet.en.pdf",
@@ -2225,6 +2401,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m11-l2/01-ملخص-الدرس.ar.pdf",
@@ -2247,6 +2424,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m11-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -2255,6 +2433,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m11-l3/01-lesson-sheet.en.pdf",
@@ -2263,6 +2442,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m11-l3/01-ملخص-الدرس.ar.pdf",
@@ -2285,6 +2465,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m11-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -2293,6 +2474,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m11-l4/01-lesson-sheet.en.pdf",
@@ -2301,6 +2483,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m11-l4/01-ملخص-الدرس.ar.pdf",
@@ -2323,6 +2506,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m11-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -2331,6 +2515,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m11-l5/01-lesson-sheet.en.pdf",
@@ -2339,6 +2524,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m11-l5/01-ملخص-الدرس.ar.pdf",
@@ -2361,6 +2547,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m12-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -2369,6 +2556,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m12-l1/01-lesson-sheet.en.pdf",
@@ -2377,6 +2565,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m12-l1/01-ملخص-الدرس.ar.pdf",
@@ -2399,6 +2588,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/m12-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -2407,6 +2597,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/m12-l2/01-lesson-sheet.en.pdf",
@@ -2415,6 +2606,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/m12-l2/01-ملخص-الدرس.ar.pdf",
@@ -2437,6 +2629,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia0-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -2445,6 +2638,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia0-l1/01-lesson-sheet.en.pdf",
@@ -2453,6 +2647,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia0-l1/01-ملخص-الدرس.ar.pdf",
@@ -2475,6 +2670,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia0-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -2483,6 +2679,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia0-l5/01-lesson-sheet.en.pdf",
@@ -2491,6 +2688,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia0-l5/01-ملخص-الدرس.ar.pdf",
@@ -2513,6 +2711,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia0-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -2521,6 +2720,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia0-l6/01-lesson-sheet.en.pdf",
@@ -2529,6 +2729,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia0-l6/01-ملخص-الدرس.ar.pdf",
@@ -2551,6 +2752,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia0-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -2559,6 +2761,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia0-l2/01-lesson-sheet.en.pdf",
@@ -2567,6 +2770,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia0-l2/01-ملخص-الدرس.ar.pdf",
@@ -2589,6 +2793,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia0-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -2597,6 +2802,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia0-l3/01-lesson-sheet.en.pdf",
@@ -2605,6 +2811,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia0-l3/01-ملخص-الدرس.ar.pdf",
@@ -2663,6 +2870,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia1-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -2671,6 +2879,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia1-l1/01-lesson-sheet.en.pdf",
@@ -2679,6 +2888,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia1-l1/01-ملخص-الدرس.ar.pdf",
@@ -2713,6 +2923,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia1-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -2721,6 +2932,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia1-l2/01-lesson-sheet.en.pdf",
@@ -2729,6 +2941,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia1-l2/01-ملخص-الدرس.ar.pdf",
@@ -2751,6 +2964,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia1-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -2759,6 +2973,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia1-l3/01-lesson-sheet.en.pdf",
@@ -2767,6 +2982,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia1-l3/01-ملخص-الدرس.ar.pdf",
@@ -2789,6 +3005,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia1-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -2797,6 +3014,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia1-l4/01-lesson-sheet.en.pdf",
@@ -2805,6 +3023,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia1-l4/01-ملخص-الدرس.ar.pdf",
@@ -2827,6 +3046,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia1-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -2835,6 +3055,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia1-l5/01-lesson-sheet.en.pdf",
@@ -2843,6 +3064,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia1-l5/01-ملخص-الدرس.ar.pdf",
@@ -2873,6 +3095,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia1-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -2889,6 +3112,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia1-l6/01-lesson-sheet.en.pdf",
@@ -2905,6 +3129,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia1-l6/01-ملخص-الدرس.ar.pdf",
@@ -2927,6 +3152,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia1-l7/01-fiche-de-la-leçon.fr.pdf",
@@ -2935,6 +3161,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia1-l7/01-lesson-sheet.en.pdf",
@@ -2943,6 +3170,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia1-l7/01-ملخص-الدرس.ar.pdf",
@@ -2965,6 +3193,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia1-l8/01-fiche-de-la-leçon.fr.pdf",
@@ -2973,6 +3202,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia1-l8/01-lesson-sheet.en.pdf",
@@ -2981,6 +3211,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia1-l8/01-ملخص-الدرس.ar.pdf",
@@ -3009,6 +3240,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia1-l9/01-fiche-de-la-leçon.fr.pdf",
@@ -3017,6 +3249,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia1-l9/01-lesson-sheet.en.pdf",
@@ -3025,6 +3258,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia1-l9/01-ملخص-الدرس.ar.pdf",
@@ -3047,6 +3281,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia1-l10/01-fiche-de-la-leçon.fr.pdf",
@@ -3055,6 +3290,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia1-l10/01-lesson-sheet.en.pdf",
@@ -3063,6 +3299,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia1-l10/01-ملخص-الدرس.ar.pdf",
@@ -3115,6 +3352,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia2-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -3123,6 +3361,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia2-l1/01-lesson-sheet.en.pdf",
@@ -3131,6 +3370,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia2-l1/01-ملخص-الدرس.ar.pdf",
@@ -3153,6 +3393,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia2-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -3161,6 +3402,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia2-l2/01-lesson-sheet.en.pdf",
@@ -3169,6 +3411,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia2-l2/01-ملخص-الدرس.ar.pdf",
@@ -3191,6 +3434,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia2-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -3199,6 +3443,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia2-l3/01-lesson-sheet.en.pdf",
@@ -3207,6 +3452,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia2-l3/01-ملخص-الدرس.ar.pdf",
@@ -3229,6 +3475,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia2-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -3237,6 +3484,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia2-l4/01-lesson-sheet.en.pdf",
@@ -3245,6 +3493,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia2-l4/01-ملخص-الدرس.ar.pdf",
@@ -3267,6 +3516,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia2-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -3275,6 +3525,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia2-l5/01-lesson-sheet.en.pdf",
@@ -3283,6 +3534,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia2-l5/01-ملخص-الدرس.ar.pdf",
@@ -3305,6 +3557,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia2-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -3313,6 +3566,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia2-l6/01-lesson-sheet.en.pdf",
@@ -3321,6 +3575,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia2-l6/01-ملخص-الدرس.ar.pdf",
@@ -3343,6 +3598,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia2-l7/01-fiche-de-la-leçon.fr.pdf",
@@ -3351,6 +3607,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia2-l7/01-lesson-sheet.en.pdf",
@@ -3359,6 +3616,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia2-l7/01-ملخص-الدرس.ar.pdf",
@@ -3381,6 +3639,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia2-l8/01-fiche-de-la-leçon.fr.pdf",
@@ -3389,6 +3648,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia2-l8/01-lesson-sheet.en.pdf",
@@ -3397,6 +3657,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia2-l8/01-ملخص-الدرس.ar.pdf",
@@ -3419,6 +3680,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia3-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -3427,6 +3689,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia3-l1/01-lesson-sheet.en.pdf",
@@ -3435,6 +3698,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia3-l1/01-ملخص-الدرس.ar.pdf",
@@ -3457,6 +3721,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia3-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -3465,6 +3730,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia3-l2/01-lesson-sheet.en.pdf",
@@ -3473,6 +3739,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia3-l2/01-ملخص-الدرس.ar.pdf",
@@ -3495,6 +3762,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia3-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -3503,6 +3771,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia3-l3/01-lesson-sheet.en.pdf",
@@ -3511,6 +3780,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia3-l3/01-ملخص-الدرس.ar.pdf",
@@ -3533,6 +3803,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia3-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -3541,6 +3812,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia3-l4/01-lesson-sheet.en.pdf",
@@ -3549,6 +3821,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia3-l4/01-ملخص-الدرس.ar.pdf",
@@ -3577,6 +3850,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia3-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -3585,6 +3859,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia3-l5/01-lesson-sheet.en.pdf",
@@ -3593,6 +3868,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia3-l5/01-ملخص-الدرس.ar.pdf",
@@ -3615,6 +3891,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia3-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -3623,6 +3900,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia3-l6/01-lesson-sheet.en.pdf",
@@ -3631,6 +3909,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia3-l6/01-ملخص-الدرس.ar.pdf",
@@ -3659,6 +3938,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia3-l7/01-fiche-de-la-leçon.fr.pdf",
@@ -3667,6 +3947,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia3-l7/01-lesson-sheet.en.pdf",
@@ -3675,6 +3956,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia3-l7/01-ملخص-الدرس.ar.pdf",
@@ -3697,6 +3979,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia4-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -3705,6 +3988,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia4-l1/01-lesson-sheet.en.pdf",
@@ -3713,6 +3997,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia4-l1/01-ملخص-الدرس.ar.pdf",
@@ -3735,6 +4020,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia4-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -3743,6 +4029,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia4-l2/01-lesson-sheet.en.pdf",
@@ -3751,6 +4038,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia4-l2/01-ملخص-الدرس.ar.pdf",
@@ -3779,6 +4067,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia4-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -3787,6 +4076,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia4-l3/01-lesson-sheet.en.pdf",
@@ -3795,6 +4085,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia4-l3/01-ملخص-الدرس.ar.pdf",
@@ -3823,6 +4114,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia4-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -3831,6 +4123,7 @@
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia4-l4/01-lesson-sheet.en.pdf",
@@ -3839,6 +4132,7 @@
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia4-l4/01-ملخص-الدرس.ar.pdf",
@@ -3857,220 +4151,33 @@
         "file": "liens.txt"
       }
     ],
-    "ia10-l1": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia10-l1/01-fiche-de-la-leçon.fr.pdf",
-        "size": 178920
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia10-l1/01-lesson-sheet.en.pdf",
-        "size": 175804
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia10-l1/01-ملخص-الدرس.ar.pdf",
-        "size": 137463
-      },
-      {
-        "kind": "link",
-        "title": "ChatGPT",
-        "url": "https://chatgpt.com/",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Meta Ad Library",
-        "url": "https://www.facebook.com/ads/library/",
-        "file": "liens.txt"
-      }
-    ],
-    "ia10-l2": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia10-l2/01-fiche-de-la-leçon.fr.pdf",
-        "size": 181922
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia10-l2/01-lesson-sheet.en.pdf",
-        "size": 169125
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia10-l2/01-ملخص-الدرس.ar.pdf",
-        "size": 140275
-      },
-      {
-        "kind": "link",
-        "title": "ChatGPT",
-        "url": "https://chatgpt.com/",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Meta Ad Library",
-        "url": "https://www.facebook.com/ads/library/",
-        "file": "liens.txt"
-      }
-    ],
-    "ia10-l3": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia10-l3/01-fiche-de-la-leçon.fr.pdf",
-        "size": 185472
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia10-l3/01-lesson-sheet.en.pdf",
-        "size": 172777
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia10-l3/01-ملخص-الدرس.ar.pdf",
-        "size": 143125
-      },
-      {
-        "kind": "link",
-        "title": "ChatGPT",
-        "url": "https://chatgpt.com/",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Meta Ad Library",
-        "url": "https://www.facebook.com/ads/library/",
-        "file": "liens.txt"
-      }
-    ],
-    "ia10-l4": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia10-l4/01-fiche-de-la-leçon.fr.pdf",
-        "size": 176422
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia10-l4/01-lesson-sheet.en.pdf",
-        "size": 168476
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia10-l4/01-ملخص-الدرس.ar.pdf",
-        "size": 144361
-      },
-      {
-        "kind": "link",
-        "title": "ChatGPT",
-        "url": "https://chatgpt.com/",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Meta Ad Library",
-        "url": "https://www.facebook.com/ads/library/",
-        "file": "liens.txt"
-      }
-    ],
-    "ia10-l5": [
-      {
-        "kind": "pdf",
-        "title": "Fiche de la leçon",
-        "file": "01-fiche-de-la-leçon.fr.pdf",
-        "lang": "fr",
-        "path": "ressources/ia10-l5/01-fiche-de-la-leçon.fr.pdf",
-        "size": 179976
-      },
-      {
-        "kind": "pdf",
-        "title": "Lesson sheet",
-        "file": "01-lesson-sheet.en.pdf",
-        "lang": "en",
-        "path": "ressources/ia10-l5/01-lesson-sheet.en.pdf",
-        "size": 172488
-      },
-      {
-        "kind": "pdf",
-        "title": "ملخص الدرس",
-        "file": "01-ملخص-الدرس.ar.pdf",
-        "lang": "ar",
-        "path": "ressources/ia10-l5/01-ملخص-الدرس.ar.pdf",
-        "size": 140116
-      },
-      {
-        "kind": "link",
-        "title": "ChatGPT",
-        "url": "https://chatgpt.com/",
-        "file": "liens.txt"
-      },
-      {
-        "kind": "link",
-        "title": "Meta Ad Library",
-        "url": "https://www.facebook.com/ads/library/",
-        "file": "liens.txt"
-      }
-    ],
     "ia5-l1": [
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia5-l1/01-fiche-de-la-leçon.fr.pdf",
-        "size": 162063
+        "size": 161459
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia5-l1/01-lesson-sheet.en.pdf",
-        "size": 156541
+        "size": 155947
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia5-l1/01-ملخص-الدرس.ar.pdf",
-        "size": 131664
+        "size": 131536
       },
       {
         "kind": "link",
@@ -4089,26 +4196,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia5-l2/01-fiche-de-la-leçon.fr.pdf",
-        "size": 163383
+        "size": 163367
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia5-l2/01-lesson-sheet.en.pdf",
-        "size": 154719
+        "size": 154702
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia5-l2/01-ملخص-الدرس.ar.pdf",
-        "size": 137963
+        "size": 137839
       },
       {
         "kind": "link",
@@ -4127,26 +4237,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia5-l3/01-fiche-de-la-leçon.fr.pdf",
-        "size": 178568
+        "size": 177966
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia5-l3/01-lesson-sheet.en.pdf",
-        "size": 169482
+        "size": 168876
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia5-l3/01-ملخص-الدرس.ar.pdf",
-        "size": 151197
+        "size": 151089
       },
       {
         "kind": "link",
@@ -4177,26 +4290,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia5-l4/01-fiche-de-la-leçon.fr.pdf",
-        "size": 157075
+        "size": 176445
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia5-l4/01-lesson-sheet.en.pdf",
-        "size": 151015
+        "size": 169520
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia5-l4/01-ملخص-الدرس.ar.pdf",
-        "size": 131177
+        "size": 141322
       },
       {
         "kind": "link",
@@ -4215,26 +4331,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia5-l5/01-fiche-de-la-leçon.fr.pdf",
-        "size": 171994
+        "size": 171393
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia5-l5/01-lesson-sheet.en.pdf",
-        "size": 161990
+        "size": 161382
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia5-l5/01-ملخص-الدرس.ar.pdf",
-        "size": 143671
+        "size": 143540
       },
       {
         "kind": "link",
@@ -4253,26 +4372,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia6-l1/01-fiche-de-la-leçon.fr.pdf",
-        "size": 164969
+        "size": 165567
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia6-l1/01-lesson-sheet.en.pdf",
-        "size": 162031
+        "size": 162627
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia6-l1/01-ملخص-الدرس.ar.pdf",
-        "size": 137095
+        "size": 137033
       },
       {
         "kind": "link",
@@ -4291,26 +4413,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia6-l2/01-fiche-de-la-leçon.fr.pdf",
-        "size": 158475
+        "size": 158759
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia6-l2/01-lesson-sheet.en.pdf",
-        "size": 154298
+        "size": 154584
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia6-l2/01-ملخص-الدرس.ar.pdf",
-        "size": 131689
+        "size": 131740
       },
       {
         "kind": "link",
@@ -4329,26 +4454,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia6-l3/01-fiche-de-la-leçon.fr.pdf",
-        "size": 171100
+        "size": 171697
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia6-l3/01-lesson-sheet.en.pdf",
-        "size": 163731
+        "size": 164329
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia6-l3/01-ملخص-الدرس.ar.pdf",
-        "size": 147663
+        "size": 147722
       },
       {
         "kind": "link",
@@ -4367,26 +4495,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia6-l4/01-fiche-de-la-leçon.fr.pdf",
-        "size": 157052
+        "size": 157334
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia6-l4/01-lesson-sheet.en.pdf",
-        "size": 148596
+        "size": 149193
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia6-l4/01-ملخص-الدرس.ar.pdf",
-        "size": 138529
+        "size": 138592
       },
       {
         "kind": "link",
@@ -4405,26 +4536,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia6-l6/01-fiche-de-la-leçon.fr.pdf",
-        "size": 191074
+        "size": 215250
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia6-l6/01-lesson-sheet.en.pdf",
-        "size": 182306
+        "size": 204710
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia6-l6/01-ملخص-الدرس.ar.pdf",
-        "size": 160437
+        "size": 171479
       },
       {
         "kind": "link",
@@ -4443,26 +4577,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia7-l1/01-fiche-de-la-leçon.fr.pdf",
-        "size": 172825
+        "size": 172494
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia7-l1/01-lesson-sheet.en.pdf",
-        "size": 159908
+        "size": 159572
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia7-l1/01-ملخص-الدرس.ar.pdf",
-        "size": 147294
+        "size": 147189
       },
       {
         "kind": "link",
@@ -4475,26 +4612,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia7-l2/01-fiche-de-la-leçon.fr.pdf",
-        "size": 166375
+        "size": 166043
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia7-l2/01-lesson-sheet.en.pdf",
-        "size": 158532
+        "size": 158196
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia7-l2/01-ملخص-الدرس.ar.pdf",
-        "size": 138561
+        "size": 138444
       },
       {
         "kind": "link",
@@ -4507,26 +4647,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia7-l3/01-fiche-de-la-leçon.fr.pdf",
-        "size": 173813
+        "size": 173178
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia7-l3/01-lesson-sheet.en.pdf",
-        "size": 166332
+        "size": 165681
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia7-l3/01-ملخص-الدرس.ar.pdf",
-        "size": 158533
+        "size": 158424
       },
       {
         "kind": "link",
@@ -4545,26 +4688,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia8-l1/01-fiche-de-la-leçon.fr.pdf",
-        "size": 164717
+        "size": 164765
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia8-l1/01-lesson-sheet.en.pdf",
-        "size": 160311
+        "size": 160354
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia8-l1/01-ملخص-الدرس.ar.pdf",
-        "size": 139578
+        "size": 139623
       },
       {
         "kind": "link",
@@ -4607,26 +4753,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia8-l2/01-fiche-de-la-leçon.fr.pdf",
-        "size": 169067
+        "size": 169115
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia8-l2/01-lesson-sheet.en.pdf",
-        "size": 163928
+        "size": 163971
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia8-l2/01-ملخص-الدرس.ar.pdf",
-        "size": 143192
+        "size": 143235
       },
       {
         "kind": "pdf",
@@ -4669,26 +4818,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia8-l3/01-fiche-de-la-leçon.fr.pdf",
-        "size": 136984
+        "size": 151247
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia8-l3/01-lesson-sheet.en.pdf",
-        "size": 138245
+        "size": 153657
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia8-l3/01-ملخص-الدرس.ar.pdf",
-        "size": 120395
+        "size": 129040
       },
       {
         "kind": "link",
@@ -4707,26 +4859,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia8-l4/01-fiche-de-la-leçon.fr.pdf",
-        "size": 166834
+        "size": 166884
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia8-l4/01-lesson-sheet.en.pdf",
-        "size": 164463
+        "size": 164510
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia8-l4/01-ملخص-الدرس.ar.pdf",
-        "size": 145666
+        "size": 145708
       },
       {
         "kind": "link",
@@ -4745,26 +4900,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia8-l5/01-fiche-de-la-leçon.fr.pdf",
-        "size": 169823
+        "size": 169879
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia8-l5/01-lesson-sheet.en.pdf",
-        "size": 161664
+        "size": 161727
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia8-l5/01-ملخص-الدرس.ar.pdf",
-        "size": 140269
+        "size": 140316
       },
       {
         "kind": "link",
@@ -4783,26 +4941,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia8-l7/01-fiche-de-la-leçon.fr.pdf",
-        "size": 216392
+        "size": 216445
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia8-l7/01-lesson-sheet.en.pdf",
-        "size": 205412
+        "size": 205473
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia8-l7/01-ملخص-الدرس.ar.pdf",
-        "size": 172555
+        "size": 172665
       },
       {
         "kind": "link",
@@ -4821,26 +4982,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia8-l6/01-fiche-de-la-leçon.fr.pdf",
-        "size": 167575
+        "size": 167627
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia8-l6/01-lesson-sheet.en.pdf",
-        "size": 164236
+        "size": 164292
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia8-l6/01-ملخص-الدرس.ar.pdf",
-        "size": 144150
+        "size": 144204
       },
       {
         "kind": "link",
@@ -4859,26 +5023,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia8-l8/01-fiche-de-la-leçon.fr.pdf",
-        "size": 196292
+        "size": 195685
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia8-l8/01-lesson-sheet.en.pdf",
-        "size": 196605
+        "size": 195989
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia8-l8/01-ملخص-الدرس.ar.pdf",
-        "size": 161555
+        "size": 161552
       },
       {
         "kind": "link",
@@ -4897,26 +5064,29 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/ia9-l1/01-fiche-de-la-leçon.fr.pdf",
-        "size": 150859
+        "size": 167233
       },
       {
         "kind": "pdf",
         "title": "Lesson sheet",
+        "fiche": true,
         "file": "01-lesson-sheet.en.pdf",
         "lang": "en",
         "path": "ressources/ia9-l1/01-lesson-sheet.en.pdf",
-        "size": 149816
+        "size": 166605
       },
       {
         "kind": "pdf",
         "title": "ملخص الدرس",
+        "fiche": true,
         "file": "01-ملخص-الدرس.ar.pdf",
         "lang": "ar",
         "path": "ressources/ia9-l1/01-ملخص-الدرس.ar.pdf",
-        "size": 135220
+        "size": 145160
       },
       {
         "kind": "link",
@@ -4929,6 +5099,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv0-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -4951,6 +5122,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv0-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -4979,6 +5151,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv0-l7/01-fiche-de-la-leçon.fr.pdf",
@@ -5001,6 +5174,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv0-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -5041,6 +5215,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv0-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -5087,6 +5262,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv0-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -5133,6 +5309,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv0-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -5155,6 +5332,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv1-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -5177,6 +5355,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv1-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -5199,6 +5378,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv1-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -5257,6 +5437,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv1-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -5291,6 +5472,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv1-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -5319,6 +5501,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv1-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -5341,6 +5524,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv2-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -5363,6 +5547,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv2-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -5385,6 +5570,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv2-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -5407,6 +5593,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv2-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -5429,6 +5616,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv2-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -5463,6 +5651,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv3-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -5491,6 +5680,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv3-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -5543,6 +5733,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv3-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -5595,6 +5786,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv3-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -5623,6 +5815,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv3-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -5657,6 +5850,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv3-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -5715,6 +5909,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv3-l7/01-fiche-de-la-leçon.fr.pdf",
@@ -5773,6 +5968,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv4-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -5795,6 +5991,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv4-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -5823,6 +6020,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv4-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -5851,6 +6049,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv4-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -5879,6 +6078,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv4-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -5907,6 +6107,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv4-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -5954,6 +6155,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv5-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -5976,6 +6178,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv5-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -6004,6 +6207,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv5-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -6050,6 +6254,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv5-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -6078,6 +6283,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv5-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -6130,6 +6336,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv5-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -6158,6 +6365,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv6-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -6210,6 +6418,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv6-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -6256,6 +6465,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv6-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -6302,6 +6512,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv6-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -6349,6 +6560,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv6-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -6395,6 +6607,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv7-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -6417,6 +6630,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv7-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -6439,6 +6653,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv7-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -6479,6 +6694,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv7-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -6507,6 +6723,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv7-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -6541,6 +6758,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv7-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -6575,6 +6793,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv7-l7/01-fiche-de-la-leçon.fr.pdf",
@@ -6603,6 +6822,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv8-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -6637,6 +6857,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv8-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -6665,6 +6886,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv8-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -6699,6 +6921,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv8-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -6727,6 +6950,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv8-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -6767,6 +6991,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv8-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -6801,6 +7026,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv8-l7/01-fiche-de-la-leçon.fr.pdf",
@@ -6841,6 +7067,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv8-l8/01-fiche-de-la-leçon.fr.pdf",
@@ -6881,6 +7108,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv9-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -6903,6 +7131,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv9-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -6949,6 +7178,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv9-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -6983,6 +7213,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv9-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -7005,6 +7236,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv9-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -7027,6 +7259,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv9-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -7055,6 +7288,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv10-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -7077,6 +7311,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv10-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -7106,6 +7341,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv10-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -7134,6 +7370,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv10-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -7156,6 +7393,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv11-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -7178,6 +7416,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv11-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -7206,6 +7445,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv11-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -7252,6 +7492,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv11-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -7286,6 +7527,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv11-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -7314,6 +7556,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv11-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -7342,6 +7585,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv12-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -7370,6 +7614,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv12-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -7411,6 +7656,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv12-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -7463,6 +7709,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv12-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -7509,6 +7756,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv12-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -7549,6 +7797,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv13-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -7571,6 +7820,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv13-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -7599,6 +7849,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv13-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -7627,6 +7878,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv13-l4/01-fiche-de-la-leçon.fr.pdf",
@@ -7673,6 +7925,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv13-l5/01-fiche-de-la-leçon.fr.pdf",
@@ -7695,6 +7948,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv13-l6/01-fiche-de-la-leçon.fr.pdf",
@@ -7717,6 +7971,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv14-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -7739,6 +7994,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv14-l2/01-fiche-de-la-leçon.fr.pdf",
@@ -7761,6 +8017,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv14-l3/01-fiche-de-la-leçon.fr.pdf",
@@ -7783,6 +8040,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv15-l1/01-fiche-de-la-leçon.fr.pdf",
@@ -7817,6 +8075,7 @@
       {
         "kind": "pdf",
         "title": "Fiche de la leçon",
+        "fiche": true,
         "file": "01-fiche-de-la-leçon.fr.pdf",
         "lang": "fr",
         "path": "ressources/dv15-l2/01-fiche-de-la-leçon.fr.pdf",

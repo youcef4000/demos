@@ -1,6 +1,6 @@
 // Leçons ajoutées à la Formation IA (novembre 2026), après l'analyse comparative avec une autre formation
 // vidéo IA : ce qui manquait pour des pubs qui vendent. Contenu original, écrit pour Hooked Academy.
-// - STRATEGIE : nouveau module « Stratégie de pub » (quoi dire, à qui), placé avant l'UGC ;
+// - STRATEGIE : module « Stratégie de pub » (quoi dire, à qui), retiré du parcours fin décembre 2026 (gardé ici) ;
 // - AJOUTS : nouvelles leçons ajoutées à la fin des modules existants.
 // Les numéros (module et leçon) sont attribués dans programme-ia.js ; les identifiants ne changent jamais.
 // « say » : texte du prompteur, en darija, à enregistrer dans le studio voix off de l'espace équipe.

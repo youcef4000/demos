@@ -73,11 +73,11 @@ a نعم. في المشغّل، اضغط زر السرعة: ينتقل من 1× 
 @ temps-par-jour | formation
 K combien de temps par jour, durée de la formation, planning, travail à côté, étudiant, finir la formation, how long, time per day, schedule, busy, كم من الوقت, مدة التكوين, جدول, ch7al wa9t, ma3andich lwa9t, pas le temps, je n’ai pas le temps de suivre, manque de temps
 F Combien de temps faut-il par jour ?
-f Une leçon par jour est un bon rythme : la vidéo de cours dure 2 minutes au maximum, puis l’exercice te prend plus de temps, selon ce que tu produis. Les ateliers filmés sont plus longs. Avec 68 leçons par formation, tu finis en deux à trois mois environ à une leçon par jour. Mieux vaut un peu chaque jour qu’une grosse journée puis plus rien.
+f Une leçon par jour est un bon rythme : la vidéo de cours dure 2 minutes au maximum, puis l’exercice te prend plus de temps, selon ce que tu produis. Les ateliers filmés sont plus longs. Avec 60 à 90 leçons selon la formation, tu finis en deux à trois mois environ à une leçon par jour. Mieux vaut un peu chaque jour qu’une grosse journée puis plus rien.
 E How much time do I need per day?
-e One lesson a day is a good pace: the course video lasts 2 minutes at most, then the exercise takes longer depending on what you produce. Filmed workshops are longer. With 68 lessons per course, you finish in about two to three months at one lesson a day. A little each day beats one big day and then nothing.
+e One lesson a day is a good pace: the course video lasts 2 minutes at most, then the exercise takes longer depending on what you produce. Filmed workshops are longer. With 60 to 90 lessons depending on the course, you finish in about two to three months at one lesson a day. A little each day beats one big day and then nothing.
 A كم من الوقت أحتاج كل يوم؟
-a درس واحد في اليوم وتيرة جيدة: فيديو الدرس لا يتجاوز دقيقتين، ثم يأخذ التمرين وقتًا أطول حسب ما تنتجه. الورشات المصوّرة أطول. مع 68 درسًا في كل تكوين، تنتهي خلال شهرين إلى ثلاثة أشهر تقريبًا بدرس في اليوم. القليل كل يوم أفضل من يوم طويل ثم لا شيء.
+a درس واحد في اليوم وتيرة جيدة: فيديو الدرس لا يتجاوز دقيقتين، ثم يأخذ التمرين وقتًا أطول حسب ما تنتجه. الورشات المصوّرة أطول. مع 60 إلى 90 درسًا حسب التكوين، تنتهي خلال شهرين إلى ثلاثة أشهر تقريبًا بدرس في اليوم. القليل كل يوم أفضل من يوم طويل ثم لا شيء.
 
 @ reprendre-pause | formation
 K reprendre, pause, en retard, démotivé, décroché, motivation, arrêté, come back, behind, motivation lost, العودة, تأخرت, تحفيز, كسل, habest, retard, pris du retard

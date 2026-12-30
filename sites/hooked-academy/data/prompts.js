@@ -1180,7 +1180,7 @@ export const DEMO_TEMPLATES = ['hooks', 'image', 'site'];
 /** Module de leçon → modèle à proposer sous la vidéo (« Générer le prompt de cette leçon »). */
 export const LESSON_TEMPLATE = {
   m2: 'hooks', m3: 'script', m4: 'script', m5: 'tournage', m6: 'angles', m7: 'script', m9: 'tournage', m10: 'angles', m11: 'texte', m12: 'script',
-  ia1: 'ameliorer', ia2: 'image', ia3: 'video', ia4: 'voix', ia10: 'angles', ia5: 'storyboard', ia6: 'video', ia7: 'analyse', ia8: 'prospect',
+  ia1: 'ameliorer', ia2: 'image', ia3: 'video', ia4: 'voix', ia5: 'storyboard', ia6: 'video', ia7: 'analyse', ia8: 'prospect',
   dv4: 'site', dv8: 'secu', dv9: 'feature', dv10: 'bug', dv13: 'prospect', dv14: 'offre',
 };
 

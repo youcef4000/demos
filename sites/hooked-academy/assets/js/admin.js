@@ -1478,7 +1478,8 @@ function srvItem(x) {
 }
 function itemsOf(l) {
   const raw = MANI?.lessons?.[l.id];
-  const team = (Array.isArray(raw) ? raw : []).map(normItem).filter(Boolean);
+  // Résumé de la leçon : au nom de la vidéo, comme chez l'étudiant
+  const team = (Array.isArray(raw) ? raw : []).map((x) => normItem(x?.fiche ? { ...x, title: t('ad.rs.sum', { title: l.title }) } : x)).filter(Boolean);
   const srv = (D?.res?.[l.id] || []).map(srvItem);
   const built = (l.res || []).filter((r) => r && r.text).map((r) => ({ kind: 'prompt', title: r.title || t('ad.rs.kind.prompt'), text: r.text, href: '', size: 0, lang: null, builtin: true }));
   return [...srv, ...team, ...built];

@@ -145,7 +145,7 @@ const DETECT = [
   ['expo', /\bexpo\b/i],
   ['shadcn', /shadcn/i],
 ];
-const DEFAULT = { ia0: ['chatgpt', 'claude'], ia1: ['chatgpt', 'claude'], ia2: ['gemini', 'canva'], ia3: ['veo', 'kling', 'capcut'], ia4: ['elevenlabs', 'capcut'], ia10: ['adlib', 'chatgpt'], ia5: ['elevenlabs', 'higgsfield'], ia6: ['higgsfield', 'capcut'], ia7: ['lab', 'adlib'], ia8: ['chatgpt', 'canva'], ia9: ['lab', 'chatgpt'],
+const DEFAULT = { ia0: ['chatgpt', 'claude'], ia1: ['chatgpt', 'claude'], ia2: ['gemini', 'canva'], ia3: ['veo', 'kling', 'capcut'], ia4: ['elevenlabs', 'capcut'], ia5: ['elevenlabs', 'higgsfield'], ia6: ['higgsfield', 'capcut'], ia7: ['lab', 'adlib'], ia8: ['chatgpt', 'canva'], ia9: ['lab', 'chatgpt'],
   m0: ['capcut', 'canva'], m1: ['capcut', 'canva'], m2: ['capcut', 'chatgpt'], m3: ['chatgpt', 'canva'], m4: ['capcut', 'chatgpt'], m5: ['capcut', 'canva'], m6: ['canva', 'chatgpt'],
   m7: ['adlib', 'capcut'], m8: ['capcut'], m9: ['capcut'], m10: ['adlib', 'chatgpt'], m11: ['canva', 'capcut'], m12: ['capcut', 'canva'],
   dv0: ['claudeapp', 'claudecode'], dv1: ['claudecode', 'codex'], dv2: ['claudecode', 'mdn'], dv3: ['claudecode', 'github'], dv4: ['pagespeed', 'mdn'], dv5: ['github', 'git'],

@@ -202,6 +202,22 @@ sous-dossiers et liens symboliques, plafonne le texte d'un prompt (20 000 caract
 fichiers de plus de 25 Mo (limite de Cloudflare) ; chaque écart est signalé dans le résumé de l'action.
 Mode d'emploi pour l'équipe : `sites/hooked-academy/ressources/LISEZMOI.md`.
 
+### La bibliothèque de documents (page Ressources)
+
+Modèles, check-lists et tableaux à remplir, en fr, en et ar : `documents/contenu_*.py` (le contenu), `documents/moteur.py` (mise en
+page PDF, Word, Excel), `documents/fabrique.py` (fabrique tout, range et écrit l'index). Un document n'y est qu'une fois.
+
+```bash
+python3 -B tools/hooked-academy/documents/fabrique.py               # tout (20 s)
+python3 -B tools/hooked-academy/documents/fabrique.py 100-hooks     # un seul document
+```
+
+- Demande Chromium (Playwright), LibreOffice, poppler, `python-docx`, `openpyxl` et `Pillow`.
+- Sortie : `ressources/documents/<tous|creative|ia|dev>/<id>/` et `data/documents.js` (l'index lu par la page). Le dossier dit qui
+  y a accès, vérifié par le serveur : « tous » = une formation en cours, sinon la formation du même nom ; jamais la démo.
+- `REPRIS` (dans `fabrique.py`) : documents déjà rangés dans une leçon, repris dans l'index sans être copiés.
+- Pas de lien vers un site, pas de résumé de cours (onglet à part), pas de chiffre présenté comme vrai : les exemples le disent.
+
 ```bash
 node tools/hooked-academy/ressources.mjs           # régénère le manifeste (s'il a changé)
 node tools/hooked-academy/ressources.mjs --check   # vérifie seulement (code 1 s'il n'est pas à jour)

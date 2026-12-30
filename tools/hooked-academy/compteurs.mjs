@@ -29,7 +29,7 @@ const w = (text) => (_, a, b) => `${a}${text}${b}`;
 // Pages simplifiées (tools/hooked-academy/pages-simples) : « N leçons » de la formation de la page, en haut, avec le
 // nombre aussi dans data-lessons (repli des cartes de prix quand le catalogue ne répond pas).
 const lessonsTag = (track) => [
-  new RegExp(`(<span class="js-lessons" data-track="${track}" data-lessons=")\\d*(">)[^<]*(</span>)`),
+  new RegExp(`(<span class="js-lessons" data-track="${track}" data-lessons=")\\d*(">)[^<]*(</span>)`, 'g'),
   (_, a, b, c) => `${a}${C[track].lessons}${b}${nL(C[track].lessons)}${c}`,
 ];
 const RULES = [
