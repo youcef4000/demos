@@ -30,7 +30,7 @@
     "fn.f.ds2": "② Confirmation sur WhatsApp (dernière étape)",
     "fn.f.ds3": "③ Un court appel, et tu commences",
     "fn.f.dwa": "Confirmer sur WhatsApp",
-    "fn.f.dcod": "📦 Paiement à la livraison — tu ne paies rien aujourd’hui",
+    "fn.f.dcod": "📦 Paiement : main à main, CCP ou BaridiMob",
     "fn.f.dmsg": "Salam, je suis {name} (wilaya : {wilaya}). Je viens de m’inscrire à {formule} sur Hooked Academy et je souhaite confirmer mon inscription ✅"
   },
   "en": {
@@ -64,7 +64,7 @@
     "fn.f.ds2": "② Confirm on WhatsApp (last step)",
     "fn.f.ds3": "③ A short call, and you start",
     "fn.f.dwa": "Confirm on WhatsApp",
-    "fn.f.dcod": "📦 Cash on delivery — you pay nothing today",
+    "fn.f.dcod": "📦 Payment: in person, CCP or BaridiMob",
     "fn.f.dmsg": "Hi, I’m {name}, from the wilaya of {wilaya}. I just signed up for {formule} on Hooked Academy and I’d like to confirm my sign-up ✅"
   },
   "ar": {
@@ -98,7 +98,7 @@
     "fn.f.ds2": "② تأكيد على واتساب (آخر خطوة)",
     "fn.f.ds3": "③ مكالمة قصيرة وتبدا",
     "fn.f.dwa": "أكد تسجيلي على واتساب",
-    "fn.f.dcod": "📦 الدفع عند الاستلام — ما تخلص والو اليوم",
+    "fn.f.dcod": "📦 الدفع: يد بيد أو CCP أو بريدي موب",
     "fn.f.dmsg": "السلام عليكم، أنا {name} من ولاية {wilaya}. سجلت في {formule} على Hooked Academy ونحب نأكد التسجيل ✅"
   }
 }

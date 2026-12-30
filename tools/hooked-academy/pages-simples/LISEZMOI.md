@@ -33,6 +33,13 @@ l'inscription, « Commander ma formation » à la fin. Tout lien vers `#inscript
 WhatsApp échapperait au formulaire et au suivi des publicités. Sur téléphone, la barre du bas (`#dock`) ne s'affiche que si
 aucun bouton de la page n'est à l'écran.
 
+## Prix et paiement (30 décembre 2026)
+
+Jamais « 0 DA » : les gens croient que c'est gratuit. La section confiance montre le vrai prix en grand. Trois moyens de
+paiement : main à main (à la livraison), CCP, BaridiMob. Ils sont cités seulement là où l'on parle de payer : le bon de
+commande, le pack, l'étape 3, l'écran final et la question « Comment se passe le paiement ? » (`data/faq.json` ; au
+démarrage, `server/index.mjs` corrige la réponse déjà enregistrée).
+
 ## Avis des élèves
 
 La section « Ce que disent nos élèves » est prête, avant les prix. Elle reste cachée tant que `data/avis.js` est vide.

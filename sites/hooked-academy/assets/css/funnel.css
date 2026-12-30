@@ -1706,12 +1706,14 @@ html[lang='ar'] .qz-lock h3 {
   color: #15120f;
 }
 .tk-now dd {
-  font: 900 clamp(46px, 12vw, 58px)/1 var(--f-disp);
-  letter-spacing: -0.04em;
+  font: 900 clamp(38px, 10vw, 48px)/1 var(--f-disp);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
 }
 html[lang='ar'] .tk-now dd {
   padding-bottom: 12px;
-  font-size: 44px;
+  font-size: 38px;
   letter-spacing: 0;
 }
 .tk .bt {

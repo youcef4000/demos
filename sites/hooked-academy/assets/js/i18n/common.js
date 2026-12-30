@@ -160,7 +160,7 @@ add({
 });
 
 // Questionnaire avant l'inscription (assets/js/quiz.js, landing et /ia/) et statut « Non qualifiée » (équipe).
-// Q4 : prix des formules (data/offres.js) ; paiement à la livraison uniquement.
+// Q4 : prix des formules (data/offres.js) ; main à main, CCP ou BaridiMob.
 add({
   fr: {
     'status.non_qualifiee': 'Non qualifiée',
@@ -197,7 +197,7 @@ add({
     'qz.n2.semaine': 'Cette semaine',
     'qz.n2.mois': 'Ce mois-ci',
     'qz.n2.plus_tard': 'Plus tard',
-    'qz.n3.x': 'De 20 000 à 35 000 DA, payés une seule fois, à la livraison.',
+    'qz.n3.x': 'De 20 000 à 35 000 DA, payés une seule fois.',
     'qz.n3': 'C’est dans ton budget ?',
     'qz.n3.oui': 'Oui',
     'qz.n3.oui_appel': 'Oui, après l’appel',
@@ -244,7 +244,7 @@ add({
     'qz.n2.semaine': 'This week',
     'qz.n2.mois': 'This month',
     'qz.n2.plus_tard': 'Later',
-    'qz.n3.x': 'From 20,000 to 35,000 DA, paid once, on delivery.',
+    'qz.n3.x': 'From 20,000 to 35,000 DA, paid once.',
     'qz.n3': 'Does it fit your budget?',
     'qz.n3.oui': 'Yes',
     'qz.n3.oui_appel': 'Yes, after the call',
@@ -291,7 +291,7 @@ add({
     'qz.n2.semaine': 'هاد السمانة',
     'qz.n2.mois': 'هاد الشهر',
     'qz.n2.plus_tard': 'من بعد',
-    'qz.n3.x': 'من 20.000 حتى 35.000 دج، تخلّصهم مرة وحدة عند الاستلام.',
+    'qz.n3.x': 'من 20.000 حتى 35.000 دج، تخلّصهم مرة وحدة.',
     'qz.n3': 'يناسب الميزانية تاعك؟',
     'qz.n3.oui': 'إيه',
     'qz.n3.oui_appel': 'إيه، بعد المكالمة',

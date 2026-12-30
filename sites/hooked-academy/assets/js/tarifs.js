@@ -8,7 +8,7 @@
 // - Les trois cartes ont la même liste : seul le nombre de leçons change. Le générateur de prompts, les ateliers et
 //   les ressources sont dans toutes les formules (le studio de prompts est ouvert à tout élève) ; aucune carte ne doit
 //   laisser croire qu'un avantage est réservé au pack.
-// - Moins de douleur de payer : « 0 DA aujourd'hui · paiement à la livraison » sous le bouton du pack.
+// - Les moyens de paiement sous le bouton du pack (jamais « 0 DA aujourd'hui » : on croit que c'est gratuit).
 // Aucun faux avis, faux chiffre ni faux compte à rebours. Sources et choix : formations/tarifs/README.md.
 // Mouvement : les cartes entrent une à une au défilement ; sur le pack, le prix séparé se barre et le prix descend
 // jusqu'au prix du pack, puis l'économie apparaît. Rien ne bouge en « mouvement réduit ».
@@ -45,7 +45,7 @@ add({
     'tf.go.creative': 'Commander la Créative',
     'tf.go.ia': 'Commander l’IA',
     'tf.go.dev': 'Commander Sites & Apps',
-    'tf.sub': '0 DA aujourd’hui · paiement à la livraison',
+    'tf.sub': 'Main à main, CCP ou BaridiMob',
     'tf.soon': 'Formation Sites & Apps : bientôt disponible',
     'tf.cohort': 'Inscriptions ouvertes · {c}',
     'tf.next': 'Tu commences quand tu veux',
@@ -78,7 +78,7 @@ add({
     'tf.go.creative': 'Order Creative',
     'tf.go.ia': 'Order AI',
     'tf.go.dev': 'Order Sites & Apps',
-    'tf.sub': '0 DZD today · cash on delivery',
+    'tf.sub': 'In person, CCP or BaridiMob',
     'tf.soon': 'Sites & Apps Course: coming soon',
     'tf.cohort': 'Sign-ups open · {c}',
     'tf.next': 'Start whenever you like',
@@ -111,7 +111,7 @@ add({
     'tf.go.creative': 'أطلب الكرياتيف',
     'tf.go.ia': 'أطلب الذكاء الاصطناعي',
     'tf.go.dev': 'أطلب المواقع والتطبيقات',
-    'tf.sub': '0 دج اليوم · الدفع عند الاستلام',
+    'tf.sub': 'يدًا بيد أو CCP أو بريدي موب',
     'tf.soon': 'تكوين المواقع والتطبيقات: قريبًا',
     'tf.cohort': 'التسجيل مفتوح · {c}',
     'tf.next': 'تبدا وقتما تحب',

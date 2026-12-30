@@ -263,8 +263,8 @@ def page(v):
     <div class="tk" data-r>
       <p class="tk-h"><span data-i18n="fn.tk.t">{fr('fn.tk.t')}</span><b data-i18n="{p}.bar">{fr(p + '.bar')}</b></p>
       <dl class="tk-l">
-        <div class="tk-now"><dt data-i18n="fn.tk.now">{fr('fn.tk.now')}</dt><dd data-i18n="fn.tk.zero">{fr('fn.tk.zero')}</dd></div>
-        <div><dt data-i18n="fn.tk.del">{fr('fn.tk.del')}</dt><dd data-price-s="{track}">{price}</dd></div>
+        <div class="tk-now"><dt data-i18n="fn.tk.now">{fr('fn.tk.now')}</dt><dd data-price-s="{track}">{price}</dd></div>
+        <div><dt data-i18n="fn.tk.pay">{fr('fn.tk.pay')}</dt><dd data-i18n="fn.tk.payx">{fr('fn.tk.payx')}</dd></div>
         <div><dt data-i18n="fn.tk.sub">{fr('fn.tk.sub')}</dt><dd data-i18n="fn.tk.subx">{fr('fn.tk.subx')}</dd></div>
         <div><dt data-i18n="fn.tk.acc">{fr('fn.tk.acc')}</dt><dd data-i18n="fn.tk.accx">{fr('fn.tk.accx')}</dd></div>
         <div><dt data-i18n="fn.tk.cer">{fr('fn.tk.cer')}</dt><dd data-i18n="fn.tk.cerx">{fr('fn.tk.cerx')}</dd></div>
@@ -336,7 +336,7 @@ def page(v):
           </ol>
           <p id="done-x">Pour réserver ta place, confirme ton inscription sur WhatsApp. Le message est déjà écrit : appuie simplement sur Envoyer. Les inscriptions confirmées sur WhatsApp sont traitées en premier.</p>
           <a class="fd-wa" id="done-wa" href="https://wa.me/213784301814" target="_blank" rel="noopener">{ic('wa', '')}<span data-i18n="fn.f.dwa">Confirmer sur WhatsApp</span></a>
-          <p class="fd-cod" data-i18n="fn.f.dcod">📦 Paiement à la livraison — tu ne paies rien aujourd’hui</p>
+          <p class="fd-cod" data-i18n="fn.f.dcod">📦 Paiement : main à main, CCP ou BaridiMob</p>
         </div>
         <!-- Inscription non qualifiée (quiz.js) : merci, une leçon, WhatsApp -->
         <div class="form-done form-nq" id="form-nq" hidden tabindex="-1"></div>
