@@ -19,7 +19,7 @@ import { buildHtml, renderPdf, parse } from './pdf-ressource.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, '../../sites/hooked-academy');
 globalThis.localStorage = { getItem: () => null, setItem: () => {} };
-const { MODULES, modCode } = await import(pathToFileURL(path.join(SITE, 'data/programme.js')).href);
+const { MODULES } = await import(pathToFileURL(path.join(SITE, 'data/programme.js')).href);
 const { OUTILS } = await import(pathToFileURL(path.join(SITE, 'data/outils.js')).href);
 // Hooked Lab pas encore ouvert : les traductions passent par le même masque que le site (data/hooked-lab.js)
 const { LAB, MASQUE, masquer: masquerListe, sansLab: sansLabListe } = await import(pathToFileURL(path.join(SITE, 'data/hooked-lab.js')).href);
@@ -39,9 +39,9 @@ const COURSE = {
 };
 const FILE = { fr: '01-fiche-de-la-leçon', en: '01-lesson-sheet', ar: '01-ملخص-الدرس' };
 const T = {
-  fr: { lesson: 'Leçon', sheet: 'fiche de la leçon', ess: 'L’essentiel', meth: 'La méthode de la vidéo', prompts: 'Les prompts de l’atelier', ex: 'L’exercice', quiz: 'Vérifie-toi', answer: 'Réponse', tools: 'Les outils', note: 'Remplace ce qui est entre crochets [ ] par ton produit, ta cible, ta ville.', video: 'Le prompt de la vidéo' },
-  en: { lesson: 'Lesson', sheet: 'lesson sheet', ess: 'Key points', meth: 'The method from the video', prompts: 'Workshop prompts', ex: 'The exercise', quiz: 'Check yourself', answer: 'Answer', tools: 'Tools', note: 'Replace what is in square brackets [ ] with your product, audience and city.', video: 'The prompt from the video' },
-  ar: { lesson: 'الدرس', sheet: 'ملخص الدرس', ess: 'الأساسي', meth: 'طريقة الفيديو', prompts: 'برومبتات الورشة', ex: 'التمرين', quiz: 'اختبر نفسك', answer: 'الجواب', tools: 'الأدوات', note: 'استبدل ما بين المعقوفين [ ] بمنتجك وجمهورك ومدينتك.', video: 'برومبت الفيديو' },
+  fr: { module: 'Module', lesson: 'Leçon', sheet: 'fiche de la leçon', ess: 'L’essentiel', meth: 'La méthode de la vidéo', prompts: 'Les prompts de l’atelier', ex: 'L’exercice', quiz: 'Vérifie-toi', answer: 'Réponse', tools: 'Les outils', note: 'Remplace ce qui est entre crochets [ ] par ton produit, ta cible, ta ville.', video: 'Le prompt de la vidéo' },
+  en: { module: 'Module', lesson: 'Lesson', sheet: 'lesson sheet', ess: 'Key points', meth: 'The method from the video', prompts: 'Workshop prompts', ex: 'The exercise', quiz: 'Check yourself', answer: 'Answer', tools: 'Tools', note: 'Replace what is in square brackets [ ] with your product, audience and city.', video: 'The prompt from the video' },
+  ar: { module: 'الوحدة', lesson: 'الدرس', sheet: 'ملخص الدرس', ess: 'الأساسي', meth: 'طريقة الفيديو', prompts: 'برومبتات الورشة', ex: 'التمرين', quiz: 'اختبر نفسك', answer: 'الجواب', tools: 'الأدوات', note: 'استبدل ما بين المعقوفين [ ] بمنتجك وجمهورك ومدينتك.', video: 'برومبت الفيديو' },
 };
 
 // Outils cités → liens (page officielle, ou lien de parrainage de l'équipe quand il existe, comme dans l'espace étudiant)
@@ -240,7 +240,7 @@ function method(scenes) {
 function sheet(m, l, lang) {
   const t = T[lang];
   const tools = linksOf(m, l);
-  const md = [`# ${clean(l.title)}`, `_${COURSE[m.track][lang]} · ${modCode(m)} · ${t.lesson} ${String(l.n).padStart(2, '0')} — ${clean(m.title)}_`, ''];
+  const md = [`# ${clean(l.title)}`, `_${COURSE[m.track][lang]} · ${m.intro ? '' : `${t.module} ${m.n} · `}${t.lesson} ${l.n} — ${clean(m.title)}_`, ''];
   if (l.key?.length) md.push(`## ${t.ess}`, ...l.key.map((k) => `- ${clean(k)}`), '');
   const meth = method(l.scenes || []);
   if (meth.length) md.push(`## ${t.meth}`, ...meth);

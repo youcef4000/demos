@@ -10,7 +10,6 @@ import { BASE, sceneDuration } from './durees.js';
 import { markSVG } from '../assets/js/brand.js';
 import { lang, t as tr } from '../assets/js/i18n.js';
 import '../assets/js/i18n/motion.js';
-import { modCode } from '../data/cours.js';
 
 /** Durée de base de chaque type de scène, et durée d'une scène : motion/durees.js (partagé avec le serveur). */
 export { BASE, sceneDuration };
@@ -104,7 +103,7 @@ export function compose(lesson, mount, { module, next, chrome = true } = {}) {
   if (DEV) root.classList.add('is-dev');
   root.dataset.lang = lang;
   root.style.setProperty('--accent', module?.color || 'var(--gold-400)');
-  const code = tr('mo.code', { mod: modCode(module || { n: 0 }), n: String(lesson.n ?? 0).padStart(2, '0') });
+  const code = tr('mo.title.kicker', { mod: module?.n ?? 0, n: lesson.n ?? 0 });
   // Hors français, le titre de l'en-tête se coupe proprement (…) s'il est trop long
   const headTitle = lang === 'fr' ? esc(lesson.title) : `<span class="mx-tt">${esc(lesson.title)}</span>`;
   root.innerHTML = `

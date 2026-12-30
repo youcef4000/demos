@@ -3328,5 +3328,95 @@
    "en": "It’s being prepared and will be available soon. We don’t announce a date until it’s ready. You’ll learn to create, secure and sell websites and apps with AI. If you’re interested, tell the team on WhatsApp: you’ll be told when it opens. Meanwhile, the AI Course is a good foundation.",
    "ar": "هو قيد التحضير وسيكون متاحًا قريبًا. لا نعلن عن تاريخ ما لم يكن جاهزًا. ستتعلّم فيه إنشاء المواقع والتطبيقات وتأمينها وبيعها بالذكاء الاصطناعي. إذا كان يهمّك، فأخبر الفريق عبر واتساب: سنعلمك عند الافتتاح. وفي الانتظار، تكوين الذكاء الاصطناعي أساس جيد."
   }
+ },
+ {
+  "id": "remboursement",
+  "cat": "inscription",
+  "aud": "both",
+  "landing": false,
+  "les": "",
+  "kw": "remboursement, rembourser, satisfait ou remboursé, garantie, pas content, déçu, annuler, récupérer mon argent, refund, money back, guarantee, cancel, استرجاع المال, استرداد, ضمان, نرجع دراهمي, reda drahem, rembourssement",
+  "q": {
+   "fr": "Est-ce que je peux être remboursé ?",
+   "en": "Can I get a refund?",
+   "ar": "هل يمكنني استرجاع مالي؟"
+  },
+  "a": {
+   "fr": "Oui, satisfait ou remboursé pendant 7 jours. Les conditions : tu demandes dans les 7 jours après avoir reçu ton accès, tu as terminé moins de 10 leçons, et tu écris à l’équipe sur WhatsApp depuis ton numéro d’inscription en disant ce qui ne t’a pas convenu. Tu es remboursé par CCP ou BaridiMob sous 7 jours, et ton accès est fermé. C’est valable une seule fois par personne.",
+   "en": "Yes, you’re covered by a 7-day money-back guarantee. The conditions: you ask within 7 days of getting your access, you have completed fewer than 10 lessons, and you message the team on WhatsApp from the number you signed up with, saying what didn’t suit you. You’re refunded by CCP or BaridiMob within 7 days, and your access is closed. It’s valid once per person.",
+   "ar": "نعم، لديك ضمان استرجاع المال لمدة 7 أيام. الشروط: أن تطلب ذلك خلال 7 أيام من استلام حسابك، وأن تكون قد أنهيت أقل من 10 دروس، وأن تكتب إلى الفريق عبر واتساب من رقم التسجيل وتوضّح ما لم يناسبك. نعيد لك المال عبر CCP أو BaridiMob خلال 7 أيام، ويُغلق حسابك. الضمان صالح مرة واحدة لكل شخص."
+  }
+ },
+ {
+  "id": "delai-projet",
+  "cat": "formation",
+  "aud": "pro",
+  "landing": false,
+  "les": "m12-l2",
+  "kw": "délai correction, combien de temps correction, projet corrigé, quand réponse projet, projet en attente, validation projet, correction time, how long review, project feedback, مدة التصحيح, متى يصحح مشروعي, waqtach tsehhou projet",
+  "q": {
+   "fr": "En combien de temps mon projet final est-il corrigé ?",
+   "en": "How long does it take to review my final project?",
+   "ar": "كم يستغرق تصحيح مشروعي النهائي؟"
+  },
+  "a": {
+   "fr": "En 2 jours, 3 jours maximum après ton envoi. L’équipe regarde ta vidéo et te répond sur WhatsApp : soit ton projet est validé, soit elle te dit ce qu’il faut corriger. Dans ce cas, corrige et renvoie-le. Pour ne pas perdre de temps, relis la grille du projet final avant d’envoyer.",
+   "en": "2 days, 3 days maximum after you send it. The team watches your video and answers you on WhatsApp: either your project is approved, or they tell you what to fix. In that case, fix it and send it again. To save time, go through the final project checklist before you send it.",
+   "ar": "يومان، و3 أيام كحدّ أقصى بعد الإرسال. يشاهد الفريق الفيديو ويجيبك عبر واتساب: إما أن يُقبل مشروعك، أو يخبرك بما يجب تصحيحه. في هذه الحالة صحّحه وأعد إرساله. ولكي لا تضيّع الوقت، راجع قائمة التحقق الخاصة بالمشروع النهائي قبل الإرسال."
+  }
+ },
+ {
+  "id": "delai-whatsapp",
+  "cat": "plateforme",
+  "aud": "both",
+  "landing": false,
+  "les": "",
+  "kw": "délai réponse, temps de réponse, quand vous répondez, pas de réponse équipe, response time, when do you reply, متى تجيبون, مدة الرد, واتساب الفريق, waqtach tjawbou",
+  "q": {
+   "fr": "En combien de temps l’équipe répond sur WhatsApp ?",
+   "en": "How fast does the team reply on WhatsApp?",
+   "ar": "في كم من الوقت يجيب الفريق عبر واتساب؟"
+  },
+  "a": {
+   "fr": "L’équipe te répond le jour même. Pour aller plus vite, mets tout dans un seul message : ton nom, la leçon ou la page concernée, et une capture d’écran si quelque chose bloque. Écris depuis le numéro donné à l’inscription, on retrouve ton compte tout de suite.",
+   "en": "The team replies the same day. To go faster, put everything in one message: your name, the lesson or page concerned, and a screenshot if something is stuck. Write from the number you gave when signing up, so we find your account right away.",
+   "ar": "يجيبك الفريق في اليوم نفسه. ولكي يكون الرد أسرع، ضع كل شيء في رسالة واحدة: اسمك، والدرس أو الصفحة المعنية، وصورة للشاشة إذا كان هناك مشكل. اكتب من الرقم الذي أعطيته عند التسجيل، فنجد حسابك مباشرة."
+  }
+ },
+ {
+  "id": "groupe-telegram",
+  "cat": "plateforme",
+  "aud": "both",
+  "landing": false,
+  "les": "",
+  "kw": "groupe telegram, groupe étudiants, communauté, groupe privé, groupe whatsapp, rejoindre le groupe, échanger, telegram group, student group, community, مجموعة تيليغرام, مجموعة الطلبة, تلغرام, groupe ta3 les étudiants",
+  "q": {
+   "fr": "Y a-t-il un groupe pour les étudiants ?",
+   "en": "Is there a group for students?",
+   "ar": "هل توجد مجموعة للطلبة؟"
+  },
+  "a": {
+   "fr": "Oui, un groupe Telegram privé, réservé aux étudiants inscrits. Pour entrer, demande le lien à l’équipe sur WhatsApp depuis ton numéro d’inscription. Ouvre le lien, envoie ta demande, et l’équipe l’accepte après vérification. Dans le groupe, tu poses tes questions, tu montres tes créatives et tu avances avec les autres. Pour ton projet final ou un problème d’accès, reste sur WhatsApp.",
+   "en": "Yes, a private Telegram group, only for enrolled students. To get in, ask the team for the link on WhatsApp from the number you signed up with. Open the link, send your request, and the team accepts it after checking. In the group you can ask questions, show your creatives and move forward with the others. For your final project or an access problem, stay on WhatsApp.",
+   "ar": "نعم، مجموعة تيليغرام خاصة بالطلبة المسجّلين فقط. للدخول، اطلب الرابط من الفريق عبر واتساب من رقم التسجيل. افتح الرابط وأرسل طلبك، ويقبله الفريق بعد التحقق. في المجموعة تطرح أسئلتك وتعرض إعلاناتك وتتقدّم مع الآخرين. أما مشروعك النهائي أو مشكل الدخول إلى الحساب، فيبقى عبر واتساب."
+  }
+ },
+ {
+  "id": "partager-acces",
+  "cat": "plateforme",
+  "aud": "both",
+  "landing": false,
+  "les": "",
+  "kw": "partager mon compte, partager mon accès, prêter mon code, donner mon mot de passe, à deux, avec mon frère, avec un ami, share my account, share access, مشاركة الحساب, أعطي الكود لصديقي, npartagi lcompte",
+  "q": {
+   "fr": "Je peux partager mon accès avec quelqu’un ?",
+   "en": "Can I share my access with someone?",
+   "ar": "هل يمكنني مشاركة حسابي مع شخص آخر؟"
+  },
+  "a": {
+   "fr": "Non, ton accès est personnel : un accès par personne. Ta progression, tes quiz et ton certificat sont à ton nom, et si vous êtes deux dessus, tout se mélange. Tu peux par contre l’utiliser sur ton téléphone et ton ordinateur. Si un ami est intéressé, dis-lui d’écrire à l’équipe sur WhatsApp.",
+   "en": "No, your access is personal: one access per person. Your progress, your quizzes and your certificate are in your name, and if two people use it, everything gets mixed up. You can use it on both your phone and your computer, though. If a friend is interested, tell them to message the team on WhatsApp.",
+   "ar": "لا، حسابك شخصي: حساب واحد لكل شخص. تقدّمك واختباراتك وشهادتك باسمك، وإذا استعمله شخصان اختلط كل شيء. لكن يمكنك استعماله على هاتفك وحاسوبك معًا. وإذا كان لديك صديق مهتم، فقل له أن يكتب إلى الفريق عبر واتساب."
+  }
  }
 ]

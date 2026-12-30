@@ -13,7 +13,7 @@ import { logoInner, markSVG } from './brand.js';
 import { icon } from './icons.js';
 import * as S from './store.js';
 import { api, siteUrl } from './api.js';
-import { COURS, TRACKS, PARTS, MODULES, allLessons, findLesson, modCode, modulesOf, coreModulesOf, lessonsOf, oublierCours } from '../../data/cours.js';
+import { COURS, TRACKS, PARTS, MODULES, allLessons, findLesson, modulesOf, coreModulesOf, lessonsOf, oublierCours } from '../../data/cours.js';
 import { compose, lessonDuration } from '../../motion/engine.js';
 import { renderWidget, flashcards } from './widgets.js';
 import * as FAQ from './faq.js';
@@ -52,8 +52,10 @@ const num = (n) => fmtNum(n);
 const pc = (x) => t('app.fmt.pct', { n: fmtNum(Math.round((x || 0) * 100)) });
 const pad2 = (n) => String(n).padStart(2, '0');
 const trName = (id) => t(`track.${id}`);
-// La leçon 00 d'un module d'accueil (M00, IA00) est la vidéo de bienvenue
-const lessonN = (n) => (n ? t('app.lesson.n', { n: pad2(n) }) : t('app.lc.welcome'));
+// La leçon 0 d'un module d'accueil est la vidéo de bienvenue
+const lessonN = (n) => (n ? t('app.lesson.n', { n: num(n) }) : t('app.lc.welcome'));
+// « Module 3 » ; le module d'accueil n'a pas de numéro
+const modName = (m) => (m.intro ? t('app.lc.welcome') : t('ct.module', { n: num(m.n) }));
 const bdi = (s) => `<bdi>${esc(s)}</bdi>`;
 const arrow = (size = 18, cls = '') => icon('arrow', { size, cls: `i-dir ${cls}` });
 const back = (size = 18) => icon('arrow', { size, cls: 'i-back' });
@@ -198,10 +200,6 @@ const progressAll = (st) => Object.fromEntries(TRACKS.map((x) => [x.id, trackPro
 function lastTrack(st = me) {
   return findLesson(st?.progress?.last || '')?.module.track || TRACKS[0].id;
 }
-const rangeOf = (track) => {
-  const ms = coreModulesOf(track);
-  return `${modCode(ms[0])}–${modCode(ms[ms.length - 1])}`;
-};
 
 function checkBadges(st) {
   const L = st.progress.lessons;
@@ -853,9 +851,9 @@ function badgeHTML(k) {
 
 function trackSwitch(active, PP, demo) {
   return `<nav class="trk-sw" aria-label="${esc(t('app.track.switch'))}">${TRACKS.map(
-    (x) => `<a href="#/parcours/${x.id}" data-track="${x.id}" ${x.id === active ? 'aria-current="page"' : ''}>
+    (x) => `<a href="#/parcours/${x.id}" data-track="${x.id}" aria-label="${esc(trName(x.id))}" ${x.id === active ? 'aria-current="page"' : ''}>
       <span class="trk-sw-ic">${icon(x.icon, { size: 20 })}</span>
-      <span class="trk-sw-t"><b>${trName(x.id)}</b><small>${bdi(rangeOf(x.id))} · ${t('app.n.modules', { n: coreModulesOf(x.id).length })}</small></span>
+      <span class="trk-sw-t"><b>${t(`ct.nom.${x.id}`)}</b><small>${t('app.n.modules', { n: coreModulesOf(x.id).length })}</small></span>
       ${demo ? '' : `<span class="trk-sw-pc">${pc(PP[x.id].pct)}</span><span class="trk-sw-bar" aria-hidden="true"><i style="width:${(PP[x.id].pct * 100).toFixed(1)}%"></i></span>`}
     </a>`,
   ).join('')}</nav>`;
@@ -889,7 +887,7 @@ document.addEventListener(
   true,
 );
 const introOf = (l) => l.scenes?.[0]?.sub || l.key?.[0] || '';
-const lessonTag = (l, m) => (m.intro && !l.n ? lessonN(0) : `${modCode(m)} · ${lessonN(l.n)}`);
+const lessonTag = (l, m) => (m.intro && !l.n ? lessonN(0) : `${modName(m)} · ${lessonN(l.n)}`);
 /** Formation hors du pack de l'étudiant (ou accès d'un an terminé). */
 const notOwned = (track) => !S.isDemo(me) && !S.hasTrack(me, track);
 /** Formation pas encore ouverte (data/sites-apps.js) : « bientôt disponible » pour tous, sauf l'équipe et le formateur. */
@@ -968,7 +966,7 @@ function lessonCard(l, m, P) {
       ${cur ? `<span class="lc-here">${t('app.map.here')}</span>` : ''}
     </span>
     <span class="lc-b">
-      <small class="lc-k">${bdi(lessonTag(l, m))}${l.prat ? ` · <span class="lc-prat">${t('app.map.prat')}</span>` : ''}${l.long ? ` · <span class="lc-prat">${t('app.wk.map')}</span>` : ''}${(lang === 'fr' && l.voice) || l.audio || (l.screen && !l.soon) ? ` · ${t('app.map.voice')}` : ''}</small>
+      <small class="lc-k">${bdi(lessonN(l.n))}${l.prat ? ` · <span class="lc-prat">${t('app.map.prat')}</span>` : ''}${l.long ? ` · <span class="lc-prat">${t('app.wk.map')}</span>` : ''}${(lang === 'fr' && l.voice) || l.audio || (l.screen && !l.soon) ? ` · ${t('app.map.voice')}` : ''}</small>
       <b class="lc-t">${esc(l.title)}</b>
       <span class="lc-x">${esc(introOf(l))}</span>
       <span class="lc-bar" aria-hidden="true"><i style="width:${(seen * 100).toFixed(0)}%"></i></span>
@@ -985,17 +983,17 @@ function moduleHTML(m, P, demo) {
   const lockedAll = !openHere.length;
   // Parcours compact : seul le module en cours est ouvert (démo : ceux qui ont des leçons ouvertes)
   const open = demo ? openHere.length > 0 : P.next?.module?.id === m.id && !P.complete;
-  return `<details class="cmod${lockedAll ? ' is-locked' : ''}" style="--c:${m.color}" id="mod-${m.id}" aria-label="${esc(`${modCode(m)} · ${m.title}`)}"${open ? ' open' : ''}>
+  return `<details class="cmod${lockedAll ? ' is-locked' : ''}" style="--c:${m.color}" id="mod-${m.id}" aria-label="${esc(m.intro ? m.title : `${modName(m)} · ${m.title}`)}"${open ? ' open' : ''}>
     <summary class="cmod-h">
-      <span class="cmod-n">${esc(modCode(m))}</span>
+      ${CF.repere(m)}
       <div class="cmod-ht">
         <h2>${esc(m.title)}${m.level === 'avance' ? ` <span class="cmod-lv">${t('app.lc.advanced')}</span>` : ''}</h2>
-        <p>${m.ar && !AR ? `<span class="ar" lang="ar">${esc(m.ar)}</span><span class="dot" aria-hidden="true">·</span>` : ''}<span>${t('app.n.lessons', { n: m.lessons.length })}</span>${demo ? '' : `<span class="dot" aria-hidden="true">·</span><span>${t('app.map.done', { d: num(d), n: num(m.lessons.length) })}</span>`}</p>
+        <p>${m.ar && !AR ? `<span class="ar" lang="ar">${esc(m.ar)}</span><span class="dot" aria-hidden="true">·</span>` : ''}<span>${demo || lockedAll ? t('app.n.lessons', { n: m.lessons.length }) : t('ct.count', { n: d, total: num(m.lessons.length) })}</span></p>
         ${m.pitch ? `<p class="cmod-p">${esc(m.pitch)}</p>` : ''}
       </div>
       <span class="cmod-end">${lockedAll ? `<span class="lock-tag">${icon('lock', { size: 13 })} ${S.isDemo(me) ? t('app.lock.members') : t('app.pack.notIn')}</span>` : !demo && d === m.lessons.length ? `<span class="done-tag">${icon('check', { size: 14, stroke: 2.6 })}</span>` : ''}<span class="cmod-chev" aria-hidden="true">${icon('arrow', { size: 16, cls: 'i-down' })}</span></span>
     </summary>
-    ${demo ? '' : `<div class="cmod-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct * 100)}" aria-label="${esc(modCode(m))}"><i style="width:${(pct * 100).toFixed(1)}%"></i></div>`}
+    ${demo ? '' : `<div class="cmod-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct * 100)}" aria-label="${esc(modName(m))}"><i style="width:${(pct * 100).toFixed(1)}%"></i></div>`}
     <div class="lc-g" role="list">${m.lessons.map((l) => lessonCard(l, m, P)).join('')}</div>
   </details>`;
 }
@@ -1258,7 +1256,7 @@ function bindTabs(id, render, first) {
 
 function crumb(f) {
   const { lesson: l, module: m, track } = f;
-  return `<nav class="ls-crumb" aria-label="${esc(t('app.crumb'))}"><a href="#/parcours/${track.id}">${icon(track.icon, { size: 14 })} ${trName(track.id)}</a><span class="sep" aria-hidden="true">${icon('arrow', { size: 12, cls: 'i-dir' })}</span><a href="#/parcours/${track.id}" class="crumb-mod">${bdi(modCode(m))} · ${esc(m.title)}</a><span class="sep" aria-hidden="true">${icon('arrow', { size: 12, cls: 'i-dir' })}</span><span aria-current="page">${lessonN(l.n)}</span></nav>`;
+  return `<nav class="ls-crumb" aria-label="${esc(t('app.crumb'))}"><a href="#/parcours/${track.id}">${icon(track.icon, { size: 14 })} ${trName(track.id)}</a><span class="sep" aria-hidden="true">${icon('arrow', { size: 12, cls: 'i-dir' })}</span><a href="#/parcours/${track.id}" class="crumb-mod">${m.intro ? '' : `${bdi(modName(m))} · `}${esc(m.title)}</a><span class="sep" aria-hidden="true">${icon('arrow', { size: 12, cls: 'i-dir' })}</span><span aria-current="page">${lessonN(l.n)}</span></nav>`;
 }
 
 function playerHTML(l) {
@@ -1306,7 +1304,7 @@ function viewLocked(f) {
       ${crumb(f)}
       <div class="lk-stage" aria-hidden="true"><div class="lk-art">${markSVG()}<i></i><i></i><i></i><i></i></div><span class="lk-lock">${icon('lock', { size: 30 })}</span></div>
       <div class="lk-b">
-        <p class="card-k">${bdi(modCode(m))} · ${lessonN(l.n)}</p>
+        <p class="card-k">${bdi(lessonTag(l, m))}</p>
         <h1>${soon(track.id) ? t('app.soon.t', { track: trName(track.id) }) : notOwned(track.id) ? t('app.pack.lock.t', { track: trName(track.id) }) : t('app.lock.title')}</h1>
         <p>${soon(track.id) ? t('app.soon.x') : notOwned(track.id) ? t('app.pack.lock.x', { track: trName(track.id) }) : t('app.lock.text', { n: P.total, track: trName(track.id) })}</p>
         <ul class="lk-list">${['app.lock.inc.lessons', 'app.lock.inc.quiz', 'app.lock.inc.files', 'app.lock.inc.cert'].map((k) => `<li>${icon('check', { size: 15, stroke: 2.4 })} ${t(k)}</li>`).join('')}</ul>
@@ -1385,7 +1383,7 @@ function viewLesson(id) {
       <div class="ls-main">
         ${crumb(f)}
         <header class="ls-title">
-          <p class="ls-k"><span class="chip chip--acc">${bdi(modCode(m))} · ${lessonN(l.n)}</span>${l.long ? `<span class="chip chip--wk">${icon('wand', { size: 13 })} ${t('app.wk.chip')}</span>` : ''}${rec.done ? `<span class="chip chip--ok">${icon('check', { size: 13, stroke: 2.6 })} ${t('app.lesson.done')}</span>` : ''}</p>
+          <p class="ls-k"><span class="chip chip--acc">${bdi(lessonTag(l, m))}</span>${l.long ? `<span class="chip chip--wk">${icon('wand', { size: 13 })} ${t('app.wk.chip')}</span>` : ''}${rec.done ? `<span class="chip chip--ok">${icon('check', { size: 13, stroke: 2.6 })} ${t('app.lesson.done')}</span>` : ''}</p>
           <h1>${esc(l.title)}</h1>
           ${!AR && l.ar ? `<p class="ar" lang="ar">${esc(l.ar)}</p>` : ''}
         </header>
@@ -1409,7 +1407,7 @@ function viewLesson(id) {
           ${demo ? '' : ring(P.pct, { size: 44, sw: 10, track: track.id, title: pc(P.pct) })}
         </a>
         <section class="card">
-          <p class="card-k" style="color:${m.color}">${bdi(modCode(m))}</p>
+          <p class="card-k" style="color:${m.color}">${bdi(modName(m))}</p>
           <h3 class="ls-mt">${esc(m.title)}</h3>
           <div class="ls-list">${m.lessons
             .map((x) =>
@@ -1750,7 +1748,7 @@ function viewRes() {
         ? list
             .map(
               (r, i) => `<article class="card res-i" ${r.lesson ? `data-track="${r.lesson.module.track}"` : ''}>
-              <div class="res-h"><div><p class="card-k">${r.lesson ? `<a href="#/lecon/${r.lesson.id}">${bdi(modCode(r.lesson.module))} · ${lessonN(r.lesson.n)}</a>${r.team ? ` · ${t('app.prompt.team')}` : ''}` : esc(catLabel(r.cat))}</p><b>${esc(r.title)}</b></div>
+              <div class="res-h"><div><p class="card-k">${r.lesson ? `<a href="#/lecon/${r.lesson.id}">${bdi(lessonTag(r.lesson, r.lesson.module))}</a>${r.team ? ` · ${t('app.prompt.team')}` : ''}` : esc(catLabel(r.cat))}</p><b>${esc(r.title)}</b></div>
               ${r.text ? `<button class="b b--s" type="button" data-i="${i}">${icon('copy', { size: 15 })} ${t('app.copy')}</button>` : `<a class="b b--s" href="${esc(r.href)}" target="_blank" rel="noopener">${t('app.file.open')}</a>`}</div>
               ${r.text ? `<pre dir="auto">${esc(r.text)}</pre>` : ''}
             </article>`,
@@ -1785,7 +1783,7 @@ function viewRes() {
         .map((id) => {
           const ls = mine.filter((d) => d.lesson.id === id);
           const L0 = ls[0].lesson;
-          return `<div class="card lib-l"><p class="card-k"><a href="#/lecon/${id}">${bdi(modCode(L0.module))} · ${lessonN(L0.n)} — ${esc(L0.title)}</a></p><div class="lib-l-b"></div></div>`;
+          return `<div class="card lib-l"><p class="card-k"><a href="#/lecon/${id}">${bdi(lessonTag(L0, L0.module))} — ${esc(L0.title)}</a></p><div class="lib-l-b"></div></div>`;
         })
         .join('')}</section>`;
     }).join('');
@@ -2027,7 +2025,7 @@ function viewTools() {
     const f = findLesson(o.lesson);
     if (!f) return '';
     const open = S.canAccess(me, o.lesson);
-    return `<a class="tl-ls${open ? '' : ' is-lock'}" href="#/lecon/${o.lesson}">${icon(open ? 'play' : 'lock', { size: 13 })}<span>${bdi(modCode(f.module))} · ${esc(f.lesson.title)}</span></a>`;
+    return `<a class="tl-ls${open ? '' : ' is-lock'}" href="#/lecon/${o.lesson}">${icon(open ? 'play' : 'lock', { size: 13 })}<span>${bdi(modName(f.module))} · ${esc(f.lesson.title)}</span></a>`;
   };
   shell(
     'tools',

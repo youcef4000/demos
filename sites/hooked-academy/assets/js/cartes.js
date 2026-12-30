@@ -7,7 +7,7 @@
 //   Sites & Apps : l'image se construit bloc par bloc, comme une page.
 // Un seul tour quand la carte est à l'écran, puis elle se repose sur la couverture ; la souris relance. Rien ne bouge
 // en « mouvement réduit » ni en économie de données.
-import { t } from './i18n.js';
+import { t, fmtNum } from './i18n.js';
 import './i18n/cartes.js';
 import { icon } from './icons.js';
 
@@ -52,6 +52,17 @@ export function carte(o) {
     </div>
   </section>`;
 }
+
+/**
+ * Repère d'un module dans la liste : son numéro, dans un objet de sa formation.
+ * Créative : un clap de cinéma ; IA : une image qui vient d'être générée ; Sites & Apps : une fenêtre de navigateur.
+ */
+const OBJET = {
+  creative: '<g class="mk-clap"><path class="mk-p" d="M5 16.5 7 9.2 42.6 5l.9 7.3z"/><path class="mk-r" d="m13 8.5 4.6 6.6M22.4 7.4 27 14M31.8 6.3l4.6 6.6"/></g><rect class="mk-f" x="5" y="17" width="38" height="26" rx="5"/>',
+  ia: '<path class="mk-f" d="M27 8H12a7 7 0 0 0-7 7v21a7 7 0 0 0 7 7h22a7 7 0 0 0 7-7V21"/><path class="mk-p mk-et" d="M36.5 3c.9 5.2 2.3 6.6 7.5 7.5-5.2.9-6.6 2.3-7.5 7.5-.9-5.2-2.3-6.6-7.5-7.5 5.2-.9 6.6-2.3 7.5-7.5z"/>',
+  dev: '<rect class="mk-f" x="4" y="7" width="40" height="36" rx="6"/><path class="mk-p" d="M4 16v-3a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v3z"/><path class="mk-r" d="M10.5 11.5h.01M15.5 11.5h.01M20.5 11.5h.01"/>',
+};
+export const repere = (m) => `<span class="mk mk--${m.track}" aria-hidden="true"><svg viewBox="0 0 48 48">${OBJET[m.track] || OBJET.dev}</svg><b>${m.intro ? icon('play', { size: 15, cls: 'kf-lire' }) : fmtNum(m.n)}</b></span>`;
 
 /** Le gros bouton rond de la bannière et le titre de la leçon ; sans href, une simple ligne. */
 function lire(a) {

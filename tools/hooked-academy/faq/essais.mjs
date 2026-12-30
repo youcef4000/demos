@@ -216,9 +216,25 @@ recette de couscous | -
 quelle est la capitale du japon | -
 donne moi le numéro de youcef | -
 je veux acheter une voiture | -
-remboursement si je suis pas content | -
-je veux me faire rembourser | -
-vous avez un groupe telegram ? | -
+remboursement si je suis pas content | remboursement
+je veux me faire rembourser | remboursement
+satisfait ou remboursé | remboursement
+si ça me plaît pas je récupère mon argent ? | remboursement
+can i get my money back | remboursement
+هل يمكن استرجاع المال | remboursement
+vous avez un groupe telegram ? | groupe-telegram
+il y a un groupe pour les étudiants | groupe-telegram
+comment rejoindre le groupe | groupe-telegram
+هل توجد مجموعة تيليغرام | groupe-telegram
+quand est ce que mon projet est corrigé | delai-projet
+combien de temps pour corriger le projet final | delai-projet
+how long to review my project | delai-projet
+vous répondez en combien de temps | delai-whatsapp
+l'équipe ne me répond pas | delai-whatsapp aide
+متى تجيبون على واتساب | delai-whatsapp
+je peux donner mon code à mon frère | partager-acces
+partager mon compte avec un ami | partager-acces
+can i share my account | partager-acces
 how old are you | -
 أريد شراء سيارة | -
 comment attirer l'attention au début de ma vidéo | hook-idees pro-hook-duree hook-type

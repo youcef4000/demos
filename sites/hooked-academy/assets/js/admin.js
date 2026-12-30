@@ -1252,7 +1252,7 @@ function viewStudents() {
   const rows = d.students.map((s) => {
     const p = studentPct(s);
     const lastDay = [...s.progress.days].sort().pop();
-    return { s, p, lastDay, xp: s.progress.xp || 0, streak: S.streak(s.progress.days) };
+    return { s, p, n: Math.round(p * LESSONS.length), lastDay, xp: s.progress.xp || 0, streak: S.streak(s.progress.days) };
   });
   const lock = icon('lock', { size: 13 });
   const who = (s) =>
@@ -1286,12 +1286,12 @@ function viewStudents() {
     `<div class="ph-h"><div><h1>${t('ad.nav.students')}</h1><p>${t('ad.st.lead', { n: fmtNum(rows.filter((r) => r.s.active).length) })}</p></div><button class="b b--or b--s" id="addst" type="button">${icon('plus', { size: 16 })} ${t('ad.st2.add')}</button></div>
     <div class="card tbl-wrap scroll-x"><table class="tbl"><thead><tr><th>${t('ad.st.th.student')}</th><th>${t('ad.st.th.progress')}</th><th>${t('ad.st.th.level')}</th><th>${t('ad.st.th.streak')}</th><th>${t('ad.st.th.last')}</th><th>${t('ad.st.th.access')}</th><th>${t('ad.st.th.code')}</th><th><span class="sr">${t('ad.st.th.actions')}</span></th></tr></thead><tbody>${rows
       .map(
-        ({ s, p, lastDay, xp, streak }) => `<tr${s.protected ? ' class="is-prot"' : ''}><td><b>${esc(stuName(s))}</b>${flags(s)}<br>${who(s)}</td><td><div class="meter"><i style="width:${p * 100}%"></i></div><small class="muted">${pct(p)}</small></td><td>${esc(lvName(xp))}<br><small class="muted">${fmtNum(xp)} XP</small></td><td>🔥 ${fmtNum(streak)}</td><td>${lastDay ? esc(fmtD(lastDay)) : '—'}</td><td>${access(s)}</td><td>${code(s)}</td><td>${acts(s, false)}</td></tr>`,
+        ({ s, p, n, lastDay, xp, streak }) => `<tr${s.protected ? ' class="is-prot"' : ''}><td><b>${esc(stuName(s))}</b>${flags(s)}<br>${who(s)}</td><td><div class="meter"><i style="width:${p * 100}%"></i></div><small class="muted">${pct(p)} · ${plural('lesson', n)}</small></td><td>${esc(lvName(xp))}<br><small class="muted">${fmtNum(xp)} XP</small></td><td>🔥 ${fmtNum(streak)}</td><td>${lastDay ? esc(fmtD(lastDay)) : '—'}</td><td>${access(s)}</td><td>${code(s)}</td><td>${acts(s, false)}</td></tr>`,
       )
       .join('')}</tbody></table></div>
     <div class="stu-cards">${rows
       .map(
-        ({ s, p, xp, streak }) => `<div class="card stu-card${s.protected ? ' is-prot' : ''}"><div class="stu-h"><b>${esc(stuName(s))}</b><span>${flags(s)}</span></div>${s.protected ? who(s) : ''}<p class="stu-ac">${access(s)}</p><div class="meter"><i style="width:${p * 100}%"></i></div><small class="muted">${pct(p)} · ${esc(lvName(xp))} · 🔥 ${fmtNum(streak)}</small>${acts(s, true)}</div>`,
+        ({ s, p, n, xp, streak }) => `<div class="card stu-card${s.protected ? ' is-prot' : ''}"><div class="stu-h"><b>${esc(stuName(s))}</b><span>${flags(s)}</span></div>${s.protected ? who(s) : ''}<p class="stu-ac">${access(s)}</p><div class="meter"><i style="width:${p * 100}%"></i></div><small class="muted">${pct(p)} · ${plural('lesson', n)} · ${esc(lvName(xp))} · 🔥 ${fmtNum(streak)}</small>${acts(s, true)}</div>`,
       )
       .join('')}</div>`,
   );

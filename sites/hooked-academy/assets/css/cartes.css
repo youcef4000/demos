@@ -779,3 +779,94 @@
     animation: none;
   }
 }
+
+/* Repère d'un module dans la liste : son numéro dans un clap, une image générée ou une fenêtre --------------------- */
+.mk {
+  position: relative;
+  display: block;
+  width: 58px;
+  height: 58px;
+  --mk: var(--c, var(--acc));
+}
+.mk > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mk-f {
+  fill: color-mix(in srgb, var(--mk) 15%, transparent);
+  stroke: var(--mk);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.mk-p {
+  fill: var(--mk);
+}
+.mk-r {
+  fill: none;
+  stroke: var(--ink-950);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.mk-clap {
+  transform-origin: 6px 16px;
+  transition: transform 0.35s var(--courbe, ease);
+}
+details.cmod[open] .mk-clap {
+  transform: rotate(-9deg);
+}
+.mk-et {
+  transform-origin: 36.5px 10.5px;
+  transition: transform 0.35s var(--courbe, ease);
+}
+details.cmod[open] .mk-et {
+  transform: scale(1.18) rotate(90deg);
+}
+.mk b {
+  position: absolute;
+  inset: 40% 0 10%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1;
+  color: var(--mist-100);
+}
+.mk--ia b {
+  inset: 17% 8% 10% 4%;
+}
+.mk--dev b {
+  inset: 33% 0 10%;
+}
+.mk .kf-lire {
+  color: var(--mk);
+}
+:root[data-theme='light'] .mk {
+  --mk: color-mix(in srgb, var(--c, var(--acc)) 72%, #000);
+}
+:root[data-theme='light'] .mk-r {
+  stroke: #fff;
+}
+@media (max-width: 640px) {
+  .mk {
+    width: 50px;
+    height: 50px;
+  }
+  .mk b {
+    font-size: 18px;
+  }
+  /* Formation verrouillée : le cadenas seul, pour laisser la place au titre */
+  .cmod-end .lock-tag {
+    gap: 0;
+    padding: 9px;
+    font-size: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-clap,
+  .mk-et {
+    transition: none;
+  }
+}

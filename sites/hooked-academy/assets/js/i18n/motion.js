@@ -6,7 +6,6 @@ import { add } from '../i18n.js';
 
 add({
   fr: {
-    'mo.code': '{mod} · L{n}',
     'mo.err': 'Scène {type} indisponible',
     'mo.title.kicker': 'Module {mod} · Leçon {n}',
     'mo.quote.kicker': 'À retenir',
@@ -118,7 +117,6 @@ add({
   },
 
   en: {
-    'mo.code': '{mod} · L{n}',
     'mo.err': 'Scene {type} unavailable',
     'mo.title.kicker': 'Module {mod} · Lesson {n}',
     'mo.quote.kicker': 'Key takeaway',
@@ -230,7 +228,6 @@ add({
   },
 
   ar: {
-    'mo.code': '{mod} · الدرس {n}',
     'mo.err': 'المشهد {type} غير متاح',
     'mo.title.kicker': 'الوحدة {mod} · الدرس {n}',
     'mo.quote.kicker': 'للتذكّر',

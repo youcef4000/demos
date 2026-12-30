@@ -364,14 +364,14 @@ export default {
         {
           "kicker": "The golden rule",
           "text": "One lesson *a day*. Its *workshop*. Its *to-do list*.",
-          "sub": "XP, streak and badges track your consistency · at the end: the IA09 final project"
+          "sub": "XP, streak and badges track your consistency · at the end: the final project"
         },
         {}
       ],
       "key": [
         "An AI lesson: the video, Key points, the Exercise (to-do list to tick off after the video), the Quiz, then the workshop with its PDFs, Prompts and Resources tabs.",
         "The AI tools page: the tools, their starting cost and a prompt generator. The Resources page: the whole library. Your profile: your progress and your certificate.",
-        "XP, streak and badges track your consistency. The golden rule: one lesson a day, its workshop, its to-do list; at the end, the IA09 final project."
+        "XP, streak and badges track your consistency. The golden rule: one lesson a day, its workshop, its to-do list; at the end, the final project."
       ],
       "quiz": [
         {
@@ -394,7 +394,7 @@ export default {
         }
       ],
       "todo": [
-        "Open the course page and find module IA09: the final project",
+        "Open the course page and find the last module: the final project",
         "Open the next lesson and go through its workshop: PDFs, Prompts, Resources",
         "Go to the AI tools page and note the free tools to get started",
         "Test the prompt generator with a product of your choice",

@@ -9,7 +9,6 @@ import { markSVG } from '../assets/js/brand.js';
 import { product, person, BG, rng } from './art.js';
 import { lang, t as tr } from '../assets/js/i18n.js';
 import { PRICE_K } from '../assets/js/i18n/motion.js';
-import { modCode } from '../data/cours.js';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 const C = { hook: 'var(--hook)', body: 'var(--body)', cta: 'var(--cta)', gold: 'var(--gold-400)', ia: 'var(--ia)', danger: 'var(--danger)', mist: 'var(--mist-300)' };
@@ -100,7 +99,7 @@ export function title(root, sc, d, ctx) {
   root.innerHTML = `
     <div class="t-num" aria-hidden="true">${pad2(L.n)}</div>
     <div class="t-wrap">
-      ${kicker(sc.kicker || tr('mo.title.kicker', { mod: modCode(M).replace(/^M(?=\d)/, ''), n: pad2(L.n) }))}
+      ${kicker(sc.kicker || tr('mo.title.kicker', { mod: M.n, n: L.n }))}
       <h1 class="t-fr">${words(sc.fr || L.title)}</h1>
       ${arP(sc.ar || L.ar, 't-ar')}
       <div class="t-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
