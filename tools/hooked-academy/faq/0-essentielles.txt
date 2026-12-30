@@ -1,0 +1,179 @@
+@ pro-hook-duree | creation | m2-l9
+K hook, accroche, durée du hook, 3 secondes, secondes, mots, texte à l’écran, début de vidéo, hook visuel, hook length, first seconds, on-screen text, words, هوك, الهوك, ثواني, ثانية, كلمات, البداية, شحال يدوم الهوك, chhal ydoum, kelmat
+F Combien de temps doit durer mon hook, et combien de mots à l’écran ?
+f Le hook, ce sont les 3 premières secondes : c’est là qu’on décide de rester. À l’écran, vise 7 mots maximum, en gros et au milieu, loin du bas et de la droite. Commence en pleine action : pas de logo, pas de « salam », pas la seconde où tu lances l’enregistrement. Teste sans le son : si on comprend ce que tu vends, c’est bon.
+E How long should my hook be, and how many words on screen?
+e The hook is the first 3 seconds: that’s when people decide to stay. On screen, aim for 7 words maximum, big and in the middle, away from the bottom and the right side. Start in the middle of the action: no logo, no “salam”, not the second when you press record. Test it without sound: if people understand what you sell, it works.
+A كم يجب أن يدوم الهوك، وكم كلمة على الشاشة؟
+a الهوك هو أول 3 ثوانٍ: فيها يقرّر المشاهد أن يبقى. على الشاشة، 7 كلمات كحدّ أقصى، بخط كبير وفي الوسط، بعيدًا عن الأسفل والجهة اليمنى. ابدأ من وسط الحدث: لا شعار، ولا «سلام»، ولا الثانية التي تضغط فيها على زر التسجيل. اختبره دون صوت: إذا فُهم ما تبيعه فهو ناجح.
+
+@ pro-hooks-a-tester | creation | m2-l10
+K combien de hooks, nombre de hooks, tester, test, test de hooks, a/b test, même body, hooks par produit, how many hooks, hook test, split test, كم هوك, هوكات, اختبار, تجربة, نجرب, شحال من هوك, chhal men hook, njarreb
+F Combien de hooks dois-je tester pour un même produit ?
+f De 3 à 5. Écris-en d’abord une dizaine, dans des styles différents : une question, un avant / après honnête, une démonstration, un chiffre vrai. Garde les plus forts et filme au moins 3 ouvertures. Le reste de la pub ne change pas, sinon le test ne t’apprend rien. Publie-les en même temps, avec le même budget, et garde celui qui apporte des commandes.
+E How many hooks should I test for one product?
+e From 3 to 5. First write about ten, in different styles: a question, an honest before / after, a demo, a true number. Keep the strongest and film at least 3 openings. The rest of the ad stays the same, otherwise the test teaches you nothing. Publish them at the same time, with the same budget, and keep the one that brings orders.
+A كم هوكًا يجب أن أختبر للمنتج نفسه؟
+a من 3 إلى 5. اكتب أولًا حوالي عشرة بأساليب مختلفة: سؤال، قبل / بعد صادق، عرض، رقم حقيقي. احتفظ بالأقوى وصوّر 3 بدايات على الأقل. باقي الإعلان لا يتغيّر، وإلا فلن يعلّمك الاختبار شيئًا. انشرها في الوقت نفسه وبالميزانية نفسها، واحتفظ بالذي يجلب الطلبيات.
+
+@ pro-duree-video | montage | m7-l2
+K durée, longueur, secondes, combien de secondes, durée vidéo, tiktok, reels, stories, facebook, instagram, length, duration, how long, seconds, video length, مدة, طول الفيديو, ثانية, ثواني, مدة الإعلان, شحال يدوم, قداه, chhal, 9adech
+F Quelle durée viser pour ma vidéo ?
+f De 6 à 15 secondes pour une story ou un Reel avec une seule offre. De 15 à 30 secondes pour la plupart des pubs TikTok et Reels. De 30 à 60 secondes pour l’UGC, une démonstration ou un produit à expliquer. La règle : aussi court que possible, aussi long que nécessaire. Change quelque chose à l’écran toutes les 2 à 3 secondes et coupe ce qui n’apporte rien.
+E How long should my video be?
+e 6 to 15 seconds for a story or a Reel with a single offer. 15 to 30 seconds for most TikTok and Reels ads. 30 to 60 seconds for UGC, a demo or a product that needs explaining. The rule: as short as possible, as long as necessary. Change something on screen every 2 to 3 seconds and cut whatever adds nothing.
+A ما المدة المناسبة للفيديو؟
+a من 6 إلى 15 ثانية لستوري أو Reel بعرض واحد. من 15 إلى 30 ثانية لمعظم إعلانات TikTok وReels. من 30 إلى 60 ثانية لـ UGC أو لعرض منتج يحتاج إلى شرح. القاعدة: أقصر ما يمكن، وأطول ما يلزم. غيّر شيئًا على الشاشة كل 2 إلى 3 ثوانٍ واحذف ما لا يضيف شيئًا.
+
+@ pro-formats-export | montage | m1-l3
+K format, ratio, 9:16, 4:5, 1:1, 16:9, résolution, export, exporter, 1080x1920, mp4, taille, dimensions, zone de sécurité, aspect ratio, resolution, size, safe zone, مقاس, مقاسات, تصدير, دقة, حجم, نسبة, الفورما, الأبعاد, forma, export capcut, dimension story, dimension reels, format tiktok, format instagram, format reels
+F Quel format et quels réglages d’export pour chaque plateforme ?
+f 9:16 pour les Reels, TikTok et les Stories, 4:5 pour le fil d’actualité, 1:1 pour un carrousel, 16:9 pour YouTube. Pour la vidéo : 1080 × 1920, 30 images par seconde, MP4. Pour les images : 1080 × 1920, 1080 × 1350 ou 1080 × 1080 selon le format. Donne un nom clair au fichier, par exemple parfum-hookB-9x16-v2, et regarde-le sur ton téléphone avant de publier.
+E Which format and export settings for each platform?
+e 9:16 for Reels, TikTok and Stories, 4:5 for the feed, 1:1 for a carousel, 16:9 for YouTube. For video: 1080 × 1920, 30 frames per second, MP4. For images: 1080 × 1920, 1080 × 1350 or 1080 × 1080 depending on the format. Give the file a clear name, for example perfume-hookB-9x16-v2, and watch it on your phone before posting.
+A ما الصيغة وإعدادات التصدير لكل منصة؟
+a 9:16 لـ Reels وTikTok وStories، و4:5 للصفحة الرئيسية، و1:1 للكاروسيل، و16:9 لـ YouTube. للفيديو: 1080 × 1920، و30 صورة في الثانية، وMP4. للصور: 1080 × 1920 أو 1080 × 1350 أو 1080 × 1080 حسب الصيغة. أعط الملف اسمًا واضحًا، مثل parfum-hookB-9x16-v2، وشاهده على هاتفك قبل النشر.
+
+@ pro-formule-script | creation | m3-l6
+K aida, pas, cap, soncas, formule, formules de vente, structure du script, persuasion, copywriting, angle, sales formula, framework, script structure, أسلوب, صيغة, صيغ البيع, السكريبت, الإقناع, فورمول, formule magique, script pub
+F AIDA, PAS, CAP ou SONCAS : quelle formule prendre pour mon script ?
+f Elles se combinent. SONCAS t’aide à trouver ce qui fait acheter ton client : la sécurité, l’argent, le confort… AIDA donne l’ordre de la vidéo, du hook au CTA. PAS sert au milieu, quand ton produit règle un problème. CAP ajoute une preuve pour les clients qui doutent. Pour débuter, prends seulement PAS avec un bon hook : c’est la plus simple.
+E AIDA, PAS, CAP or SONCAS: which formula should I use for my script?
+e They work together. SONCAS helps you find what makes your customer buy: safety, money, comfort… AIDA gives the order of the video, from hook to CTA. PAS works in the middle, when your product solves a problem. CAP adds proof for customers who doubt. To start, just use PAS with a good hook: it’s the simplest one.
+A AIDA أو PAS أو CAP أو SONCAS: أي صيغة أستعمل للسكريبت؟
+a يمكن الجمع بينها. SONCAS تساعدك على معرفة ما يدفع زبونك إلى الشراء: الأمان، المال، الراحة… AIDA تعطي ترتيب الفيديو من الهوك إلى CTA. PAS تصلح للوسط عندما يحلّ منتجك مشكلة. CAP تضيف دليلًا للزبائن المترددين. وللبداية، استعمل PAS فقط مع هوك جيد: هي الأبسط.
+
+@ pro-script-ugc | creation | ia5-l2
+K ugc, script ugc, structure ugc, face caméra, naturel, brief, créateur, brief ugc, ugc script, structure, creator, face cam, natural, سكريبت, UGC, يو جي سي, محتوى المستخدمين, صانع محتوى, بريف, سيناريو, script ugc darija
+F Comment structurer un script UGC qui sonne vrai ?
+f Cinq temps, en 20 à 30 secondes : une phrase personnelle (« J’en avais marre de… »), le problème vécu, le produit en main, le résultat montré, puis une invitation simple. Si quelqu’un tourne pour toi, donne-lui 3 points à dire, pas un texte à réciter. Lis à voix haute et réécris ce qui sonne « pub ». Et jamais d’avis inventé : seule une vraie personne raconte son expérience.
+E How do I structure a UGC script that sounds real?
+e Five beats, in 20 to 30 seconds: a personal line (“I was tired of…”), the problem they lived, the product in hand, the result shown, then a simple invitation. If someone films for you, give them 3 points to say, not a text to recite. Read it out loud and rewrite whatever sounds like an ad. And never an invented review: only a real person tells their experience.
+A كيف أبني سكريبت UGC يبدو حقيقيًا؟
+a خمس مراحل في 20 إلى 30 ثانية: جملة شخصية («مللت من…»)، ثم المشكلة المعيشة، ثم المنتج في اليد، ثم النتيجة ظاهرة، ثم دعوة بسيطة. إذا كان شخص يصوّر لك، فأعطه 3 نقاط يقولها لا نصًا يحفظه. اقرأ بصوت عالٍ وأعد كتابة ما يبدو «إعلانيًا». ولا رأي مخترَع أبدًا: وحده الشخص الحقيقي يحكي تجربته.
+
+@ pro-tournage-telephone | montage | m7-l3
+K filmer, tournage, téléphone, smartphone, lumière, éclairage, fenêtre, trépied, cadrage, réglages, mise au point, 4k, 60 fps, plans, shoot, filming, phone, lighting, tripod, settings, shot list, تصوير, هاتف, تيليفون, إضاءة, ضوء, نصور, نافذة, حامل, لقطات, tsawer, nsawer, filmer un produit au téléphone, nsewer bel tilifoun, تصوير بالهاتف
+F Comment filmer un produit proprement avec seulement mon téléphone ?
+f Nettoie l’objectif et mets le mode avion. Pose le téléphone à la verticale, sur un trépied ou un support. Place le produit près d’une fenêtre, sans soleil direct, avec un carton blanc en face. Appuie longtemps sur le produit pour bloquer la netteté et la lumière. Suis ta liste de plans et filme chacun 3 fois. En 1080p, c’est largement suffisant.
+E How do I film a product properly with only my phone?
+e Clean the lens and turn on airplane mode. Place the phone vertically on a tripod or a support. Put the product near a window, with no direct sun, and a white board opposite. Long-press on the product to lock focus and exposure. Follow your shot list and film each one 3 times. 1080p is more than enough.
+A كيف أصوّر منتجًا بشكل نظيف بهاتفي فقط؟
+a نظّف العدسة وفعّل وضع الطيران. ضع الهاتف عموديًا على حامل أو دعامة. ضع المنتج قرب نافذة دون شمس مباشرة، مع كرتونة بيضاء في الجهة المقابلة. اضغط مطوّلًا على المنتج لتثبيت الوضوح والإضاءة. اتبع قائمة لقطاتك وصوّر كل واحدة 3 مرات. دقة 1080p كافية تمامًا.
+
+@ pro-prompt-packshot | ia | ia1-l4
+K prompt image, packshot, photo produit, image produit, nano banana, gemini, décor, lumière, studio, verrou, retouche, image prompt, product photo, product shot, برومبت, برومبت الصورة, صورة المنتج, باكشوت, تصوير المنتج, صورة, نانو بنانا, tswira, prompt tswira
+F Comment écrire un prompt image pour une photo produit (packshot) ?
+f Ajoute ta vraie photo, puis écris dans cet ordre : « Garde le produit exactement identique : forme, couleur, étiquette. » Ensuite le décor, la lumière, le cadrage et le format : « posé sur du marbre noir, lumière douce venant de la gauche, plan rapproché, format 4:5 ». Décris ce qu’on voit, pas « une belle image ». Presque bon ? Demande une seule correction, puis compare avec la vraie photo.
+E How do I write an image prompt for a product photo (packshot)?
+e Add your real photo, then write in this order: “Keep the product exactly identical: shape, color, label.” Then the setting, the light, the framing and the format: “on black marble, soft light from the left, close-up, 4:5 format”. Describe what we see, not “a beautiful image”. Almost right? Ask for a single correction, then compare with the real photo.
+A كيف أكتب برومبت لصورة منتج (packshot)؟
+a أضف صورتك الحقيقية ثم اكتب بهذا الترتيب: «احتفظ بالمنتج مطابقًا تمامًا: الشكل واللون والملصق.» ثم الديكور والإضاءة والتأطير والصيغة: «على رخام أسود، ضوء ناعم من اليسار، لقطة قريبة، صيغة 4:5». صِف ما نراه، لا «صورة جميلة». قريبة من المطلوب؟ اطلب تصحيحًا واحدًا ثم قارن مع الصورة الحقيقية.
+
+@ pro-personnage-coherent | ia | ia2-l4
+K personnage, cohérent, cohérence, même visage, même personne, avatar, fiche personnage, image de référence, character, consistent, consistency, same face, reference image, شخصية, شخصية ثابتة, نفس الوجه, نفس الشخص, أفاتار, صورة مرجعية, nefs el wjeh
+F Comment garder le même personnage d’une image IA à l’autre ?
+f Crée d’abord sa fiche : la même personne de face, de profil et en plan moyen, avec la même lumière. Ajoute cette fiche comme image de référence à chaque génération. Écris aussi une description fixe (âge, coiffure, tenue) et copie-la mot pour mot dans chaque prompt. Compare les visages côte à côte et refais ceux qui changent. Ne le présente jamais comme un vrai client.
+E How do I keep the same character from one AI image to the next?
+e First create a character sheet: the same person from the front, in profile and in a medium shot, with the same light. Add this sheet as a reference image for every generation. Also write a fixed description (age, hair, outfit) and copy it word for word into each prompt. Compare faces side by side and redo the ones that change. Never present them as a real customer.
+A كيف أحافظ على الشخصية نفسها من صورة إلى أخرى بالذكاء الاصطناعي؟
+a أنشئ أولًا بطاقتها: الشخص نفسه من الأمام ومن الجانب وفي لقطة متوسطة وبالإضاءة نفسها. أضف هذه البطاقة كصورة مرجعية في كل توليد. اكتب أيضًا وصفًا ثابتًا (العمر، الشعر، اللباس) وانسخه حرفيًا في كل برومبت. قارن الوجوه جنبًا إلى جنب وأعد ما يتغيّر. ولا تقدّمه أبدًا على أنه زبون حقيقي.
+
+@ pro-outil-video | ia | ia3-l1
+K outil vidéo, vidéo ia, quel outil, veo, flow, kling, higgsfield, image vers vidéo, texte vers vidéo, animer, plan, frames, ingrédients, cinema studio, marketing studio, ai video tool, image to video, text to video, which tool, فيديو, أداة, فيديو بالذكاء الاصطناعي, كلينغ, فيو, تحريك الصورة, wach men outil, video ia, comment marche kling, runway
+F Quel outil vidéo IA utiliser pour quel type de plan ?
+f Pour un produit, pars d’une image validée puis anime-la. Veo est pratique quand tu connais le début et la fin du plan, comme un flacon qui s’ouvre, ou pour réunir un produit et une personne. Kling va bien pour une action simple avec un mouvement de caméra. Higgsfield propose des mouvements de cinéma tout prêts. Teste d’abord le mode le moins cher : la méthode compte plus que l’outil.
+E Which AI video tool should I use for which kind of shot?
+e For a product, start from an approved image, then animate it. Veo is handy when you know the start and end of the shot, like a bottle that opens, or to bring a product and a person together. Kling suits a simple action with one camera movement. Higgsfield offers ready-made cinema movements. Test the cheapest mode first: the method matters more than the tool.
+A أي أداة فيديو بالذكاء الاصطناعي أستعمل لكل نوع من اللقطات؟
+a لمنتج، انطلق من صورة معتمدة ثم حرّكها. Veo عملي عندما تعرف بداية اللقطة ونهايتها، مثل قارورة تُفتح، أو لجمع منتج وشخص. Kling مناسب لفعل بسيط مع حركة كاميرا واحدة. Higgsfield يقدّم حركات سينمائية جاهزة. اختبر أولًا الوضع الأرخص: الطريقة أهم من الأداة.
+
+@ pro-produit-deforme | ia | ia3-l3
+K déformé, déformation, produit déformé, produit qui change, étiquette, cohérence produit, negative prompt, verrou, plans courts, distortion, warped, product changes, label changes, تشوه, يتشوه, المنتج يتبدل, الملصق, يتغير, negative prompt, tetbeddel, yetchewah
+F Mon produit se déforme dans la vidéo IA : comment l’éviter ?
+f Pars toujours de la même image validée, et fais des plans courts, autour de 5 secondes, avec un mouvement lent. Écris « le produit et son étiquette restent identiques », une seule action, un seul mouvement. Évite de faire tourner l’étiquette face à la caméra. Pour les gros plans d’étiquette, utilise ta vraie vidéo : c’est le mélange des deux qui rend la pub crédible.
+E My product gets distorted in the AI video: how do I avoid it?
+e Always start from the same approved image, and make short shots, around 5 seconds, with a slow movement. Write “the product and its label stay identical”, one action, one movement. Avoid rotating the label in front of the camera. For label close-ups, use your real footage: mixing the two is what makes the ad believable.
+A منتجي يتشوّه في فيديو الذكاء الاصطناعي: كيف أتجنّب ذلك؟
+a انطلق دائمًا من الصورة المعتمدة نفسها، واصنع لقطات قصيرة من حوالي 5 ثوانٍ بحركة بطيئة. اكتب «المنتج وملصقه يبقيان مطابقين»، بفعل واحد وحركة واحدة. تجنّب دوران الملصق أمام الكاميرا. وللقطات القريبة للملصق، استعمل فيديو حقيقيًا: المزج بينهما هو ما يجعل الإعلان مقنعًا.
+
+@ pro-voix-off | ia | ia4-l1
+K voix off, voix, voix ia, elevenlabs, cloner, clonage, clone, enregistrer, micro, réglages, stabilité, voice-over, voice, ai voice, cloning, record, صوت, تعليق صوتي, فويس, استنساخ, إيليفن لابس, نسجل, صوتي, الدارجة, nsajel, ajouter ma voix, enregistrer ma voix, mettre ma voix sur la vidéo
+F Ma voix, une voix IA ou un clone : comment choisir ma voix off ?
+f En darija, ta vraie voix est souvent la plus crédible. En français ou en anglais, une voix IA marche très bien et te fait gagner du temps. Un clone de ta propre voix est utile si tu fais beaucoup de vidéos. Fais l’essai : le même script, deux voix, et demande à trois personnes laquelle leur donne confiance. Vérifie aussi que ton offre ElevenLabs permet l’usage commercial.
+E My voice, an AI voice or a clone: how do I choose my voice-over?
+e In darija, your real voice is often the most believable. In French or English, an AI voice works very well and saves you time. A clone of your own voice is useful if you make many videos. Try it: same script, two voices, and ask three people which one they trust. Also check that your ElevenLabs plan allows commercial use.
+A صوتي أم صوت ذكاء اصطناعي أم نسخة منه: كيف أختار التعليق الصوتي؟
+a في الدارجة، صوتك الحقيقي هو غالبًا الأكثر إقناعًا. بالفرنسية أو الإنجليزية، ينجح صوت الذكاء الاصطناعي جيدًا ويوفّر الوقت. ونسخة من صوتك مفيدة إذا كنت تصنع فيديوهات كثيرة. جرّب: السكريبت نفسه بصوتين، واسأل ثلاثة أشخاص أيهما يمنحهم الثقة. وتأكد أيضًا أن اشتراكك في ElevenLabs يسمح بالاستعمال التجاري.
+
+@ pro-avatar-ugc | ia | ia5-l3
+K avatar, avatar ia, ugc ia, lip-sync, lipsync, faux avis, avis client, témoignage, éthique, mention ia, ai avatar, fake review, testimonial, disclosure, أفاتار, رأي زبون, شهادة, مزيف, أخلاقيات, محتوى مولد, avatar yahder, faire parler un avatar, avatar qui parle, avatar parlant
+F Puis-je faire une pub UGC avec un avatar IA ?
+f Oui, pour présenter ou expliquer un produit : tu crées l’avatar, puis la voix, puis la synchronisation des lèvres, avec des phrases courtes et de vrais plans du produit entre les deux. Signale que c’est généré par IA. Un avatar ne joue jamais un client content et ne donne jamais d’avis : ce serait un faux témoignage. Et n’utilise pas le visage de quelqu’un sans son accord écrit.
+E Can I make a UGC ad with an AI avatar?
+e Yes, to present or explain a product: you create the avatar, then the voice, then the lip-sync, with short sentences and real product shots in between. Disclose that it’s AI-generated. An avatar never plays a happy customer and never gives a review: that would be a fake testimonial. And don’t use someone’s face without their written consent.
+A هل يمكنني صنع إعلان UGC بأفاتار ذكاء اصطناعي؟
+a نعم، لتقديم منتج أو شرحه: تنشئ الأفاتار ثم الصوت ثم مزامنة الشفاه، بجمل قصيرة ولقطات حقيقية للمنتج بينها. صرّح بأنه مولَّد بالذكاء الاصطناعي. الأفاتار لا يلعب أبدًا دور زبون راضٍ ولا يعطي رأيًا: سيكون ذلك شهادة مزيفة. ولا تستعمل وجه شخص دون موافقته المكتوبة.
+
+@ pro-pub-ne-vend-pas | vente | ia7-l1
+K pub ne vend pas, pas de ventes, pas de commandes, métriques, analyser, analyse, hook rate, hold rate, ctr, cpa, thruplay, rétention, statistiques, performance, ad not selling, no sales, metrics, analytics, retention, ما تبيعش, لا يبيع, مؤشرات, تحليل, إحصائيات, مبيعات, ma tbi3ch, ma bi3etch
+F Ma pub ne vend pas : comment savoir ce qui cloche ?
+f Cherche où les gens partent. Ils partent avant 3 secondes ? Change le hook. Ils partent au milieu ? Montre le produit plus tôt et coupe les longueurs. Ils regardent mais ne cliquent pas ? Rends l’action plus claire et rassure sur la livraison. Ils cliquent sans commander ? Regarde ta page ou tes réponses WhatsApp. Si tout est faible, essaie un autre angle avant d’abandonner le produit.
+E My ad isn’t selling: how do I find what’s wrong?
+e Look for where people leave. They leave before 3 seconds? Change the hook. They leave in the middle? Show the product earlier and cut the slow parts. They watch but don’t click? Make the action clearer and reassure them about delivery. They click without ordering? Check your page or your WhatsApp replies. If everything is weak, try another angle before giving up on the product.
+A إعلاني لا يبيع: كيف أعرف أين الخلل؟
+a ابحث أين يغادر الناس. يغادرون قبل 3 ثوانٍ؟ غيّر الهوك. يغادرون في الوسط؟ أظهر المنتج مبكرًا واحذف المقاطع البطيئة. يشاهدون ولا ينقرون؟ اجعل الإجراء أوضح وطمئنهم بشأن التوصيل. ينقرون ولا يطلبون؟ راجع صفحتك أو ردودك على واتساب. وإذا كان كل شيء ضعيفًا، فجرّب زاوية أخرى قبل التخلي عن المنتج.
+
+@ pro-variantes | vente | ia7-l3
+K variantes, variations, déclinaison, décliner, pub gagnante, gagnante, itérer, scaler, combien de variantes, a/b test, winner, iterate, scale, versions, نسخ, نسخة, إعلان ناجح, تجربة, اختبار, تطوير, variante, nbeddel
+F J’ai une pub gagnante : combien de variantes faire, et comment ?
+f Fais-en cinq : un nouveau hook, une autre première image, une autre musique, un autre format, un autre CTA. Change une seule chose par version, sinon tu ne sauras pas ce qui a fait la différence. Dans CapCut, duplique le projet, modifie, exporte avec un nom clair. Lance-les en même temps avec le même budget, garde celle qui bat la première, et recommence.
+E I have a winning ad: how many variants should I make, and how?
+e Make five: a new hook, another first image, another music, another format, another CTA. Change only one thing per version, otherwise you won’t know what made the difference. In CapCut, duplicate the project, edit, export with a clear name. Launch them at the same time with the same budget, keep the one that beats the first, and start again.
+A لديّ إعلان ناجح: كم نسخة أصنع، وكيف؟
+a اصنع خمسًا: هوك جديد، صورة أولى أخرى، موسيقى أخرى، صيغة أخرى، CTA آخر. غيّر شيئًا واحدًا في كل نسخة، وإلا فلن تعرف ما الذي صنع الفرق. في CapCut، انسخ المشروع وعدّل وصدّر باسم واضح. أطلقها في الوقت نفسه وبالميزانية نفسها، واحتفظ بالتي تتفوّق على الأولى، ثم أعد.
+
+@ pro-prix-pack | business | ia8-l3
+K prix client, tarif client, facturer, combien facturer, devis, pack créatives, pack test, pack croissance, abonnement, marge, taux horaire, pricing, quote, package, rate, retainer, charge a client, تسعير, أسعاري, باقة, عرض سعر, زبون, هامش الربح, شحال نخلص, شحال نطلب, chhal nedi, devis client, fixer mes prix, tarif de mes services, أسعر خدماتي
+F Comment fixer le prix d’un pack de créatives pour un client ?
+f Vends des packs, pas des heures. Par exemple : un pack test de 3 créatives, un pack plus grand avec plusieurs formats, et un abonnement avec de nouvelles créatives chaque semaine. Ton prix = ton temps + tes outils + ta marge. Chronomètre une créative de A à Z pour connaître ton vrai temps, puis utilise le calculateur de la leçon. Écris tout dans le devis : contenu, délai, retouches, acompte.
+E How do I set the price of a creative pack for a client?
+e Sell packs, not hours. For example: a test pack of 3 creatives, a bigger pack with several formats, and a subscription with new creatives every week. Your price = your time + your tools + your margin. Time one creative from A to Z to know your real time, then use the lesson’s calculator. Write everything in the quote: content, deadline, revisions, deposit.
+A كيف أحدّد سعر باقة كرياتيف لزبون؟
+a بِع باقات لا ساعات. مثلًا: باقة تجريبية من 3 أعمال، وباقة أكبر بعدة صيغ، واشتراك بأعمال جديدة كل أسبوع. سعرك = وقتك + أدواتك + هامش ربحك. احسب وقت إنجاز عمل واحد من الألف إلى الياء لتعرف وقتك الحقيقي، ثم استعمل حاسبة الدرس. واكتب كل شيء في عرض السعر: المحتوى، المدة، التعديلات، الدفعة المسبقة.
+
+@ pro-premiers-clients | business | ia8-l4
+K clients, premiers clients, trouver des clients, prospecter, prospection, niche, offre, message, dm, instagram, linkedin, whatsapp, find clients, first clients, prospecting, outreach, زبائن, زبون, البحث عن زبائن, تخصص, رسالة, كليان, نلقى كليان, nal9a clients, travailler avec des marques, clients à l’étranger, marques étrangères
+F Comment trouver mes premiers clients ?
+f Choisis un seul type de client, par exemple les boutiques de beauté qui vendent en ligne. Fais une liste de dix, et regarde vraiment leurs pubs. Écris à chacune un message personnel avec une idée gratuite pour un de ses produits, et une seule question. Note les réponses dans un tableau. Parles-en aussi autour de toi : le premier client vient souvent de quelqu’un qui te connaît.
+E How do I find my first clients?
+e Choose a single type of client, for example beauty shops that sell online. Make a list of ten, and really look at their ads. Write each one a personal message with a free idea for one of their products, and a single question. Track the answers in a table. Also talk about it around you: the first client often comes from someone who knows you.
+A كيف أجد زبائني الأوائل؟
+a اختر نوعًا واحدًا من الزبائن، مثل محلات التجميل التي تبيع عبر الإنترنت. ضع قائمة من عشرة وشاهد إعلاناتهم جيدًا. راسل كل واحد برسالة شخصية فيها فكرة مجانية لأحد منتجاته وسؤال واحد فقط. سجّل الردود في جدول. وتحدّث عن ذلك في محيطك: أول زبون يأتي غالبًا من شخص يعرفك.
+
+@ pro-portfolio | business | ia8-l2
+K portfolio, portefeuille, book, sans clients, sans expérience, exemples, projets, réalisations, projet personnel, showcase, no clients, no experience, examples, work samples, بورتفوليو, أعمال, نماذج, بلا زبائن, دون خبرة, سابقة أعمال, مشروع شخصي, portfolio vide
+F Que mettre dans mon portfolio si je n’ai pas encore de clients ?
+f Trois produits de ta niche, avec trois créatives chacun : une vidéo, une image, un carrousel. Écris « Projet personnel, non commandé par la marque » sous chaque travail. Explique en trois lignes ton hook, ton angle et pourquoi. Ajoute ton projet final. Ça suffit pour démarrer, et c’est honnête. N’invente jamais de résultats ni de clients.
+E What do I put in my portfolio if I don’t have clients yet?
+e Three products from your niche, with three creatives each: a video, an image, a carousel. Write “Personal project, not commissioned by the brand” under each piece. Explain in three lines your hook, your angle and why. Add your final project. That’s enough to start, and it’s honest. Never invent results or clients.
+A ماذا أضع في معرض أعمالي إذا لم يكن لديّ زبائن بعد؟
+a ثلاثة منتجات من مجالك، ولكل منها ثلاثة أعمال: فيديو وصورة وكاروسيل. اكتب تحت كل عمل «مشروع شخصي، غير مطلوب من العلامة». اشرح في ثلاثة أسطر الهوك والزاوية والسبب. أضف مشروعك النهائي. هذا يكفي للبداية، وهو صادق. لا تخترع أبدًا نتائج أو زبائن.
+
+@ pro-livraison | business | ia8-l6
+K livrer, livraison client, livrer les fichiers, fichiers, envoyer, rendu, dossier, nommage, lien de téléchargement, client, deliver, delivery, files, send, handover, naming, تسليم, ملفات, نرسل, نبعث, مجلد, الزبون, تسليم العمل, nsellem, nab3at
+F Comment livrer les fichiers à un client de façon pro ?
+f Mets tout dans un dossier, avec un sous-dossier par format, et des noms clairs : client-produit-format-v1. Envoie un lien de téléchargement plutôt que des vidéos écrasées par WhatsApp. Ajoute un court message : ce qu’il y a dedans, ce que tu conseilles de tester d’abord. Avant l’envoi, vérifie le produit, les textes et le son. Puis propose une date pour regarder ensemble les résultats.
+E How do I deliver files to a client professionally?
+e Put everything in one folder, with a subfolder per format, and clear names: client-product-format-v1. Send a download link rather than videos crushed by WhatsApp. Add a short message: what’s inside, what you recommend testing first. Before sending, check the product, the texts and the sound. Then suggest a date to look at the results together.
+A كيف أسلّم الملفات لزبون بطريقة احترافية؟
+a ضع كل شيء في مجلد، مع مجلد فرعي لكل صيغة، وأسماء واضحة: client-produit-format-v1. أرسل رابط تحميل بدل فيديوهات يضغطها واتساب. أضف رسالة قصيرة: ماذا يوجد فيه، وما تنصح باختباره أولًا. قبل الإرسال، تحقّق من المنتج والنصوص والصوت. ثم اقترح موعدًا لمراجعة النتائج معًا.
+
+@ pro-projet-final | formation | m12-l1
+K projet final, réussir le projet final, rendre, valider, grille, relecture, 30 secondes, certificat, final project, submit, review, checklist, المشروع النهائي, مشروع التخرج, تسليم المشروع, شبكة المراجعة, شهادة, projet final ia
+F Comment réussir mon projet final ?
+f Choisis un produit simple, que tu as sous la main. Pour la Formation Créative : une pub de 30 secondes maximum, avec tes images et ta voix. Prépare 3 hooks et garde le meilleur. Pour la Formation IA : une vidéo, une image et un carrousel sur la même idée. Avant d’envoyer, montre ton travail à quelqu’un qui ne connaît pas le produit : s’il comprend tout de suite, c’est bon.
+E How do I succeed in my final project?
+e Choose a simple product that you have at hand. For the Creative Course: an ad of 30 seconds maximum, with your footage and your voice. Prepare 3 hooks and keep the best. For the AI Course: a video, an image and a carousel on the same idea. Before sending, show your work to someone who doesn’t know the product: if they understand right away, it’s good.
+A كيف أنجح في مشروعي النهائي؟
+a اختر منتجًا بسيطًا متوفرًا لديك. لتكوين الكرياتيف: إعلان من 30 ثانية كحدّ أقصى بصورك وصوتك. حضّر 3 هوكات واحتفظ بالأفضل. لتكوين الذكاء الاصطناعي: فيديو وصورة وكاروسيل حول الفكرة نفسها. قبل الإرسال، اعرض عملك على شخص لا يعرف المنتج: إذا فهم فورًا، فهو جيد.

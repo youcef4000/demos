@@ -17,7 +17,7 @@ import { COURS, TRACKS, PARTS, MODULES, allLessons, findLesson, modCode, modules
 import { compose, lessonDuration } from '../../motion/engine.js';
 import { renderWidget, flashcards } from './widgets.js';
 import * as FAQ from './faq.js';
-import { mountAssistant } from './assistant.js';
+import { mountAssistant, match, normText, MAYBE } from './assistant.js';
 import { getTheme, setTheme } from './theme.js';
 import { initPWA, installable } from './pwa.js';
 // L'élan : bloc « Aujourd'hui », révision du jour, fin de leçon, rappel, passage de niveau (assets/js/elan.js)
@@ -2105,6 +2105,10 @@ const faqText = (s) =>
     .map((p) => `<p>${esc(p.trim()).replace(/\n/g, '<br>')}</p>`)
     .join('');
 
+const faqLesson = (x) => {
+  const l = lessonLink(x.les);
+  return l ? `<a class="b b--s faq-ls" href="${l.href}">${icon('play', { size: 14 })} <span dir="auto">${esc(l.title)}</span></a>` : '';
+};
 async function viewHelp() {
   setTitle(t('app.title.help'));
   const ticket = routing;
@@ -2127,6 +2131,7 @@ async function viewHelp() {
       </div>
       <p class="lib-count muted" id="faq-n" aria-live="polite"></p>
       <div class="faq-list" id="faq-list"></div>
+      <div class="faq-next" id="faq-more"></div>
       <section class="card faq-more">
         <span class="empty-ic">${icon('whatsapp', { size: 24 })}</span>
         <div><h2>${t('app.faq.more.t')}</h2><p>${t('app.faq.more.x')}</p></div>
@@ -2135,28 +2140,54 @@ async function viewHelp() {
     </div>`,
   );
   let cat = 'all';
+  const PAGE = 20;
+  let shown = PAGE;
+  // Recherche sans les accents ; sans mot exact, les questions les plus proches (comme l'assistant)
+  const text = new Map(all.map((x) => [x, normText(`${FAQ.pickLang(x.q, lang)} ${FAQ.pickLang(x.a, lang)}`)]));
+  const search = (list, s) => {
+    const words = normText(s).split(' ').filter(Boolean);
+    if (!words.length) return list;
+    const rank = new Map(match(s, all).map((r, i) => [r.e, { i, score: r.score }]));
+    return list
+      .filter((x) => words.every((w) => text.get(x).includes(w)) || rank.get(x)?.score >= MAYBE)
+      .sort((a, b) => (rank.get(a)?.i ?? 1e4) - (rank.get(b)?.i ?? 1e4));
+  };
   const draw = () => {
-    const s = $('#fq').value.trim().toLowerCase();
-    const items = all.filter((x) => (cat === 'all' || x.cat === cat) && (!s || `${FAQ.pickLang(x.q, lang)} ${FAQ.pickLang(x.a, lang)}`.toLowerCase().includes(s)));
+    const s = $('#fq').value.trim();
+    const items = search(all.filter((x) => cat === 'all' || x.cat === cat), s);
+    const left = items.length - shown;
     $('#faq-n').textContent = t('app.faq.count', { n: items.length });
+    $('#faq-more').innerHTML = left > 0 ? `<button class="b b--s" type="button">${t('app.faq.next')} (${num(left)})</button>` : '';
     $('#faq-list').innerHTML = items.length
       ? items
+          .slice(0, shown)
           .map(
             (x) => `<details class="card faq-i" ${s && items.length < 4 ? 'open' : ''}>
               <summary><span class="faq-c">${esc(catLabel(x.cat))}</span><b>${esc(FAQ.pickLang(x.q, lang))}</b><span class="faq-pm" aria-hidden="true"></span></summary>
-              <div class="faq-a">${faqText(FAQ.pickLang(x.a, lang))}</div>
+              <div class="faq-a">${faqText(FAQ.pickLang(x.a, lang))}${faqLesson(x)}</div>
             </details>`,
           )
           .join('')
       : emptyState('search', t('app.lib.none.t'), t('app.faq.none.x'));
   };
-  $('#fq').addEventListener('input', draw);
+  const restart = () => {
+    shown = PAGE;
+    draw();
+  };
+  $('#fq').addEventListener('input', restart);
+  $('#faq-more').addEventListener('click', (e) => {
+    if (!e.target.closest('button')) return;
+    const from = shown;
+    shown += PAGE;
+    draw();
+    $$('#faq-list summary')[from]?.focus({ preventScroll: true });
+  });
   $('#fcats')?.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-c]');
     if (!b) return;
     cat = b.dataset.c;
     $$('#fcats button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    draw();
+    restart();
   });
   draw();
   enter('.faq .ph-h, .faq .lib-tools, .faq-i, .faq-more');
@@ -2253,6 +2284,11 @@ async function loadTeam() {
 }
 // Assistant (bot) : répond à partir de la FAQ de l'équipe ; ses réponses renvoient vers les pages utiles.
 // Membre connecté : assistant pro (questions pro en plus). Remonté à chaque connexion / déconnexion.
+/** Leçon liée à une réponse : lien et titre, seulement si l'étudiant peut l'ouvrir. */
+function lessonLink(id) {
+  const f = id && me ? findLesson(id) : null;
+  return f && S.canAccess(me, f.lesson.id) ? { href: `#/lecon/${f.lesson.id}`, title: f.lesson.title } : null;
+}
 function bot() {
   document.querySelector('.hb')?.remove();
   const pro = !!me && !S.isDemo(me) && FAQ.hasPro();
@@ -2266,7 +2302,11 @@ function bot() {
     faqHref: '#/aide',
     bottom: 'var(--hb-app-bottom)',
     pro,
-    filter: pro ? (e) => e.aud !== 'public' || ['commencer', 'pratique'].includes(e.id) : (e) => ['commencer', 'pratique', 'acces', 'outils', 'code', 'certificat'].includes(e.id),
+    filter: (e) => ['commencer', 'pratique', 'acces', 'outils', 'code', 'certificat'].includes(e.id),
+    // Membres : leçon liée (si elle est ouverte à l'étudiant), leçon à l'écran, questions proposées à l'ouverture
+    top: pro ? ['commencer', 'hook-idees', 'payer-algerie', 'pro-premiers-clients'] : [],
+    here: () => (pro && location.hash.match(/^#\/lecon\/([\w-]+)/)?.[1]) || '',
+    lesson: (id) => lessonLink(id),
     links: {
       outils: go('#/outils', 'app.nav.tools'),
       partenaires: go('#/outils', 'app.nav.tools'),

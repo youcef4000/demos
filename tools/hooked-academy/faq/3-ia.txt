@@ -1,0 +1,395 @@
+@ prompt-definition | ia | ia1-l1
+K prompt, c’est quoi un prompt, définition, consigne, demander à l’ia, what is a prompt, prompt meaning, برومبت, ما هو البرومبت, تعليمة, wach howa prompt
+F C’est quoi un prompt ?
+f C’est la consigne que tu écris à l’IA. Elle ne devine rien : elle complète ce que tu lui donnes. « Fais-moi une pub » donne un résultat banal. « Tu es expert en pub. Écris 10 hooks de 7 mots pour une crème mains vendue 1 200 DA à des mamans algériennes » donne quelque chose d’utile. Plus tu es précis, plus tu gagnes du temps.
+E What is a prompt?
+e It’s the instruction you write to the AI. It guesses nothing: it completes what you give it. “Make me an ad” gives a bland result. “You’re an ad expert. Write 10 hooks of 7 words for a hand cream sold at 1,200 DZD to Algerian mothers” gives something useful. The more precise you are, the more time you save.
+A ما هو البرومبت؟
+a هو التعليمة التي تكتبها للذكاء الاصطناعي. هو لا يخمّن شيئًا، بل يكمل ما تعطيه. «اصنع لي إعلانًا» تعطي نتيجة عادية. أما «أنت خبير إعلانات. اكتب 10 هوكات من 7 كلمات لكريم يدين يُباع بـ 1200 دج لأمهات جزائريات» فتعطي شيئًا مفيدًا. كلما كنت دقيقًا، ربحت وقتًا أكثر.
+
+@ prompt-structure | ia | ia1-l2
+K bon prompt, structure prompt, écrire un prompt, rôle contexte tâche format contraintes, modèle de prompt, good prompt, prompt structure, write a prompt, كتابة برومبت, برومبت جيد, هيكل, kifach nekteb prompt, prompt
+F Comment écrire un bon prompt ?
+f Écris cinq choses, dans l’ordre. Le rôle : « Tu es rédacteur publicitaire ». Le contexte : produit, prix, cible, livraison. La tâche : « écris 10 hooks ». Le format : « en tableau, 7 mots maximum ». Les limites : « aucune promesse inventée ». Ajoute un exemple que tu aimes et demande plusieurs versions. Tu peux aussi utiliser le Studio de prompts, qui le construit pour toi.
+E How do I write a good prompt?
+e Write five things, in order. The role: “You’re an ad copywriter”. The context: product, price, audience, delivery. The task: “write 10 hooks”. The format: “in a table, 7 words maximum”. The limits: “no invented promises”. Add an example you like and ask for several versions. You can also use the Prompt studio, which builds it for you.
+A كيف أكتب برومبت جيدًا؟
+a اكتب خمسة أشياء بالترتيب. الدور: «أنت كاتب إعلانات». السياق: المنتج والسعر والجمهور والتوصيل. المهمة: «اكتب 10 هوكات». الشكل: «في جدول، 7 كلمات كحدّ أقصى». الحدود: «دون وعود مخترَعة». أضف مثالًا يعجبك واطلب عدة نسخ. ويمكنك أيضًا استعمال استوديو البرومبت الذي يبنيه لك.
+
+@ prompt-banal | ia | ia1-l6
+K réponse banale, trop général, résultat nul, améliorer un prompt, corriger, l’ia ne comprend pas, itérer, generic answer, bad result, improve prompt, نتيجة ضعيفة, عام جدا, تحسين البرومبت, ma fhemch, résultat khayeb, nul, réponse nulle, chatgpt nul, mauvaise réponse
+F L’IA me donne des réponses banales : comment améliorer ?
+f Ne recommence pas de zéro : corrige. Regarde ce qui ne va pas, puis change une seule chose. C’est trop général ? Ajoute un détail vrai sur ton produit et ta cible. Le ton est froid ? Colle deux phrases comme tu parles. C’est trop long ? Donne un nombre de mots. Quand un prompt marche, garde-le dans une note, rangé par usage : tu le réutiliseras.
+E The AI gives me bland answers: how do I improve them?
+e Don’t start from scratch: correct it. Look at what’s wrong, then change one thing. Too generic? Add a true detail about your product and audience. Cold tone? Paste two sentences written the way you speak. Too long? Give a word count. When a prompt works, save it in a note, sorted by use: you’ll reuse it.
+A الذكاء الاصطناعي يعطيني أجوبة عادية: كيف أحسّنها؟
+a لا تبدأ من الصفر، بل صحّح. لاحظ ما الخلل، ثم غيّر شيئًا واحدًا. عام جدًا؟ أضف تفصيلًا حقيقيًا عن منتجك وجمهورك. النبرة باردة؟ ألصق جملتين مكتوبتين كما تتكلم. طويل جدًا؟ حدّد عدد الكلمات. وعندما ينجح برومبت، احفظه في ملاحظة مرتّبة حسب الاستعمال: ستعيد استعماله.
+
+@ prompt-langue | ia | ia1-l4
+K prompt en français ou anglais, langue du prompt, darija ia, traduire prompt, prompt language, english prompt, لغة البرومبت, بالإنجليزية, بالفرنسية, prompt bel 3arbiya
+F J’écris mes prompts en français, en anglais ou en arabe ?
+f Pour les textes, écris dans ta langue : ChatGPT et Claude comprennent très bien le français et l’arabe. Précise seulement la langue de la réponse. Pour les images et les vidéos, l’anglais donne souvent un meilleur résultat : demande à ChatGPT de traduire ton prompt, ou passe par le Studio de prompts. Garde entre guillemets le texte exact à afficher sur l’image.
+E Do I write my prompts in French, English or Arabic?
+e For texts, write in your own language: ChatGPT and Claude understand French and Arabic very well. Just specify the language of the answer. For images and videos, English often gives a better result: ask ChatGPT to translate your prompt, or use the Prompt studio. Put the exact text to show on the image between quotation marks.
+A هل أكتب البرومبت بالفرنسية أم بالإنجليزية أم بالعربية؟
+a بالنسبة للنصوص، اكتب بلغتك: ChatGPT وClaude يفهمان الفرنسية والعربية جيدًا. فقط حدّد لغة الجواب. أما للصور والفيديوهات، فالإنجليزية تعطي غالبًا نتيجة أفضل: اطلب من ChatGPT ترجمة البرومبت، أو استعمل استوديو البرومبت. وضع النص الدقيق الذي سيظهر على الصورة بين علامتي تنصيص.
+
+@ chatgpt-ou-claude | ia | ia1-l11
+K chatgpt ou claude, différence, quel assistant, gemini, meilleure ia, which ai, best ai, chatgpt vs claude, شات جي بي تي, كلود, الفرق, أفضل ذكاء, ina wahed khir
+F ChatGPT, Claude ou Gemini : lequel utiliser ?
+f Les trois écrivent des hooks, des scripts et des prompts. Commence avec un seul, en version gratuite, et apprends à bien lui parler : la méthode compte plus que l’outil. Un repère simple : Claude ou ChatGPT pour les scripts et les textes, Gemini pour modifier tes photos produit avec Nano Banana. Tu n’as pas besoin de payer les trois.
+E ChatGPT, Claude or Gemini: which one should I use?
+e All three write hooks, scripts and prompts. Start with just one, in its free version, and learn to talk to it well: the method matters more than the tool. A simple guide: Claude or ChatGPT for scripts and texts, Gemini to edit your product photos with Nano Banana. You don’t need to pay for all three.
+A ChatGPT أم Claude أم Gemini: أيها أستعمل؟
+a الثلاثة تكتب الهوكات والسكريبت والبرومبت. ابدأ بواحد فقط في نسخته المجانية وتعلّم كيف تخاطبه جيدًا: الطريقة أهم من الأداة. قاعدة بسيطة: Claude أو ChatGPT للسكريبت والنصوص، وGemini لتعديل صور منتجك بـ Nano Banana. لست بحاجة إلى دفع اشتراك الثلاثة.
+
+@ projet-ia | ia | ia1-l7
+K projet claude, projet chatgpt, instructions, dossier, mémoire, garder le contexte, par client, projects, custom instructions, memory, مشروع, تعليمات ثابتة, ذاكرة
+F Comment éviter de tout réexpliquer à l’IA à chaque fois ?
+f Crée un « projet » dans Claude ou ChatGPT, un par marque ou par client. Mets-y tes consignes fixes (cible, langue, ton, mots interdits) et tes fichiers : fiche produit, photos, scripts validés. Toutes les conversations de ce projet s’en souviennent. Si ta version n’a pas les projets, garde un texte « Mon contexte » dans tes notes et colle-le au début.
+E How do I avoid explaining everything to the AI every time?
+e Create a “project” in Claude or ChatGPT, one per brand or client. Put in your fixed instructions (audience, language, tone, banned words) and your files: product sheet, photos, approved scripts. Every conversation in that project remembers them. If your version doesn’t have projects, keep a “My context” text in your notes and paste it at the start.
+A كيف أتجنّب إعادة شرح كل شيء للذكاء الاصطناعي في كل مرة؟
+a أنشئ «مشروعًا» في Claude أو ChatGPT، واحدًا لكل علامة أو زبون. ضع فيه تعليماتك الثابتة (الجمهور، اللغة، النبرة، الكلمات الممنوعة) وملفاتك: بطاقة المنتج، الصور، السكريبتات المعتمدة. كل المحادثات في هذا المشروع تتذكرها. وإن لم تتوفّر المشاريع في نسختك، فاحتفظ بنص «سياقي» في ملاحظاتك وألصقه في البداية.
+
+@ studio-prompts | ia | ia2-l9
+K studio de prompts, générateur de prompts, prompt tout fait, remplir, mode expert, prompt studio, prompt generator, استوديو البرومبت, مولد, برومبت جاهز, prompt wajed
+F Comment utiliser le Studio de prompts ?
+f Ouvre « Studio de prompts » dans le menu. Choisis ce que tu veux créer : hooks, script, image, vidéo ou voix. Remplis les champs avec ton vrai produit : ton prompt se construit tout seul. Copie-le, colle-le dans l’outil indiqué, et ajoute ta photo si on te la demande. Remplis « Mon contexte » une fois pour toutes, et essaie le mode Expert quand tu es à l’aise.
+E How do I use the Prompt studio?
+e Open “Prompt studio” in the menu. Choose what you want to create: hooks, script, image, video or voice. Fill in the fields with your real product: your prompt builds itself. Copy it, paste it into the tool shown, and add your photo if asked. Fill in “My context” once and for all, and try Expert mode when you feel comfortable.
+A كيف أستعمل استوديو البرومبت؟
+a افتح «استوديو البرومبت» في القائمة. اختر ما تريد إنشاءه: هوك أو سكريبت أو صورة أو فيديو أو صوت. املأ الحقول بمنتجك الحقيقي، فيُبنى البرومبت وحده. انسخه وألصقه في الأداة المذكورة، وأضف صورتك إن طُلبت. املأ «سياقي» مرة واحدة، وجرّب وضع الخبير عندما تتعوّد.
+
+@ ia-invente | ia | ia1-l9
+K l’ia invente, hallucination, faux, erreur ia, informations fausses, mensonge, made up, wrong information, يخترع, معلومات خاطئة, الذكاء يكذب, yekdeb, yekhtere3
+F L’IA invente des choses sur mon produit : que faire ?
+f Donne-lui la vraie fiche produit et dis-lui : « Utilise seulement ces informations. S’il manque quelque chose, pose-moi la question, n’invente rien. » Ensuite, relis tout avant de publier : prix, matière, taille, garantie, résultat promis. C’est toi le responsable de ta pub, pas l’IA. Un détail faux peut te coûter un retour de colis ou un client.
+E The AI makes things up about my product: what do I do?
+e Give it the real product sheet and tell it: “Use only this information. If something is missing, ask me, don’t invent anything.” Then proofread everything before publishing: price, material, size, warranty, promised result. You’re responsible for your ad, not the AI. One false detail can cost you a returned parcel or a customer.
+A الذكاء الاصطناعي يخترع أشياء عن منتجي: ماذا أفعل؟
+a أعطه بطاقة المنتج الحقيقية وقل له: «استعمل هذه المعلومات فقط. إذا كان شيء ناقصًا، فاسألني ولا تخترع شيئًا.» ثم راجع كل شيء قبل النشر: السعر، المادة، المقاس، الضمان، النتيجة الموعودة. أنت المسؤول عن إعلانك، لا الذكاء الاصطناعي. تفصيل خاطئ قد يكلّفك طردًا مُرجَعًا أو زبونًا.
+
+@ ia-confidentialite | ia | ia1-l8
+K données clients, confidentialité, numéros de téléphone, vie privée, sécurité, privacy, customer data, personal data, خصوصية, بيانات الزبائن, أرقام الهاتف, données personnelles
+F Je peux donner à l’IA les données de mes clients ?
+f Non : retire d’abord les noms, les numéros de téléphone et les adresses. L’IA n’en a pas besoin pour t’aider. Pour analyser des messages, remplace les noms par « client 1 », « client 2 ». Regarde aussi les réglages de confidentialité de l’outil, où tu peux souvent refuser que tes conversations servent à l’entraîner. Et ne colle jamais un mot de passe ni un numéro de carte.
+E Can I give the AI my customers’ data?
+e No: first remove names, phone numbers and addresses. The AI doesn’t need them to help you. To analyze messages, replace names with “customer 1”, “customer 2”. Also check the tool’s privacy settings, where you can often refuse to have your conversations used for training. And never paste a password or a card number.
+A هل يمكنني إعطاء بيانات زبائني للذكاء الاصطناعي؟
+a لا: احذف أولًا الأسماء وأرقام الهواتف والعناوين. لا يحتاجها الذكاء الاصطناعي لمساعدتك. لتحليل رسائل، استبدل الأسماء بـ «زبون 1» و«زبون 2». وراجع أيضًا إعدادات الخصوصية في الأداة، إذ يمكنك غالبًا رفض استعمال محادثاتك في التدريب. ولا تلصق أبدًا كلمة سر أو رقم بطاقة.
+
+@ ia-darija | ia | ia1-l2
+K darija, l’ia écrit mal en darija, algérien, dialecte, marocain, texte darija, algerian dialect, darija text, دارجة, جزائرية, لهجة, tekteb darija
+F L’IA écrit mal en darija algérienne : comment l’aider ?
+f Donne-lui des modèles : colle 5 à 10 phrases que toi ou tes clients dites vraiment, et demande « écris dans ce style, en darija algérienne, pas marocaine ». Demande des phrases courtes. Ensuite, lis le texte à voix haute et corrige les mots que personne n’utilise chez toi. L’IA fait le premier jet, et c’est toi qui donnes le ton juste.
+E The AI writes Algerian darija badly: how do I help it?
+e Give it models: paste 5 to 10 sentences that you or your customers really say, and ask “write in this style, in Algerian darija, not Moroccan”. Ask for short sentences. Then read the text out loud and fix the words nobody uses where you live. The AI writes the first draft, and you give it the right tone.
+A الذكاء الاصطناعي لا يكتب الدارجة الجزائرية جيدًا: كيف أساعده؟
+a أعطه نماذج: ألصق من 5 إلى 10 جمل تقولها أنت أو زبائنك فعلًا، واطلب «اكتب بهذا الأسلوب، بالدارجة الجزائرية لا المغربية». اطلب جملًا قصيرة. ثم اقرأ النص بصوت عالٍ وصحّح الكلمات التي لا يستعملها أحد عندك. الذكاء الاصطناعي يكتب المسودة الأولى، وأنت تعطي النبرة الصحيحة.
+
+@ image-outil | ia | ia2-l1
+K outil image, générer une image, nano banana, midjourney, quel outil image, image generator, best image tool, أداة الصور, توليد الصور, taswira ia, dir taswira
+F Quel outil choisir pour créer des images avec l’IA ?
+f Pour un vrai produit, prends un outil qui part de ta photo : Nano Banana dans Gemini est un bon début, avec une version gratuite limitée. ChatGPT crée aussi des images, et Higgsfield réunit plusieurs modèles au même endroit. Teste ton produit dans deux outils et garde celui qui respecte le mieux l’étiquette et la couleur. Vérifie ensuite que l’usage commercial est permis.
+E Which tool should I choose to create images with AI?
+e For a real product, use a tool that starts from your photo: Nano Banana in Gemini is a good start, with a limited free version. ChatGPT also creates images, and Higgsfield brings several models together in one place. Test your product in two tools and keep the one that best respects the label and color. Then check that commercial use is allowed.
+A أي أداة أختار لإنشاء صور بالذكاء الاصطناعي؟
+a لمنتج حقيقي، اختر أداة تنطلق من صورتك: Nano Banana داخل Gemini بداية جيدة مع نسخة مجانية محدودة. ChatGPT ينشئ الصور أيضًا، وHiggsfield يجمع عدة نماذج في مكان واحد. جرّب منتجك في أداتين واحتفظ بالتي تحافظ أكثر على الملصق واللون. ثم تأكد أن الاستعمال التجاري مسموح.
+
+@ nano-banana | ia | ia2-l7
+K nano banana, gemini, modifier une photo, changer le fond, changer le décor, retoucher, edit photo, change background, نانو بانانا, تعديل صورة, تغيير الخلفية, nbedel fond
+F Comment changer le décor d’une photo avec Nano Banana ?
+f Ouvre Gemini, ajoute ta vraie photo produit et écris : « Garde le produit exactement identique : forme, couleur, étiquette, texte. Change seulement le décor : posé sur une table en bois clair, lumière douce du matin, format 4:5. » Un seul changement à la fois. Compare ensuite avec la vraie photo, lettre par lettre. Si quelque chose a bougé, demande la correction dans la même conversation.
+E How do I change a photo’s setting with Nano Banana?
+e Open Gemini, add your real product photo and write: “Keep the product exactly identical: shape, color, label, text. Change only the setting: on a light wooden table, soft morning light, 4:5 format.” One change at a time. Then compare with the real photo, letter by letter. If something moved, ask for the correction in the same conversation.
+A كيف أغيّر ديكور صورة بـ Nano Banana؟
+a افتح Gemini وأضف صورة منتجك الحقيقية واكتب: «احتفظ بالمنتج مطابقًا تمامًا: الشكل واللون والملصق والنص. غيّر الديكور فقط: على طاولة من خشب فاتح، ضوء صباح ناعم، صيغة 4:5.» تغيير واحد في كل مرة. ثم قارن مع الصورة الحقيقية حرفًا بحرف. وإذا تغيّر شيء، فاطلب تصحيحه في المحادثة نفسها.
+
+@ image-studio | ia | ia2-l2
+K photo studio ia, packshot ia, photo téléphone, étapes image produit, détourer, studio photo, product photo ai, صورة احترافية, استوديو, صورة بالهاتف, taswira pro
+F Comment passer d’une photo au téléphone à une photo de studio ?
+f Trois étapes. 1. Prends une photo nette du produit, à la lumière du jour, sur un fond simple. 2. Enlève le fond. 3. Demande à l’IA de créer seulement le décor et la lumière autour. Contrôle toujours l’étiquette, la forme et la couleur. La règle : l’IA embellit le décor, jamais le produit. Le client doit recevoir ce qu’il a vu.
+E How do I go from a phone photo to a studio photo?
+e Three steps. 1. Take a sharp photo of the product in daylight on a simple background. 2. Remove the background. 3. Ask the AI to create only the setting and the light around it. Always check the label, shape and color. The rule: the AI improves the setting, never the product. The customer must receive what they saw.
+A كيف أنتقل من صورة بالهاتف إلى صورة استوديو؟
+a ثلاث خطوات. 1. التقط صورة واضحة للمنتج في ضوء النهار على خلفية بسيطة. 2. أزل الخلفية. 3. اطلب من الذكاء الاصطناعي إنشاء الديكور والإضاءة حوله فقط. راقب دائمًا الملصق والشكل واللون. القاعدة: الذكاء الاصطناعي يجمّل الديكور، لا المنتج أبدًا. يجب أن يستلم الزبون ما رآه.
+
+@ texte-deforme | ia | ia2-l8
+K texte déformé, logo déformé, étiquette fausse, lettres bizarres, écrire sur image, garbled text, distorted logo, label, نص مشوه, شعار مشوه, حروف غريبة, logo mkhasser
+F Le texte ou le logo de mon produit est déformé par l’IA
+f C’est courant. Pars d’une photo où l’étiquette est nette et de face, et écris « garde chaque lettre identique ». Si une zone reste fausse, retouche seulement cette zone, une correction à la fois. Le plus sûr : garde ton vrai produit et change seulement le fond, ou recolle la vraie photo par-dessus dans Canva. Les prix et les slogans, écris-les toujours dans Canva ou CapCut.
+E The text or logo on my product is distorted by the AI
+e That’s common. Start from a photo where the label is sharp and facing the camera, and write “keep every letter identical”. If an area stays wrong, retouch only that area, one fix at a time. The safest way: keep your real product and change only the background, or paste the real photo on top in Canva. Always write prices and slogans in Canva or CapCut.
+A النص أو الشعار على منتجي يتشوّه بالذكاء الاصطناعي
+a هذا شائع. انطلق من صورة يكون فيها الملصق واضحًا ومن الأمام، واكتب «احتفظ بكل حرف مطابقًا». وإذا بقيت منطقة خاطئة، فعدّل تلك المنطقة فقط، تصحيحًا واحدًا في كل مرة. الأضمن: احتفظ بمنتجك الحقيقي وغيّر الخلفية فقط، أو ألصق الصورة الحقيقية فوقها في Canva. أما الأسعار والشعارات النصية فاكتبها دائمًا في Canva أو CapCut.
+
+@ mains-doigts | ia | ia2-l3
+K mains bizarres, doigts, six doigts, visage déformé, anomalies, hands, extra fingers, weird hands, أصابع, يدين مشوهة, يد, sawab3, yed
+F Les mains ou les doigts sont bizarres sur mes images IA
+f Les mains sont le point faible de l’IA. Trois solutions : demande une pose simple (« une main tient le flacon, les cinq doigts visibles »), cache une partie de la main derrière le produit, ou régénère 3 ou 4 fois et garde la meilleure. Si tout est bien sauf un doigt, retouche seulement cette zone. Et vérifie toujours les mains et les reflets avant de publier.
+E Hands or fingers look strange in my AI images
+e Hands are AI’s weak point. Three solutions: ask for a simple pose (“one hand holding the bottle, five fingers visible”), hide part of the hand behind the product, or regenerate 3 or 4 times and keep the best. If everything is fine except one finger, retouch only that area. And always check hands and reflections before publishing.
+A اليدان أو الأصابع غريبة في صوري بالذكاء الاصطناعي
+a اليدان هما نقطة ضعف الذكاء الاصطناعي. ثلاثة حلول: اطلب وضعية بسيطة («يد واحدة تمسك القارورة والأصابع الخمسة ظاهرة»)، أو أخفِ جزءًا من اليد خلف المنتج، أو أعد التوليد 3 أو 4 مرات واحتفظ بالأفضل. إذا كان كل شيء جيدًا إلا إصبعًا واحدًا، فعدّل تلك المنطقة فقط. وتحقّق دائمًا من اليدين والانعكاسات قبل النشر.
+
+@ image-fausse | ia | ia2-l3
+K image trop ia, pas réaliste, artificiel, plastique, faux, réalisme, looks ai, not realistic, fake look, صورة غير واقعية, اصطناعية, تبان مزيفة, tban ia, image fausse, fait faux
+F Mon image fait trop « IA » : comment la rendre réaliste ?
+f Décris une vraie situation, pas une image parfaite : le lieu, l’heure, une lumière qui vient d’une fenêtre, un petit désordre normal. Choisis un décor que ton client connaît, comme une cuisine ou un salon algérien. Vérifie la taille du produit par rapport aux objets. Enlève les mots comme « parfait », « 8K », « ultra beau ». Et pars toujours de ta vraie photo.
+E My image looks too “AI”: how do I make it realistic?
+e Describe a real situation, not a perfect picture: the place, the time, light coming from a window, a little normal mess. Choose a setting your customer knows, like an Algerian kitchen or living room. Check the size of the product next to other objects. Remove words like “perfect”, “8K”, “ultra beautiful”. And always start from your real photo.
+A صورتي تبدو «اصطناعية» جدًا: كيف أجعلها واقعية؟
+a صِف وضعية حقيقية لا صورة مثالية: المكان، الوقت، ضوء قادم من نافذة، وقليل من الفوضى العادية. اختر ديكورًا يعرفه زبونك مثل مطبخ أو صالون جزائري. تحقّق من حجم المنتج مقارنة بالأشياء حوله. احذف كلمات مثل «مثالي» و«8K» و«جميل جدًا». وانطلق دائمًا من صورتك الحقيقية.
+
+@ upscale | ia | ia2-l5
+K agrandir image, upscale, améliorer la qualité, 4k, image petite, pixelisée, netteté, enlarge, enhance, higher resolution, تكبير الصورة, تحسين الجودة, دقة, qualité taswira
+F Comment agrandir une image sans perdre en qualité ?
+f Utilise un « upscale » : l’outil agrandit l’image et recrée les détails. Fais-le à la fin, quand l’image est validée, juste avant de l’exporter ou de l’animer en vidéo. Regarde ensuite l’étiquette de près : l’agrandissement peut changer de petites lettres. Si ta photo de départ est floue, refais la photo, aucun outil ne rattrape vraiment une image floue.
+E How do I enlarge an image without losing quality?
+e Use an “upscale”: the tool enlarges the image and recreates the details. Do it at the end, when the image is approved, just before exporting or animating it. Then look closely at the label: enlarging can change small letters. If your starting photo is blurry, take the photo again, no tool really rescues a blurry image.
+A كيف أكبّر صورة دون أن تفقد جودتها؟
+a استعمل «upscale»: تكبّر الأداة الصورة وتعيد إنشاء التفاصيل. قم بذلك في النهاية، بعد اعتماد الصورة، مباشرة قبل تصديرها أو تحريكها كفيديو. ثم انظر إلى الملصق عن قرب: قد يغيّر التكبير الحروف الصغيرة. وإذا كانت صورتك الأصلية ضبابية، فأعد التصوير، فلا توجد أداة تنقذ صورة ضبابية حقًا.
+
+@ image-format | ia | ia2-l5
+K agrandir le cadre, outpainting, image carrée en vertical, changer le format image, étendre le fond, extend image, vertical image, توسيع الصورة, تحويل إلى عمودي, na3mel vertical
+F Comment transformer une image carrée en image verticale ?
+f Ne la coupe pas : demande à l’IA d’agrandir le cadre. Écris « garde le produit identique, étends le décor en haut et en bas, format 9:16 ». Laisse de la place vide en haut pour ton titre. Dans Canva, tu peux aussi poser l’image sur un fond de la même couleur : c’est simple, et ça marche très bien pour une story.
+E How do I turn a square image into a vertical one?
+e Don’t crop it: ask the AI to extend the frame. Write “keep the product identical, extend the setting above and below, 9:16 format”. Leave empty space at the top for your title. In Canva, you can also place the image on a background of the same color: it’s simple and works very well for a story.
+A كيف أحوّل صورة مربعة إلى عمودية؟
+a لا تقصّها: اطلب من الذكاء الاصطناعي توسيع الإطار. اكتب «احتفظ بالمنتج مطابقًا، ووسّع الديكور في الأعلى والأسفل، صيغة 9:16». اترك مساحة فارغة في الأعلى لعنوانك. وفي Canva، يمكنك أيضًا وضع الصورة على خلفية باللون نفسه: طريقة بسيطة وتنجح جدًا في الستوري.
+
+@ image-en-pub | ia | ia2-l6
+K transformer image en pub, ajouter texte, prix sur image, pub avec image ia, canva ia, turn image into ad, add text, price, إضافة نص, تحويل صورة إلى إعلان, السعر على الصورة
+F J’ai une belle image IA : comment en faire une pub ?
+f Une belle image ne vend pas toute seule. Mets-la dans Canva et ajoute un titre court qui parle du problème ou du résultat, une preuve vraie, le prix ou l’offre, puis l’action à faire. Place aussi une petite photo réelle du produit : le client voit ce qu’il va recevoir. Fais deux versions avec un titre différent et teste-les en même temps.
+E I have a beautiful AI image: how do I turn it into an ad?
+e A beautiful image doesn’t sell on its own. Put it in Canva and add a short title about the problem or the result, real proof, the price or offer, then the action to take. Also place a small real photo of the product: the customer sees what they’ll receive. Make two versions with a different title and test them at the same time.
+A لديّ صورة جميلة بالذكاء الاصطناعي: كيف أجعلها إعلانًا؟
+a الصورة الجميلة لا تبيع وحدها. ضعها في Canva وأضف عنوانًا قصيرًا عن المشكلة أو النتيجة، ودليلًا حقيقيًا، والسعر أو العرض، ثم الإجراء المطلوب. ضع أيضًا صورة صغيرة حقيقية للمنتج: يرى الزبون ما سيستلمه. اصنع نسختين بعنوان مختلف واختبرهما في الوقت نفسه.
+
+@ droits-image-ia | ia | ia2-l1
+K droit d’utiliser image ia, usage commercial, propriété, licence, vendre images ia, commercial use, rights, license, حقوق الصور, استعمال تجاري, رخصة, droits
+F Est-ce que j’ai le droit d’utiliser une image IA dans une pub ?
+f Ça dépend de l’outil et de ton offre : certaines versions gratuites interdisent l’usage commercial. Cherche « usage commercial » dans les conditions de l’outil avant de publier. Et quel que soit l’outil, n’imite pas une marque, un personnage connu ou une vraie personne sans son accord écrit. Pour un client, note dans le devis que tu utilises l’IA.
+E Am I allowed to use an AI image in an ad?
+e It depends on the tool and your plan: some free versions forbid commercial use. Look for “commercial use” in the tool’s terms before publishing. And whatever the tool, don’t imitate a brand, a famous character or a real person without written consent. For a client, state in the quote that you use AI.
+A هل يحقّ لي استعمال صورة بالذكاء الاصطناعي في إعلان؟
+a يعتمد ذلك على الأداة وعلى اشتراكك: بعض النسخ المجانية تمنع الاستعمال التجاري. ابحث عن «الاستعمال التجاري» في شروط الأداة قبل النشر. ومهما كانت الأداة، لا تقلّد علامة أو شخصية مشهورة أو شخصًا حقيقيًا دون موافقته المكتوبة. ومع زبون، اذكر في عرض السعر أنك تستعمل الذكاء الاصطناعي.
+
+@ video-ia-debut | ia | ia3-l13
+K première vidéo ia, faire une vidéo ia, commencer vidéo ia, étapes, image en vidéo, first ai video, make ai video, image to video, أول فيديو, فيديو بالذكاء الاصطناعي, تحريك صورة, video ia, ndir video ia
+F Comment faire ma première vidéo avec l’IA ?
+f Pars toujours d’une image de ton produit que tu as validée. Ajoute-la dans Veo, Kling ou Higgsfield et décris une seule action et un seul mouvement : « la caméra avance lentement, la lumière glisse sur le flacon, le produit reste identique ». Choisis 5 secondes et le bon format. Regarde le résultat en entier, corrige une seule chose, recommence. Assemble ensuite tes plans dans CapCut.
+E How do I make my first video with AI?
+e Always start from a product image you’ve approved. Add it to Veo, Kling or Higgsfield and describe one action and one movement: “the camera moves in slowly, light slides over the bottle, the product stays identical”. Choose 5 seconds and the right format. Watch the whole result, fix one thing, try again. Then assemble your shots in CapCut.
+A كيف أصنع أول فيديو لي بالذكاء الاصطناعي؟
+a انطلق دائمًا من صورة لمنتجك اعتمدتها. أضفها إلى Veo أو Kling أو Higgsfield وصِف حركة واحدة فقط للكاميرا وفعلًا واحدًا: «الكاميرا تتقدّم ببطء، الضوء ينزلق على القارورة، المنتج يبقى مطابقًا». اختر 5 ثوانٍ والصيغة المناسبة. شاهد النتيجة كاملة، صحّح شيئًا واحدًا، ثم أعد. وبعدها اجمع لقطاتك في CapCut.
+
+@ mouvements-camera-ia | ia | ia3-l2
+K mouvement de caméra, push-in, orbit, travelling, prompt vidéo, camera movement, camera moves, حركة الكاميرا, بوش إن, أوربت, mouvement camera
+F Quels mouvements de caméra écrire dans mon prompt vidéo ?
+f Quatre suffisent. « Push-in » : la caméra avance, ça crée l’envie. « Orbit » : elle tourne autour du produit, effet haut de gamme. « Tracking shot » : elle glisse sur le côté, c’est fluide. « Top view » : vue du dessus, pour montrer l’ensemble. Écris le mot exact en anglais, un seul mouvement par plan, et ajoute « slowly » : plus c’est lent, moins le produit se déforme.
+E Which camera movements should I write in my video prompt?
+e Four are enough. “Push-in”: the camera moves forward, which creates desire. “Orbit”: it turns around the product, a premium effect. “Tracking shot”: it slides sideways, very fluid. “Top view”: seen from above, to show everything. Write the exact word in English, one movement per shot, and add “slowly”: the slower it is, the less the product warps.
+A ما حركات الكاميرا التي أكتبها في برومبت الفيديو؟
+a أربع حركات تكفي. «Push-in»: الكاميرا تتقدّم فتخلق الرغبة. «Orbit»: تدور حول المنتج، تأثير فاخر. «Tracking shot»: تنزلق جانبًا بسلاسة. «Top view»: من الأعلى لإظهار الكل. اكتب الكلمة الدقيقة بالإنجليزية، وحركة واحدة في كل لقطة، وأضف «slowly»: كلما كانت أبطأ، قلّ تشوّه المنتج.
+
+@ veo-frames | ia | ia3-l6
+K veo, flow, frames, ingrédients, image de début, image de fin, start frame, end frame, ingredients, فيو, إطار البداية, إطار النهاية, google flow
+F Veo : c’est quoi Frames et Ingrédients ?
+f « Frames » : tu donnes une image de début et une image de fin, et Veo crée le mouvement entre les deux. C’est parfait pour un flacon fermé qui s’ouvre. « Ingrédients » : tu donnes plusieurs images (produit, personne, décor) et Veo les réunit dans une scène. Dans les deux cas, prépare des images nettes, avec le même cadrage, et nomme chaque élément dans ton prompt.
+E Veo: what are Frames and Ingredients?
+e “Frames”: you give a start image and an end image, and Veo creates the movement between them. Perfect for a closed bottle that opens. “Ingredients”: you give several images (product, person, setting) and Veo brings them together in one scene. In both cases, prepare sharp images with the same framing, and name each element in your prompt.
+A Veo: ما معنى Frames وIngredients؟
+a «Frames»: تعطي صورة بداية وصورة نهاية، ويصنع Veo الحركة بينهما. مثالي لقارورة مغلقة تُفتح. «Ingredients»: تعطي عدة صور (المنتج، الشخص، الديكور) ويجمعها Veo في مشهد واحد. في الحالتين، حضّر صورًا واضحة بالتأطير نفسه، وسمِّ كل عنصر في البرومبت.
+
+@ negative-prompt | ia | ia3-l7
+K negative prompt, prompt négatif, kling, éviter déformation, ce que je ne veux pas, avoid, distortion, برومبت سلبي, تجنب, كلينغ, kling ai
+F C’est quoi le « negative prompt » dans Kling ?
+f C’est la liste de ce que tu ne veux pas voir. Écris-la dans le champ prévu, en anglais : « deformed product, changing text, extra fingers, blur, sudden movement ». Garde ton prompt normal pour ce que tu veux : l’action, le mouvement de caméra, le produit identique. Si ta version n’a pas ce champ, simplifie l’action, c’est souvent plus efficace.
+E What is the “negative prompt” in Kling?
+e It’s the list of what you don’t want to see. Write it in the dedicated field, in English: “deformed product, changing text, extra fingers, blur, sudden movement”. Keep your normal prompt for what you want: the action, the camera movement, the identical product. If your version doesn’t have this field, simplify the action, that’s often more effective.
+A ما هو «negative prompt» في Kling؟
+a هو قائمة بما لا تريد رؤيته. اكتبها في الخانة المخصّصة بالإنجليزية: «deformed product, changing text, extra fingers, blur, sudden movement». واحتفظ بالبرومبت العادي لما تريده: الفعل، وحركة الكاميرا، وبقاء المنتج مطابقًا. إذا لم توجد هذه الخانة في نسختك، فبسّط الفعل، وغالبًا يكون ذلك أكثر فعالية.
+
+@ credits-economiser | ia | ia6-l6
+K crédits, économiser les crédits, plus de crédits, crédits finis, coût vidéo ia, gaspiller, save credits, out of credits, cost, رصيد, نفد الرصيد, توفير الرصيد, credit kmel, crédits khlaso
+F Mes crédits partent trop vite : comment les économiser ?
+f Valide d’abord l’image : une image coûte bien moins qu’une vidéo. Teste tes mouvements avec le modèle le moins cher et la durée la plus courte, puis garde le modèle haut de gamme pour la version finale. Change une seule chose à chaque essai, et note ce qui marche. Regarde le coût affiché avant de cliquer. Si tu n’as plus de crédits, filme de vrais plans : ta pub y gagne souvent.
+E My credits run out too fast: how do I save them?
+e Approve the image first: an image costs far less than a video. Test your movements with the cheapest model and the shortest length, then keep the premium model for the final version. Change one thing per try, and note what works. Look at the displayed cost before clicking. If you’re out of credits, film real shots: your ad is often better for it.
+A رصيدي ينتهي بسرعة: كيف أوفّره؟
+a اعتمد الصورة أولًا: الصورة تكلّف أقل بكثير من الفيديو. اختبر الحركات بالنموذج الأرخص وأقصر مدة، ثم احتفظ بالنموذج الممتاز للنسخة النهائية. غيّر شيئًا واحدًا في كل محاولة وسجّل ما ينجح. انظر إلى التكلفة المعروضة قبل الضغط. وإذا نفد رصيدك، فصوّر لقطات حقيقية: غالبًا يصبح إعلانك أفضل.
+
+@ video-ia-longue | ia | ia3-l5
+K vidéo ia trop courte, 5 secondes, 8 secondes, faire 30 secondes, vidéo longue, assembler, longer ai video, combine clips, فيديو قصير, 30 ثانية, تجميع اللقطات, video twila
+F L’IA fait des vidéos de quelques secondes : comment arriver à 30 ?
+f C’est normal : une pub n’est pas un seul plan, c’est une suite de 8 à 12 plans courts. Écris ton script, découpe-le en plans, puis crée seulement ceux qui ont besoin de l’IA. Assemble-les dans CapCut sur ta voix off, avec de vraies images du produit entre les plans IA. Le mélange est plus crédible, et il te coûte moins de crédits.
+E AI makes videos of a few seconds: how do I get to 30?
+e That’s normal: an ad isn’t one shot, it’s a series of 8 to 12 short shots. Write your script, split it into shots, then create only the ones that need AI. Assemble them in CapCut over your voice-over, with real product footage between the AI shots. The mix is more believable, and it costs you fewer credits.
+A الذكاء الاصطناعي ينتج فيديوهات من بضع ثوانٍ: كيف أصل إلى 30؟
+a هذا طبيعي: الإعلان ليس لقطة واحدة، بل سلسلة من 8 إلى 12 لقطة قصيرة. اكتب السكريبت، وقسّمه إلى لقطات، ثم أنشئ فقط تلك التي تحتاج إلى الذكاء الاصطناعي. اجمعها في CapCut على تعليقك الصوتي مع صور حقيقية للمنتج بين لقطات الذكاء الاصطناعي. المزيج أكثر مصداقية ويكلّفك رصيدًا أقل.
+
+@ video-ia-rate | ia | ia3-l14
+K vidéo ia ratée, mouvement bizarre, saccadé, corriger vidéo ia, résultat étrange, bad ai video, fix, jerky, فيديو غريب, حركة غريبة, تصحيح, video khayba
+F Ma vidéo IA a un mouvement bizarre : comment la corriger ?
+f Regarde-la en entier et note la seconde exacte où ça déraille. Envoie ton prompt à ChatGPT avec cette phrase : « à la 3ᵉ seconde, la main traverse le flacon, corrige seulement cette partie ». Décris à part ce que fait la personne et ce que fait le produit. Ralentis le mouvement. Si seulement le début est bon, garde ces 2 secondes : au montage, c’est souvent assez.
+E My AI video moves strangely: how do I fix it?
+e Watch it in full and note the exact second where it goes wrong. Send your prompt to ChatGPT with this sentence: “at second 3, the hand goes through the bottle, fix only that part”. Describe separately what the person does and what the product does. Slow the movement down. If only the start is good, keep those 2 seconds: in the edit, that’s often enough.
+A الفيديو بالذكاء الاصطناعي فيه حركة غريبة: كيف أصحّحه؟
+a شاهده كاملًا وسجّل الثانية التي يحدث فيها الخلل. أرسل البرومبت إلى ChatGPT مع هذه الجملة: «في الثانية 3 تخترق اليد القارورة، صحّح هذا الجزء فقط». صِف على حدة ما يفعله الشخص وما يفعله المنتج. أبطئ الحركة. وإذا كانت البداية فقط جيدة، فاحتفظ بهاتين الثانيتين: غالبًا يكفي ذلك في المونتاج.
+
+@ higgsfield | ia | ia0-l7
+K higgsfield, c’est quoi higgsfield, cinema studio, marketing studio, plateforme ia, what is higgsfield, هيغسفيلد, منصة, higgs
+F Higgsfield, ça sert à quoi ?
+f C’est une plateforme qui réunit plusieurs outils d’image, de vidéo et de son avec un seul compte et les mêmes crédits. Commence simple : crée une image propre de ton produit, puis anime-la en 5 secondes. Regarde le coût en crédits avant de générer, une vidéo coûte bien plus qu’une image. Tu n’en as pas besoin pour débuter : les versions gratuites des autres outils suffisent.
+E What is Higgsfield for?
+e It’s a platform that brings together several image, video and audio tools with one account and the same credits. Start simple: create a clean image of your product, then animate it for 5 seconds. Check the credit cost before generating, a video costs much more than an image. You don’t need it to start: the free versions of the other tools are enough.
+A ما فائدة Higgsfield؟
+a هي منصة تجمع عدة أدوات للصور والفيديو والصوت بحساب واحد وبالرصيد نفسه. ابدأ ببساطة: أنشئ صورة نظيفة لمنتجك، ثم حرّكها لمدة 5 ثوانٍ. انظر إلى التكلفة بالرصيد قبل التوليد، فالفيديو يكلّف أكثر بكثير من الصورة. لست بحاجة إليها في البداية: النسخ المجانية من الأدوات الأخرى تكفي.
+
+@ storyboard | ia | ia6-l2
+K storyboard, découper le script, plan par plan, préparer une pub, tableau, shot by shot, plan ad, ستوري بورد, تقسيم السكريبت, لقطة بلقطة
+F Comment préparer un storyboard sans savoir dessiner ?
+f Pas besoin de dessiner : un tableau suffit. Une ligne par plan, avec la durée, ce qu’on voit, le mouvement, le texte à l’écran et la phrase de voix off. Pour 30 secondes, prévois 6 à 10 lignes, la dernière étant la carte CTA. Colle ton script dans Claude ou ChatGPT et demande ce tableau, puis corrige-le. Tu gagnes du temps et des crédits ensuite.
+E How do I prepare a storyboard if I can’t draw?
+e No need to draw: a table is enough. One row per shot, with the length, what we see, the movement, the on-screen text and the voice-over line. For 30 seconds, plan 6 to 10 rows, the last one being the CTA card. Paste your script into Claude or ChatGPT and ask for this table, then correct it. You save time and credits afterwards.
+A كيف أحضّر ستوري بورد وأنا لا أعرف الرسم؟
+a لا حاجة إلى الرسم: جدول يكفي. سطر لكل لقطة، فيه المدة، وما نراه، والحركة، ونص الشاشة، وجملة التعليق الصوتي. لـ 30 ثانية، حضّر من 6 إلى 10 أسطر، آخرها بطاقة CTA. ألصق السكريبت في Claude أو ChatGPT واطلب هذا الجدول، ثم صحّحه. ستربح بعد ذلك وقتًا ورصيدًا.
+
+@ style-coherent | ia | ia6-l3
+K style cohérent, mêmes couleurs, plans différents, palette, ambiance, cohérence, consistent style, same look, انسجام, نفس الأسلوب, ألوان موحدة
+F Mes plans IA ne vont pas ensemble : comment garder le même style ?
+f Écris une phrase de style et copie-la mot pour mot dans chaque prompt : « lumière chaude du matin, tons beige et vert, décor simple, image naturelle ». Garde la même image de produit et la même fiche personnage. À la fin, applique un seul réglage de couleur sur toute la vidéo dans CapCut. C’est ce qui fait croire que tout a été filmé le même jour.
+E My AI shots don’t match: how do I keep the same style?
+e Write one style sentence and copy it word for word into every prompt: “warm morning light, beige and green tones, simple setting, natural image”. Keep the same product image and the same character sheet. At the end, apply a single color setting to the whole video in CapCut. That’s what makes it look like everything was filmed on the same day.
+A لقطاتي بالذكاء الاصطناعي غير منسجمة: كيف أحافظ على الأسلوب نفسه؟
+a اكتب جملة أسلوب وانسخها حرفيًا في كل برومبت: «ضوء صباح دافئ، درجات البيج والأخضر، ديكور بسيط، صورة طبيعية». احتفظ بصورة المنتج نفسها وبطاقة الشخصية نفسها. وفي النهاية، طبّق إعداد ألوان واحدًا على الفيديو كله في CapCut. هذا ما يجعل كل شيء يبدو مصوَّرًا في اليوم نفسه.
+
+@ voix-darija | ia | ia4-l6
+K voix off darija, elevenlabs, voix algérienne, texte en voix, voix ia arabe, darija voice, algerian voice, text to speech, صوت بالدارجة, تعليق صوتي, صوت جزائري, إليفن لابس, sawt darija, voix en darija, faire une voix, voix darija
+F Comment faire une voix off en darija avec ElevenLabs ?
+f Écris ton texte en darija comme tu parles, avec des phrases courtes et de la ponctuation pour les pauses. Dans la bibliothèque de voix, cherche une voix algérienne. Génère, écoute, change un seul réglage, puis recommence. Si un mot est mal dit, écris-le autrement, comme il se prononce. Compare avec ta propre voix : en darija, elle reste souvent la plus crédible.
+E How do I make a darija voice-over with ElevenLabs?
+e Write your text in darija the way you speak, with short sentences and punctuation for pauses. In the voice library, look for an Algerian voice. Generate, listen, change one setting, then try again. If a word is pronounced badly, spell it differently, the way it sounds. Compare with your own voice: in darija it’s often the most believable.
+A كيف أصنع تعليقًا صوتيًا بالدارجة بـ ElevenLabs؟
+a اكتب نصك بالدارجة كما تتكلم، بجمل قصيرة وعلامات ترقيم للوقفات. في مكتبة الأصوات، ابحث عن صوت جزائري. ولّد الصوت، استمع، غيّر إعدادًا واحدًا، ثم أعد. إذا نُطقت كلمة بشكل خاطئ، فاكتبها بطريقة أخرى كما تُنطق. قارن مع صوتك أنت: في الدارجة يبقى غالبًا الأكثر مصداقية.
+
+@ voix-robot | ia | ia4-l4
+K voix robot, voix pas naturelle, monotone, réglages voix, stabilité, émotion, robotic voice, unnatural, settings, صوت آلي, غير طبيعي, روبوت, sawt robot
+F Ma voix IA fait « robot » : comment la rendre naturelle ?
+f Ça vient souvent du texte. Écris comme on parle : des phrases courtes, des virgules, des points, une question de temps en temps. Baisse un peu la stabilité pour avoir plus de vie, et change un seul réglage à la fois. Génère phrase par phrase et garde les meilleures prises. Vérifie le nom de ta marque, les prix et les chiffres : c’est là que l’IA se trompe le plus.
+E My AI voice sounds like a robot: how do I make it natural?
+e It often comes from the text. Write the way people speak: short sentences, commas, full stops, a question now and then. Lower the stability a little for more life, and change one setting at a time. Generate sentence by sentence and keep the best takes. Check your brand name, prices and numbers: that’s where AI gets it wrong most.
+A صوت الذكاء الاصطناعي يبدو كالروبوت: كيف أجعله طبيعيًا؟
+a السبب غالبًا هو النص. اكتب كما يتكلم الناس: جمل قصيرة وفواصل ونقاط وسؤال من حين لآخر. اخفض الاستقرار قليلًا ليصبح الصوت أكثر حيوية، وغيّر إعدادًا واحدًا في كل مرة. ولّد جملة بجملة واحتفظ بأفضل المحاولات. تحقّق من اسم علامتك والأسعار والأرقام: هنا يخطئ الذكاء الاصطناعي أكثر.
+
+@ cloner-voix | ia | ia4-l4
+K cloner ma voix, clonage, copier une voix, voix d’une célébrité, voice cloning, clone my voice, استنساخ الصوت, نسخ صوتي, clonage voix
+F Est-ce que je peux cloner ma voix ?
+f Oui, la tienne. Enregistre-toi dans une pièce calme, avec un ton naturel, puis suis les étapes d’ElevenLabs : le clonage demande en général une offre payante. Tu pourras ensuite créer tes voix off sans réenregistrer. Ne clone jamais la voix d’une autre personne sans son accord écrit, même celle d’un proche, et jamais celle d’une célébrité.
+E Can I clone my voice?
+e Yes, your own. Record yourself in a quiet room, in a natural tone, then follow ElevenLabs’ steps: cloning usually requires a paid plan. You can then create your voice-overs without recording again. Never clone another person’s voice without their written consent, even a relative’s, and never a celebrity’s.
+A هل يمكنني استنساخ صوتي؟
+a نعم، صوتك أنت. سجّل نفسك في غرفة هادئة بنبرة طبيعية، ثم اتبع خطوات ElevenLabs: يتطلّب الاستنساخ عادة اشتراكًا مدفوعًا. بعدها يمكنك إنشاء تعليقاتك الصوتية دون إعادة التسجيل. لا تستنسخ أبدًا صوت شخص آخر دون موافقته المكتوبة، حتى لو كان قريبًا، ولا صوت شخص مشهور أبدًا.
+
+@ pas-ma-voix | ia | ia4-l1
+K je n’aime pas ma voix, honte de ma voix, voix off sans ma voix, timide voix, hate my voice, no voice, لا أحب صوتي, نحشم من صوتي, sawti khayeb, ma n7ebch sawti
+F Je n’aime pas ma voix : comment faire une voix off ?
+f Presque tout le monde pense ça, et les clients, eux, entendent juste quelqu’un de vrai. Essaie d’abord : souris en parlant, tiens-toi droit, fais 3 prises. Si tu ne veux vraiment pas, tu as trois choix : demander à un proche, utiliser une voix IA, ou garder ton rythme et changer seulement la voix avec le Voice Changer d’ElevenLabs. Tu peux aussi faire une vidéo avec du texte et de la musique.
+E I don’t like my voice: how do I make a voice-over?
+e Almost everyone thinks that, while customers just hear someone real. Try first: smile while speaking, stand up straight, do 3 takes. If you really don’t want to, you have three choices: ask someone close to you, use an AI voice, or keep your rhythm and change only the voice with ElevenLabs’ Voice Changer. You can also make a video with text and music.
+A لا أحب صوتي: كيف أصنع تعليقًا صوتيًا؟
+a الجميع تقريبًا يظن ذلك، بينما يسمع الزبائن شخصًا حقيقيًا فقط. جرّب أولًا: ابتسم وأنت تتكلم، وقف مستقيمًا، وسجّل 3 محاولات. وإن كنت لا تريد حقًا، فأمامك ثلاثة خيارات: اطلب من شخص قريب، أو استعمل صوتًا بالذكاء الاصطناعي، أو احتفظ بإيقاعك وغيّر الصوت فقط بـ Voice Changer من ElevenLabs. ويمكنك أيضًا صنع فيديو بنص وموسيقى.
+
+@ effets-sonores | ia | ia4-l2
+K effets sonores, bruitages, whoosh, son, sound design, sound effects, sfx, مؤثرات صوتية, أصوات, bruitage
+F Quels effets sonores ajouter à ma pub ?
+f Trois suffisent : un « whoosh » sur un mouvement, un « pop » quand un texte apparaît, et le vrai bruit du produit, comme un bouchon ou un tissu. Enregistre celui du produit avec ton téléphone, c’est le plus fort. Mets chaque effet pile sur l’image, à un volume discret. Si tu en remarques un à chaque plan, il y en a trop.
+E Which sound effects should I add to my ad?
+e Three are enough: a “whoosh” on a movement, a “pop” when text appears, and the product’s real sound, like a cap or a fabric. Record the product’s sound with your phone, it’s the strongest one. Place each effect exactly on the image, at a discreet volume. If you notice one on every shot, there are too many.
+A ما المؤثرات الصوتية التي أضيفها إلى إعلاني؟
+a ثلاثة تكفي: «whoosh» مع حركة، و«pop» عند ظهور نص، والصوت الحقيقي للمنتج مثل غطاء أو قماش. سجّل صوت المنتج بهاتفك، فهو الأقوى. ضع كل مؤثر على الصورة بالضبط وبصوت خفيف. وإذا لاحظت مؤثرًا في كل لقطة، فهي كثيرة جدًا.
+
+@ payer-algerie | ia | ia0-l2
+K payer depuis l’algérie, carte visa, mastercard, carte internationale, devises, carte virtuelle, paysera, abonnement, pay from algeria, visa card, virtual card, الدفع من الجزائر, بطاقة فيزا, بطاقة دولية, عملة صعبة, kifach nkhales, carte visa algerie, dolar, nkhales chatgpt, dzair, payer chatgpt, payer capcut
+F Comment payer un outil IA depuis l’Algérie ?
+f Il faut une carte Visa ou Mastercard internationale : une carte qui marche seulement en Algérie ne passera pas. Deux solutions courantes : une carte internationale de ta banque, liée à un compte en devises, ou une carte virtuelle prépayée d’un service reconnu. Utilise une carte réservée aux abonnements, avec peu d’argent dessus. En attendant, les versions gratuites suffisent pour apprendre.
+E How do I pay for an AI tool from Algeria?
+e You need an international Visa or Mastercard: a card that only works in Algeria won’t go through. Two common solutions: an international card from your bank, linked to a foreign-currency account, or a prepaid virtual card from a recognized service. Use a card kept only for subscriptions, with little money on it. Meanwhile, the free versions are enough to learn.
+A كيف أدفع ثمن أداة ذكاء اصطناعي من الجزائر؟
+a تحتاج إلى بطاقة Visa أو Mastercard دولية: البطاقة التي تعمل في الجزائر فقط لن تُقبل. حلّان شائعان: بطاقة دولية من بنكك مرتبطة بحساب بالعملة الصعبة، أو بطاقة افتراضية مسبقة الدفع من خدمة معروفة. استعمل بطاقة مخصّصة للاشتراكات فقط وبمبلغ قليل. وفي الانتظار، النسخ المجانية تكفي للتعلّم.
+
+@ carte-refusee | ia | ia0-l2
+K carte refusée, paiement refusé, paiement échoué, erreur paiement, card declined, payment failed, بطاقة مرفوضة, فشل الدفع, carte ma tmchich, paiement ma da5elch
+F Ma carte est refusée sur un site d’outil IA : que faire ?
+f Vérifie dans l’ordre : la carte est bien internationale, le paiement en ligne à l’étranger est activé par ta banque, il y a assez d’argent (l’outil peut bloquer un petit montant de test), et le nom et l’adresse sont écrits comme sur la carte. N’essaie pas dix fois de suite, le site peut te bloquer. Si ça ne passe toujours pas, appelle ta banque et continue avec la version gratuite.
+E My card is declined on an AI tool’s site: what do I do?
+e Check in order: the card is really international, online payments abroad are enabled by your bank, there’s enough money (the tool may hold a small test amount), and the name and address match the card. Don’t try ten times in a row, the site may block you. If it still doesn’t go through, call your bank and carry on with the free version.
+A بطاقتي مرفوضة في موقع أداة ذكاء اصطناعي: ماذا أفعل؟
+a تحقّق بالترتيب: البطاقة دولية فعلًا، والدفع عبر الإنترنت في الخارج مفعّل من بنكك، والرصيد كافٍ (قد يحجز الموقع مبلغًا صغيرًا للتجربة)، والاسم والعنوان مطابقان للبطاقة. لا تحاول عشر مرات متتالية، فقد يحظرك الموقع. وإذا لم تنجح العملية، فاتصل ببنكك وواصل بالنسخة المجانية.
+
+@ sans-payer | ia | ia0-l3
+K sans payer, gratuit, suivre la formation gratuitement, outils gratuits, pas de budget, free tools, no budget, without paying, مجاني, بدون دفع, أدوات مجانية, bla ma nkhales, batel
+F Est-ce que je peux faire la formation sans payer d’outils ?
+f Oui. ChatGPT, Claude, Gemini, CapCut, Canva et ElevenLabs ont une version gratuite, avec des limites, qui suffit pour apprendre et faire tes exercices. Pour la vidéo IA, tu auras quelques crédits d’essai : utilise-les sur une seule belle image de ton produit. Paie un outil seulement quand il te rapporte. La page « Outils IA » montre ce qui est gratuit pour chacun.
+E Can I take the course without paying for tools?
+e Yes. ChatGPT, Claude, Gemini, CapCut, Canva and ElevenLabs have a free version, with limits, that’s enough to learn and do your exercises. For AI video, you’ll have a few trial credits: use them on one good image of your product. Pay for a tool only when it earns you money. The “AI tools” page shows what’s free for each one.
+A هل يمكنني متابعة التكوين دون دفع اشتراكات الأدوات؟
+a نعم. لدى ChatGPT وClaude وGemini وCapCut وCanva وElevenLabs نسخة مجانية بحدود معيّنة، تكفي للتعلّم وإنجاز التمارين. وبالنسبة لفيديو الذكاء الاصطناعي، ستحصل على رصيد تجريبي قليل: استعمله على صورة واحدة جميلة لمنتجك. ادفع ثمن أداة فقط عندما تعود عليك بالمال. صفحة «أدوات الذكاء الاصطناعي» تبيّن ما هو مجاني في كل أداة.
+
+@ premier-abonnement | ia | ia0-l3
+K quel abonnement, premier abonnement, quel outil payer, budget outils, combien par mois, which subscription, first subscription, monthly budget, أي اشتراك, ميزانية, أول اشتراك, abonnement lawel, abonnement trop cher, trop d’abonnements, pay first
+F Quel abonnement prendre en premier ?
+f Un seul : celui que tu utilises déjà tous les jours en version gratuite et dont tu atteins la limite. Tu fais surtout des images et des vidéos : regarde Google AI Pro. Surtout des scripts : ChatGPT ou Claude. Surtout des voix : ElevenLabs. Paie au mois, jamais à l’année au début. Ajoute un deuxième outil quand un projet ou un client le finance.
+E Which subscription should I take first?
+e Just one: the tool you already use every day in its free version and whose limit you keep reaching. Mostly images and videos: look at Google AI Pro. Mostly scripts: ChatGPT or Claude. Mostly voices: ElevenLabs. Pay monthly, never yearly at the start. Add a second tool when a project or client pays for it.
+A أي اشتراك آخذ أولًا؟
+a اشتراك واحد فقط: الأداة التي تستعملها كل يوم في نسختها المجانية وتبلغ حدّها. إذا كنت تصنع الصور والفيديوهات خاصة: انظر إلى Google AI Pro. السكريبتات خاصة: ChatGPT أو Claude. الأصوات خاصة: ElevenLabs. ادفع شهريًا، لا سنويًا في البداية. وأضف أداة ثانية عندما يموّلها مشروع أو زبون.
+
+@ compte-partage | ia | ia0-l2
+K compte partagé, compte pas cher, acheter un compte, revendeur, facebook, chatgpt plus pas cher, shared account, cheap account, reseller, حساب مشترك, شراء حساب, رخيص, compte rkhis
+F On me propose un compte IA partagé pas cher : bonne idée ?
+f Non. Tu peux perdre l’accès du jour au lendemain, avec toutes tes créations. D’autres personnes voient tes conversations, tes produits et parfois tes clients. Et l’outil peut fermer le compte, car c’est contraire à ses règles. Commence avec ton propre compte gratuit. Quand tu paies, prends un abonnement à ton nom, au mois.
+E I’m offered a cheap shared AI account: good idea?
+e No. You can lose access overnight, along with all your creations. Other people see your conversations, your products and sometimes your customers. And the tool can close the account, because it breaks its rules. Start with your own free account. When you pay, take a subscription in your name, monthly.
+A عُرض عليّ حساب ذكاء اصطناعي مشترك ورخيص: هل هي فكرة جيدة؟
+a لا. قد تفقد الدخول بين يوم وآخر مع كل أعمالك. ويرى آخرون محادثاتك ومنتجاتك وأحيانًا زبائنك. وقد تغلق الأداة الحساب لأن ذلك يخالف قواعدها. ابدأ بحسابك المجاني الخاص. وعندما تدفع، خذ اشتراكًا باسمك، شهرًا بشهر.
+
+@ essai-gratuit | ia | ia0-l2
+K essai gratuit, annuler abonnement, renouvellement automatique, débité, résilier, free trial, cancel subscription, auto renewal, تجربة مجانية, إلغاء الاشتراك, تجديد تلقائي, na7i abonnement
+F Comment ne pas être débité après un essai gratuit ?
+f Le jour où tu commences l’essai, note la date de fin dans ton téléphone, avec un rappel deux jours avant. Coupe aussi le renouvellement automatique tout de suite dans les réglages du compte : en général, tu gardes l’accès jusqu’à la fin de l’essai. Avec une carte réservée aux abonnements et peu d’argent dessus, une mauvaise surprise reste petite.
+E How do I avoid being charged after a free trial?
+e The day you start the trial, note the end date in your phone with a reminder two days before. Also turn off automatic renewal right away in the account settings: you usually keep access until the trial ends. With a card kept only for subscriptions and little money on it, a bad surprise stays small.
+A كيف أتجنّب الاقتطاع بعد تجربة مجانية؟
+a في يوم بدء التجربة، سجّل تاريخ نهايتها في هاتفك مع تذكير قبل يومين. أوقف أيضًا التجديد التلقائي فورًا من إعدادات الحساب: عادة تحتفظ بالدخول حتى نهاية التجربة. ومع بطاقة مخصّصة للاشتراكات وبمبلغ قليل، تبقى المفاجأة السيئة صغيرة.
+
+@ outil-different | ia | ia0-l3
+K l’outil a changé, bouton introuvable, interface différente, pas comme dans la vidéo, mise à jour, menu, interface changed, button missing, looks different, الواجهة تغيرت, لا أجد الزر, تحديث, ma l9itch bouton, mouch kima video
+F L’outil n’est plus comme dans la vidéo : je ne trouve pas le bouton
+f C’est normal, ces outils changent souvent. Le bouton est presque toujours là, avec un autre nom ou dans un autre menu. Fais une capture de ton écran, envoie-la à ChatGPT ou Claude et demande : « Où est l’option pour… ? » Si tu bloques toujours, envoie la même capture à l’équipe sur WhatsApp. La méthode, elle, reste la même.
+E The tool no longer looks like the video: I can’t find the button
+e That’s normal, these tools change often. The button is almost always there, with another name or in another menu. Take a screenshot, send it to ChatGPT or Claude and ask: “Where is the option to…?” If you’re still stuck, send the same screenshot to the team on WhatsApp. The method itself stays the same.
+A الأداة لم تعد كما في الفيديو: لا أجد الزر
+a هذا طبيعي، فهذه الأدوات تتغيّر كثيرًا. الزر موجود دائمًا تقريبًا، باسم آخر أو في قائمة أخرى. التقط صورة لشاشتك وأرسلها إلى ChatGPT أو Claude واسأل: «أين خيار…؟» وإذا بقيت عالقًا، فأرسل الصورة نفسها إلى الفريق عبر واتساب. أما الطريقة فتبقى نفسها.
+
+@ mention-ia | ia | ia5-l5
+K mention ia, signaler contenu ia, étiquette ia, dire que c’est ia, règles tiktok meta, ai label, disclose ai, ai-generated, محتوى مولد, الإفصاح, علامة الذكاء, label ia, dire que c’est fait avec l’ia
+F Est-ce que je dois dire que ma pub est faite avec l’IA ?
+f Oui, dès que l’image ou la voix peut passer pour une vraie personne ou une vraie scène. TikTok et Meta ont une option pour signaler un contenu généré par IA : active-la au moment de publier, et vérifie la règle du moment, car elle change. Une pub non signalée peut être refusée. Ajouter « image générée par IA » ne fait pas fuir les clients, mais les tromper, si.
+E Do I have to say my ad is made with AI?
+e Yes, whenever the image or voice could pass for a real person or a real scene. TikTok and Meta have an option to flag AI-generated content: turn it on when you publish, and check the current rule, because it changes. An unflagged ad can be rejected. Adding “AI-generated image” doesn’t scare customers away, but misleading them does.
+A هل يجب أن أذكر أن إعلاني مصنوع بالذكاء الاصطناعي؟
+a نعم، كلما كان يمكن أن تبدو الصورة أو الصوت لشخص حقيقي أو مشهد حقيقي. لدى TikTok وMeta خيار للتصريح بالمحتوى المولَّد بالذكاء الاصطناعي: فعّله عند النشر، وتحقّق من القاعدة الحالية لأنها تتغيّر. الإعلان غير المصرَّح به قد يُرفض. إضافة «صورة مولَّدة بالذكاء الاصطناعي» لا تُبعد الزبائن، أما خداعهم فيُبعدهم.
+
+@ formats-ugc | ia | ia5-l4
+K formats ugc, idées de vidéos ugc, unboxing, tuto, 3 raisons, mythe, réaction, ugc ideas, ugc formats, أفكار UGC, فتح الطرد, idées video
+F Quelles idées de vidéos UGC pour un même produit ?
+f Six formats marchent presque toujours : l’ouverture du colis, l’avant / après honnête, « 3 raisons de… », la réaction, le mini-tuto, et « mythe ou vérité ». Avec un seul produit, tu as donc déjà six vidéos à tester. La structure reste la même : un hook, le produit montré, une action. Commence par les deux que tu peux filmer aujourd’hui chez toi.
+E What UGC video ideas for one product?
+e Six formats almost always work: the unboxing, the honest before / after, “3 reasons to…”, the reaction, the mini tutorial, and “myth or truth”. With a single product you already have six videos to test. The structure stays the same: a hook, the product shown, an action. Start with the two you can film at home today.
+A ما أفكار فيديوهات UGC لمنتج واحد؟
+a ست صيغ تنجح دائمًا تقريبًا: فتح الطرد، وقبل / بعد الصادق، و«3 أسباب لـ…»، وردّ الفعل، والشرح القصير، و«خرافة أم حقيقة». بمنتج واحد لديك إذًا ستة فيديوهات لتختبرها. البنية تبقى نفسها: هوك، ثم إظهار المنتج، ثم إجراء. ابدأ بالاثنين اللذين يمكنك تصويرهما اليوم في منزلك.

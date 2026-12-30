@@ -337,7 +337,7 @@ add({
     'ad.msg.email': 'Identifiant (e-mail) : {v}',
     'ad.msg.phone': 'Identifiant (téléphone) : {v}',
     'ad.msg.contact':
-      'Salam {name} 👋 C’est Youcef de Hooked Academy. Ton inscription est bien arrivée ✅ J’aimerais t’expliquer comment démarrer, un appel de 5 minutes seulement. Pas de session à attendre : tu commences quand tu veux, et tu paies main à main, par CCP ou par BaridiMob. Quand est-ce que je peux t’appeler ? 1️⃣ le matin 2️⃣ l’après-midi 3️⃣ le soir',
+      'Salam {name} 👋 C’est l’équipe Hooked Academy. Ton inscription est bien arrivée ✅ On aimerait t’expliquer comment démarrer, un appel de 5 minutes seulement. Pas de session à attendre : tu commences quand tu veux, et tu paies main à main, par CCP ou par BaridiMob. Quand est-ce qu’on peut t’appeler ? 1️⃣ le matin 2️⃣ l’après-midi 3️⃣ le soir',
     'ad.msg.demoName': 'Créateur',
   },
 
@@ -672,7 +672,7 @@ add({
     'ad.msg.email': 'Login (email): {v}',
     'ad.msg.phone': 'Login (phone): {v}',
     'ad.msg.contact':
-      'Hi {name} 👋 Youcef from Hooked Academy here. We’ve got your sign-up ✅ I’d like to explain how to get started, just a 5-minute call. There’s nothing to wait for: you start whenever you like, and you pay in person, by CCP or by BaridiMob. When can I call you? 1️⃣ Morning 2️⃣ Afternoon 3️⃣ Evening',
+      'Hi {name} 👋 This is the Hooked Academy team. We’ve got your sign-up ✅ We’d like to explain how to get started, just a 5-minute call. There’s nothing to wait for: you start whenever you like, and you pay in person, by CCP or by BaridiMob. When can we call you? 1️⃣ Morning 2️⃣ Afternoon 3️⃣ Evening',
     'ad.msg.demoName': 'creator',
   },
 
@@ -1007,7 +1007,7 @@ add({
     'ad.msg.email': 'معرّف الدخول (البريد الإلكتروني): {v}',
     'ad.msg.phone': 'معرّف الدخول (رقم الهاتف): {v}',
     'ad.msg.contact':
-      'السلام عليكم {name} 👋 معاك يوسف من Hooked Academy. وصلنا تسجيلك ✅ حاب نشرحلك كيفاش تبدا، مكالمة 5 دقايق برك. ماكانش دورة تستنّاها، تبدا وقتما تحب، والدفع يد بيد أو CCP أو بريدي موب. وقتاش يناسبك نعيطلك؟ 1️⃣ الصباح 2️⃣ بعد الظهر 3️⃣ الليل',
+      'السلام عليكم {name} 👋 معاك فريق Hooked Academy. وصلنا تسجيلك ✅ حابين نشرحولك كيفاش تبدا، مكالمة 5 دقايق برك. ماكانش دورة تستنّاها، تبدا وقتما تحب، والدفع يد بيد أو CCP أو بريدي موب. وقتاش يناسبك نعيطولك؟ 1️⃣ الصباح 2️⃣ بعد الظهر 3️⃣ الليل',
     'ad.msg.demoName': 'أيها المبدع',
   },
 });

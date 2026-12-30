@@ -1,0 +1,287 @@
+@ lumiere | montage | m9-l1
+K lumière, éclairage, sombre, filmer le soir, ring light, lampe, ombre, contre-jour, lighting, dark, light, shadow, إضاءة, ضوء, مظلم, الليل, daw, lil, éclairer
+F Ma vidéo est sombre : comment avoir une belle lumière ?
+f En journée, place-toi face à une fenêtre, ou de côté, sans soleil direct. Mets un carton blanc de l’autre côté pour adoucir les ombres. Évite la fenêtre dans ton dos et le néon du plafond. Le soir, utilise une lampe LED adoucie, un peu au-dessus des yeux, et éteins les autres lumières. Ne mélange pas lumière du jour et ampoule jaune.
+E My video is dark: how do I get good light?
+e During the day, face a window, or stand sideways to it, with no direct sun. Put a white board on the other side to soften the shadows. Avoid the window behind you and ceiling neon light. In the evening, use a softened LED lamp slightly above eye level and turn off the other lights. Don’t mix daylight with a yellow bulb.
+A الفيديو مظلم: كيف أحصل على إضاءة جميلة؟
+a في النهار، قف أمام نافذة أو بجانبها، دون شمس مباشرة. ضع كرتونة بيضاء في الجهة الأخرى لتخفيف الظلال. تجنّب النافذة خلفك ونيون السقف. في الليل، استعمل مصباح LED بضوء ناعم أعلى قليلًا من مستوى العينين، وأطفئ باقي الأضواء. لا تخلط ضوء النهار بمصباح أصفر.
+
+@ video-tremble | montage | m9-l3
+K vidéo qui tremble, stabiliser, trépied, gimbal, bouger, mouvement caméra, shaky video, stabilize, tripod, اهتزاز, تثبيت, حامل, tremble, ytreklek, terjef
+F Ma vidéo tremble : comment filmer plus stable ?
+f Pose le téléphone dès que tu peux : trépied, pile de livres, bord de table. Si tu bouges, tiens-le à deux mains, coudes contre le corps, genoux un peu pliés, et avance lentement pendant 3 à 5 secondes. Reste immobile une seconde au début et à la fin du plan. Active la stabilisation, et ne fais qu’un seul mouvement par plan.
+E My video is shaky: how do I film steadier?
+e Rest the phone on something whenever you can: a tripod, a stack of books, the edge of a table. If you move, hold it with both hands, elbows against your body, knees slightly bent, and move slowly for 3 to 5 seconds. Stay still for one second at the start and end of the shot. Turn on stabilization, and make only one movement per shot.
+A الفيديو يهتز: كيف أصوّر بثبات أكثر؟
+a ضع الهاتف على شيء ثابت كلما أمكن: حامل، كومة كتب، حافة طاولة. وإن تحرّكت، فأمسكه بيديك الاثنتين والمرفقان ملتصقان بالجسم والركبتان مثنيتان قليلًا، وتحرّك ببطء من 3 إلى 5 ثوانٍ. ابقَ ثابتًا ثانية في بداية اللقطة ونهايتها. فعّل التثبيت، واكتفِ بحركة واحدة في كل لقطة.
+
+@ cadrage | montage | m9-l2
+K cadrage, cadrer, plan, gros plan, règle des tiers, position, vertical, framing, close-up, rule of thirds, تأطير, لقطة قريبة, كادراج, cadre
+F Comment bien cadrer mon produit et mon visage ?
+f Active la grille de ton téléphone. Pour un visage, mets les yeux sur la ligne du haut. Pour un produit, place-le sur un croisement de lignes ou bien au centre. Filme à la verticale et garde le bas et la droite libres, l’application y met ses boutons. Alterne les tailles : une personne en entier, un buste, un gros plan, un détail. C’est ce qui donne du rythme.
+E How do I frame my product and my face well?
+e Turn on your phone’s grid. For a face, put the eyes on the top line. For a product, place it on a line crossing or right in the center. Film vertically and keep the bottom and the right side free, since the app puts its buttons there. Alternate the sizes: full person, chest up, close-up, detail. That’s what gives rhythm.
+A كيف أؤطّر منتجي ووجهي جيدًا؟
+a فعّل الشبكة في هاتفك. بالنسبة للوجه، ضع العينين على الخط العلوي. وبالنسبة للمنتج، ضعه عند تقاطع الخطوط أو في الوسط تمامًا. صوّر عموديًا واترك الأسفل والجهة اليمنى فارغين لأن التطبيق يضع أزراره هناك. نوّع أحجام اللقطات: شخص كامل، نصف الجسم، لقطة قريبة، تفصيل. هذا ما يعطي الإيقاع.
+
+@ image-floue | montage | m9-l4
+K vidéo floue, image floue, scintille, clignote, réglages caméra, mise au point, hdr, 4k, 1080p, blurry, flicker, focus, camera settings, resolution, ضبابي, مشوش, وميض, إعدادات الكاميرا, flou, dbab
+F Mon image est floue ou elle clignote : quels réglages ?
+f Nettoie d’abord l’objectif, c’est souvent ça. Fais un appui long sur le produit pour bloquer la netteté et la lumière. Filme en 1080p à 30 images par seconde ; prends la 4K si tu veux zoomer au montage. Si l’image clignote sous une lampe, essaie 25 ou 50 images par seconde, ou filme à la lumière du jour. N’utilise pas le zoom : approche-toi.
+E My image is blurry or it flickers: which settings?
+e Clean the lens first, that’s often the cause. Long-press on the product to lock focus and exposure. Film in 1080p at 30 frames per second; use 4K if you plan to zoom in the edit. If the image flickers under a lamp, try 25 or 50 frames per second, or film in daylight. Don’t use the zoom: move closer.
+A صورتي ضبابية أو تومض: ما الإعدادات المناسبة؟
+a نظّف العدسة أولًا، فهذا هو السبب غالبًا. اضغط مطوّلًا على المنتج لتثبيت الوضوح والإضاءة. صوّر بدقة 1080p و30 صورة في الثانية؛ واختر 4K إن أردت التكبير في المونتاج. إذا كانت الصورة تومض تحت مصباح، فجرّب 25 أو 50 صورة في الثانية، أو صوّر في ضوء النهار. لا تستعمل الزوم: اقترب.
+
+@ micro | montage | m9-l5
+K micro, micro-cravate, son, bruit, écho, qualité du son, enregistrer la voix, microphone, sound, echo, noise, lavalier, ميكروفون, ميكرو, صوت, صدى, ضجيج, sawt, micro cravate, acheter un micro
+F Est-ce que j’ai besoin d’un micro ?
+f Pas pour commencer. Le micro de ton téléphone suffit s’il est à 15–20 cm de ta bouche, dans une petite pièce avec des tissus : une chambre plutôt que la cuisine. Coupe la climatisation et le ventilateur, et mets le mode avion. Si tu filmes souvent face caméra, un micro-cravate accroché sur la poitrine est le premier achat utile.
+E Do I need a microphone?
+e Not to start. Your phone’s microphone is enough if it’s 15–20 cm from your mouth, in a small room with fabrics: a bedroom rather than the kitchen. Turn off the air conditioning and the fan, and use airplane mode. If you often film facing the camera, a lavalier mic clipped to your chest is the first useful purchase.
+A هل أحتاج إلى ميكروفون؟
+a ليس في البداية. ميكروفون هاتفك يكفي إذا كان على بُعد 15 إلى 20 سم من فمك، في غرفة صغيرة فيها أقمشة: غرفة نوم أفضل من المطبخ. أطفئ المكيّف والمروحة، وفعّل وضع الطيران. وإذا كنت تصوّر كثيرًا أمام الكاميرا، فميكروفون صغير يُثبَّت على الصدر هو أول شراء مفيد.
+
+@ photo-produit | montage | m9-l5
+K photo produit, packshot maison, photographier, fond blanc, studio maison, product photo, home studio, white background, صورة المنتج, تصوير المنتج, خلفية بيضاء, taswira, nsawer produit, photographier un produit, تصوير منتج
+F Comment faire une belle photo produit à la maison ?
+f Prends une table près d’une fenêtre et une grande feuille unie que tu laisses courber contre le mur : tu n’auras pas de ligne derrière. Lumière de côté, carton blanc en face, produit bien nettoyé. Pose le téléphone, bloque la netteté, et fais plusieurs angles. Cette photo te servira partout : dans Canva, dans tes pubs et comme image de départ pour l’IA.
+E How do I take a good product photo at home?
+e Use a table near a window and a large plain sheet that curves up against the wall, so there’s no line behind. Light from the side, a white board opposite, a perfectly clean product. Rest the phone on something, lock the focus and shoot several angles. That photo will be useful everywhere: in Canva, in your ads and as a starting image for AI.
+A كيف ألتقط صورة جميلة للمنتج في المنزل؟
+a خذ طاولة قرب نافذة وورقة كبيرة بلون واحد تتركها تنحني على الجدار، حتى لا يظهر خط في الخلفية. ضوء من الجانب، كرتونة بيضاء في الجهة المقابلة، ومنتج نظيف تمامًا. ثبّت الهاتف والوضوح، والتقط عدة زوايا. ستفيدك هذه الصورة في كل مكان: في Canva، وفي إعلاناتك، وكصورة انطلاق للذكاء الاصطناعي.
+
+@ plans-a-filmer | montage | m7-l3
+K quels plans filmer, liste de plans, b-roll, plans de coupe, rushes, shot list, cutaways, what to film, لقطات, ماذا أصوّر, قائمة اللقطات, wach nsawer, combien de plans, nombre de plans
+F Quels plans dois-je filmer pour une pub ?
+f Six suffisent : le produit en main, un détail en gros plan, le produit utilisé, le résultat, toi face caméra (si tu veux), et quelques plans d’ambiance comme les mains, le colis ou le décor. Écris la liste avant de tourner. Filme chaque plan 3 fois, avec 2 secondes de marge au début et à la fin. Prends toujours plus que nécessaire.
+E Which shots should I film for an ad?
+e Six are enough: product in hand, a close-up detail, the product being used, the result, you facing the camera (if you want), and a few atmosphere shots such as hands, the parcel or the setting. Write the list before filming. Film each shot 3 times, with 2 seconds of margin at the start and end. Always shoot more than you need.
+A ما اللقطات التي يجب أن أصوّرها لإعلان؟
+a ست لقطات تكفي: المنتج في اليد، تفصيل عن قرب، المنتج أثناء الاستعمال، النتيجة، أنت أمام الكاميرا (إن أردت)، وبعض لقطات الأجواء مثل اليدين أو الطرد أو الديكور. اكتب القائمة قبل التصوير. صوّر كل لقطة 3 مرات مع ثانيتين إضافيتين في البداية والنهاية. وصوّر دائمًا أكثر مما تحتاج.
+
+@ materiel | montage | m9-l4
+K matériel, équipement, quel téléphone, appareil photo, acheter, caméra, equipment, gear, which phone, camera, معدات, هاتف, كاميرا, نشري, tilifoun, matos
+F Quel matériel acheter pour commencer ?
+f Rien d’obligatoire. Un téléphone qui filme en 1080p, une fenêtre et un carton blanc suffisent pour tes premières pubs. Si tu veux investir un peu, fais-le dans cet ordre : un trépied avec un support pour téléphone, puis un micro-cravate, puis une lampe LED. Garde ton argent pour tester tes pubs : une idée claire compte plus qu’une caméra chère.
+E What equipment should I buy to start?
+e Nothing is mandatory. A phone that films in 1080p, a window and a white board are enough for your first ads. If you want to invest a little, do it in this order: a tripod with a phone holder, then a lavalier mic, then an LED lamp. Keep your money for testing ads: a clear idea matters more than an expensive camera.
+A ما المعدات التي أشتريها للبداية؟
+a لا شيء إجباري. هاتف يصوّر بدقة 1080p ونافذة وكرتونة بيضاء تكفي لإعلاناتك الأولى. وإن أردت الاستثمار قليلًا، فبهذا الترتيب: حامل ثلاثي مع قاعدة للهاتف، ثم ميكروفون صغير، ثم مصباح LED. احتفظ بمالك لاختبار إعلاناتك: الفكرة الواضحة أهم من كاميرا غالية.
+
+@ capcut-installer | montage | m7-l11
+K installer capcut, télécharger capcut, capcut pc, capcut ordinateur, windows, mac, install capcut, download capcut, تثبيت كاب كات, تحميل كاب كات, capcut telecharger, ninstalli capcut
+F Comment installer CapCut sur mon ordinateur ?
+f Va sur capcut.com, le site officiel, et télécharge la version pour ordinateur. Installe-la, crée ton compte, puis clique sur « Nouveau projet » et glisse tes vidéos dans la fenêtre. Ne passe pas par un autre site : les versions « gratuites débloquées » peuvent contenir un virus. Après l’installation, la leçon te montre les premiers clics.
+E How do I install CapCut on my computer?
+e Go to capcut.com, the official site, and download the desktop version. Install it, create your account, then click “New project” and drag your videos into the window. Don’t use another site: “unlocked free” versions may contain a virus. Once it’s installed, the lesson shows you the first clicks.
+A كيف أثبّت CapCut على حاسوبي؟
+a ادخل إلى capcut.com، الموقع الرسمي، وحمّل نسخة الحاسوب. ثبّتها وأنشئ حسابك، ثم اضغط على «مشروع جديد» واسحب فيديوهاتك إلى النافذة. لا تستعمل موقعًا آخر: النسخ «المجانية المفتوحة» قد تحتوي على فيروس. وبعد التثبيت، يريك الدرس الخطوات الأولى.
+
+@ capcut-pc-tel | montage | m5-l5
+K capcut téléphone, capcut mobile, téléphone ou pc, monter sur téléphone, android, iphone, capcut phone, mobile editing, كاب كات الهاتف, هاتف أو حاسوب, montage telephone, bel tilifoun, appli pour monter, quelle application de montage, logiciel de montage
+F CapCut : téléphone ou ordinateur ?
+f Les deux marchent. Sur ordinateur, tu vois mieux ta vidéo, tu as plus d’options, et c’est la version que montrent les ateliers. Sur téléphone, tu filmes et tu montes au même endroit, c’est pratique pour une vidéo rapide. Si tu as un ordinateur, prends-le pour les ateliers. Sinon, tu peux suivre la même méthode sur ton téléphone : seuls les boutons changent de place.
+E CapCut: phone or computer?
+e Both work. On a computer you see your video better, you have more options, and it’s the version shown in the workshops. On a phone, you film and edit in the same place, which is handy for a quick video. If you have a computer, use it for the workshops. If not, you can follow the same method on your phone: only the button positions change.
+A CapCut: على الهاتف أم على الحاسوب؟
+a كلاهما يصلح. على الحاسوب ترى الفيديو أفضل، ولديك خيارات أكثر، وهي النسخة التي تظهر في الورشات. على الهاتف تصوّر وتركّب في المكان نفسه، وهذا عملي لفيديو سريع. إن كان لديك حاسوب، فاستعمله في الورشات. وإلا يمكنك اتباع الطريقة نفسها على هاتفك: أماكن الأزرار فقط هي التي تتغيّر.
+
+@ capcut-pro | montage | m1-l2
+K capcut pro, capcut gratuit, payer capcut, fonction pro, abonnement capcut, export bloqué, capcut free, paid feature, كاب كات برو, مجاني, مدفوع, capcut payant, capcut batel
+F Est-ce que je dois payer CapCut Pro ?
+f Non, la version gratuite suffit pour suivre la formation et faire ton projet final. Certains effets, modèles ou polices sont réservés à la version Pro : si CapCut te demande de payer au moment d’exporter, c’est qu’un de ces éléments est dans ta vidéo. Retire-le ou remplace-le par un élément gratuit, et l’export se débloque.
+E Do I have to pay for CapCut Pro?
+e No, the free version is enough to follow the course and make your final project. Some effects, templates or fonts are reserved for the Pro version: if CapCut asks you to pay when exporting, it means one of those items is in your video. Remove it or replace it with a free one, and the export is unlocked.
+A هل يجب أن أدفع اشتراك CapCut Pro؟
+a لا، النسخة المجانية تكفي لمتابعة التكوين وإنجاز مشروعك النهائي. بعض المؤثرات والقوالب والخطوط مخصّصة لنسخة Pro: إذا طلب منك CapCut الدفع عند التصدير، فهذا يعني أن أحد هذه العناصر موجود في الفيديو. احذفه أو استبدله بعنصر مجاني، فيُفتح التصدير.
+
+@ capcut-logo | montage | m5-l5
+K filigrane, logo capcut, watermark, enlever logo, clip de fin, fin capcut, remove watermark, capcut ending, العلامة المائية, شعار كاب كات, حذف الشعار, na7i logo
+F Comment enlever le logo CapCut à la fin de ma vidéo ?
+f Sur téléphone, CapCut ajoute souvent un petit clip de fin avec son logo. Va tout au bout de ta vidéo, touche ce dernier clip et supprime-le avant d’exporter. Si un logo reste au milieu de la vidéo, il vient d’un modèle : choisis un autre modèle ou monte tes plans toi-même. N’utilise pas de site qui promet de l’effacer, ta vidéo y perd en qualité.
+E How do I remove the CapCut logo at the end of my video?
+e On a phone, CapCut often adds a short ending clip with its logo. Go to the very end of your video, tap that last clip and delete it before exporting. If a logo stays in the middle of the video, it comes from a template: pick another template or edit your shots yourself. Don’t use a site that promises to erase it, your video loses quality.
+A كيف أحذف شعار CapCut في نهاية الفيديو؟
+a على الهاتف، يضيف CapCut غالبًا مقطعًا صغيرًا في النهاية بشعاره. اذهب إلى آخر الفيديو، واضغط على هذا المقطع واحذفه قبل التصدير. وإذا بقي شعار داخل الفيديو، فهو من قالب جاهز: اختر قالبًا آخر أو ركّب لقطاتك بنفسك. لا تستعمل موقعًا يعد بمحوه، فالفيديو يفقد جودته.
+
+@ montage-commencer | montage | m5-l1
+K commencer le montage, étapes montage, monter une vidéo, par où commencer capcut, couper, ordre, edit a video, editing steps, start editing, cut, المونتاج, خطوات المونتاج, كيف أركب, nmonti, montage video
+F Par quoi commencer quand je monte une vidéo ?
+f Toujours dans le même ordre. 1. Règle le format 9:16. 2. Pose ta voix off en premier. 3. Place tes plans dessus, du hook au CTA. 4. Coupe les temps morts : un changement toutes les 2 à 3 secondes. 5. Ajoute les sous-titres et relis-les. 6. Mets la musique, tout bas. 7. Exporte et regarde sur ton téléphone. Les effets viennent en dernier, s’ils servent à quelque chose.
+E Where do I start when editing a video?
+e Always in the same order. 1. Set the 9:16 format. 2. Lay down your voice-over first. 3. Place your shots over it, from hook to CTA. 4. Cut the dead time: one change every 2 to 3 seconds. 5. Add the captions and proofread them. 6. Add the music, very low. 7. Export and watch it on your phone. Effects come last, if they’re useful at all.
+A بماذا أبدأ عندما أركّب فيديو؟
+a دائمًا بالترتيب نفسه. 1. اضبط الصيغة 9:16. 2. ضع التعليق الصوتي أولًا. 3. ضع لقطاتك فوقه، من الهوك إلى CTA. 4. احذف الأوقات الميتة: تغيير كل 2 إلى 3 ثوانٍ. 5. أضف الترجمة المكتوبة وراجعها. 6. ضع الموسيقى بصوت منخفض. 7. صدّر وشاهد على هاتفك. المؤثرات تأتي في الأخير، إن كانت لها فائدة.
+
+@ montage-long | montage | m5-l1
+K montage trop long, gagner du temps, aller plus vite, lent, des heures, modèle, edit faster, save time, takes too long, المونتاج يأخذ وقتًا, أسرع, ربح الوقت, bezaf lwa9t, yetawel
+F Je mets des heures à monter : comment aller plus vite ?
+f Le temps se gagne avant le montage. Écris ta liste de plans, filme seulement ce qui est dessus, et nomme tes fichiers. Dans CapCut, garde un projet modèle avec ton format, ta police, tes couleurs et ta carte CTA : tu le dupliques à chaque fois. Fixe-toi une limite, par exemple une heure par vidéo. Une pub simple publiée vaut mieux qu’une pub parfaite jamais finie.
+E Editing takes me hours: how do I go faster?
+e You save time before the edit. Write your shot list, film only what’s on it, and name your files. In CapCut, keep a template project with your format, font, colors and CTA card: duplicate it every time. Set yourself a limit, for example one hour per video. A simple ad that’s published beats a perfect ad that’s never finished.
+A أقضي ساعات في المونتاج: كيف أسرع؟
+a الوقت يُربح قبل المونتاج. اكتب قائمة لقطاتك، وصوّر ما فيها فقط، وسمِّ ملفاتك. في CapCut، احتفظ بمشروع نموذجي فيه الصيغة والخط والألوان وبطاقة CTA، وانسخه كل مرة. حدّد لنفسك وقتًا، مثلًا ساعة لكل فيديو. إعلان بسيط منشور أفضل من إعلان مثالي لا ينتهي أبدًا.
+
+@ pc-lent | montage | m9-l4
+K capcut rame, pc lent, ordinateur lent, bug capcut, saccade, plante, fichier lourd, capcut lag, slow computer, crash, حاسوب بطيء, كاب كات ثقيل, تقطع, pc t9il, yelagi, lag
+F CapCut rame sur mon ordinateur : que faire ?
+f Filme en 1080p plutôt qu’en 4K : les fichiers sont bien plus légers. Ferme les autres programmes et les onglets du navigateur, et garde de la place libre sur ton disque. Baisse la qualité de l’aperçu dans CapCut : ça ne change rien à la vidéo exportée. Si ça rame encore, monte en deux morceaux ou fais le montage sur ton téléphone.
+E CapCut lags on my computer: what can I do?
+e Film in 1080p rather than 4K: the files are much lighter. Close other programs and browser tabs, and keep free space on your disk. Lower the preview quality in CapCut: it changes nothing in the exported video. If it still lags, edit in two parts or do the edit on your phone.
+A CapCut بطيء على حاسوبي: ماذا أفعل؟
+a صوّر بدقة 1080p بدل 4K: الملفات أخف بكثير. أغلق البرامج الأخرى وصفحات المتصفح، واترك مساحة فارغة في القرص. خفّض جودة المعاينة في CapCut: هذا لا يغيّر شيئًا في الفيديو المصدَّر. وإذا بقي بطيئًا، فركّب الفيديو على جزأين أو قم بالمونتاج على هاتفك.
+
+@ sous-titres | montage | m7-l5
+K sous-titres, sous-titres automatiques, légendes, texte faux, erreurs, darija, captions, subtitles, auto captions, ترجمة, نص على الشاشة, أخطاء, sous titre, soustitre, ktiba, soutitre, soutitres automatique, sous titre automatique
+F Comment ajouter des sous-titres, surtout en darija ?
+f Dans CapCut, ouvre Texte puis Sous-titres automatiques, et choisis la langue. En darija, l’outil se trompe souvent : relis chaque ligne et corrige à la main, ou écris les phrases toi-même. Garde 2 lignes maximum, un texte gros et bien visible, 1 ou 2 mots clés en couleur. Place-les au milieu, jamais tout en bas ni à droite.
+E How do I add captions, especially in darija?
+e In CapCut, open Text then Auto captions, and choose the language. In darija, the tool often gets it wrong: proofread every line and fix it by hand, or type the sentences yourself. Keep 2 lines maximum, a big and clearly visible text, 1 or 2 key words in color. Place them in the middle, never at the very bottom or on the right.
+A كيف أضيف ترجمة مكتوبة، خاصة بالدارجة؟
+a في CapCut، افتح «نص» ثم «الترجمة التلقائية» واختر اللغة. في الدارجة، تخطئ الأداة كثيرًا: راجع كل سطر وصحّحه يدويًا، أو اكتب الجمل بنفسك. اكتفِ بسطرين كحدّ أقصى، ونص كبير وواضح، وكلمة أو كلمتين مهمتين بلون مختلف. ضعها في الوسط، لا في أسفل الشاشة ولا على اليمين.
+
+@ sous-titres-mot | montage | m8-l4
+K sous-titres mot par mot, texte animé, karaoké, style tiktok, surligner, animated captions, word by word, نص متحرك, كلمة بكلمة, mot a mot, animation texte
+F Comment faire des sous-titres mot par mot, comme sur TikTok ?
+f Crée d’abord les sous-titres automatiques et corrige-les. Ensuite, choisis un modèle de sous-titres qui met en couleur le mot prononcé, ou coupe à la main en blocs de 1 à 3 mots. Garde une seule couleur d’accent et une seule police dans toute la vidéo. Une petite animation à l’entrée suffit : après, le texte ne bouge plus, pour qu’on puisse lire.
+E How do I make word-by-word captions, like on TikTok?
+e First create the automatic captions and correct them. Then choose a caption template that highlights the spoken word, or split by hand into blocks of 1 to 3 words. Keep a single accent color and a single font for the whole video. A small entrance animation is enough: after that the text stays still, so people can read it.
+A كيف أصنع ترجمة كلمة بكلمة مثل TikTok؟
+a أنشئ أولًا الترجمة التلقائية وصحّحها. ثم اختر قالبًا يلوّن الكلمة المنطوقة، أو قسّمها يدويًا إلى مقاطع من كلمة إلى 3 كلمات. احتفظ بلون بارز واحد وخط واحد في كل الفيديو. حركة صغيرة عند الظهور تكفي: بعدها يبقى النص ثابتًا ليتمكّن الناس من قراءته.
+
+@ zoom | montage | m8-l2
+K zoom, keyframe, image clé, mouvement, ken burns, agrandir, dynamique, punch-in, zoom effect, keyframes, زوم, تكبير, حركة, كيفريم, zoumi
+F Comment faire un zoom dans CapCut ?
+f Pour un zoom sec sur un mot fort : coupe le plan juste avant le mot, puis agrandis le deuxième morceau à 110–120 %. Pour un zoom lent : place une image clé au début (le petit losange), une autre à la fin, et agrandis un peu la seconde. Sur une photo, passe de 100 à 110 %. Chaque zoom doit montrer quelque chose : un détail, une expression, un prix.
+E How do I zoom in CapCut?
+e For a sharp zoom on a key word: cut the shot just before the word, then enlarge the second part to 110–120%. For a slow zoom: add a keyframe at the start (the small diamond), another at the end, and enlarge the second one slightly. On a photo, go from 100 to 110%. Every zoom must show something: a detail, an expression, a price.
+A كيف أعمل زوم في CapCut؟
+a لزوم سريع على كلمة قوية: اقطع اللقطة قبل الكلمة مباشرة، ثم كبّر الجزء الثاني إلى 110–120 %. ولزوم بطيء: ضع إطارًا مفتاحيًا في البداية (المعيّن الصغير) وآخر في النهاية، وكبّر الثاني قليلًا. على صورة ثابتة، انتقل من 100 إلى 110 %. كل زوم يجب أن يُظهر شيئًا: تفصيلًا أو تعبيرًا أو سعرًا.
+
+@ transitions | montage | m8-l1
+K transition, transitions, effet entre deux plans, enchaîner, match cut, coupe, effects, cut, انتقال, انتقالات, مؤثرات, bin les plans
+F Quelles transitions utiliser entre mes plans ?
+f Le plus souvent, aucune : une coupe nette est rapide et garde l’attention sur le produit. Pour un effet propre, essaie le même geste d’un plan à l’autre, avec le produit à la même place dans l’image. Un petit zoom peut servir une ou deux fois. Évite les pages qui tournent, les cubes et les paillettes. Un seul style de transition par vidéo.
+E Which transitions should I use between my shots?
+e Most often, none: a clean cut is fast and keeps the attention on the product. For a neat effect, try the same gesture from one shot to the next, with the product in the same spot in the frame. A small zoom can work once or twice. Avoid page turns, cubes and glitter. One transition style per video.
+A ما الانتقالات التي أستعملها بين لقطاتي؟
+a في أغلب الأحيان، لا شيء: القطع المباشر سريع ويُبقي الانتباه على المنتج. ولتأثير جميل، كرّر الحركة نفسها من لقطة إلى أخرى والمنتج في المكان نفسه من الصورة. زوم صغير قد يفيد مرة أو مرتين. تجنّب الصفحات التي تنقلب والمكعبات واللمعان. نوع واحد من الانتقالات في كل فيديو.
+
+@ ralenti | montage | m8-l3
+K ralenti, slow motion, vitesse, accélérer, speed ramp, 60 images, courbe, speed up, slow, rythme, تبطيء, تسريع, سرعة, سلو موشن, slowmo
+F Comment faire un ralenti fluide ?
+f Tout se joue au tournage : filme le plan en 60 images par seconde, sinon le ralenti saccade. Dans CapCut, ouvre Vitesse, puis Courbe : va vite pendant le trajet, et ralentis sur le moment important, comme le bouchon qui s’ouvre ou le tissu qui tombe. Un ou deux ralentis par vidéo suffisent. Cale le moment fort sur un temps de la musique.
+E How do I get a smooth slow motion?
+e It’s decided when you film: shoot the clip at 60 frames per second, otherwise the slow motion stutters. In CapCut, open Speed, then Curve: go fast during the movement, and slow down on the important moment, like the cap opening or the fabric falling. One or two slow motions per video are enough. Match the key moment to a beat of the music.
+A كيف أحصل على إبطاء سلس؟
+a كل شيء يُحسم عند التصوير: صوّر اللقطة بـ 60 صورة في الثانية، وإلا سيتقطّع الإبطاء. في CapCut، افتح «السرعة» ثم «المنحنى»: أسرِع أثناء الحركة، وأبطئ في اللحظة المهمة، مثل فتح الغطاء أو سقوط القماش. إبطاء أو اثنان في كل فيديو يكفيان. واجعل اللحظة القوية على إيقاع الموسيقى.
+
+@ musique-droits | montage | m8-l3
+K musique, droit d’auteur, son tendance, musique gratuite, libre de droits, copyright, trending sound, royalty free music, موسيقى, حقوق, صوت رائج, مجانية, chanson, ghna, music
+F Quelle musique ai-je le droit d’utiliser dans une pub ?
+f Pour une pub payante, prends une musique autorisée pour un usage commercial : la bibliothèque commerciale de TikTok, celle de Meta, ou un site de musique libre de droits. Une chanson connue ou un son tendance peut faire couper le son ou refuser ta pub. Garde la preuve de la licence. Pour une vidéo normale sur ta page, vérifie aussi les règles de l’application.
+E Which music am I allowed to use in an ad?
+e For a paid ad, use music cleared for commercial use: TikTok’s commercial library, Meta’s library, or a royalty-free music site. A famous song or a trending sound can get your ad muted or rejected. Keep proof of the license. For a regular video on your page, check the app’s rules too.
+A ما الموسيقى التي يحقّ لي استعمالها في إعلان؟
+a في إعلان مدفوع، استعمل موسيقى مرخّصة للاستعمال التجاري: مكتبة TikTok التجارية، أو مكتبة Meta، أو موقع موسيقى خالية من الحقوق. أغنية مشهورة أو صوت رائج قد يتسبب في كتم الصوت أو رفض الإعلان. احتفظ بإثبات الرخصة. وبالنسبة لفيديو عادي على صفحتك، راجع أيضًا قواعد التطبيق.
+
+@ musique-volume | montage | m8-l5
+K volume, musique trop forte, on n’entend pas la voix, mixage, son, ducking, music too loud, can’t hear voice, mix, صوت الموسيقى مرتفع, لا يُسمع الصوت, volume musique, sawt
+F La musique couvre ma voix : comment régler le son ?
+f La voix d’abord, la musique loin derrière. Mets la voix à son niveau normal, puis baisse la musique jusqu’à la sentir sans qu’elle gêne : autour de −20 dB. Si ta version de CapCut le propose, active la baisse automatique de la musique quand tu parles. Écoute le résultat deux fois : avec un casque, puis sur le haut-parleur de ton téléphone.
+E The music covers my voice: how do I set the sound?
+e Voice first, music far behind. Leave the voice at its normal level, then lower the music until you feel it without it getting in the way: around −20 dB. If your version of CapCut offers it, turn on the automatic lowering of the music when you speak. Listen to the result twice: with headphones, then on your phone’s speaker.
+A الموسيقى تغطّي صوتي: كيف أضبط الصوت؟
+a الصوت أولًا، والموسيقى بعيدًا في الخلف. اترك الصوت في مستواه العادي، ثم اخفض الموسيقى حتى تُحَسّ دون أن تزعج: حوالي −20 dB. وإذا كانت نسخة CapCut لديك تسمح، ففعّل الخفض التلقائي للموسيقى عندما تتكلم. استمع إلى النتيجة مرتين: بالسماعات، ثم من مكبّر صوت الهاتف.
+
+@ voix-bruit | montage | m7-l4
+K bruit de fond, voix off téléphone, enregistrer voix, réduction de bruit, écho, voix mauvaise, background noise, record voice-over, noise reduction, ضجيج, تسجيل الصوت, تعليق صوتي, نقص الضجيج, bruit, nsejel sawti
+F Il y a du bruit dans ma voix off : comment l’enlever ?
+f Le mieux est de l’éviter : une petite pièce pleine de tissus, comme une chambre ou l’intérieur d’une armoire, le téléphone à 15–20 cm de la bouche, le frigo et la climatisation éteints. Enregistre 3 prises et garde la meilleure. Ensuite, dans CapCut, touche ta voix et active la réduction de bruit. Si l’écho reste, change de pièce et recommence, c’est plus rapide.
+E There’s noise in my voice-over: how do I remove it?
+e It’s best to avoid it: a small room full of fabrics, like a bedroom or inside a wardrobe, the phone 15–20 cm from your mouth, fridge and air conditioning off. Record 3 takes and keep the best. Then in CapCut, tap your voice and turn on noise reduction. If the echo stays, change rooms and start again, it’s quicker.
+A يوجد ضجيج في تعليقي الصوتي: كيف أزيله؟
+a الأفضل تجنّبه: غرفة صغيرة مليئة بالأقمشة، مثل غرفة نوم، والهاتف على بُعد 15 إلى 20 سم من الفم، والثلاجة والمكيّف مطفآن. سجّل 3 محاولات واحتفظ بأفضلها. ثم في CapCut، اضغط على الصوت وفعّل تقليل الضجيج. وإذا بقي الصدى، فغيّر الغرفة وأعد التسجيل، فذلك أسرع.
+
+@ export-qualite | montage | m8-l5
+K export, qualité, vidéo floue après export, whatsapp compresse, perdre la qualité, pixel, export settings, quality loss, blurry after export, تصدير, جودة, ضبابي بعد التصدير, qualité tnaqset, exporti, qualité baisse, envoyer sur whatsapp
+F Ma vidéo perd en qualité après l’export : pourquoi ?
+f Vérifie trois choses. L’export : 1080 × 1920, 30 images par seconde, MP4. La source : un plan flou ou téléchargé en petite taille restera flou. L’envoi : WhatsApp écrase la qualité. Envoie ta vidéo en « Document », ou par un lien Google Drive. Avant de publier, regarde le fichier exporté sur ton téléphone, une fois sans le son.
+E My video loses quality after export: why?
+e Check three things. The export: 1080 × 1920, 30 frames per second, MP4. The source: a blurry shot or one downloaded in a small size will stay blurry. The sending: WhatsApp crushes the quality. Send your video as a “Document”, or through a Google Drive link. Before posting, watch the exported file on your phone, once with the sound off.
+A الفيديو يفقد جودته بعد التصدير: لماذا؟
+a تحقّق من ثلاثة أشياء. التصدير: 1080 × 1920، و30 صورة في الثانية، وMP4. المصدر: لقطة ضبابية أو محمّلة بحجم صغير ستبقى ضبابية. الإرسال: واتساب يضغط الجودة. أرسل الفيديو كـ «مستند» أو عبر رابط Google Drive. وقبل النشر، شاهد الملف المصدَّر على هاتفك، ومرة دون صوت.
+
+@ decliner-formats | montage | m1-l3
+K changer de format, 9:16, 4:5, 1:1, 16:9, carré, vertical, adapter, recadrer, resize video, aspect ratio, square, تغيير الصيغة, مربع, عمودي, format video
+F Comment adapter une vidéo verticale aux autres formats ?
+f Monte d’abord en 9:16, le format des Reels, de TikTok et des Stories. Ensuite, duplique le projet dans CapCut et change le format : 4:5 pour le fil d’actualité, 1:1 pour un carré, 16:9 pour YouTube. Recadre chaque plan pour que le produit et le texte restent visibles. C’est pour ça qu’on garde une marge en haut et en bas au tournage.
+E How do I adapt a vertical video to other formats?
+e Edit first in 9:16, the format for Reels, TikTok and Stories. Then duplicate the project in CapCut and change the format: 4:5 for the feed, 1:1 for a square, 16:9 for YouTube. Reframe each shot so the product and text stay visible. That’s why we leave a margin at the top and bottom when filming.
+A كيف أكيّف فيديو عموديًا مع الصيغ الأخرى؟
+a ركّب أولًا بصيغة 9:16، وهي صيغة Reels وTikTok وStories. ثم انسخ المشروع في CapCut وغيّر الصيغة: 4:5 للصفحة الرئيسية، و1:1 للمربع، و16:9 لـ YouTube. أعد تأطير كل لقطة ليبقى المنتج والنص ظاهرين. لهذا نترك هامشًا في الأعلى والأسفل عند التصوير.
+
+@ texte-cache | montage | m1-l3
+K texte caché, coupé, zone de sécurité, boutons tiktok, interface, safe zone, text hidden, cut off, نص مخفي, منطقة آمنة, أزرار, yetghata, placer le texte, où mettre le texte, position du texte
+F Mon texte est caché par les boutons de TikTok ou Instagram
+f L’application pose son interface sur ta vidéo : le nom et la description en bas, les boutons à droite, des éléments en haut. Garde ton texte, ton prix et le visage dans la zone du milieu. Avant de publier, envoie la vidéo sur ton téléphone et regarde l’aperçu de l’application : si un mot touche un bouton, remonte-le.
+E My text is hidden by the TikTok or Instagram buttons
+e The app puts its interface over your video: the name and description at the bottom, buttons on the right, items at the top. Keep your text, price and face in the middle area. Before posting, send the video to your phone and look at the app’s preview: if a word touches a button, move it up.
+A نصّي تغطّيه أزرار TikTok أو Instagram
+a يضع التطبيق واجهته فوق الفيديو: الاسم والوصف في الأسفل، والأزرار على اليمين، وعناصر في الأعلى. احتفظ بالنص والسعر والوجه في المنطقة الوسطى. قبل النشر، أرسل الفيديو إلى هاتفك وشاهد معاينة التطبيق: إذا لامست كلمة زرًا، فارفعها.
+
+@ couleurs | montage | m8-l5
+K couleur, étalonnage, filtre, couleur du produit, jaune, terne, color grading, filter, dull colors, ألوان, فلتر, تصحيح الألوان, loun, lwan
+F Comment corriger les couleurs de ma vidéo ?
+f Reste léger : un peu de lumière, un peu de contraste, la température pour enlever le jaune. Applique le même réglage à tous tes plans pour qu’ils aillent ensemble. La règle qui compte : la couleur du produit ne doit pas changer. Compare avec le vrai, à la lumière du jour. Un client qui reçoit une autre couleur refuse le colis.
+E How do I fix the colors of my video?
+e Keep it light: a bit of brightness, a bit of contrast, and temperature to remove the yellow. Apply the same setting to all your shots so they match. The rule that matters: the product’s color must not change. Compare with the real one in daylight. A customer who receives a different color refuses the parcel.
+A كيف أصحّح ألوان الفيديو؟
+a اكتفِ بالقليل: بعض الإضاءة، وبعض التباين، ودرجة الحرارة لإزالة الاصفرار. طبّق الإعداد نفسه على كل اللقطات لتنسجم. والقاعدة المهمة: لون المنتج يجب ألا يتغيّر. قارنه بالمنتج الحقيقي في ضوء النهار. الزبون الذي يستلم لونًا مختلفًا يرفض الطرد.
+
+@ canva-image | creation | m5-l2
+K canva, image publicitaire, affiche, visuel, créer une image, design, canva ad, poster, image ad, كانفا, صورة إعلانية, تصميم, afficha, taswira pub
+F Comment faire une image de pub efficace dans Canva ?
+f Cinq éléments, dans cet ordre : un fond simple, ton produit en grand, un titre court, une preuve, l’action à faire. Limite-toi à deux couleurs et une police. Un seul message par image. Ensuite, fais le test de la seconde : montre-la à quelqu’un pendant une seconde et demande ce que tu vends. S’il hésite, enlève quelque chose.
+E How do I make an effective ad image in Canva?
+e Five elements, in this order: a simple background, your product large, a short title, proof, the action to take. Limit yourself to two colors and one font. One message per image. Then do the one-second test: show it to someone for one second and ask what you’re selling. If they hesitate, remove something.
+A كيف أصنع صورة إعلانية ناجحة في Canva؟
+a خمسة عناصر بهذا الترتيب: خلفية بسيطة، المنتج كبيرًا، عنوان قصير، دليل، الإجراء المطلوب. اكتفِ بلونين وخط واحد. رسالة واحدة في كل صورة. ثم قم باختبار الثانية: اعرضها على شخص لثانية واحدة واسأله ماذا تبيع. إن تردّد، فاحذف شيئًا.
+
+@ canva-pro | creation | m5-l6
+K canva pro, canva gratuit, payer canva, enlever le fond, fond transparent, détourer, canva free, remove background, transparent, كانفا برو, إزالة الخلفية, مجاني, na7i fond, canva payant
+F Est-ce que Canva gratuit suffit ?
+f Oui, pour les images, les carrousels, la carte CTA et un logo simple. La version Pro ajoute des choses pratiques, comme enlever le fond d’une photo ou exporter en fond transparent. Avant de payer, tu peux détourer ta photo produit avec Gemini ou CapCut, puis l’importer dans Canva. Les éléments marqués d’une couronne sont payants : choisis-en un autre.
+E Is the free version of Canva enough?
+e Yes, for images, carousels, the CTA card and a simple logo. The Pro version adds handy things, like removing a photo’s background or exporting with a transparent background. Before paying, you can cut out your product photo with Gemini or CapCut, then import it into Canva. Items marked with a crown are paid: pick another one.
+A هل نسخة Canva المجانية كافية؟
+a نعم، للصور والكاروسيل وبطاقة CTA وشعار بسيط. نسخة Pro تضيف أشياء عملية مثل إزالة خلفية الصورة أو التصدير بخلفية شفافة. قبل الدفع، يمكنك قصّ صورة المنتج بـ Gemini أو CapCut ثم إضافتها إلى Canva. العناصر التي عليها تاج مدفوعة: اختر غيرها.
+
+@ carrousel | creation | m5-l3
+K carrousel, slides, plusieurs images, swipe, faire glisser, carousel ad, carousel structure, كاروسيل, شرائح, عدة صور, carousel, slide, faire un carrousel, créer un carrousel
+F Comment construire un carrousel qui donne envie de glisser ?
+f Cinq pages : le hook, le problème, la solution, la preuve, l’action. La première page doit donner envie de voir la suite, avec une question ou une phrase incomplète. Une seule idée par page, peu de texte, le même style partout. Fais dépasser un élément du bord droit : l’œil comprend qu’il y a une suite. Format carré ou 4:5.
+E How do I build a carousel that makes people swipe?
+e Five pages: hook, problem, solution, proof, action. The first page must make people want to see more, with a question or an unfinished sentence. One idea per page, little text, the same style throughout. Let an element run off the right edge: the eye understands there’s more. Square or 4:5 format.
+A كيف أصنع كاروسيل يدفع إلى التمرير؟
+a خمس صفحات: الهوك، المشكلة، الحل، الدليل، الإجراء. الصفحة الأولى يجب أن تشوّق إلى ما بعدها، بسؤال أو جملة غير مكتملة. فكرة واحدة في كل صفحة، نص قليل، والأسلوب نفسه في الكل. اجعل عنصرًا يتجاوز الحافة: تفهم العين أن هناك تتمة. الصيغة مربعة أو 4:5.
+
+@ logo | creation | m5-l6
+K logo, créer un logo, nom de marque, identité, couleurs de marque, create a logo, brand logo, شعار, لوغو, هوية, ndir logo, lougou
+F Comment créer un logo simple pour ma marque ?
+f Dans Canva, cherche « logo » avec ton type de produit et pars d’un modèle simple. Change le nom, la police et les couleurs : le modèle n’est qu’une base. Vérifie qu’il reste lisible en tout petit, comme une photo de profil, et en noir et blanc. Télécharge-le en PNG. Un logo simple, le même partout, vaut mieux qu’un logo compliqué.
+E How do I create a simple logo for my brand?
+e In Canva, search “logo” with your type of product and start from a simple template. Change the name, the font and the colors: the template is only a base. Check that it stays readable very small, like a profile picture, and in black and white. Download it as PNG. A simple logo used everywhere beats a complicated one.
+A كيف أصنع شعارًا بسيطًا لعلامتي؟
+a في Canva، ابحث عن «logo» مع نوع منتجك وانطلق من قالب بسيط. غيّر الاسم والخط والألوان: القالب مجرد أساس. تأكد أنه يبقى مقروءًا بحجم صغير جدًا، مثل صورة الملف الشخصي، وبالأبيض والأسود. حمّله بصيغة PNG. شعار بسيط يُستعمل في كل مكان أفضل من شعار معقّد.
+
+@ canva-export | creation | m5-l6
+K télécharger canva, png ou jpg, qualité image, enregistrer image, download canva, png or jpg, image quality, تحميل من كانفا, png, jpg, جودة الصورة
+F PNG ou JPG : dans quel format télécharger mon image ?
+f PNG pour une image avec du texte, un logo ou des aplats de couleur : les bords restent nets. JPG pour une photo simple, si tu veux un fichier plus léger. Garde les bonnes tailles : 1080 × 1920 pour une story, 1080 × 1350 pour le fil, 1080 × 1080 pour un carré. Regarde l’image sur ton téléphone avant de la publier.
+E PNG or JPG: which format should I download my image in?
+e PNG for an image with text, a logo or flat colors: the edges stay sharp. JPG for a simple photo, if you want a lighter file. Keep the right sizes: 1080 × 1920 for a story, 1080 × 1350 for the feed, 1080 × 1080 for a square. Look at the image on your phone before posting it.
+A PNG أم JPG: بأي صيغة أحمّل صورتي؟
+a PNG لصورة فيها نص أو شعار أو ألوان موحّدة: تبقى الحواف واضحة. JPG لصورة بسيطة إن أردت ملفًا أخف. حافظ على المقاسات الصحيحة: 1080 × 1920 للستوري، و1080 × 1350 للصفحة الرئيسية، و1080 × 1080 للمربع. شاهد الصورة على هاتفك قبل نشرها.

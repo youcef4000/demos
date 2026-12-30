@@ -20,6 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { Plateforme } from './plateforme.js';
 import { headersFor } from './entetes.mjs';
+import { fusion } from './faq-site.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3000);
@@ -135,42 +136,22 @@ const cours = await (async () => {
 })();
 const app = new Plateforme({ sql, transactionSync }, { base: BASE, setupHash: SETUP_HASH, ip: (r) => r.headers.get('x-ha-ip') || '', suivi, meta: META, formules, cours });
 
-// Premier démarrage : la FAQ du site (publique) et les questions pro (server/faq-pro.json, réservées aux membres)
-if (!app.kv('faq')) {
-  try {
-    const pub = JSON.parse(await readFile(path.join(SITE, 'data/faq.json'), 'utf8')).map((x) => ({ aud: 'public', ...x }));
-    const pro = JSON.parse(await readFile(path.join(HERE, 'faq-pro.json'), 'utf8')).map((x) => ({ ...x, aud: 'pro', landing: false }));
-    app.seedFaq([...pub, ...pro]);
-    console.log(`FAQ initiale : ${pub.length} publiques, ${pro.length} pro`);
-  } catch (e) {
-    console.error('FAQ initiale impossible', e);
+// Questions / réponses du site (data/faq.json, publiques) et des membres (server/faq-pro.json) : installées au premier
+// démarrage, puis mises à jour sans toucher à ce que l'équipe a modifié ou supprimé (server/faq-site.mjs).
+try {
+  const lire = async (f) => JSON.parse(await readFile(f, 'utf8'));
+  const [pub, pro, anciennes] = await Promise.all([lire(path.join(SITE, 'data/faq.json')), lire(path.join(HERE, 'faq-pro.json')), lire(path.join(HERE, 'faq-anciennes.json'))]);
+  const livrees = app.cleanFaq([...pub.map((x) => ({ aud: 'public', ...x })), ...pro.map((x) => ({ ...x, aud: x.aud === 'both' ? 'both' : 'pro', landing: false }))]);
+  const avant = app.kv('faq');
+  const r = fusion(Array.isArray(avant) ? avant : [], livrees, app.kv('faq:site', {}), Array.isArray(avant) ? anciennes : {});
+  if (r.ajoutees.length || r.majs.length) {
+    if (Array.isArray(avant)) app.setKv('faq:avant', avant);
+    app.seedFaq(r.liste);
+    console.log(`FAQ : ${r.ajoutees.length} question(s) ajoutée(s), ${r.majs.length} mise(s) à jour${r.gardees.length ? `, ${r.gardees.length} modifiée(s) par l'équipe et gardée(s) : ${r.gardees.join(', ')}` : ''}`);
   }
-}
-
-// Paiement (30 décembre 2026) : main à main, CCP ou BaridiMob. Une question de la FAQ enregistrée qui dit encore
-// « rien à payer avant » reprend le texte du site (data/faq.json) ; le reste de la FAQ ne change pas.
-{
-  // + décembre 2026 : Sites & Apps « bientôt disponible », plus de pack à trois formations (question « deux »)
-  const OLD = /rien à payer avant|nothing to pay upfront|لا شيء تدفعه مسبقًا|pack complet avec les trois|Complete Pack with all three|الباقة الكاملة بالتكوينات الثلاثة/i;
-  const faq = app.kv('faq');
-  if (Array.isArray(faq) && faq.some((x) => OLD.test(JSON.stringify(x)))) {
-    try {
-      const site = JSON.parse(await readFile(path.join(SITE, 'data/faq.json'), 'utf8'));
-      const byId = Object.fromEntries(site.map((x) => [x.id, x]));
-      let n = 0;
-      const next = faq.map((x) => {
-        if (!OLD.test(JSON.stringify(x)) || !byId[x.id]) return x;
-        n++;
-        return { ...x, q: byId[x.id].q, a: byId[x.id].a, kw: byId[x.id].kw };
-      });
-      app.setKv('faq', next);
-      app.bump();
-      const left = next.filter((x) => OLD.test(JSON.stringify(x))).map((x) => x.id);
-      console.log(`FAQ : ${n} réponse(s) mises à jour depuis le site (moyens de paiement, Sites & Apps bientôt)${left.length ? ` ; à corriger dans l'espace équipe : ${left.join(', ')}` : ''}`);
-    } catch (e) {
-      console.error('FAQ : mise à jour du paiement impossible', e);
-    }
-  }
+  app.setKv('faq:site', r.etat);
+} catch (e) {
+  console.error('FAQ du site : mise à jour impossible', e);
 }
 
 /* ------------------------------------------------------------------ */

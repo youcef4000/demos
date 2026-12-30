@@ -71,11 +71,37 @@ const read = () => {
   }
 };
 const write = (v) => {
+  if (!v || v.demo) faqMem = null;
   try {
     if (v) localStorage.setItem(ME, JSON.stringify(v));
-    else localStorage.removeItem(ME);
+    else {
+      localStorage.removeItem(ME);
+      localStorage.removeItem(FAQ_KEY);
+    }
   } catch {}
 };
+// Questions des membres (environ 200) : à part, pour ne pas les relire et les réécrire à chaque pas de progression
+const FAQ_KEY = 'hooked-academy:faq:v1';
+const readFaq = () => {
+  try {
+    const v = JSON.parse(localStorage.getItem(FAQ_KEY));
+    return v && Array.isArray(v.faq) ? v : null;
+  } catch {
+    return null;
+  }
+};
+let faqMem = null; // stockage plein ou refusé : gardées le temps de la visite
+function keepFaq(faq, v) {
+  faqMem = Array.isArray(faq) ? { faq, v: v || '' } : null;
+  try {
+    if (faqMem) localStorage.setItem(FAQ_KEY, JSON.stringify(faqMem));
+    else localStorage.removeItem(FAQ_KEY);
+  } catch {
+    try {
+      localStorage.removeItem(FAQ_KEY);
+    } catch {}
+  }
+}
 // Anciennes données de démonstration (avant le serveur) : la progression du formateur est reprise une fois
 function legacyProgress() {
   try {
@@ -207,7 +233,9 @@ function opened(data) {
   if (st.id === 'st-trainer' && legacyProgress()) progress = mergeProgress(progress, legacyProgress());
   dropLegacy();
   const dirty = JSON.stringify(progress) !== JSON.stringify(st.progress || emptyProgress());
-  write({ student: { ...st, progress }, member: { faq: data.faq || null, res: data.res || {} }, dirty, at: Date.now() });
+  // Même version de la FAQ que sur cet appareil : le serveur ne la renvoie pas
+  if (!(data.faqV && data.faq === undefined)) keepFaq(data.faq, data.faqV);
+  write({ student: { ...st, progress }, member: { res: data.res || {} }, dirty, at: Date.now() });
   if (dirty) sync(true);
   return read().student;
 }
@@ -265,7 +293,8 @@ export async function refresh() {
   const c = read();
   if (!c || c.demo) return 'ok';
   try {
-    opened(await api('GET', 'me', undefined, { timeout: 8000 }));
+    const v = (faqMem ||= readFaq())?.v;
+    opened(await api('GET', v ? `me?faq=${encodeURIComponent(v)}` : 'me', undefined, { timeout: 8000 }));
     return 'ok';
   } catch (e) {
     if (e instanceof ApiError && (e.status === 401 || e.status === 403)) {
@@ -298,7 +327,10 @@ export function currentStudent() {
   return read()?.student || null;
 }
 /** Contenus réservés aux membres : FAQ de l'assistant pro, ressources de leurs formations. */
-export const member = () => read()?.member || { faq: null, res: {} };
+export const member = () => {
+  const c = read();
+  return { faq: c && !c.demo ? ((faqMem ||= readFaq())?.faq ?? c.member?.faq ?? null) : null, res: c?.member?.res || {} };
+};
 
 /** Inscription envoyée depuis la landing. Renvoie { ok, id } ; lève ApiError si le serveur ne répond pas. */
 export async function addApplication(form) {

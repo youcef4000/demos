@@ -104,7 +104,8 @@ const AB_VARIANTS = { A: 'ia', B: 'a' };
 // Sans ce fichier, seule la forme de la valeur est vérifiée.
 const KEY_RE = /^[a-z_]{2,24}$/;
 const AGE_RE = /^\d{2}(-\d{2}|\+)$/;
-const CATS = ['inscription', 'formation', 'plateforme', 'ia', 'creation', 'business'];
+// Mêmes catégories que assets/js/faq.js
+const CATS = ['inscription', 'formation', 'plateforme', 'creation', 'montage', 'ia', 'vente', 'business'];
 const AUD = ['public', 'pro', 'both'];
 const KINDS = ['pdf', 'prompt', 'link', 'image', 'file', 'audio', 'video'];
 const DEFAULTS = { whatsapp: '213558678038', cohort: 'Prochaine session' };
@@ -387,6 +388,8 @@ function faqItem(x, i) {
     cat: CATS.includes(x.cat) ? x.cat : 'formation',
     aud: AUD.includes(x.aud) ? x.aud : 'public',
     landing: !!x.landing,
+    // Leçon liée (facultatif) : bouton « Voir la leçon » sous la réponse
+    ...(isLesson(x.les) ? { les: x.les } : {}),
     kw: S(x.kw, 600),
     q: t(x.q, 200),
     a: t(x.a, 3000),
@@ -675,15 +678,27 @@ export class Plateforme {
     const u = untilOf(st);
     return TRACKS.filter((x) => x in u && openNow(u[x]));
   }
-  /** Ce que reçoit l'étudiant connecté : son profil, la FAQ pro, les ressources de ses formations. */
-  member(st) {
+  /** FAQ en service, relue seulement quand le contenu a changé (rev). */
+  faqNow() {
+    const rev = this.kv('rev', 0) || 0;
+    if (this._faq?.rev !== rev) this._faq = { rev, v: this.kv('faq') };
+    return this._faq;
+  }
+  /**
+   * Ce que reçoit l'étudiant connecté : son profil, la FAQ pro, les ressources de ses formations.
+   * faqV : version de la FAQ. Si l'appareil l'a déjà (?faq=<version>), la liste n'est pas renvoyée (200 questions).
+   */
+  member(st, faqV = '') {
     const tracks = this.tracksOf(st);
     const open = (id) => FREE_OPEN.includes(id) || tracks.includes(trackOfLesson(id));
     const res = {};
     for (const r of this.docs('res')) if (open(r.id)) res[r.id] = JSON.parse(r.v);
-    const faq = this.kv('faq');
+    const { rev, v: faq } = this.faqNow();
+    const out = { student: { ...st, hasPassword: this.hasPw(st.id) }, res };
     // Accès terminé ou sans formation : plus de questions pro
-    return { student: { ...st, hasPassword: this.hasPw(st.id) }, faq: tracks.length && Array.isArray(faq) ? faq.filter((x) => x.aud !== 'public') : null, res };
+    if (!tracks.length || !Array.isArray(faq)) return { ...out, faq: null };
+    const v = `f${rev}`;
+    return v === faqV ? { ...out, faqV: v } : { ...out, faqV: v, faq: faq.filter((x) => x.aud !== 'public') };
   }
   /** Session étudiante en cours et ses formations ouvertes (null : pas de session valable). */
   async studentAccess(req) {
@@ -733,7 +748,7 @@ export class Plateforme {
    * leçons modifiés par l'équipe et les voix off n'y sont plus : ils arrivent avec le programme (/api/cours).
    */
   publicData() {
-    const faq = this.kv('faq');
+    const faq = this.faqNow().v;
     const s = { ...DEFAULTS, ...this.kv('settings', {}) };
     return {
       rev: this.kv('rev', 0),
@@ -938,7 +953,7 @@ export class Plateforme {
         this.sql.exec('DELETE FROM sessions WHERE h = ?', s.h);
         fail(403, 'suspended');
       }
-      return json(this.member(st));
+      return json(this.member(st, url.searchParams.get('faq') || ''));
     }
     if (is('PUT', 'me', 'password')) return this.studentPassword(req);
     if (is('PUT', 'me', 'progress')) {
@@ -1661,11 +1676,15 @@ export class Plateforme {
     this.log('réglages');
     return json({ settings: { ...DEFAULTS, ...o } });
   }
-  /** FAQ initiale (premier démarrage du serveur). */
+  /** FAQ du site : premier démarrage, puis mises à jour (server/faq-site.mjs). */
   seedFaq(list) {
-    const seen = new Set();
-    this.setKv('faq', list.map(faqItem).filter((x) => x && !seen.has(x.id) && seen.add(x.id)));
+    this.setKv('faq', this.cleanFaq(list));
     this.bump();
+  }
+  /** Liste contrôlée : champs connus, longueurs, pas deux fois le même identifiant. */
+  cleanFaq(list) {
+    const seen = new Set();
+    return list.map(faqItem).filter((x) => x && !seen.has(x.id) && seen.add(x.id));
   }
   async putFaq(req) {
     // L'équipe, ou (avant la création du compte) le code d'installation : sert à déposer la FAQ pro initiale
@@ -1673,10 +1692,9 @@ export class Plateforme {
     if (!s || !this.setupOk) {
       if (this.setupOk || !(await this.setupCode(req, req.headers.get('x-ha-setup')))) fail(401, 'auth');
     }
-    const v = await readJSON(req, 900 * 1024);
-    if (!Array.isArray(v.items) || v.items.length > 400) fail(400, 'items');
-    const seen = new Set();
-    const items = v.items.map(faqItem).filter((x) => x && !seen.has(x.id) && seen.add(x.id));
+    const v = await readJSON(req, 2048 * 1024);
+    if (!Array.isArray(v.items) || v.items.length > 600) fail(400, 'items');
+    const items = this.cleanFaq(v.items);
     this.setKv('faq', items);
     this.bump();
     this.log('FAQ', `${items.length} questions`);

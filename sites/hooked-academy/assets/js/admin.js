@@ -2450,8 +2450,8 @@ async function viewFaq() {
       return;
     }
     out.className = 'fq-try-r is-ok';
-    const next = found.slice(1, 3).map((x) => `« ${FAQ.pickLang(x.e.q, lang)} » (${fmtNum(x.score, { maximumFractionDigits: 1 })})`);
-    out.textContent = `${t('ad.fq.test.ok', { q: FAQ.pickLang(best.e.q, lang), s: fmtNum(best.score, { maximumFractionDigits: 1 }) })}${next.length ? ` · ${t('ad.fq.test.near', { list: next.join(', ') })}` : ''}`;
+    const next = found.slice(1, 3).map((x) => `« ${FAQ.pickLang(x.e.q, lang)} » (${fmtNum(Math.min(3, x.score), { maximumFractionDigits: 1 })})`);
+    out.textContent = `${t('ad.fq.test.ok', { q: FAQ.pickLang(best.e.q, lang), s: fmtNum(Math.min(3, best.score), { maximumFractionDigits: 1 }) })}${next.length ? ` · ${t('ad.fq.test.near', { list: next.join(', ') })}` : ''}`;
   };
   $('#fq-try').addEventListener('input', tryIt);
   $$('[data-test]').forEach((b) =>
@@ -2522,6 +2522,7 @@ function faqDrawer(item = null) {
       cat: f.elements.cat.value,
       aud: f.elements.aud.value,
       landing: f.elements.landing.checked,
+      les: item?.les,
       kw: v('kw'),
       q: Object.fromEntries(FQ_LANGS.map((l) => [l.code, v(`q-${l.code}`)])),
       a: Object.fromEntries(FQ_LANGS.map((l) => [l.code, v(`a-${l.code}`)])),

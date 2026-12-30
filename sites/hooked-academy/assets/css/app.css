@@ -4091,6 +4091,23 @@ html[lang='ar'] .la-sub {
 .faq-a p:last-child {
   margin: 0;
 }
+.faq-ls {
+  max-width: 100%;
+  margin-top: 14px;
+}
+.faq-ls span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.faq-next {
+  display: grid;
+  justify-items: center;
+  margin: 16px 0;
+}
+.faq-next:empty {
+  display: none;
+}
 .faq-more {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

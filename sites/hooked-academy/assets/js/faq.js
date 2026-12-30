@@ -2,7 +2,8 @@
 // et gardées par le serveur. Sans serveur (miroir, hors ligne) : data/faq.json, les questions publiques de base.
 // Chaque question a son public (aud) :
 //   « public » : landing et assistant public · « pro » : membres seulement (espace étudiant, assistant pro) · « both » : partout.
-// Entrée : { id, cat, aud, landing, kw, q: { fr, en, ar }, a: { fr, en, ar } } — seul le français est obligatoire.
+// Entrée : { id, cat, aud, landing, les, kw, q: { fr, en, ar }, a: { fr, en, ar } } — seul le français est obligatoire.
+// les : leçon liée (facultatif), pour le bouton « Voir la leçon » sous la réponse.
 // kw : mots-clés de l'assistant (toutes langues, séparés par des virgules), en plus de la question et de la réponse.
 
 import { PUB } from '../../data/serveur.js';
@@ -10,7 +11,7 @@ import { LAB, citeLab, sansLab } from '../../data/hooked-lab.js';
 import { termesAr } from '../../data/termes-ar.js';
 
 const SRC = new URL('../../data/faq.json', import.meta.url);
-export const CATS = ['inscription', 'formation', 'plateforme', 'ia', 'creation', 'business'];
+export const CATS = ['inscription', 'formation', 'plateforme', 'creation', 'montage', 'ia', 'vente', 'business'];
 export const AUD = ['public', 'pro', 'both'];
 const LANGS = ['fr', 'en', 'ar'];
 
@@ -27,6 +28,7 @@ export function norm(x, i = 0) {
     cat: CATS.includes(x.cat) ? x.cat : 'formation',
     aud: AUD.includes(x.aud) ? x.aud : 'public',
     landing: !!x.landing,
+    ...(/^(m|ia|dv)\d{1,2}-l\d{1,2}$/.test(x.les) ? { les: x.les } : {}),
     kw: str(x.kw).slice(0, 600),
     q: texts(x.q),
     a: texts(x.a),
@@ -65,4 +67,5 @@ export const memberList = () => {
 export const hasPro = () => pro.length > 0;
 
 /** Texte dans la langue demandée, sinon en français. */
-export const pickLang = (o, l) => str(o?.[l]) || str(o?.fr);
+// Espace insécable avant « ? ! : ; » : le signe ne passe jamais seul à la ligne
+export const pickLang = (o, l) => (str(o?.[l]) || str(o?.fr)).replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0');

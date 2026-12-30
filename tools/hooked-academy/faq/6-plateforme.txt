@@ -1,0 +1,197 @@
+@ connexion | plateforme |  | both
+K connexion, se connecter, login, je n’arrive pas à me connecter, identifiant incorrect, e-mail, téléphone, can’t log in, sign in, تسجيل الدخول, لا أستطيع الدخول, معرف خاطئ, ma n9derch nedkhol, connecter, compte suspendu, suspendu, accès bloqué, le site ne s’ouvre pas, site bloqué
+F Je n’arrive pas à me connecter : que faire ?
+f Utilise l’e-mail ou le téléphone donné à l’inscription, puis ton mot de passe ou ton code (HA-XXXX-XXXX). Vérifie les majuscules du mot de passe et enlève les espaces en trop. Après trop d’essais, attends quelques minutes. Si tu vois « Accès suspendu » ou si rien ne marche, écris à l’équipe sur WhatsApp depuis ton numéro d’inscription.
+E I can’t log in: what do I do?
+e Use the email or phone number you gave when signing up, then your password or your code (HA-XXXX-XXXX). Check the capital letters in your password and remove extra spaces. After too many attempts, wait a few minutes. If you see “Access suspended” or nothing works, message the team on WhatsApp from the number you signed up with.
+A لا أستطيع تسجيل الدخول: ماذا أفعل؟
+a استعمل البريد الإلكتروني أو الهاتف الذي أعطيته عند التسجيل، ثم كلمة السر أو الرمز (HA-XXXX-XXXX). تحقّق من الحروف الكبيرة في كلمة السر واحذف الفراغات الزائدة. بعد محاولات كثيرة، انتظر بضع دقائق. إذا ظهر «الوصول موقوف» أو لم ينجح شيء، فاكتب إلى الفريق عبر واتساب من رقم تسجيلك.
+
+@ mot-de-passe-oublie | plateforme |  | both
+K mot de passe oublié, oublié, nouveau code, récupérer mon compte, forgot password, reset password, نسيت كلمة السر, كلمة المرور, رمز جديد, nsit mot de passe, nsit code
+F J’ai oublié mon mot de passe
+f Écris à l’équipe sur WhatsApp, depuis le numéro donné à l’inscription, et demande un nouveau code d’accès. Connecte-toi avec ce code, puis choisis un nouveau mot de passe dans ton profil : au moins 8 caractères. Garde-le pour toi, l’équipe ne te demandera jamais ton mot de passe. Ta progression ne bouge pas.
+E I forgot my password
+e Message the team on WhatsApp, from the number you gave when signing up, and ask for a new access code. Log in with that code, then choose a new password in your profile: at least 8 characters. Keep it to yourself, the team will never ask for your password. Your progress stays the same.
+A نسيت كلمة السر
+a اكتب إلى الفريق عبر واتساب من الرقم الذي سجّلت به واطلب رمز دخول جديدًا. سجّل الدخول بهذا الرمز، ثم اختر كلمة سر جديدة في ملفك الشخصي: 8 أحرف على الأقل. احتفظ بها لنفسك، فالفريق لن يطلب منك كلمة السر أبدًا. وتقدّمك لا يتغيّر.
+
+@ changer-mot-de-passe | plateforme
+K changer mot de passe, créer mot de passe, sécurité compte, modifier mot de passe, change password, create password, تغيير كلمة السر, إنشاء كلمة سر, nbedel mot de passe
+F Comment créer ou changer mon mot de passe ?
+f Va dans ton profil, partie « Mot de passe ». La première fois, entre ton code d’accès, puis choisis un mot de passe d’au moins 8 caractères. Pour le changer, entre d’abord l’actuel. Tes autres appareils sont alors déconnectés, c’est voulu : il suffit de s’y reconnecter. Choisis un mot de passe que tu n’utilises nulle part ailleurs.
+E How do I create or change my password?
+e Go to your profile, “Password” section. The first time, enter your access code, then choose a password of at least 8 characters. To change it, enter the current one first. Your other devices are then logged out, on purpose: just log in again. Choose a password you don’t use anywhere else.
+A كيف أنشئ كلمة السر أو أغيّرها؟
+a اذهب إلى ملفك الشخصي، قسم «كلمة السر». في المرة الأولى، أدخل رمز الدخول ثم اختر كلمة سر من 8 أحرف على الأقل. ولتغييرها، أدخل الحالية أولًا. عندها يُسجَّل الخروج من أجهزتك الأخرى، وهذا مقصود: يكفي أن تعيد الدخول منها. اختر كلمة سر لا تستعملها في أي مكان آخر.
+
+@ plusieurs-appareils | plateforme
+K plusieurs appareils, téléphone et ordinateur, changer de téléphone, nouveau téléphone, synchroniser, two devices, phone and computer, new phone, sync, عدة أجهزة, هاتف جديد, الهاتف والحاسوب, tilifoun w pc, je perds tout
+F Je peux utiliser mon téléphone et mon ordinateur ?
+f Oui. Connecte-toi sur les deux avec le même compte : ta progression suit. Tu peux donc regarder une leçon sur ton téléphone, puis faire l’exercice sur ton ordinateur. Si tu changes de téléphone, connecte-toi sur le nouveau et tout est là. Sur un ordinateur qui n’est pas à toi, pense à te déconnecter depuis ton profil.
+E Can I use my phone and my computer?
+e Yes. Log in on both with the same account: your progress follows. So you can watch a lesson on your phone, then do the exercise on your computer. If you change phones, log in on the new one and everything is there. On a computer that isn’t yours, remember to log out from your profile.
+A هل يمكنني استعمال هاتفي وحاسوبي؟
+a نعم. سجّل الدخول في الاثنين بالحساب نفسه: تقدّمك ينتقل معك. يمكنك إذًا مشاهدة درس على هاتفك ثم إنجاز التمرين على حاسوبك. إذا غيّرت هاتفك، فسجّل الدخول في الجديد وستجد كل شيء. وعلى حاسوب ليس لك، تذكّر تسجيل الخروج من ملفك الشخصي.
+
+@ installer-appli | plateforme |  | both
+K installer l’application, télécharger l’application, play store, app store, icône, écran d’accueil, install app, download app, home screen, تثبيت التطبيق, تحميل التطبيق, متجر, application telephone, telecharger application
+F Comment installer l’application sur mon téléphone ?
+f Il n’y a rien à chercher dans un magasin d’applications : elle s’installe depuis le site. Sur Android, ouvre ton espace dans Chrome et touche « Installer l’application ». Sur iPhone, ouvre-le dans Safari, touche Partager, puis « Sur l’écran d’accueil ». Une icône Hooked Academy apparaît, et tu entres directement dans ton espace.
+E How do I install the app on my phone?
+e There’s nothing to look for in an app store: it installs from the site. On Android, open your space in Chrome and tap “Install the app”. On iPhone, open it in Safari, tap Share, then “Add to Home Screen”. A Hooked Academy icon appears, and you go straight into your space.
+A كيف أثبّت التطبيق على هاتفي؟
+a لا حاجة للبحث في متجر التطبيقات: يُثبَّت من الموقع. على Android، افتح مساحتك في Chrome واضغط «ثبّت التطبيق». على iPhone، افتحها في Safari واضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية». تظهر أيقونة Hooked Academy وتدخل مباشرة إلى مساحتك.
+
+@ hors-ligne | plateforme
+K hors ligne, sans internet, télécharger la vidéo, connexion faible, data, offline, no internet, download video, بدون إنترنت, تحميل الفيديو, إنترنت ضعيف, bla internet, connexion d3ifa
+F Je peux suivre les leçons sans internet ?
+f Pas les vidéos ni la voix off : elles ont besoin d’une connexion et ne se téléchargent pas. Les pages que tu as déjà ouvertes, elles, peuvent se rouvrir sans réseau. Une idée simple : regarde ta leçon quand tu as le wifi, note les étapes de l’exercice, puis fais la pratique sans internet, comme filmer ou monter dans CapCut.
+E Can I follow the lessons without internet?
+e Not the videos or the voice-over: they need a connection and can’t be downloaded. Pages you’ve already opened, however, can reopen without a network. A simple idea: watch your lesson when you have wifi, note the exercise steps, then do the practice offline, like filming or editing in CapCut.
+A هل يمكنني متابعة الدروس بدون إنترنت؟
+a ليس الفيديوهات ولا التعليق الصوتي: تحتاج إلى اتصال ولا يمكن تحميلها. أما الصفحات التي فتحتها من قبل فيمكن أن تُفتح دون شبكة. فكرة بسيطة: شاهد درسك عندما يكون لديك واي فاي، وسجّل خطوات التمرين، ثم أنجز التطبيق دون إنترنت، كالتصوير أو المونتاج في CapCut.
+
+@ video-bloquee | plateforme
+K vidéo ne marche pas, vidéo bloquée, pas de son, chargement, écran noir, bug, video not working, no sound, loading, stuck, الفيديو لا يعمل, لا يوجد صوت, شاشة سوداء, video ma tmchich, ma kach sawt
+F La vidéo ne se lance pas ou n’a pas de son
+f Essaie dans cet ordre. 1. Monte le volume et vérifie que le téléphone n’est pas en silencieux. 2. Recharge la page. 3. Change de réseau : wifi ou données mobiles. 4. Mets à jour ton navigateur, Chrome ou Safari, et désactive le bloqueur de publicités. 5. Teste sur un autre appareil. Si ça continue, envoie une capture à l’équipe avec le nom de la leçon.
+E The video won’t start or has no sound
+e Try in this order. 1. Turn up the volume and check the phone isn’t on silent. 2. Reload the page. 3. Change network: wifi or mobile data. 4. Update your browser, Chrome or Safari, and turn off the ad blocker. 5. Test on another device. If it continues, send the team a screenshot with the lesson’s name.
+A الفيديو لا يبدأ أو ليس فيه صوت
+a جرّب بهذا الترتيب. 1. ارفع الصوت وتأكد أن الهاتف ليس على الوضع الصامت. 2. أعد تحميل الصفحة. 3. غيّر الشبكة: واي فاي أو بيانات الهاتف. 4. حدّث متصفحك Chrome أو Safari وعطّل مانع الإعلانات. 5. جرّب على جهاز آخر. وإذا استمر المشكل، فأرسل صورة للشاشة إلى الفريق مع اسم الدرس.
+
+@ vitesse | plateforme
+K vitesse, ralentir la vidéo, accélérer, trop vite, trop lent, revoir, playback speed, slow down, faster, سرعة الفيديو, إبطاء, تسريع, video trop vite
+F La vidéo va trop vite : je peux la ralentir ?
+f Oui. Dans le lecteur, touche le bouton de vitesse : il passe de 1× à 1,25×, puis 1,5×, puis 0,75× pour ralentir. Tu peux aussi mettre en pause, revenir en arrière et revoir la leçon autant de fois que tu veux pendant toute la durée de ton accès. Le résumé de la leçon t’aide aussi à retrouver l’idée principale.
+E The video goes too fast: can I slow it down?
+e Yes. In the player, tap the speed button: it goes from 1× to 1.25×, then 1.5×, then 0.75× to slow down. You can also pause, go back and rewatch the lesson as many times as you like for as long as your access lasts. The lesson summary also helps you find the main idea again.
+A الفيديو سريع جدًا: هل يمكنني إبطاؤه؟
+a نعم. في المشغّل، اضغط زر السرعة: ينتقل من 1× إلى 1.25× ثم 1.5× ثم 0.75× للإبطاء. يمكنك أيضًا الإيقاف المؤقت والرجوع وإعادة مشاهدة الدرس كما تريد طوال مدة وصولك. ويساعدك ملخص الدرس أيضًا على إيجاد الفكرة الرئيسية.
+
+@ temps-par-jour | formation
+K combien de temps par jour, durée de la formation, planning, travail à côté, étudiant, finir la formation, how long, time per day, schedule, busy, كم من الوقت, مدة التكوين, جدول, ch7al wa9t, ma3andich lwa9t, pas le temps, je n’ai pas le temps de suivre, manque de temps
+F Combien de temps faut-il par jour ?
+f Une leçon par jour est un bon rythme : la vidéo de cours dure 2 minutes au maximum, puis l’exercice te prend plus de temps, selon ce que tu produis. Les ateliers filmés sont plus longs. Avec 68 leçons par formation, tu finis en deux à trois mois environ à une leçon par jour. Mieux vaut un peu chaque jour qu’une grosse journée puis plus rien.
+E How much time do I need per day?
+e One lesson a day is a good pace: the course video lasts 2 minutes at most, then the exercise takes longer depending on what you produce. Filmed workshops are longer. With 68 lessons per course, you finish in about two to three months at one lesson a day. A little each day beats one big day and then nothing.
+A كم من الوقت أحتاج كل يوم؟
+a درس واحد في اليوم وتيرة جيدة: فيديو الدرس لا يتجاوز دقيقتين، ثم يأخذ التمرين وقتًا أطول حسب ما تنتجه. الورشات المصوّرة أطول. مع 68 درسًا في كل تكوين، تنتهي خلال شهرين إلى ثلاثة أشهر تقريبًا بدرس في اليوم. القليل كل يوم أفضل من يوم طويل ثم لا شيء.
+
+@ reprendre-pause | formation
+K reprendre, pause, en retard, démotivé, décroché, motivation, arrêté, come back, behind, motivation lost, العودة, تأخرت, تحفيز, كسل, habest, retard, pris du retard
+F J’ai arrêté quelques semaines : comment reprendre ?
+f Ton avancée est gardée, tu n’as rien perdu et personne ne te juge. Aujourd’hui, fais seulement la « Révision du jour » sur l’accueil : quelques cartes, deux minutes. Demain, reprends la leçon proposée, une seule. Pour tenir, règle ton objectif sur une leçon par jour et ajoute un rappel à ton agenda, dans « Mon rythme ».
+E I stopped for a few weeks: how do I get back into it?
+e Your progress is saved, you’ve lost nothing and nobody is judging you. Today, just do the “Today’s review” on the home page: a few cards, two minutes. Tomorrow, take the suggested lesson, only one. To keep going, set your goal to one lesson a day and add a reminder to your calendar, in “My pace”.
+A توقفت بضعة أسابيع: كيف أعود؟
+a تقدّمك محفوظ، لم تخسر شيئًا ولا أحد يحكم عليك. اليوم، قم فقط بـ «مراجعة اليوم» في الصفحة الرئيسية: بضع بطاقات في دقيقتين. وغدًا، خذ الدرس المقترح، درسًا واحدًا فقط. وللاستمرار، اضبط هدفك على درس في اليوم وأضف تذكيرًا إلى تقويمك من «وتيرتي».
+
+@ ordre-lecons | formation
+K ordre des leçons, sauter une leçon, commencer par la fin, choisir une leçon, dans l’ordre, skip lessons, order, jump, ترتيب الدروس, تخطي درس, بالترتيب, n9afez lesson
+F Je dois suivre les leçons dans l’ordre ?
+f C’est conseillé : chaque leçon s’appuie sur les précédentes, et le premier exercice te sert plus tard. Mais rien n’est bloqué : dans « Parcours », tu peux ouvrir n’importe quelle leçon de ta formation. Besoin d’une chose précise aujourd’hui, comme les sous-titres ? Va la voir, puis reviens où tu en étais. Pour le certificat, toutes les leçons comptent.
+E Do I have to follow the lessons in order?
+e It’s recommended: each lesson builds on the previous ones, and the first exercise is useful later. But nothing is locked: in “Path”, you can open any lesson of your course. Need something precise today, like captions? Go and watch it, then come back to where you were. For the certificate, every lesson counts.
+A هل يجب أن أتبع الدروس بالترتيب؟
+a يُنصح بذلك: كل درس يعتمد على ما قبله، والتمرين الأول يفيدك لاحقًا. لكن لا شيء مقفل: في «المسار»، يمكنك فتح أي درس من تكوينك. تحتاج شيئًا محددًا اليوم مثل الترجمة المكتوبة؟ شاهده ثم عد إلى حيث كنت. وللحصول على الشهادة، كل الدروس محسوبة.
+
+@ par-quelle-formation | formation
+K commencer par créative ou ia, quelle formation en premier, les deux formations, ordre des formations, which course first, creative or ai first, بأي تكوين أبدأ, الكرياتيف أو الذكاء, b wach nabda, men in nebda
+F J’ai les deux formations : par laquelle commencer ?
+f Par la Formation Créative si tu débutes : tu y apprends ce qui fait vendre une pub, et ça te sert ensuite pour juger ce que fait l’IA. Commence par la Formation IA si tu sais déjà écrire un hook et monter une vidéo. Tu peux aussi alterner, mais garde une seule formation principale, sinon on se disperse vite.
+E I have both courses: which one do I start with?
+e With the Creative Course if you’re a beginner: you learn what makes an ad sell, and that then helps you judge what AI produces. Start with the AI Course if you already know how to write a hook and edit a video. You can also alternate, but keep one main course, otherwise you quickly lose focus.
+A لديّ التكوينان: بأيهما أبدأ؟
+a بتكوين الكرياتيف إن كنت مبتدئًا: تتعلّم فيه ما يجعل الإعلان يبيع، ويفيدك ذلك لاحقًا في الحكم على ما ينتجه الذكاء الاصطناعي. ابدأ بتكوين الذكاء الاصطناعي إن كنت تعرف كتابة هوك ومونتاج فيديو. يمكنك التناوب أيضًا، لكن احتفظ بتكوين رئيسي واحد حتى لا تتشتّت.
+
+@ sans-produit | formation
+K pas de produit, exercice sans produit, quel produit pour s’entraîner, objet de la maison, no product, practice product, exercise, ليس لدي منتج, تمرين بدون منتج, ma3andich produit
+F Je n’ai pas de produit : comment faire les exercices ?
+f Prends un objet que tu as chez toi et que tu connais : un parfum, une tasse, des écouteurs, un plat de ta famille. Garde le même pendant plusieurs exercices, tu iras plus vite. Tu peux aussi proposer à un commerçant de ton quartier de filmer un de ses produits : ça te fait un exemple réel pour ton portfolio, avec son accord.
+E I don’t have a product: how do I do the exercises?
+e Take something you have at home and know well: a perfume, a cup, earphones, a family dish. Keep the same one for several exercises, you’ll go faster. You can also offer to film a product for a shopkeeper in your area: it gives you a real example for your portfolio, with their consent.
+A ليس لديّ منتج: كيف أنجز التمارين؟
+a خذ شيئًا موجودًا في منزلك وتعرفه: عطر، كوب، سماعات، طبق عائلي. احتفظ بالشيء نفسه في عدة تمارين لتتقدّم أسرع. ويمكنك أيضًا أن تعرض على تاجر في حيّك تصوير أحد منتجاته: يصبح لديك مثال حقيقي في معرض أعمالك، بموافقته.
+
+@ quiz-rate | plateforme
+K quiz raté, refaire le quiz, recommencer quiz, mauvaise note, score, retry quiz, failed quiz, quiz score, إعادة الاختبار, رسبت في الاختبار, نتيجة, n3awed quiz
+F J’ai raté un quiz : je peux le refaire ?
+f Oui, autant de fois que tu veux : touche « Recommencer » à la fin du quiz. Seul ton meilleur résultat est gardé, donc tu ne risques rien. Avant de réessayer, revois la vidéo ou lis le résumé de la leçon. Pour le certificat, il faut une moyenne d’au moins 70 % sur tes quiz.
+E I failed a quiz: can I take it again?
+e Yes, as many times as you like: tap “Try again” at the end of the quiz. Only your best result is kept, so there’s no risk. Before retrying, watch the video again or read the lesson summary. For the certificate, you need an average of at least 70% on your quizzes.
+A لم أنجح في اختبار: هل يمكنني إعادته؟
+a نعم، كما تريد من المرات: اضغط «إعادة المحاولة» في نهاية الاختبار. تُحفظ أفضل نتيجة فقط، فلا تخسر شيئًا. قبل المحاولة من جديد، شاهد الفيديو مرة أخرى أو اقرأ ملخص الدرس. وللحصول على الشهادة، يلزم معدل 70 % على الأقل في اختباراتك.
+
+@ conditions-certificat | formation
+K obtenir le certificat, conditions certificat, diplôme, attestation, moyenne quiz, 70, get certificate, certificate requirements, شروط الشهادة, الحصول على الشهادة, دبلوم, kifach ndi certificat, diplôme reconnu, reconnu par l’état
+F Que faut-il faire pour avoir mon certificat ?
+f Trois choses, pour chaque formation : terminer toutes les leçons, avoir au moins 70 % de moyenne aux quiz, et faire valider ton projet final par l’équipe. Tu suis ton avancée dans ton profil. C’est une attestation de Hooked Academy, pas un diplôme d’État : ce qui convainc un client, c’est surtout ton portfolio. Alors soigne ton projet.
+E What do I need to do to get my certificate?
+e Three things, for each course: finish all the lessons, have an average of at least 70% on the quizzes, and get your final project approved by the team. You can follow your progress in your profile. It’s a Hooked Academy certificate, not a state diploma: what convinces a client is mostly your portfolio. So take care of your project.
+A ماذا أفعل للحصول على شهادتي؟
+a ثلاثة أشياء لكل تكوين: إنهاء كل الدروس، ومعدل 70 % على الأقل في الاختبارات، واعتماد مشروعك النهائي من الفريق. تتابع تقدّمك في ملفك الشخصي. هي شهادة من Hooked Academy وليست شهادة دولة: ما يقنع الزبون هو خاصة معرض أعمالك. لذلك اعتنِ بمشروعك.
+
+@ envoyer-projet | formation | m12-l2
+K envoyer mon projet, rendre le projet, où envoyer, projet final, nom du fichier, submit project, send project, إرسال المشروع, تسليم المشروع, nabe3t projet
+F Comment envoyer mon projet final ?
+f Exporte ta vidéo en vertical, 1080 × 1920, et nomme le fichier clairement : prenom-produit-projet-final. Envoie-la à l’équipe sur WhatsApp en « Document » pour garder la qualité, avec ton nom et la formation suivie. Avant, vérifie : 30 secondes maximum pour la vidéo, sous-titres relus, son clair, appel à l’action visible, aucune promesse fausse.
+E How do I send my final project?
+e Export your video vertically, 1080 × 1920, and name the file clearly: firstname-product-final-project. Send it to the team on WhatsApp as a “Document” to keep the quality, with your name and the course you followed. Before that, check: 30 seconds maximum for the video, captions proofread, clear sound, visible call to action, no false promise.
+A كيف أرسل مشروعي النهائي؟
+a صدّر الفيديو عموديًا بمقاس 1080 × 1920، وسمِّ الملف بوضوح: prenom-produit-projet-final. أرسله إلى الفريق عبر واتساب كـ «مستند» للحفاظ على الجودة، مع اسمك والتكوين الذي تابعته. قبل ذلك تحقّق: 30 ثانية كحدّ أقصى للفيديو، ترجمة مراجعة، صوت واضح، دعوة إلى الإجراء ظاهرة، ولا وعد كاذب.
+
+@ projet-a-corriger | formation | m12-l2
+K projet refusé, projet pas validé, corriger mon projet, retour de l’équipe, project rejected, project feedback, revise project, المشروع مرفوض, تصحيح المشروع, ملاحظات الفريق
+F Mon projet n’est pas validé : que se passe-t-il ?
+f Rien de grave, ça fait partie de l’apprentissage. L’équipe te dit ce qu’il faut améliorer : souvent le hook, le son ou l’appel à l’action. Corrige seulement ces points, garde le reste, et renvoie une nouvelle version avec v2 dans le nom. Si une remarque n’est pas claire, demande un exemple. Quand le projet est validé, ton certificat suit.
+E My project isn’t approved: what happens?
+e Nothing serious, it’s part of learning. The team tells you what to improve: often the hook, the sound or the call to action. Fix only those points, keep the rest, and send a new version with v2 in the name. If a comment isn’t clear, ask for an example. Once the project is approved, your certificate follows.
+A لم يُعتمد مشروعي: ماذا يحدث؟
+a لا شيء خطير، فهذا جزء من التعلّم. يخبرك الفريق بما يجب تحسينه: غالبًا الهوك أو الصوت أو الدعوة إلى الإجراء. صحّح هذه النقاط فقط واحتفظ بالباقي، وأرسل نسخة جديدة مع v2 في الاسم. إذا لم تكن ملاحظة واضحة، فاطلب مثالًا. وعندما يُعتمد المشروع، تأتي شهادتك.
+
+@ xp-niveaux | plateforme
+K xp, points, niveaux, niveau, badges, gagner des points, levels, earn xp, نقاط, مستويات, شارات, niveau, mes points, points disparus
+F À quoi servent les XP, les niveaux et les badges ?
+f À voir ton avancée et à rester motivé. Tu gagnes 100 XP par leçon terminée, jusqu’à 50 au quiz et 40 quand tu coches tout l’exercice. Les niveaux vont de Scrolleur à Hooked Pro. Les badges récompensent la régularité et la pratique. Rien n’est obligatoire et ça ne change pas ton accès : c’est juste un repère, et un petit plaisir.
+E What are XP, levels and badges for?
+e To see your progress and stay motivated. You earn 100 XP per finished lesson, up to 50 on the quiz and 40 when you tick the whole exercise. Levels go from Scroller to Hooked Pro. Badges reward consistency and practice. Nothing is mandatory and it doesn’t change your access: it’s just a guide, and a little fun.
+A ما فائدة نقاط XP والمستويات والشارات؟
+a لترى تقدّمك وتبقى متحمسًا. تربح 100 XP عن كل درس مكتمل، وحتى 50 في الاختبار، و40 عندما تنجز كل التمرين. المستويات تبدأ من «متصفّح» وتصل إلى «محترف Hooked». والشارات تكافئ الانتظام والتطبيق. لا شيء إجباري ولا يتغيّر وصولك: هي مجرد علامة، ومتعة صغيرة.
+
+@ serie-jours | plateforme
+K série, jours d’affilée, flamme, streak, série perdue, objectif du jour, rappel, agenda, notification, daily goal, reminder, lost streak, أيام متتالية, هدف اليوم, تذكير, rappel
+F Comment garder ma série de jours et avoir un rappel ?
+f Une leçon ou un exercice dans la journée suffit pour garder ta série. Si tu manques un jour, elle repart de zéro, mais ta progression, tes XP et tes badges restent. Sur l’accueil, ouvre « Mon rythme » : tu y choisis ton objectif (1, 2 ou 3 leçons par jour) et tu ajoutes un rappel à l’agenda de ton téléphone.
+E How do I keep my streak and get a reminder?
+e One lesson or exercise during the day is enough to keep your streak. If you miss a day, it starts again from zero, but your progress, XP and badges stay. On the home page, open “My pace”: choose your goal (1, 2 or 3 lessons a day) and add a reminder to your phone’s calendar.
+A كيف أحافظ على سلسلة أيامي وأحصل على تذكير؟
+a درس أو تمرين واحد في اليوم يكفي للحفاظ على السلسلة. إذا فاتك يوم، تبدأ من الصفر، لكن تقدّمك وXP وشاراتك تبقى. في الصفحة الرئيسية، افتح «وتيرتي»: تختار هدفك (درس أو درسان أو 3 في اليوم) وتضيف تذكيرًا إلى تقويم هاتفك.
+
+@ revision | plateforme
+K révision du jour, réviser, mémoriser, cartes, oublier, daily review, flashcards, remember, مراجعة اليوم, بطاقات, تذكر, nensa, réviser
+F Comment marche la révision du jour ?
+f Sur l’accueil, « Révision du jour » te montre quelques questions tirées des leçons que tu as finies. Réponds dans ta tête, regarde la réponse, puis choisis « Je savais » ou « À revoir ». Une carte « À revoir » revient à la fin du paquet, et chaque leçon revient après quelques jours. Ça prend une à deux minutes, et c’est ce qui fait que la méthode te reste en tête au moment de créer.
+E How does today’s review work?
+e On the home page, “Today’s review” shows you a few questions from lessons you’ve finished. Answer in your head, look at the answer, then choose “I knew it” or “Review again”. A “Review again” card comes back at the end of the deck, and each lesson returns after a few days. It takes one to two minutes, and it’s what keeps the method in mind when you create.
+A كيف تعمل مراجعة اليوم؟
+a في الصفحة الرئيسية، تعرض «مراجعة اليوم» بعض الأسئلة من الدروس التي أنهيتها. أجب في ذهنك، انظر إلى الجواب، ثم اختر «كنت نعرف» أو «نعاودها». بطاقة «نعاودها» تعود في نهاية المجموعة، وكل درس يعود بعد بضعة أيام. تأخذ دقيقة إلى دقيقتين، وهي ما يجعل الطريقة تبقى في ذهنك عند الإبداع.
+
+@ cadenas | plateforme
+K cadenas, leçon verrouillée, bloquée, offerte, ajouter une formation, débloquer, locked lesson, padlock, unlock, درس مقفل, قفل, فتح الدرس, lesson mghelqa
+F Pourquoi certaines leçons ont un cadenas ?
+f Elles font partie d’une formation qui n’est pas dans ton pack. Tu peux quand même regarder sa bienvenue et les leçons marquées « Offerte ». Pour ouvrir le reste, touche « Ajouter à mon pack » : l’équipe te répond sur WhatsApp. Si une leçon de ta propre formation est verrouillée, regarde la date de fin d’accès dans ton profil, puis écris à l’équipe.
+E Why do some lessons have a padlock?
+e They belong to a course that isn’t in your pack. You can still watch its welcome and the lessons marked “Free”. To open the rest, tap “Add to my pack”: the team answers you on WhatsApp. If a lesson from your own course is locked, check your access end date in your profile, then message the team.
+A لماذا توجد دروس عليها قفل؟
+a لأنها تنتمي إلى تكوين غير موجود في باقتك. يمكنك مع ذلك مشاهدة الترحيب والدروس التي عليها علامة «مجاني». لفتح الباقي، اضغط «أضفه إلى باقتي»: يجيبك الفريق عبر واتساب. وإذا كان درس من تكوينك أنت مقفلًا، فانظر إلى تاريخ نهاية الوصول في ملفك الشخصي ثم اكتب إلى الفريق.
+
+@ formation-sites | formation |  | both
+K sites et apps, formation site web, créer un site, application, quand disponible, web course, build a website, apps course, تكوين المواقع, تطبيقات, متى, site web
+F Quand ouvre la Formation Sites & Apps ?
+f Elle est en préparation et sera bientôt disponible. Nous n’annonçons pas de date tant qu’elle n’est pas prête. Tu y apprendras à créer, sécuriser et vendre des sites et des applications avec l’IA. Si elle t’intéresse, dis-le à l’équipe sur WhatsApp : tu seras prévenu à l’ouverture. En attendant, la Formation IA est une bonne base.
+E When does the Sites & Apps Course open?
+e It’s being prepared and will be available soon. We don’t announce a date until it’s ready. You’ll learn to create, secure and sell websites and apps with AI. If you’re interested, tell the team on WhatsApp: you’ll be told when it opens. Meanwhile, the AI Course is a good foundation.
+A متى يفتح تكوين المواقع والتطبيقات؟
+a هو قيد التحضير وسيكون متاحًا قريبًا. لا نعلن عن تاريخ ما لم يكن جاهزًا. ستتعلّم فيه إنشاء المواقع والتطبيقات وتأمينها وبيعها بالذكاء الاصطناعي. إذا كان يهمّك، فأخبر الفريق عبر واتساب: سنعلمك عند الافتتاح. وفي الانتظار، تكوين الذكاء الاصطناعي أساس جيد.

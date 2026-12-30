@@ -114,6 +114,18 @@ Pour tout remettre : `LAB = true`, puis `node tools/hooked-academy/fiches-lecons
 ia7-l3 ia7-l4 ia8-l3 ia9-l1` et `node tools/hooked-academy/ressources.mjs`, et retirer les attributs `hidden` notés
 « caché tant que Hooked Lab n’est pas ouvert ».
 
+## Questions / réponses de l'assistant (décembre 2026)
+
+- Questions publiques : `sites/hooked-academy/data/faq.json`. Questions des membres : textes dans `tools/hooked-academy/faq/*.txt`
+  (format : `@ id | catégorie | leçon liée | public`, puis `K` mots-clés, `F f` / `E e` / `A a` question et réponse en fr, en, ar),
+  puis `node tools/hooked-academy/faq/fabrique.mjs` contrôle tout et écrit `server/faq-pro.json`.
+- `node tools/hooked-academy/faq/essais.mjs` : environ 280 façons de poser une question (français, darija, arabe, anglais, fautes de
+  frappe) et la réponse attendue. À lancer après chaque modification des questions ou de `assets/js/assistant.js`.
+- Au démarrage, le serveur ajoute les nouvelles questions et met à jour les textes (`server/faq-site.mjs`). Une question modifiée
+  dans l'espace équipe est gardée telle quelle ; une question supprimée ne revient pas. La liste d'avant reste dans la base (`faq:avant`).
+- Sans réponse assez sûre, l'assistant propose les questions proches et WhatsApp : il n'invente rien.
+- Les messages et les réponses parlent au nom de « l'équipe », jamais d'une personne.
+
 ## Les vidéos
 
 Chaque leçon est une composition animée (`motion/`) : la plateforme la lit directement, et le même

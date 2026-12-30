@@ -1,0 +1,224 @@
+@ desir-client | vente | ia10-l1
+K désir, besoin, motivation, pourquoi le client achète, client idéal, cible, persona, desire, target audience, why people buy, رغبة, الزبون المثالي, الجمهور, client cible
+F Comment savoir ce que mon client veut vraiment ?
+f Lis ce qu’il écrit déjà : les commentaires sous les pubs concurrentes, les avis, les messages que tu reçois. Note les mots qui reviennent. Puis termine cette phrase : « Mon client veut… ». Pas « une crème », mais « ne plus avoir honte de ses mains ». Une pub vise un seul désir : le hook, l’image et le script le servent tous les trois.
+E How do I know what my customer really wants?
+e Read what they already write: comments under competing ads, reviews, the messages you receive. Note the words that come back. Then finish this sentence: “My customer wants…”. Not “a cream”, but “to stop being ashamed of their hands”. An ad targets a single desire: the hook, the image and the script all serve it.
+A كيف أعرف ما يريده زبوني حقًا؟
+a اقرأ ما يكتبه أصلًا: التعليقات تحت إعلانات المنافسين، والآراء، والرسائل التي تصلك. سجّل الكلمات التي تتكرر. ثم أكمل هذه الجملة: «زبوني يريد…». ليس «كريمًا»، بل «ألا يخجل من يديه بعد اليوم». الإعلان يستهدف رغبة واحدة: الهوك والصورة والسكريبت كلها تخدمها.
+
+@ client-froid-chaud | vente | ia10-l2
+K client froid, client chaud, public froid, niveau de conscience, awareness, cold audience, warm audience, جمهور بارد, جمهور ساخن, مستوى الوعي, client barid
+F Client froid, client chaud : qu’est-ce que ça change ?
+f Un client froid ne te connaît pas : parle d’abord de sa situation ou de son problème, puis présente le produit. Un client chaud te connaît déjà : va droit à l’offre, au prix et à la livraison. La même pub ne marche donc pas pour les deux. Quand tu débutes, commence par le public froid avec un hook sur le problème.
+E Cold customer, warm customer: what does it change?
+e A cold customer doesn’t know you: talk about their situation or problem first, then present the product. A warm customer already knows you: go straight to the offer, the price and delivery. So the same ad doesn’t work for both. When you’re starting out, begin with the cold audience and a hook about the problem.
+A زبون بارد وزبون ساخن: ما الفرق؟
+a الزبون البارد لا يعرفك: تكلّم أولًا عن وضعه أو مشكلته، ثم قدّم المنتج. الزبون الساخن يعرفك: ادخل مباشرة في العرض والسعر والتوصيل. لذلك لا ينجح الإعلان نفسه مع الاثنين. عندما تبدأ، انطلق من الجمهور البارد بهوك عن المشكلة.
+
+@ marche-sature | vente | ia10-l3
+K marché saturé, trop de concurrence, concurrents, tout le monde vend, se démarquer, saturated market, competition, stand out, سوق مشبع, منافسة, منافسين, bezaf concurrence, kamel ybi3o
+F Tout le monde vend le même produit : comment me démarquer ?
+f Note d’abord ce que promettent tes concurrents. Si tous disent la même chose, ne le répète pas : montre comment ton produit marche, un détail que personne ne montre, ou parle à un groupe précis (« pour les mamans qui travaillent »). Soigne aussi ce qui rassure : délais, échange, réponse rapide. Un angle différent vaut mieux qu’une image plus belle.
+E Everyone sells the same product: how do I stand out?
+e First note what your competitors promise. If they all say the same thing, don’t repeat it: show how your product works, a detail nobody shows, or speak to a precise group (“for working mothers”). Also take care of what reassures: delivery times, exchanges, quick replies. A different angle beats a prettier image.
+A الجميع يبيع المنتج نفسه: كيف أتميّز؟
+a سجّل أولًا ما يعد به منافسوك. إذا قالوا جميعًا الشيء نفسه، فلا تكرّره: أظهر كيف يعمل منتجك، أو تفصيلًا لا يُظهره أحد، أو خاطب فئة محددة («للأمهات العاملات»). واعتنِ أيضًا بما يطمئن: آجال التوصيل، والاستبدال، والرد السريع. زاوية مختلفة أفضل من صورة أجمل.
+
+@ structure-script | vente | ia10-l4
+K structures de script, témoignage, démonstration, comparaison, objection, quelle structure, script structures, demo, هيكل السكريبت, عرض, مقارنة, اعتراض
+F Quelle structure de script choisir pour mon produit ?
+f Regarde ton produit et la peur du client. L’effet se voit ? Fais une démonstration ou un avant / après. Il règle un souci ? Problème puis solution. Le client doute ? Réponds à son objection dès le début. Il hésite entre deux produits ? Compare sans citer de marque. Tu as de vrais clients ? Un témoignage, avec leur accord. Écris-en deux et teste-les.
+E Which script structure should I choose for my product?
+e Look at your product and the customer’s fear. Is the effect visible? Do a demo or a before / after. Does it fix an issue? Problem then solution. Does the customer doubt? Answer the objection right away. Hesitating between two products? Compare without naming a brand. Do you have real customers? A testimonial, with their consent. Write two and test them.
+A أي هيكل سكريبت أختار لمنتجي؟
+a انظر إلى منتجك وإلى خوف الزبون. هل الأثر مرئي؟ قدّم عرضًا أو قبل / بعد. هل يحلّ مشكلة؟ مشكلة ثم حل. هل الزبون يشك؟ أجب عن اعتراضه منذ البداية. هل يتردد بين منتجين؟ قارن دون ذكر علامة. هل لديك زبائن حقيقيون؟ شهادة بموافقتهم. اكتب اثنين واختبرهما.
+
+@ angle-marketing | vente | m10-l2
+K angle, angle marketing, idées d’angles, changer d’angle, raison d’acheter, marketing angle, reason to buy, زاوية تسويقية, زوايا, سبب الشراء
+F C’est quoi un angle marketing ?
+f C’est la raison d’acheter que ta pub met en avant. Le même parfum peut se vendre par le désir (« on te demande lequel c’est »), le cadeau (« prêt à offrir »), le prix ou la comparaison. Écris un hook pour chaque angle, puis teste les deux meilleurs. Si une pub ne marche pas, change d’angle avant d’abandonner ton produit.
+E What is a marketing angle?
+e It’s the reason to buy that your ad highlights. The same perfume can be sold through desire (“people ask which one it is”), as a gift (“ready to give”), on price or by comparison. Write a hook for each angle, then test the best two. If an ad doesn’t work, change the angle before giving up on your product.
+A ما هي الزاوية التسويقية؟
+a هي سبب الشراء الذي يُبرزه إعلانك. العطر نفسه يمكن بيعه بالرغبة («يسألونك ما اسمه»)، أو كهدية («جاهز للإهداء»)، أو بالسعر، أو بالمقارنة. اكتب هوكًا لكل زاوية ثم اختبر أفضل اثنتين. وإذا لم ينجح إعلان، فغيّر الزاوية قبل أن تتخلى عن المنتج.
+
+@ funnel | vente | m10-l1
+K funnel, tunnel de vente, étapes, découverte, considération, conversion, fidélisation, sales funnel, قمع المبيعات, فانل, مراحل البيع
+F C’est quoi un funnel ?
+f C’est le chemin du client, du premier regard à l’achat. Au début, il te découvre : montre un problème et le produit. Ensuite, il hésite : donne des preuves et réponds à ses questions. Puis il est prêt : présente l’offre et dis comment commander. Après l’achat, garde le lien. À chaque étape sa vidéo : la même ne peut pas tout faire.
+E What is a funnel?
+e It’s the customer’s path, from the first look to the purchase. At first they discover you: show a problem and the product. Then they hesitate: give proof and answer their questions. Then they’re ready: present the offer and say how to order. After the purchase, stay in touch. Each step has its own video: one video can’t do everything.
+A ما هو الفانل (قمع المبيعات)؟
+a هو طريق الزبون من النظرة الأولى إلى الشراء. في البداية يكتشفك: أظهر مشكلة والمنتج. ثم يتردد: قدّم أدلة وأجب عن أسئلته. ثم يصبح جاهزًا: قدّم العرض واشرح كيف يطلب. وبعد الشراء، حافظ على العلاقة. لكل مرحلة فيديو خاص بها: فيديو واحد لا يمكنه فعل كل شيء.
+
+@ retargeting | vente | m10-l4
+K retargeting, reciblage, relancer, public chaud, déjà vu, audience personnalisée, remarketing, custom audience, إعادة الاستهداف, ريتارغتينغ, retarget
+F C’est quoi le retargeting ?
+f C’est montrer une nouvelle pub à ceux qui te connaissent déjà : ils ont regardé ta vidéo, visité ta page ou écrit sans commander. Tu crées cette audience dans le gestionnaire de publicités. Ne repasse pas la même vidéo : réponds à ce qui les bloque, montre une vraie preuve, rappelle l’offre. C’est utile seulement quand assez de gens t’ont déjà vu.
+E What is retargeting?
+e It means showing a new ad to people who already know you: they watched your video, visited your page or wrote without ordering. You create this audience in the ads manager. Don’t show the same video again: answer what’s blocking them, show real proof, remind them of the offer. It’s only useful once enough people have already seen you.
+A ما هو إعادة الاستهداف (Retargeting)؟
+a هو عرض إعلان جديد على من يعرفك مسبقًا: شاهد الفيديو، أو زار صفحتك، أو راسلك دون أن يطلب. تُنشئ هذا الجمهور في مدير الإعلانات. لا تُعِد الفيديو نفسه: أجب عمّا يمنعهم، وأظهر دليلًا حقيقيًا، وذكّر بالعرض. ولا يفيد إلا إذا كان عدد كافٍ من الناس قد رآك.
+
+@ pas-avis | vente | m10-l3
+K pas d’avis, témoignages, avis clients, preuve sociale, premier client, faux avis, no reviews, testimonials, social proof, آراء الزبائن, شهادات, لا توجد آراء, ma 3andich avis
+F Je n’ai pas encore d’avis clients : quelle preuve montrer ?
+f Montre le produit en vrai : une démonstration sans coupure, la matière de près, la taille dans la main, le colis que tu prépares. Écris clairement tes conditions : livraison, paiement à la livraison, échange. Après tes premières ventes, demande une photo et l’accord de la publier. N’invente jamais un avis : un client qui le découvre ne revient pas.
+E I have no customer reviews yet: what proof can I show?
+e Show the product for real: an uncut demo, the material up close, the size in the hand, the parcel you’re preparing. State your terms clearly: delivery, cash on delivery, exchanges. After your first sales, ask for a photo and permission to publish it. Never invent a review: a customer who finds out doesn’t come back.
+A ليست لديّ آراء زبائن بعد: أي دليل أعرض؟
+a أظهر المنتج على حقيقته: عرض دون قطع، المادة عن قرب، الحجم في اليد، والطرد الذي تجهّزه. اكتب شروطك بوضوح: التوصيل، والدفع عند الاستلام، والاستبدال. بعد مبيعاتك الأولى، اطلب صورة وموافقة على نشرها. لا تخترع رأيًا أبدًا: الزبون الذي يكتشف ذلك لا يعود.
+
+@ client-mefiant | vente | m10-l3
+K client méfiant, arnaque, confiance, rassurer, peur d’acheter en ligne, trust, scam, reassure, الثقة, احتيال, طمأنة الزبون, ykhaf, arnaque
+F Les clients ont peur de l’arnaque : comment les rassurer ?
+f Dis tout avant qu’ils demandent : prix total, frais de livraison, délai, paiement à la livraison, échange possible. Montre une vraie personne ou au moins ta main et ta voix, et des images de tes propres colis. Garde le même nom, le même logo et le même style partout. Et réponds vite : un vendeur qui répond en cinq minutes inspire déjà confiance.
+E Customers are afraid of scams: how do I reassure them?
+e Say everything before they ask: total price, delivery cost, timing, cash on delivery, possible exchange. Show a real person or at least your hand and voice, and images of your own parcels. Keep the same name, logo and style everywhere. And reply fast: a seller who answers within five minutes already inspires trust.
+A الزبائن يخافون من الاحتيال: كيف أطمئنهم؟
+a قل كل شيء قبل أن يسألوا: السعر الكامل، وثمن التوصيل، والمدة، والدفع عند الاستلام، وإمكانية الاستبدال. أظهر شخصًا حقيقيًا أو على الأقل يدك وصوتك، وصورًا لطرودك أنت. احتفظ بالاسم والشعار والأسلوب نفسه في كل مكان. وأجب بسرعة: البائع الذي يرد خلال خمس دقائق يكسب الثقة.
+
+@ vendre-whatsapp | vente | m10-l5
+K vendre sur whatsapp, message client, répondre, whatsapp business, messages, conversation, sell on whatsapp, reply to customers, البيع عبر واتساب, الرد على الزبائن, رسائل, nbi3 whatsapp
+F Comment transformer un message WhatsApp en commande ?
+f Réponds vite et simplement. 1. Salue et réponds à la question posée. 2. Pose une seule question utile : taille, couleur, wilaya. 3. Donne le prix total avec la livraison. 4. Fais un récap écrit et demande la confirmation. Prépare des réponses rapides dans WhatsApp Business pour les questions qui reviennent. Si la personne ne répond plus, relance une fois, poliment.
+E How do I turn a WhatsApp message into an order?
+e Reply fast and simply. 1. Greet and answer the question asked. 2. Ask one useful question: size, color, wilaya. 3. Give the total price including delivery. 4. Write a recap and ask for confirmation. Prepare quick replies in WhatsApp Business for recurring questions. If the person stops answering, follow up once, politely.
+A كيف أحوّل رسالة واتساب إلى طلبية؟
+a أجب بسرعة وببساطة. 1. حيِّ وأجب عن السؤال المطروح. 2. اطرح سؤالًا واحدًا مفيدًا: المقاس، اللون، الولاية. 3. أعط السعر الكامل مع التوصيل. 4. اكتب ملخصًا واطلب التأكيد. حضّر ردودًا سريعة في WhatsApp Business للأسئلة المتكررة. وإذا توقّف الشخص عن الرد، فذكّره مرة واحدة بلطف.
+
+@ colis-refuses | vente | m10-l5
+K colis refusé, retour, client ne répond pas livraison, livraison échouée, annulation, cod, returned parcels, refused delivery, طرد مرفوض, إرجاع, retour colis, ma y9belch colis, client annule la commande, commande annulée, annuler à la livraison
+F J’ai trop de colis refusés : que faire ?
+f Souvent, le problème commence dans la pub. Montre le produit tel qu’il est : vraie taille, vraie couleur, vrai prix avec la livraison. Appelle avant chaque envoi pour confirmer l’adresse et le montant. Annonce un délai réel et préviens le client le jour où le colis part. Note la raison de chaque refus : si la même revient, corrige la pub ou la fiche.
+E Too many of my parcels are refused: what do I do?
+e The problem often starts in the ad. Show the product as it is: real size, real color, real price including delivery. Call before each shipment to confirm the address and the amount. Announce a realistic time and tell the customer the day the parcel leaves. Note the reason for each refusal: if the same one keeps coming back, fix the ad or the product page.
+A لديّ الكثير من الطرود المرفوضة: ماذا أفعل؟
+a غالبًا تبدأ المشكلة في الإعلان. أظهر المنتج كما هو: الحجم الحقيقي، اللون الحقيقي، السعر الحقيقي مع التوصيل. اتصل قبل كل إرسال لتأكيد العنوان والمبلغ. أعلن مدة واقعية وأخبر الزبون يوم خروج الطرد. سجّل سبب كل رفض: إذا تكرّر السبب نفسه، فصحّح الإعلان أو وصف المنتج.
+
+@ clics-sans-achat | vente | m10-l5
+K clics sans vente, beaucoup de messages pas de commande, ça clique mais n’achète pas, conversion, clicks but no sales, messages no orders, نقرات بدون مبيعات, رسائل بدون طلبات, bezaf messages ma kach ventes
+F J’ai des clics ou des messages, mais pas de commandes
+f Ta pub fait son travail, le blocage est après. Vérifie que la page ou le message montre bien la même chose que la pub, avec le même prix. Regarde ton temps de réponse. Relis dix conversations et note la dernière question avant le silence : souvent le prix de la livraison, la taille ou la confiance. Réponds à cette question directement dans la pub.
+E I get clicks or messages but no orders
+e Your ad is doing its job, the blockage comes after. Check that the page or message shows the same thing as the ad, at the same price. Look at your response time. Reread ten conversations and note the last question before the silence: often the delivery price, the size or trust. Answer that question directly in the ad.
+A لديّ نقرات أو رسائل لكن بلا طلبيات
+a إعلانك يقوم بعمله، والمشكلة تأتي بعده. تأكد أن الصفحة أو الرسالة تُظهر الشيء نفسه الموجود في الإعلان وبالسعر نفسه. راقب سرعة ردّك. أعد قراءة عشر محادثات وسجّل آخر سؤال قبل الصمت: غالبًا سعر التوصيل أو المقاس أو الثقة. أجب عن هذا السؤال مباشرة في الإعلان.
+
+@ budget-test | vente | m2-l10
+K budget pub, combien dépenser, budget test, combien d’argent, budget par jour, ads budget, how much to spend, daily budget, ميزانية الإعلان, كم أنفق, ch7al nsarref, budget sponsor
+F Quel budget faut-il pour tester mes pubs ?
+f Il n’y a pas de chiffre magique : ça dépend de ton produit, de ton prix et de ta marge. La règle est de mettre le même budget sur chaque version et de les lancer en même temps, sinon la comparaison est fausse. Prends une somme que tu peux perdre sans problème, car un test sert d’abord à apprendre. Garde ton argent pour la version qui gagne.
+E What budget do I need to test my ads?
+e There’s no magic number: it depends on your product, your price and your margin. The rule is to put the same budget on each version and launch them at the same time, otherwise the comparison is wrong. Use an amount you can afford to lose, because a test is first of all for learning. Keep your money for the version that wins.
+A ما الميزانية اللازمة لاختبار إعلاناتي؟
+a لا يوجد رقم سحري: يعتمد ذلك على منتجك وسعرك وهامش ربحك. القاعدة هي وضع الميزانية نفسها لكل نسخة وإطلاقها في الوقت نفسه، وإلا فالمقارنة خاطئة. استعمل مبلغًا يمكنك خسارته دون مشكلة، لأن الاختبار هدفه الأول التعلّم. واحتفظ بمالك للنسخة الفائزة.
+
+@ duree-test | vente | ia7-l1
+K combien de temps laisser tourner, durée du test, quand arrêter une pub, phase d’apprentissage, how long to run, when to stop, كم أترك الإعلان, متى أوقف الإعلان, wa9tach nhabes pub
+F Combien de temps laisser tourner une pub avant de juger ?
+f Pas quelques heures : les premiers chiffres bougent beaucoup. Laisse chaque version recevoir assez de vues, sur plusieurs jours, sans rien modifier. Compare ensuite tes pubs entre elles : le hook avec les vues de 3 secondes, le body avec le temps regardé, l’offre avec les achats. Coupe plus tôt seulement si une pub dépense beaucoup sans aucun résultat.
+E How long should I let an ad run before judging it?
+e Not a few hours: the first numbers move a lot. Let each version get enough views, over several days, without changing anything. Then compare your ads with each other: the hook with 3-second views, the body with watch time, the offer with purchases. Stop earlier only if an ad spends a lot with no result at all.
+A كم أترك الإعلان يعمل قبل الحكم عليه؟
+a ليس بضع ساعات: الأرقام الأولى تتغيّر كثيرًا. اترك كل نسخة تحصل على مشاهدات كافية على مدى عدة أيام دون تعديل. ثم قارن إعلاناتك ببعضها: الهوك بمشاهدات 3 ثوانٍ، والمحتوى بمدة المشاهدة، والعرض بالمشتريات. أوقف الإعلان مبكرًا فقط إذا أنفق كثيرًا دون أي نتيجة.
+
+@ metriques | vente | ia7-l1
+K hook rate, hold rate, ctr, cpa, roas, cpm, métriques, chiffres, statistiques, metrics, stats, أرقام, إحصائيات, مقاييس, chiffres pub
+F Hook rate, CTR, CPA : ça veut dire quoi ?
+f Le hook rate dit combien de personnes restent après 3 secondes : il juge ton début. Le hold rate dit combien regardent presque jusqu’au bout : il juge le milieu. Le CTR, c’est la part des gens qui cliquent : il juge l’envie et l’appel à l’action. Le CPA, c’est ce que te coûte un achat : compare-le à ta marge pour savoir si tu gagnes de l’argent.
+E Hook rate, CTR, CPA: what do they mean?
+e The hook rate tells you how many people stay after 3 seconds: it judges your opening. The hold rate tells you how many watch almost to the end: it judges the middle. The CTR is the share of people who click: it judges desire and the call to action. The CPA is what one purchase costs you: compare it with your margin to know if you’re making money.
+A Hook rate وCTR وCPA: ماذا تعني؟
+a Hook rate يخبرك كم شخصًا بقي بعد 3 ثوانٍ: يقيّم البداية. Hold rate يخبرك كم شخصًا شاهد حتى النهاية تقريبًا: يقيّم الوسط. CTR هو نسبة من ينقرون: يقيّم الرغبة والدعوة إلى الإجراء. CPA هو تكلفة عملية شراء واحدة: قارنه بهامش ربحك لتعرف هل تربح المال.
+
+@ pub-fatigue | vente | ia7-l3
+K pub qui ne marche plus, fatigue publicitaire, baisse des résultats, renouveler, ad fatigue, results dropping, stopped working, الإعلان توقف, تراجع النتائج, pub habset
+F Ma pub marchait bien et elle ne marche plus : pourquoi ?
+f Ton public l’a trop vue, c’est normal : toute pub s’use. Ne change pas ton produit, change l’ouverture : un nouveau hook, une autre première image, une autre musique, un autre format. Garde le reste, il a fait ses preuves. Prépare ces variantes avant la baisse, pendant que la pub marche encore. Si rien ne repart, essaie un nouvel angle.
+E My ad was working well and now it isn’t: why?
+e Your audience has seen it too often, that’s normal: every ad wears out. Don’t change your product, change the opening: a new hook, another first image, another music, another format. Keep the rest, it has proven itself. Prepare these variants before the drop, while the ad still works. If nothing picks up, try a new angle.
+A كان إعلاني ينجح ثم توقف: لماذا؟
+a رآه جمهورك كثيرًا، وهذا طبيعي: كل إعلان يُستهلك. لا تغيّر منتجك، بل غيّر البداية: هوك جديد، صورة أولى أخرى، موسيقى أخرى، صيغة أخرى. احتفظ بالباقي فقد أثبت نجاحه. حضّر هذه النسخ قبل التراجع، بينما الإعلان لا يزال ناجحًا. وإذا لم يتحسّن شيء، فجرّب زاوية جديدة.
+
+@ analyser-pub | vente | ia7-l2
+K analyser une pub, décortiquer, étudier concurrent, swipe file, comprendre une pub, analyze an ad, break down, تحليل إعلان, دراسة إعلان, nanalyser pub
+F Comment analyser une pub qui marche ?
+f Regarde-la trois fois. La première, normalement : note ce que tu ressens. La deuxième, sans le son : note ce que montrent les 3 premières secondes. La troisième, en mettant pause : écris le script, le nombre de plans, le moment où le produit arrive, la preuve, l’appel à l’action. Garde la structure, puis refais-la avec ton produit, tes mots et tes images.
+E How do I analyze an ad that works?
+e Watch it three times. First, normally: note what you feel. Second, without sound: note what the first 3 seconds show. Third, pausing: write down the script, the number of shots, when the product appears, the proof, the call to action. Keep the structure, then redo it with your product, your words and your images.
+A كيف أحلّل إعلانًا ناجحًا؟
+a شاهده ثلاث مرات. الأولى بشكل عادي: سجّل ما تشعر به. الثانية دون صوت: سجّل ما تُظهره الثواني الثلاث الأولى. الثالثة مع الإيقاف: اكتب السكريبت، وعدد اللقطات، ومتى يظهر المنتج، والدليل، والدعوة إلى الإجراء. احتفظ بالبنية ثم أعدها بمنتجك وكلماتك وصورك.
+
+@ pub-refusee | vente | ia5-l5
+K pub refusée, rejetée, compte publicitaire bloqué, politique meta, règles, interdit, ad rejected, ad account disabled, policy, إعلان مرفوض, حساب إعلاني محظور, سياسة, pub refusée facebook, compte bloqué
+F Meta ou TikTok refuse ma pub : que faire ?
+f Lis la raison affichée, elle dit souvent où regarder. Les causes fréquentes : une promesse trop forte (« résultat garanti »), un avant / après de santé ou de corps, une phrase qui vise la personne (« tu es gros ? »), une musique sans droits, ou de l’IA non signalée. Corrige puis renvoie. Si tu penses que c’est une erreur, demande un réexamen. Ne crée pas un autre compte pour contourner.
+E Meta or TikTok rejected my ad: what do I do?
+e Read the reason shown, it often tells you where to look. Common causes: too strong a promise (“guaranteed result”), a health or body before / after, a sentence targeting the person (“are you fat?”), music without rights, or AI that isn’t disclosed. Fix it and resubmit. If you think it’s a mistake, request a review. Don’t create another account to get around it.
+A رفض Meta أو TikTok إعلاني: ماذا أفعل؟
+a اقرأ السبب المعروض، فغالبًا يدلّك على المشكلة. الأسباب الشائعة: وعد مبالغ فيه («نتيجة مضمونة»)، قبل / بعد في الصحة أو الجسم، جملة تستهدف الشخص («هل أنت سمين؟»)، موسيقى دون حقوق، أو ذكاء اصطناعي غير مصرَّح به. صحّح ثم أعد الإرسال. وإن رأيت أنه خطأ، فاطلب إعادة المراجعة. لا تنشئ حسابًا آخر للتحايل.
+
+@ gestionnaire-pub | vente | ia7-l1
+K gestionnaire de publicités, ads manager, sponsoriser, lancer une campagne, booster, configurer facebook ads, run ads, boost post, media buying, مدير الإعلانات, إطلاق حملة, سبونسور, sponsoriser, sponsor
+F La formation m’apprend-elle à lancer mes campagnes ?
+f Elle t’apprend surtout ce qui fait la différence dans une campagne : la créative. Trouver l’angle, produire la vidéo, préparer plusieurs versions, lire les chiffres et décider quoi garder. Elle ne montre pas chaque menu du gestionnaire de publicités, qui change souvent : pour les réglages, suis l’aide officielle de Meta ou de TikTok. Si tu bloques, écris à l’équipe.
+E Does the course teach me to launch my campaigns?
+e It mostly teaches what makes the difference in a campaign: the creative. Finding the angle, producing the video, preparing several versions, reading the numbers and deciding what to keep. It doesn’t show every menu of the ads manager, which changes often: for the settings, follow Meta’s or TikTok’s official help. If you’re stuck, write to the team.
+A هل يعلّمني التكوين إطلاق حملاتي الإعلانية؟
+a يعلّمك خاصة ما يصنع الفرق في الحملة: المحتوى الإعلاني. إيجاد الزاوية، إنتاج الفيديو، تحضير عدة نسخ، قراءة الأرقام وتقرير ما تحتفظ به. لا يشرح كل قائمة في مدير الإعلانات لأنها تتغيّر كثيرًا: بالنسبة للإعدادات، اتبع المساعدة الرسمية من Meta أو TikTok. وإذا علقت، فاكتب إلى الفريق.
+
+@ quoi-publier | vente | m11-l1
+K quoi publier, idées de contenu, ligne éditoriale, page instagram, piliers, que poster, what to post, content ideas, content pillars, ماذا أنشر, أفكار محتوى, wach npubli, wach nposter, abonnés, plus d’abonnés, mes abonnés n’augmentent pas, followers
+F Je ne sais pas quoi publier sur ma page
+f Alterne quatre types de contenus : éduquer (une astuce, comment choisir), divertir (les coulisses, une situation drôle), prouver (un vrai retour, une démonstration) et vendre (l’offre). Écris les questions que tes clients posent sur WhatsApp : chacune fait une vidéo. Une page qui ne fait que vendre fatigue ; une page utile donne envie de rester, puis d’acheter.
+E I don’t know what to post on my page
+e Alternate four types of content: educate (a tip, how to choose), entertain (behind the scenes, a funny situation), prove (real feedback, a demo) and sell (the offer). Write down the questions your customers ask on WhatsApp: each one makes a video. A page that only sells is tiring; a useful page makes people want to stay, then buy.
+A لا أعرف ماذا أنشر على صفحتي
+a نوّع بين أربعة أنواع: التعليم (نصيحة، كيف تختار)، والترفيه (الكواليس، موقف طريف)، والإثبات (رأي حقيقي، عرض)، والبيع (العرض). اكتب الأسئلة التي يطرحها زبائنك على واتساب: كل سؤال يصنع فيديو. الصفحة التي تبيع فقط متعبة، أما الصفحة المفيدة فتجعل الناس يبقون ثم يشترون.
+
+@ frequence | vente | m11-l5
+K combien de fois publier, fréquence, calendrier, planning, régularité, heure, how often to post, schedule, consistency, كم مرة أنشر, جدول النشر, ch7al men marra
+F Combien de fois par semaine faut-il publier ?
+f Un rythme que tu peux tenir : trois publications par semaine, c’est déjà bien. Par exemple, une pour apprendre quelque chose, une pour prouver ou amuser, une pour vendre, et des petites stories les autres jours. Mieux vaut trois par semaine pendant trois mois que tous les jours pendant une semaine. Regarde dans tes statistiques à quelle heure tes abonnés sont là.
+E How many times a week should I post?
+e A pace you can keep: three posts a week is already good. For example, one to teach something, one to prove or entertain, one to sell, and small stories on the other days. Three a week for three months beats every day for one week. Check in your statistics what time your followers are online.
+A كم مرة يجب أن أنشر في الأسبوع؟
+a بوتيرة تستطيع الحفاظ عليها: ثلاث منشورات في الأسبوع جيدة. مثلًا، واحد لتعليم شيء، وواحد للإثبات أو الترفيه، وواحد للبيع، وستوري صغيرة في باقي الأيام. ثلاثة في الأسبوع لمدة ثلاثة أشهر أفضل من كل يوم لمدة أسبوع. وانظر في إحصائياتك متى يكون متابعوك متصلين.
+
+@ legende-hashtags | vente | m11-l2
+K légende, description, hashtags, texte sous la vidéo, caption, hashtag, what to write, وصف, هاشتاغ, نص المنشور, legende, description post
+F Comment écrire une bonne légende, et quels hashtags ?
+f La première ligne compte le plus : c’est souvent la seule qu’on lit. Mets-y une question ou une idée forte. Ensuite, une seule idée en phrases courtes, puis une seule action : « écris-moi la couleur en message ». Ajoute quelques hashtags précis, comme ton produit, ta niche et ta ville, plutôt que trente hashtags généraux. Écris comme tu parles à ton client.
+E How do I write a good caption, and which hashtags?
+e The first line matters most: it’s often the only one people read. Put a question or a strong idea there. Then one idea in short sentences, then a single action: “message me the color”. Add a few precise hashtags, like your product, your niche and your city, rather than thirty general ones. Write the way you talk to your customer.
+A كيف أكتب وصفًا جيدًا، وأي هاشتاغات أستعمل؟
+a السطر الأول هو الأهم: غالبًا هو الوحيد الذي يُقرأ. ضع فيه سؤالًا أو فكرة قوية. ثم فكرة واحدة بجمل قصيرة، ثم إجراء واحد: «أرسل لي اللون في رسالة». أضف بعض الهاشتاغات الدقيقة، مثل منتجك ومجالك ومدينتك، بدل ثلاثين هاشتاغًا عامًا. اكتب كما تتكلم مع زبونك.
+
+@ tourner-en-serie | vente | m11-l4
+K tourner plusieurs vidéos, batching, organisation, produire beaucoup, gagner du temps, batch filming, many videos, تصوير عدة فيديوهات, تنظيم, nsawer bezaf
+F Comment tourner plusieurs vidéos en une seule fois ?
+f Choisis une demi-journée. Avant, écris 5 à 7 idées avec leurs plans. Le jour même, filme par lieu et par lumière, pas vidéo par vidéo : tous les plans à la fenêtre, puis tous ceux sur la table. Change juste de haut ou de fond entre deux vidéos. Ajoute dix plans courts qui servent partout : mains, colis, détails. Range tout dans un dossier par vidéo.
+E How do I film several videos in one go?
+e Pick half a day. Beforehand, write 5 to 7 ideas with their shots. On the day, film by location and light, not video by video: all the window shots, then all the table shots. Just change your top or background between two videos. Add ten short shots that work everywhere: hands, parcels, details. Put everything in one folder per video.
+A كيف أصوّر عدة فيديوهات دفعة واحدة؟
+a اختر نصف يوم. قبل ذلك، اكتب من 5 إلى 7 أفكار مع لقطاتها. في اليوم نفسه، صوّر حسب المكان والضوء لا فيديو بعد فيديو: كل لقطات النافذة، ثم كل لقطات الطاولة. غيّر فقط اللباس أو الخلفية بين فيديو وآخر. أضف عشر لقطات قصيرة تصلح في كل مكان: يدان، طرود، تفاصيل. ورتّب كل شيء في مجلد لكل فيديو.
+
+@ recycler-pub | vente | m11-l5
+K recycler, réutiliser une vidéo, une vidéo plusieurs contenus, repost, repurpose, reuse video, إعادة استعمال, محتوى من فيديو واحد
+F Comment réutiliser une pub en plusieurs contenus ?
+f Une seule pub peut donner cinq contenus : le reel lui-même, un carrousel avec les idées principales, des stories sur les coulisses du tournage, une vidéo qui répond à un commentaire, et une image avec une astuce. Garde tes rushes bien rangés pour les retrouver. Attends quelques jours entre deux, et change la première image pour que ça ne se répète pas.
+E How do I reuse one ad as several pieces of content?
+e A single ad can give five pieces of content: the reel itself, a carousel with the main ideas, stories about the making of it, a video replying to a comment, and an image with a tip. Keep your footage well organized so you can find it. Wait a few days between two, and change the first image so it doesn’t feel repeated.
+A كيف أعيد استعمال إعلان واحد في عدة محتويات؟
+a إعلان واحد يمكن أن يعطي خمسة محتويات: الريل نفسه، وكاروسيل بالأفكار الرئيسية، وستوري عن كواليس التصوير، وفيديو يرد على تعليق، وصورة فيها نصيحة. رتّب لقطاتك جيدًا لتجدها. اترك بضعة أيام بين محتوى وآخر، وغيّر الصورة الأولى حتى لا يبدو مكررًا.
+
+@ live | vente | m11-l3
+K live, direct, faire un live, vendre en live, tiktok live, go live, live selling, لايف, بث مباشر, البيع المباشر, ndir live
+F Comment réussir un live pour vendre ?
+f Annonce-le la veille en story, avec l’heure. Prépare une feuille : trois produits à montrer, leurs prix, les réponses aux questions courantes. Commence sans attendre le monde, et répète l’offre souvent : les gens arrivent à tout moment. Montre les produits de près et lis les commentaires à voix haute. Selon l’application, il faut parfois un minimum d’abonnés.
+E How do I run a successful live to sell?
+e Announce it the day before in a story, with the time. Prepare a sheet: three products to show, their prices, answers to common questions. Start without waiting for people, and repeat the offer often: viewers arrive at any time. Show the products up close and read the comments out loud. Depending on the app, you may need a minimum number of followers.
+A كيف أنجح في بث مباشر للبيع؟
+a أعلن عنه في الستوري قبل يوم مع الساعة. حضّر ورقة: ثلاثة منتجات للعرض، وأسعارها، وأجوبة الأسئلة الشائعة. ابدأ دون انتظار الناس، وكرّر العرض كثيرًا: المشاهدون يدخلون في أي وقت. أظهر المنتجات عن قرب واقرأ التعليقات بصوت عالٍ. وحسب التطبيق، قد يلزم حدّ أدنى من المتابعين.

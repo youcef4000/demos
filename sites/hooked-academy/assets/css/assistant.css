@@ -207,6 +207,14 @@
   box-shadow: inset 0 0 0 1px var(--hb-acc);
   outline: none;
 }
+.hb-chip.is-cat {
+  background: var(--hb-me);
+  box-shadow: none;
+}
+.hb-chip.is-cat:hover,
+.hb-chip.is-cat:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--hb-acc);
+}
 .hb-acts {
   display: flex;
   flex-wrap: wrap;
@@ -225,6 +233,9 @@
   text-decoration: none;
   color: var(--hb-acc-ink);
   background: var(--hb-acc);
+}
+.hb-link .ico {
+  flex: none;
 }
 .hb-acts .hb-link {
   margin-top: 0;
