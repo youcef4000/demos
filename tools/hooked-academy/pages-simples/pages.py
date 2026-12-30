@@ -7,6 +7,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from textes import T
 
 SITE, MODE = sys.argv[1], sys.argv[2]
+# Carte du formateur (photo et prénom) dans la section confiance : éteinte ; « COACH=1 » pour la voir, True pour la publier
+COACH = os.environ.get('COACH') == '1'
 FAQ = {x['id']: x for x in json.load(open(f'{SITE}/data/faq.json', encoding='utf-8'))}
 E = lambda s: html.escape(s, quote=True)
 fr = lambda k: E(T[k][0])
@@ -73,6 +75,18 @@ def page(v):
         </div>
         {txt('figcaption', 'fn.les.cap')}
       </figure>'''
+
+    # confiance : quatre engagements (textes de data/faq.json), chacun avec son dessin
+    dr = {
+        'eye': '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+        'talk': '<path d="M20.5 12a8 8 0 0 1-11.7 7.1L3.5 20.5l1.4-5.3A8 8 0 1 1 20.5 12Z"/><path d="M8.7 12h.01M12.3 12h.01M15.9 12h.01"/>',
+        'help': '<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M9 10.2l2.2 2.2 4-4.2"/>',
+        'seal': '<circle cx="12" cy="9" r="5.8"/><path d="m8.6 14-1.4 7 4.8-2.6 4.8 2.6-1.4-7M9.8 9.1l1.6 1.6 2.9-3"/>',
+    }
+    proofs = '\n'.join(f'''        <li data-r><svg class="tr-ic" viewBox="0 0 24 24" aria-hidden="true">{dr[d]}</svg><div>{txt('h3', k)}{txt('p', x)}</div></li>'''
+        for d, k, x in [('eye', 'fn.tr.p1', f'{p}.tr1'), ('talk', 'fn.tr.p2', 'fn.tr.p2x'), ('help', 'fn.tr.p3', 'fn.tr.p3x'), ('seal', 'fn.tr.p4', 'fn.tr.p4x')])
+    coach = f'''
+      <figure class="tr-co" data-r><img src="{R('assets/img/formateur.webp')}" alt="" width="480" height="480" loading="lazy" decoding="async"><figcaption><small data-i18n="fn.co.k">{fr('fn.co.k')}</small><b data-i18n="fn.co.n">{fr('fn.co.n')}</b><span data-i18n="fn.co.x">{fr('fn.co.x')}</span></figcaption></figure>''' if COACH else ''
 
     # formules du formulaire : la formation de la page d'abord
     radios = {
@@ -232,6 +246,31 @@ def page(v):
     </div>
     <div id="av-box"></div>
     <div class="cta-row" data-r><a class="bt bt--m" href="#inscription"><span data-i18n="fn.av.go">{fr('fn.av.go')}</span>{arrow}</a></div>
+  </section>
+
+  <!-- Confiance : ce que la personne paie et quand, puis ce que l'équipe fait pour elle =================== -->
+  <section class="trust wrap" id="confiance" aria-labelledby="tr-t">
+    <div class="tr-copy">
+      <div data-r>
+        {txt('p', 'fn.tr.k', 'k')}
+        {txt('h2', 'fn.tr.t', 'h2', ' id="tr-t"')}
+        {txt('p', 'fn.tr.x', 'lead')}
+      </div>{coach}
+      <ul class="tr-list">
+{proofs}
+      </ul>
+    </div>
+    <div class="tk" data-r>
+      <p class="tk-h"><span data-i18n="fn.tk.t">{fr('fn.tk.t')}</span><b data-i18n="{p}.bar">{fr(p + '.bar')}</b></p>
+      <dl class="tk-l">
+        <div class="tk-now"><dt data-i18n="fn.tk.now">{fr('fn.tk.now')}</dt><dd data-i18n="fn.tk.zero">{fr('fn.tk.zero')}</dd></div>
+        <div><dt data-i18n="fn.tk.del">{fr('fn.tk.del')}</dt><dd data-price-s="{track}">{price}</dd></div>
+        <div><dt data-i18n="fn.tk.sub">{fr('fn.tk.sub')}</dt><dd data-i18n="fn.tk.subx">{fr('fn.tk.subx')}</dd></div>
+        <div><dt data-i18n="fn.tk.acc">{fr('fn.tk.acc')}</dt><dd data-i18n="fn.tk.accx">{fr('fn.tk.accx')}</dd></div>
+        <div><dt data-i18n="fn.tk.cer">{fr('fn.tk.cer')}</dt><dd data-i18n="fn.tk.cerx">{fr('fn.tk.cerx')}</dd></div>
+      </dl>
+      <a class="bt" href="#inscription" data-pick="{track}"><span data-i18n="fn.bar.go">{fr('fn.bar.go')}</span>{arrow}</a>
+    </div>
   </section>
 
   <!-- 4 · Prix (tarifs.js, thème « glass ») ============================================================== -->
