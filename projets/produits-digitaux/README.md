@@ -66,7 +66,7 @@ Une page est prête quand :
 
 - **Ton** : quelqu'un qui parle à un ami. Pas de ton de publicité, pas de voix aiguë, 45 à 65 mots.
 - **Vrai** : la voix ne dit jamais « j'ai testé » ni « mes clients » : ce serait un faux avis. Elle décrit ce qu'on voit.
-- **Fabriquer** : Higgsfield, modèle `seed_audio_1_5`, environ 3 crédits par prise, 2 prises avec la consigne de `voix.json`. Ne pas prendre les voix
+- **Fabriquer** : Higgsfield, modèle `seed_audio_1_5`, environ 5 crédits par prise (la consigne compte aussi), 2 prises avec la consigne de `voix.json`. Ne pas prendre les voix
   toutes prêtes de Higgsfield : elles sont surtout anglaises. ElevenLabs a de vraies voix françaises (« Dylan », « Solène »), si le compte a des crédits.
 - **Garder la même voix** d'une vidéo à l'autre pour un même produit : donner la `prise_retenue` de `voix.json` comme échantillon (`audio_references`).
 - **Contrôler** : `voix.py` réécoute la prise et s'arrête s'il manque un mot repère. Youcef écoute toujours avant la publication.
