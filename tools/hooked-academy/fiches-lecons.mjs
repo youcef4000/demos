@@ -136,7 +136,7 @@ const DETECT = [
   ['motionsites', /motionsites/i],
   ['chargily', /chargily/i],
   ['lovable', /lovable/i],
-  ['bolt', /\bbolt\b/i],
+  ['bolt', /\bBolt\b/], // majuscule : « bolt » est aussi le nom d'une icône
   ['replit', /replit/i],
   ['squoosh', /squoosh/i],
   ['realtimecolors', /realtime colors/i],
@@ -240,7 +240,7 @@ function method(scenes) {
 function sheet(m, l, lang) {
   const t = T[lang];
   const tools = linksOf(m, l);
-  const md = [`# ${clean(l.title)}`, `_${COURSE[m.track][lang]} · ${m.intro ? '' : `${t.module} ${m.n} · `}${t.lesson} ${l.n} — ${clean(m.title)}_`, ''];
+  const md = [`# ${clean(l.title)}`, `_${COURSE[m.track][lang]} · ${m.intro ? '' : `${t.module} ${m.n} · `}${l.n ? `${t.lesson} ${l.n} — ` : ''}${clean(m.title)}_`, ''];
   if (l.key?.length) md.push(`## ${t.ess}`, ...l.key.map((k) => `- ${clean(k)}`), '');
   const meth = method(l.scenes || []);
   if (meth.length) md.push(`## ${t.meth}`, ...meth);

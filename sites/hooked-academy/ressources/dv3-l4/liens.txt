@@ -2,4 +2,3 @@
 GitHub | https://github.com
 Supabase (documentation) | https://supabase.com/docs
 Vercel | https://vercel.com
-Bolt | https://bolt.new

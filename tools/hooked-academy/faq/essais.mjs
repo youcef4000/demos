@@ -222,10 +222,6 @@ satisfait ou remboursé | remboursement
 si ça me plaît pas je récupère mon argent ? | remboursement
 can i get my money back | remboursement
 هل يمكن استرجاع المال | remboursement
-vous avez un groupe telegram ? | groupe-telegram
-il y a un groupe pour les étudiants | groupe-telegram
-comment rejoindre le groupe | groupe-telegram
-هل توجد مجموعة تيليغرام | groupe-telegram
 quand est ce que mon projet est corrigé | delai-projet
 combien de temps pour corriger le projet final | delai-projet
 how long to review my project | delai-projet

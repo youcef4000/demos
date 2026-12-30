@@ -3,4 +3,3 @@ Supabase (documentation) | https://supabase.com/docs
 Vercel | https://vercel.com
 Netlify | https://www.netlify.com
 Railway | https://railway.com
-Bolt | https://bolt.new

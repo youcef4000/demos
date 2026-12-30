@@ -4,4 +4,3 @@ Claude Code (documentation) | https://code.claude.com/docs
 GitHub | https://github.com
 OWASP Top 10 | https://owasp.org/Top10/
 OWASP Cheat Sheets | https://cheatsheetseries.owasp.org
-Bolt | https://bolt.new

@@ -2,4 +2,3 @@
 Claude | https://claude.ai/referral/OtTQNvbscA
 Claude Code (documentation) | https://code.claude.com/docs
 GitHub | https://github.com
-Bolt | https://bolt.new

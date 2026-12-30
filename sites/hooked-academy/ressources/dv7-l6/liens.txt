@@ -3,4 +3,3 @@ Claude | https://claude.ai/referral/OtTQNvbscA
 Claude Code (documentation) | https://code.claude.com/docs
 MCP dans Claude Code (documentation) | https://code.claude.com/docs/en/mcp
 Supabase (documentation) | https://supabase.com/docs
-Bolt | https://bolt.new
