@@ -16,7 +16,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:In
 .adresse{display:inline-block;padding:28px 38px;border-radius:40px;background:#f3dca8;color:#0a332e;font:700 41px/1 Inter;white-space:nowrap}
 </style>
 <div class="fond"></div>
-<div class="t" id="t0" style="top:210px">Ramadan commence<br>vers le 8 février.<small>On s’organise ?</small></div>
+<div class="t" id="t0" style="top:210px">Ramadan commence<br>vers le 8 février.<small><span id="org">On s’organise ?</span></small></div>
 <div class="t" id="t1" style="top:250px">Chaque jour, une page<small>Prières, Coran, adhkar</small></div>
 <div class="t" id="t2" style="top:250px">Ta khatma, juz’ par juz’<small>30 cases à colorier</small></div>
 <div class="t" id="t3" style="top:250px">Menus et courses<small>Tout est prévu le dimanche</small></div>
@@ -28,7 +28,9 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:In
 const $=(i)=>document.getElementById(i), c01=(x)=>Math.max(0,Math.min(1,x)), sort=(x)=>1-(1-c01(x))**3;
 const mettre=(e,o,y=0)=>{e.style.opacity=o;e.style.transform=`translateY(${y}px)`;e.style.visibility=o<=.001?'hidden':'visible'};
 const src=(n)=>`/film/pages/p-${String(n).padStart(2,'0')}.jpg`;
-const DEBUT=84, DUREE=60, FIN=DEBUT+4*DUREE, TOTAL=FIN+96;
+const R=window.REPERES, f=(s)=>Math.round(s*30);
+// Le début de chaque scène suit la voix ; la dernière valeur est la fin des pages
+const S=[R.jour,R.khatma,R.menus,R.enfants,R.fin].map((s)=>f(s)-5), DEBUT=S[0], FIN=S[4], TOTAL=f(R.fin_voix)+45;
 window.TOTAL=TOTAL;
 const boite=$('pages'), feuilles=[];
 const feuille=(n)=>{const d=document.createElement('div');d.className='p';d.innerHTML=`<img src="${src(n)}">`;boite.append(d);feuilles.push(d);return d};
@@ -43,17 +45,18 @@ const alea=(k)=>((Math.sin(k*91.7)*43758.5)%1+1)%1-.5;
 window.poser=async(i)=>{
   if(!window.pret){await Promise.all([...document.images].map((x)=>x.decode()));window.pret=1}
   mettre($('t0'),i<DEBUT-8?1:1-c01((i-DEBUT+8)/8));
+  $('org').style.opacity=sort((i-f(R.organise)+3)/7);
   feuilles.forEach((d)=>{d.style.visibility='hidden'});
   if(i<DEBUT+14)passage.forEach((d,k)=>{const a=(i+7-k*6)/10;if(a<=0)return;const e=sort(a);d.style.visibility='visible';d.style.transform=`translate(${(1-e)*900*(k%2?1:-1)}px,${(1-e)*160+80}px) rotate(${alea(k+1)*9+(1-e)*(k%2?18:-18)}deg)`});
   scenes.forEach((d,k)=>{
-    const m=i-DEBUT-k*DUREE, t=$('t'+(k+1));
+    const m=i-S[k], DUREE=S[k+1]-S[k], t=$('t'+(k+1));
     mettre(t,m<0||m>DUREE?0:Math.min(sort((m-3)/9),1-c01((m-DUREE+7)/7)),(1-sort((m-3)/9))*34);
     if(m<0||i>=FIN+14)return;
     const e=sort(m/13);d.style.visibility='visible';d.style.transform=`translate(${(1-e)*1000*(k%2?-1:1)}px,${(1-e)*120}px) rotate(${alea(k+30)*4*(m>13?1:e)+(1-e)*12}deg) scale(${1+.035*c01(m/DUREE)})`;
   });
-  coches.forEach((c,k)=>{c.style.strokeDashoffset=1-sort((i-DEBUT-16-k*7)/6);c.style.opacity=i-DEBUT-16-k*7>0?1:0});
-  juz.forEach((b,k)=>{b.style.opacity=.8*c01((i-DEBUT-DUREE-15-k*1.1)/4)});
-  etoiles.forEach((b,k)=>{const x=sort((i-DEBUT-3*DUREE-15-k*2)/6);b.style.opacity=x;b.style.transform=`translate(-50%,-50%) scale(${.3+.9*x})`});
+  coches.forEach((c,k)=>{const m=i-f(R.prieres)+2-k*6;c.style.strokeDashoffset=1-sort(m/6);c.style.opacity=m>0?1:0});
+  juz.forEach((b,k)=>{b.style.opacity=.8*c01((i-f(R.cases)-k*1.4)/4)});
+  etoiles.forEach((b,k)=>{const x=sort((i-f(R.etoile)+14-k*2)/6);b.style.opacity=x;b.style.transform=`translate(-50%,-50%) scale(${.3+.9*x})`});
   const m=i-FIN;
   if(m>=0){const e=sort(m/15);couv.style.visibility='visible';couv.style.transform=`translateY(${(1-e)*1300-60}px) scale(.72) rotate(${(1-e)*-8-2}deg)`;scenes.forEach((d)=>{d.style.transform+=` translateY(${sort(m/12)*1600}px)`})}
   mettre($('t5'),m<0?0:sort((m-6)/10),(1-sort((m-6)/10))*34);

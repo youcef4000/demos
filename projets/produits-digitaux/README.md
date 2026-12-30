@@ -32,7 +32,7 @@ Une page est prête quand :
 
 1. **Choisir** : grille ci-dessous, 21/30 au moins.
 2. **Fabriquer** : produit, page, lien Stripe, page `merci/`. Pousser sur `main`.
-3. **Filmer** : 3 vidéos avec 3 accroches différentes, le vrai produit à l'écran, 12 à 18 secondes, lisibles sans le son.
+3. **Filmer** : 3 vidéos avec 3 accroches différentes, le vrai produit à l'écran, une voix-off du pays (règle ci-dessous), 15 à 22 secondes, compréhensibles aussi sans le son.
 4. **Publier** : une vidéo par jour au plus par compte. Chaque lien finit par `?s=<nom de la vidéo>`.
 5. **Regarder** au bout de 3 jours, puis décider avec le tableau.
 
@@ -53,6 +53,25 @@ Une page est prête quand :
 | 6 vidéos, 5 000 vues, aucune vente | arrêter, passer au produit suivant |
 | Une première vente | 3 vidéos de plus sur la même accroche |
 | 5 ventes gratuites | proposer à Youcef une publicité à petit budget |
+
+## La voix-off (décidé par Youcef le 30/12/2026)
+
+**Toutes les vidéos ont une voix-off très naturelle, celle du pays où l'on vend.** Une proposition de vidéo contient donc toujours le texte de la voix.
+
+| Marché | Voix |
+|---|---|
+| France, Belgique, Suisse | accent de France, français de tous les jours (« t'as », « y a ») ; jamais une voix étrangère qui parle français |
+| États-Unis | accent américain courant, anglais parlé (« you're », « gonna ») ; texte récrit pour l'Amérique, pas traduit, prix en dollars |
+| Un autre pays | une voix née dans ce pays, et un texte relu par quelqu'un qui y vit |
+
+- **Ton** : quelqu'un qui parle à un ami. Pas de ton de publicité, pas de voix aiguë, 45 à 65 mots.
+- **Vrai** : la voix ne dit jamais « j'ai testé » ni « mes clients » : ce serait un faux avis. Elle décrit ce qu'on voit.
+- **Fabriquer** : Higgsfield, modèle `seed_audio_1_5`, environ 3 crédits par prise, 2 prises avec la consigne de `voix.json`. Ne pas prendre les voix
+  toutes prêtes de Higgsfield : elles sont surtout anglaises. ElevenLabs a de vraies voix françaises (« Dylan », « Solène »), si le compte a des crédits.
+- **Garder la même voix** d'une vidéo à l'autre pour un même produit : donner la `prise_retenue` de `voix.json` comme échantillon (`audio_references`).
+- **Contrôler** : `voix.py` réécoute la prise et s'arrête s'il manque un mot repère. Youcef écoute toujours avant la publication.
+- **Dire que c'est une IA** : à la publication, activer « Contenu généré par IA ». TikTok le demande pour un son réaliste fait par IA
+  (https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content).
 
 ## Grille de choix (chaque critère sur 5, total sur 30)
 
@@ -100,4 +119,5 @@ Tous s'exécutent avec le Playwright préinstallé (`node <script>`), depuis ce 
 - `kitabor/` : atelier de la librairie Kitabor (`fabrique.py`, `pages.py`, `couvertures.py`, `identite.py`, `images.js`, `photos/`). Mode d'emploi : `kitabor.md`.
 - `video/` : vidéos 1080 × 1920 avec le vrai produit. `veille/filmer.js` filme l'application image par image,
   `<produit>/compo.html` met en scène, `<produit>/sons.py` fabrique les sons (aucun droit à payer), `monter.js` assemble.
-  Environ une minute par vidéo, sans service payant. Mode d'emploi en tête de chaque fichier.
+  Ordre : la voix, `voix.py` (repères), `filmer.js` pour une application, puis `monter.js`. C'est la voix qui donne le rythme des images.
+  Environ deux minutes par vidéo ; seule la voix se paie. Mode d'emploi en tête de chaque fichier.

@@ -5,12 +5,12 @@ Les vidéos ne sont pas dans le dépôt : elles sont remises à Youcef, et se re
 
 | Date | Produit | Accroche | État |
 |---|---|---|---|
-| 30/12 | Veille | « Tes abonnements, ça fait combien par an ? » | prête |
+| 30/12 | Veille | « Tes abonnements, ça fait combien par an ? » | prête, avec voix-off |
 | 02/01 | Veille | « 81 € par mois : ce que payent les Français qui gardent des abonnements inutiles » | à faire (source : lesfurets et CSA Research, 2026) |
 | 04/01 | Budget 2027 | « Où part ton salaire en janvier ? » | à faire |
 | 06/01 | Veille | « Ton essai gratuit finit dans 3 jours. Tu y penseras ? » | à faire |
 | 08/01 | Budget 2027 | « 3 objectifs, un montant par mois » | à faire |
-| 10/01 | Planner Ramadan | « Ramadan commence vers le 8 février. On s'organise ? » | prête |
+| 10/01 | Planner Ramadan | « Ramadan commence vers le 8 février. On s'organise ? » | prête, avec voix-off |
 | 13/01 | Planner Ramadan | « Le Ramadan des enfants : une étoile par réussite » | à faire |
 | 16/01 | Planner Ramadan | « 30 juz', 30 jours : le compte est simple » | à faire |
 | 20/01 | Cette nuit-là | Saint-Valentin : « Le ciel de votre rencontre » | à faire, puis en anglais pour les États-Unis |
@@ -39,4 +39,5 @@ Lien : https://demos.bornzstudio.com/planner-ramadan/?s=tiktok1
 
 - Le lien de la bio ouvre la page du produit montré.
 - La page de paiement s'ouvre, au bon prix.
+- L'option « Contenu généré par IA » est activée (la voix est faite par IA).
 - Rien d'inventé dans la vidéo : le vrai produit, de vrais prix, la source de chaque chiffre.

@@ -57,7 +57,7 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   installation (`deploiement/installer.sh`), tests avec `npm test`. `sites/chhal/data/prix.json` est écrit deux fois par jour par `.github/workflows/prix-chhal.yml` :
   ne pas le modifier à la main. `index.html` et `ar/index.html` sont générés par `outils/pages.mjs`. Chaque prix montré a une source et une date ;
   pas de collecte automatique sur Facebook ; une promo est jugée contre le marché, même celle d'un commerçant qui paie.
-  Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
+  Ex. `projets/produits-digitaux/` (chaque vidéo a une voix-off naturelle du pays où l'on vend, voir README) : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
   numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`, `sites/cette-nuit-la/`).
   `sites/cette-nuit-la/` : les clés de déblocage ne sont que dans Stripe ; `index.html` et `en/index.html` sont générés par
   `projets/produits-digitaux/outils/cette-nuit-la/pages.py`.
