@@ -141,16 +141,6 @@ function ring(p, { size = 100, sw = 9, label = '', color = '', track = '', title
 function animateRings(scope) {
   requestAnimationFrame(() => requestAnimationFrame(() => $$('.ring .fg[data-off]', scope).forEach((c) => (c.style.strokeDashoffset = c.dataset.off))));
 }
-function countUp(el, to, d = 1.2) {
-  if (!el) return;
-  const g = G();
-  if (!g) {
-    el.textContent = num(to);
-    return;
-  }
-  const o = { v: 0 };
-  g.to(o, { v: to, duration: d, ease: 'power3.out', onUpdate: () => (el.textContent = num(Math.round(o.v))) });
-}
 
 function refreshMe() {
   me = S.currentStudent();
@@ -561,6 +551,18 @@ function shell(active, html, { track = '' } = {}) {
   const initial = demo ? t('app.demo.initial') : (me.firstName || me.name || 'H').trim()[0] || 'H';
   const isOn = (k) => (active === k ? 'aria-current="page"' : '');
   const trackActive = (id) => active === `track:${id}` || active === `lesson:${id}`;
+  const lv = S.level(me.progress.xp);
+  // Une formation dans la barre latérale : son image, son nom, et une seule information (l'avancement, ou son état)
+  const sideCourse = (x) => {
+    const later = soon(x.id);
+    const own = !later && !demo && !notOwned(x.id);
+    const state = later ? t('app.soon.side') : demo ? t('app.demo.side', { n: PP[x.id].open.length }) : own ? '' : S.trackExpired(me, x.id) ? t('app.pack.expired.short') : t('app.pv.side', { n: num(S.PREVIEW[x.id].length) });
+    return `<a class="nv sd-c${later ? ' is-later' : ''}" data-track="${x.id}" href="#/parcours/${x.id}" aria-label="${esc(`${trName(x.id)}, ${state || pc(PP[x.id].pct)}`)}" ${trackActive(x.id) ? 'aria-current="page"' : ''}>
+            <img src="${coverOf(x.id, 640)}" alt="" width="46" height="46" loading="lazy" decoding="async" data-fb>
+            <span class="sd-t"><b>${esc(t(`ct.nom.${x.id}`))}</b>${state ? `<small>${state}</small>` : `<span class="sd-bar"><i style="width:${(PP[x.id].pct * 100).toFixed(1)}%"></i></span>`}</span>
+            ${own ? `<span class="sd-p">${pc(PP[x.id].pct)}</span>` : ''}
+          </a>`;
+  };
   const tabs = [
     ['#/', 'home', t('app.nav.home'), active === 'home'],
     [`#/parcours/${active.startsWith('track:') || active.startsWith('lesson:') ? active.split(':')[1] : lastTrack()}`, 'map', t('app.nav.path'), active.startsWith('track:') || active.startsWith('lesson:')],
@@ -575,27 +577,23 @@ function shell(active, html, { track = '' } = {}) {
       <a class="ha-logo" href="../" aria-label="Hooked Academy">${logoInner()}</a>
       <nav class="side-nav" aria-label="${esc(t('app.nav.label'))}">
         <a class="nv" href="#/" ${isOn('home')}>${icon('home', { size: 20 })}<span>${t('app.nav.home')}</span></a>
-        <a class="nv nv-ps" href="#/prompts" ${isOn('prompts')}>${icon('wand', { size: 20 })}<span>${t('app.nav.prompts')}</span><em class="nv-new">${t('app.nav.new')}</em></a>
-        <p class="side-k">${t('app.nav.courses')}</p>
-        ${TRACKS.map(
-          (x) => `<a class="nv nv-trk" data-track="${x.id}" href="#/parcours/${x.id}" ${trackActive(x.id) ? 'aria-current="page"' : ''}>
-            <span class="nv-ic">${icon(x.icon, { size: 18 })}</span>
-            <span class="nv-t"><b>${trName(x.id)}</b><small>${soon(x.id) ? t('app.soon.side') : demo ? t('app.demo.trk.title', { n: PP[x.id].open.length }) : notOwned(x.id) ? (S.trackExpired(me, x.id) ? t('app.pack.expired.short') : t('app.pv.side', { n: num(S.PREVIEW[x.id].length) })) : `${bdi(rangeOf(x.id))} · ${pc(PP[x.id].pct)}`}</small></span>
-            ${soon(x.id) ? icon('clock', { size: 14, cls: 'nv-lk' }) : demo ? '' : notOwned(x.id) ? icon(S.trackExpired(me, x.id) ? 'lock' : 'gift', { size: 14, cls: 'nv-lk' }) : `<span class="nv-bar" aria-hidden="true"><i style="width:${(PP[x.id].pct * 100).toFixed(1)}%"></i></span>`}
-          </a>`,
-        ).join('')}
-        <p class="side-k">${t('app.nav.space')}</p>
+        <a class="nv sd-ps" href="#/prompts" ${isOn('prompts')}>${icon('wand', { size: 20 })}<span>${t('app.nav.prompts')}</span></a>
+        <p class="sd-k">${t('app.nav.mine')}</p>
+        ${TRACKS.map(sideCourse).join('')}
+        <p class="sd-k">${t('app.nav.practice')}</p>
         <a class="nv" href="#/ressources" ${isOn('res')}>${icon('book', { size: 20 })}<span>${t('app.nav.resources')}</span>${demo ? icon('lock', { size: 14, cls: 'nv-lk' }) : ''}</a>
         <a class="nv" href="#/outils" ${isOn('tools')}>${icon('sparkles', { size: 20 })}<span>${t('app.nav.tools')}</span></a>
-        <a class="nv" href="#/aide" ${isOn('help')}>${icon('help', { size: 20 })}<span>${t('app.nav.faq')}</span></a>
-        <a class="nv" href="#/profil" ${isOn('profile')}>${icon('user', { size: 20 })}<span>${t('app.nav.profile')}</span></a>
-        <a class="nv" href="../admin/" data-team ${isTeam() ? '' : 'hidden'}>${icon('shield', { size: 20 })}<span>${t('app.nav.team')}</span></a>
+        <a class="nv" href="#/aide" ${isOn('help')}>${icon('help', { size: 20 })}<span>${t('app.nav.help')}</span></a>
       </nav>
       <div class="side-foot">
-        ${switcher('lang-sw')}
         ${LAB ? `<a class="nv" href="https://hooked-lab.com" target="_blank" rel="noopener">${markSVG({ lab: true, cls: 'side-lab' }).replace('<svg', '<svg width="20" height="20"')}<span>Hooked Lab</span>${icon('arrow', { size: 14, cls: 'i-ext' })}</a>` : ''}
         <button class="nv nv-app" type="button" data-pwa-install ${installable() ? '' : 'hidden'}>${icon('download', { size: 20 })}<span>${t('pwa.install')}</span></button>
-        <a class="nv" href="../">${back(20)}<span>${t('app.nav.site')}</span></a>
+        <a class="sd-me" href="#/profil" ${isOn('profile')}>
+          <span class="av" aria-hidden="true">${esc(initial.toUpperCase())}</span>
+          <span class="sd-t"><b>${esc(demo ? t('app.demo.name') : me.firstName || me.name || t('app.nav.profile'))}</b>${demo ? `<small>${t('app.nav.profile')}</small>` : `<small>${t(`level.${lv.i}`)}</small><span class="sd-bar"><i style="width:${(lv.pct * 100).toFixed(1)}%"></i></span>`}</span>
+          ${icon('arrow', { size: 15, cls: 'i-dir' })}
+        </a>
+        <p class="sd-l"><a href="../">${t('app.nav.site')}</a><a href="../admin/" data-team ${isTeam() ? '' : 'hidden'}>${t('app.nav.team')}</a></p>
       </div>
     </aside>
     <div class="sh-b">
@@ -668,14 +666,15 @@ function voiceChip(l) {
 function contCard(P, { demo = false } = {}) {
   const l = P.next;
   if (!l) return '';
-  const m = l.module;
   return `<a class="card cont" data-track="${P.track}" href="#/lecon/${l.id}" aria-label="${esc(`${t(P.resume ? 'app.home.resume' : demo ? 'app.home.start' : 'app.home.continue')} : ${l.title}`)}">
     <div class="cont-stage" id="cont-stage"><span class="cont-shade" aria-hidden="true"></span></div>
-    <span class="cont-play" aria-hidden="true">${icon('play', { size: 22 })}</span>
     <div class="cont-b">
-      <p class="card-k">${icon(TRK[P.track].icon, { size: 13 })} ${trName(P.track)} · ${t(P.resume ? 'app.home.resume' : demo ? 'app.home.start' : 'app.home.continue')}</p>
-      <h2>${esc(l.title)}</h2>
-      <div class="cont-meta"><span class="chip chip--acc">${bdi(modCode(m))}</span><span>${lessonN(l.n)} · ${durOf(l)}</span>${voiceChip(l)}</div>
+      <div>
+        <p class="cont-k">${trName(P.track)}</p>
+        <h2>${esc(l.title)}</h2>
+        <p class="cont-meta">${lessonN(l.n)} · ${durOf(l)}</p>
+      </div>
+      <span class="b b--or cont-go" aria-hidden="true">${icon('play', { size: 16 })} ${t(P.resume ? 'app.home.resume' : demo ? 'app.home.start' : 'app.home.continue')}</span>
     </div>
   </a>`;
 }
@@ -712,69 +711,22 @@ function viewHome() {
   // Les badges déjà mérités (séries, paliers) arrivent dès l'accueil, sans attendre la prochaine leçon
   checkBadges(me);
   refreshMe();
-  const lv = S.level(me.progress.xp);
   let heroT = lastTrack();
   if (notOwned(heroT) || soon(heroT)) heroT = TRACKS.find((x) => !notOwned(x.id) && !soon(x.id))?.id || heroT;
   if (PP[heroT].complete) heroT = TRACKS.find((x) => !PP[x.id].complete && !notOwned(x.id) && !soon(x.id))?.id || heroT;
   const hero = PP[heroT];
-  const done = TRACKS.reduce((s, x) => s + PP[x.id].done, 0);
-  const seconds = TRACKS.reduce((s, x) => s + PP[x.id].seconds, 0);
-  const qN = TRACKS.reduce((s, x) => s + PP[x.id].quizN, 0);
-  const qAvg = qN ? TRACKS.reduce((s, x) => s + PP[x.id].quizAvg * PP[x.id].quizN, 0) / qN : 0;
-  const today = new Date();
-  const days = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(today);
-    d.setDate(d.getDate() - (6 - i));
-    return { iso: S.iso(d), l: fmtDate(d, { weekday: 'narrow' }), full: fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long' }) };
-  });
-  const set = new Set(me.progress.days);
-  const streak = S.streak(me.progress.days);
-  const defi = t(`app.defi.${Math.floor(Date.now() / 864e5) % 7}`);
+  const today = todayCtx(heroT, hero);
   const name = esc(me.firstName || me.name || '');
   shell(
     'home',
-    `<div class="dash dash--me${LAB ? ' dash--lab' : ''}">
-      <section class="card hello">
-        <div class="hello-deco" aria-hidden="true">${markSVG()}</div>
-        <p class="card-k">${icon('sparkles', { size: 14 })} ${esc(cohortOf(me))}</p>
-        <h1>${greet()}${name ? `${AR ? '،' : ','} <span class="hi-nw">${name}${timeIcon()}</span>` : timeIcon()}</h1>
-        <p class="hello-date">${esc(fmtDate(today, { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
-        <div class="lvl">
-          <div class="lvl-top"><span class="lvl-name">${t(`level.${lv.i}`)}</span><span class="muted">${lv.next ? t('app.level.next', { xp: num(me.progress.xp), need: num(lv.next.xp), name: esc(t(`level.${lv.i + 1}`)) }) : t('app.level.max')}</span></div>
-          <div class="lvl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(lv.pct * 100)}" aria-label="${esc(t(`level.${lv.i}`))}"><i id="lvl-i" style="transform:scaleX(${lv.pct})"></i></div>
-        </div>
-      </section>
-
-      ${E.todayCard(me, todayCtx(heroT, hero))}
-
+    `<div class="dash dash--me">
+      <h1 class="hi">${greet()}${name ? `${AR ? '،' : ','} <span class="hi-nw">${name}${timeIcon()}</span>` : timeIcon()}</h1>
       ${contCard(hero)}
-
-      ${studioCard()}
-
-      <div class="stats">
-        <div class="card stat"><i>${icon('check', { size: 18 })}</i><b data-c="${done}">${num(done)}</b><span>${t('app.stat.done')}</span></div>
-        <div class="card stat"><i>${icon('clock', { size: 18 })}</i><b>${num(Math.round(seconds / 60))}</b><span>${t('app.stat.minutes')}</span></div>
-        <div class="card stat"><i>${icon('target', { size: 18 })}</i><b>${qN ? pc(qAvg) : '—'}</b><span>${t('app.stat.quiz')}</span></div>
-        <div class="card stat"><i>${icon('trophy', { size: 18 })}</i><b data-c="${me.progress.badges.length}">${num(me.progress.badges.length)}</b><span>${t('app.stat.badges')}</span></div>
-      </div>
-
+      ${E.todayCard(me, today)}
       <section class="prods" aria-labelledby="prods-h">
-        <div class="sec-h"><div><h2 id="prods-h">${t('app.home.courses')}</h2><p>${t('app.home.courses.sub')}</p></div></div>
+        <h2 class="hi-2" id="prods-h">${t('app.home.courses')}</h2>
         <div class="kfs">${TRACKS.map((x) => productCard(x, PP[x.id], false)).join('')}</div>
       </section>
-
-      <section class="card week-c">
-        <p class="card-k">${icon('fire', { size: 14 })} ${t('app.streak', { n: streak })}</p>
-        <h3>${t('app.week.title')}</h3>
-        <div class="week">${days.map((d) => `<span title="${esc(d.full)}"><i class="${set.has(d.iso) ? 'on' : ''} ${d.iso === S.iso() ? 'today' : ''}">${set.has(d.iso) ? icon('fire', { size: 15 }) : ''}</i>${esc(d.l)}</span>`).join('')}</div>
-      </section>
-
-      <section class="card defi">
-        <p class="card-k">${icon('bolt', { size: 14 })} ${t('app.defi.k')}</p>
-        <p class="defi-t">${esc(defi)}</p>
-        <a class="b b--s" href="#/ressources">${icon('book', { size: 15 })} ${t('app.defi.cta')}</a>
-      </section>
-
       ${
         LAB
           ? `<a class="card lab-card" href="https://hooked-lab.com" target="_blank" rel="noopener">
@@ -783,19 +735,21 @@ function viewHome() {
       </a>`
           : ''
       }
-
-      <section class="bdg-sec">
-        <div class="sec-h"><div><h2>${t('app.badges.title')}</h2></div><a class="b b--s" href="#/profil">${t('app.badges.all')}</a></div>
-        <div class="badges">${Object.keys(S.BADGES)
-          .slice(0, 6)
-          .map((k) => badgeHTML(k))
-          .join('')}</div>
-      </section>
     </div>`,
   );
-  $$('[data-c]').forEach((e) => countUp(e, +e.dataset.c));
+  bindTodayCard(today, hero);
+  const g = G();
+  if (g) g.from('.dash > *', { y: 30, autoAlpha: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'transform,opacity,visibility' });
+  stop.push(livePreview($('#cont-stage'), hero.next.id, { from: 0, to: 9 }), CF.animer($('.kfs')));
+}
+
+/** Branche le bloc « Aujourd'hui » ; changer d'objectif ne redessine que ce bloc. */
+function bindTodayCard(ctx, hero) {
   E.bindToday($('.el-today'), {
-    rerender: viewHome,
+    rerender: () => {
+      $('.el-today').outerHTML = E.todayCard(me, ctx, { open: true });
+      bindTodayCard(ctx, hero);
+    },
     toast,
     review: () =>
       E.openReview(me, {
@@ -812,29 +766,32 @@ function viewHome() {
         },
       }),
   });
-  const g = G();
-  if (g) {
-    g.fromTo('#lvl-i', { scaleX: 0 }, { scaleX: lv.pct, duration: 1.4, ease: 'expo.out', delay: 0.2 });
-    g.from('.dash > *', { y: 30, autoAlpha: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'transform,opacity,visibility' });
-  }
-  stop.push(livePreview($('#cont-stage'), hero.next.id, { from: 0, to: 9 }), CF.animer($('.kfs')));
 }
 
-/** Ce que le bloc « Aujourd'hui » montre : la leçon à suivre, la formation en cours, la dernière leçon pour l'exercice. */
+/** Ce que le bloc « Aujourd'hui » montre : la formation en cours, ce qu'il en reste, la dernière leçon pour l'exercice. */
 function todayCtx(heroT, hero) {
   const L = me.progress.lessons;
-  const next = !hero.complete && hero.next && S.canAccess(me, hero.next.id) ? hero.next : null;
   // L'exercice : la dernière leçon terminée dont la to-do n'est pas faite (sinon la dernière terminée)
   const doneL = LESSONS.filter((l) => L[l.id]?.done && (l.todo || []).length).sort((a, b) => String(L[b.id].at || '').localeCompare(String(L[a.id].at || '')));
   const ex = doneL.find((l) => !L[l.id].todoDone) || null;
   return {
-    next,
-    nextTag: next ? lessonTag(next, next.module) : '',
-    nextDur: next ? durOf(next) : '',
     track: notOwned(heroT) || soon(heroT) ? '' : trName(heroT),
     left: hero.total - hero.done,
     lastDone: ex?.id || '',
   };
+}
+
+/** Les quatre chiffres de l'élève (profil). */
+function statsRow(PP) {
+  const sum = (f) => TRACKS.reduce((s, x) => s + f(PP[x.id]), 0);
+  const qN = sum((p) => p.quizN);
+  const cell = (ic, v, k) => `<div class="card stat"><i>${icon(ic, { size: 18 })}</i><b>${v}</b><span>${t(k)}</span></div>`;
+  return `<div class="stats">
+      ${cell('check', num(sum((p) => p.done)), 'app.stat.done')}
+      ${cell('clock', num(Math.round(sum((p) => p.seconds) / 60)), 'app.stat.minutes')}
+      ${cell('target', qN ? pc(sum((p) => p.quizAvg * p.quizN) / qN) : '—', 'app.stat.quiz')}
+      ${cell('trophy', num(me.progress.badges.length), 'app.stat.badges')}
+    </div>`;
 }
 
 /** Carte d'accueil du studio de prompts. */
@@ -1985,6 +1942,7 @@ function viewProfile() {
       'profile',
       `<div class="prof">
         ${head}
+        ${statsRow(PP)}
         ${links}
         ${teamCard()}
         ${me.protected ? '' : packCard()}

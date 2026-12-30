@@ -4,24 +4,19 @@
 
 /* Bloc « Aujourd'hui » ----------------------------------------------------------------------------------------- */
 .el-today {
-  display: grid;
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
   background:
     radial-gradient(120% 90% at 0% 0%, rgb(var(--acc-rgb) / 0.12), transparent 60%),
     linear-gradient(170deg, rgb(var(--fg-rgb) / 0.05), rgb(var(--fg-rgb) / 0.015));
   box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.28), 0 24px 50px -36px #000;
 }
-.el-top {
-  display: grid;
-  gap: 14px;
-}
 .el-goal {
   display: flex;
   align-items: center;
   gap: 14px;
-}
-.el-goal .card-k {
-  margin-bottom: 4px;
 }
 .el-ring-w {
   position: relative;
@@ -71,44 +66,38 @@
 .el-goal-t {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 800;
   line-height: 1.25;
   color: var(--mist-100);
 }
+.el-goal-t span {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--acc);
+}
 .el-streak {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  margin: 6px 0 0;
-  font-size: 13.5px;
-  font-weight: 650;
-  line-height: 1.4;
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
   color: var(--mist-300);
 }
-.el-streak svg {
-  flex: none;
-  margin-top: 2px;
-  color: var(--mist-500);
+.el-today .week {
+  margin: 0;
 }
-.el-streak.is-on svg,
-.el-streak.is-risk svg {
-  color: #ff8a3d;
-}
-.el-streak.is-risk {
-  color: var(--mist-100);
+.el-today .week i {
+  max-width: 32px;
+  border-radius: 9px;
+  color: var(--ink-950);
 }
 .el-pick {
   display: flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-}
-.el-pick-l {
-  margin-inline-end: 4px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--mist-400);
 }
 .el-pick button {
   min-height: 36px;
@@ -128,8 +117,26 @@
   box-shadow: none;
   color: var(--ink-950);
 }
+/* Premier jour : choisir son rythme, en grand */
+.el-today.is-new {
+  justify-content: flex-start;
+}
+.is-new .el-pick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.is-new .el-pick button {
+  min-height: 60px;
+  border-radius: 14px;
+  font-size: 16px;
+}
+.is-new .el-rem-b {
+  gap: 16px;
+}
 .el-dos {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -223,7 +230,7 @@
   padding-top: 12px;
 }
 .el-rem summary {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
   min-height: 32px;
@@ -239,8 +246,19 @@
 .el-rem summary svg {
   color: var(--acc);
 }
+.el-rem summary small {
+  margin-inline-start: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mist-400);
+}
+.el-rem-b {
+  display: grid;
+  gap: 12px;
+  padding-top: 12px;
+}
 .el-rem-b p {
-  margin: 8px 0 10px;
+  margin: 0;
   font-size: 13.5px;
   color: var(--mist-400);
 }
@@ -253,15 +271,6 @@
 .el-rem-r .in {
   width: 150px;
   min-height: 44px;
-}
-@media (min-width: 720px) {
-  .el-top {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-  }
-  .el-dos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 /* Fenêtres : révision, fin de leçon, niveau ---------------------------------------------------------------------- */

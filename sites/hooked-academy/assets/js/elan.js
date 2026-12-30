@@ -1,6 +1,6 @@
 // L'élan de l'espace étudiant : ce qui fait revenir l'élève chaque jour et enchaîner les leçons (branché par app.js).
-// - Bloc « Aujourd'hui » de l'accueil : objectif du jour (1, 2 ou 3 leçons, choisi par l'élève), série de jours,
-//   les trois gestes du jour (la leçon, l'exercice, la révision), la date d'arrivée au rythme choisi, le rappel.
+// - Bloc « Aujourd'hui » de l'accueil : objectif du jour, semaine et série de jours, l'exercice et la révision (la leçon
+//   est la grande carte à côté). « Mon rythme », replié : l'objectif (1, 2 ou 3 leçons), la date d'arrivée, le rappel.
 // - Révision du jour : 5 cartes tirées des quiz des leçons terminées, d'abord celles finies il y a 1, 3, 7, 14 ou 30
 //   jours (répétition espacée) ; +20 XP la première fois de la journée.
 // - Fin de leçon : XP gagnés, objectif et série, puis la leçon suivante (lancée après 6 s, annulable) ou l'exercice.
@@ -92,18 +92,28 @@ function ringSVG(p, size = 76) {
 }
 
 /**
- * HTML du bloc. ctx : { next: leçon suivante (ou null), nextTag, nextDur, track: nom de la formation en cours,
- * left: leçons restantes de cette formation, lastDone: id de la dernière leçon terminée (pour l'exercice) }.
+ * HTML du bloc. ctx : { track: nom de la formation en cours, left: leçons restantes de cette formation,
+ * lastDone: id de la dernière leçon terminée (pour l'exercice) }. open : « Mon rythme » déplié.
  */
-export function todayCard(st, ctx) {
+export function todayCard(st, ctx, { open = false } = {}) {
   const g = goal();
   const n = lessonsToday(st);
   const streak = S.streak(st.progress.days);
   const active = (st.progress.days || []).includes(today());
   const deck = reviewDeck(st);
+  // Premier jour : rien à réviser ni à exercer, l'élève choisit seulement son rythme
+  const fresh = !Object.values(st.progress.lessons || {}).some((r) => r?.done);
   const exDone = didToday('ex');
   const revDone = didToday('rev');
   const streakLine = active ? t('el.streak.ok', { n: streak }) : streak > 1 ? t('el.streak.risk', { n: streak }) : streak === 1 ? t('el.streak.one') : t('el.streak.zero');
+  // Les sept derniers jours : une flamme par jour où une leçon a été faite
+  const set = new Set(st.progress.days || []);
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (6 - i));
+    const on = set.has(S.iso(d));
+    return `<span title="${esc(fmtDate(d, { weekday: 'long', day: 'numeric', month: 'long' }))}"><i class="${on ? 'on' : ''}${i === 6 ? ' today' : ''}">${on ? icon('fire', { size: 14 }) : ''}</i>${esc(fmtDate(d, { weekday: 'narrow' }))}</span>`;
+  }).join('');
   // Date d'arrivée au rythme de l'objectif (les jours comptent à partir de demain si l'objectif du jour est atteint)
   let finish = '';
   if (ctx.left > 0 && ctx.track) {
@@ -118,34 +128,34 @@ export function todayCard(st, ctx) {
       <span class="el-do-t"><b>${esc(title)}</b><small>${esc(on ? t('el.do.done') : sub)}</small></span>
       ${on || attrs.disabled ? '' : `<span class="el-do-go" aria-hidden="true">${icon('arrow', { size: 16, cls: 'i-dir' })}</span>`}
     </${attrs.href ? 'a' : 'button'}></li>`;
-  return `<section class="card el-today" aria-labelledby="el-today-h">
-    <div class="el-top">
-      <div class="el-goal">
-        <div class="el-ring-w">${ringSVG(n / g)}<b>${num(Math.min(n, 99))}<small>/${num(g)}</small></b></div>
-        <div>
-          <p class="card-k" id="el-today-h">${icon('target', { size: 14 })} ${esc(t('el.today.k'))}</p>
-          <p class="el-goal-t">${esc(n >= g ? t('el.goal.done') : t('el.goal.left', { n: g - n }))}</p>
-          <p class="el-streak${active ? ' is-on' : streak > 0 ? ' is-risk' : ''}">${icon('fire', { size: 15 })}<span>${esc(streakLine)}</span></p>
-        </div>
-      </div>
-      <div class="el-pick" role="group" aria-label="${esc(t('el.goal.pick'))}">
-        <span class="el-pick-l">${esc(t('el.goal.pick'))}</span>
-        ${[1, 2, 3].map((x) => `<button type="button" data-goal="${x}" aria-pressed="${x === g}" title="${esc(t('el.goal.opt', { n: x }))}">${esc(t('el.goal.short', { n: x }))}</button>`).join('')}
+  return `<section class="card el-today${fresh ? ' is-new' : ''}" aria-labelledby="el-today-h">
+    <div class="el-goal">
+      <div class="el-ring-w">${ringSVG(n / g)}<b>${num(Math.min(n, 99))}<small>/${num(g)}</small></b></div>
+      <div>
+        <h2 class="el-goal-t" id="el-today-h"><span>${esc(t('el.today.k'))}</span> ${esc(n >= g ? t('el.goal.done') : t('el.goal.left', { n: g - n }))}</h2>
+        <p class="el-streak">${esc(streakLine)}</p>
       </div>
     </div>
-    <ol class="el-dos">
-      ${item(n >= g, 'play', t('el.do.lesson'), ctx.next ? `${ctx.nextTag} · ${ctx.nextDur}` : '', { href: ctx.next ? `#/lecon/${ctx.next.id}` : '', disabled: !ctx.next })}
+    ${
+      fresh
+        ? ''
+        : `<div class="week" aria-hidden="true">${week}</div>
+    <ul class="el-dos">
       ${item(exDone, 'pen', t('el.do.ex'), t('el.do.ex.x', { xp: num(S.TODO_XP) }), { href: ctx.lastDone ? `#/lecon/${ctx.lastDone}` : '', data: ctx.lastDone ? 'data-tab-go="ex"' : '', disabled: !ctx.lastDone })}
       ${item(revDone, 'repeat', t('el.do.rev'), deck.length ? t('el.do.rev.x', { n: deck.length }) : t('el.do.rev.none'), { data: 'data-review', disabled: !deck.length })}
-    </ol>
-    ${finish}
-    <details class="el-rem">
-      <summary>${icon('bell', { size: 16 })}<span>${esc(t('el.rem.b'))}</span></summary>
+    </ul>`
+    }
+    <details class="el-rem"${open || fresh ? ' open' : ''}>
+      <summary>${icon('settings', { size: 16 })}<span>${esc(t('el.rhythm'))}</span><small>${esc(t('el.goal.opt', { n: g }))}</small></summary>
       <div class="el-rem-b">
+        <div class="el-pick" role="group" aria-label="${esc(t('el.goal.pick'))}">
+          ${[1, 2, 3].map((x) => `<button type="button" data-goal="${x}" aria-pressed="${x === g}" title="${esc(t('el.goal.opt', { n: x }))}">${esc(t('el.goal.short', { n: x }))}</button>`).join('')}
+        </div>
+        ${finish}
         <p>${esc(t('el.rem.x'))}</p>
         <div class="el-rem-r">
           <label><span class="sr-only">${esc(t('el.rem.time'))}</span><input class="in" type="time" id="el-rem-t" value="${esc(LS.get(K.rem, '20:00'))}" step="900"></label>
-          <button class="b b--s" type="button" id="el-rem-go">${icon('download', { size: 15 })} ${esc(t('el.rem.go'))}</button>
+          <button class="b b--s" type="button" id="el-rem-go">${icon('bell', { size: 15 })} ${esc(t('el.rem.go'))}</button>
         </div>
       </div>
     </details>

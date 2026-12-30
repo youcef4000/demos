@@ -616,38 +616,42 @@ select.in option {
   top: 0;
   pointer-events: none;
 }
-.cont-play {
-  position: absolute;
-  inset-inline-end: 14px;
-  bottom: 14px;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--gold-grad);
-  color: var(--ink-950);
-  box-shadow: 0 0 0 8px rgb(201 162 39 / 0.22);
-  transition: transform 0.3s var(--courbe);
-}
-.cont:hover .cont-play {
-  transform: scale(1.1);
-}
 .cont-b {
-  padding: 16px 18px 18px;
-  display: grid;
-  gap: 6px;
-}
-.cont-b h2 {
-  font-size: 22px;
-  line-height: 1.08;
-}
-.cont-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
   align-items: center;
-  font-size: 13px;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 18px 20px 20px;
+}
+.cont-b > div {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.cont-k {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--acc-2);
+}
+.cont-b h2 {
+  font-size: clamp(22px, 2.3vw, 28px);
+  line-height: 1.1;
+}
+.cont-go {
+  flex: 0 0 auto;
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 16px;
+}
+@media (max-width: 560px) {
+  .cont-go {
+    flex: 1 1 100%;
+  }
+}
+.cont-meta {
+  margin: 6px 0 0;
+  font-size: 14px;
   color: var(--mist-400);
 }
 .stats {
@@ -843,17 +847,6 @@ select.in option {
   width: 38px;
   height: 38px;
 }
-.defi {
-  background:
-    radial-gradient(90% 120% at 100% 100%, rgb(236 122 69 / 0.18), transparent 60%),
-    linear-gradient(170deg, rgb(var(--fg-rgb) / 0.045), rgb(var(--fg-rgb) / 0.015));
-}
-.defi p {
-  margin: 6px 0 12px;
-  font-size: 17px;
-  font-weight: 650;
-  line-height: 1.35;
-}
 @media (min-width: 760px) {
   .dash {
     grid-template-columns: repeat(12, 1fr);
@@ -875,12 +868,6 @@ select.in option {
   .dash .stats {
     grid-column: span 7;
     grid-template-columns: repeat(4, 1fr);
-  }
-  .dash .week-c {
-    grid-column: span 5;
-  }
-  .dash .defi {
-    grid-column: span 6;
   }
   .dash .lab-card {
     grid-column: span 6;
@@ -2217,62 +2204,126 @@ html[lang='ar'] .card-k {
   .side {
     overflow-y: auto;
   }
-  .side a.nv-trk {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 6px 12px;
-    padding: 10px 12px;
+  .sd-k {
+    margin: 18px 12px 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mist-400);
   }
-  .side a.nv-trk[aria-current='page'] {
-    background: rgb(var(--acc-rgb) / 0.1);
-    color: var(--acc-2);
-    box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.28);
+  .sd-ps svg {
+    color: var(--gold-300);
   }
-  .nv-ic {
-    grid-row: span 2;
-    align-self: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    color: var(--acc);
-    background: rgb(var(--acc-rgb) / 0.12);
-    box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.3);
+  /* Une formation : son image, son nom, son avancement */
+  .side a.sd-c {
+    gap: 12px;
+    padding: 7px 12px 7px 7px;
   }
-  .nv-t {
-    display: grid;
-    min-width: 0;
-    line-height: 1.25;
+  [dir='rtl'] .side a.sd-c {
+    padding: 7px 7px 7px 12px;
   }
-  .nv-t b {
-    font-size: 14px;
+  .sd-c img {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgb(var(--acc-rgb) / 0.35);
+  }
+  .side a.sd-c[aria-current='page'] {
+    background: rgb(var(--acc-rgb) / 0.13);
     color: var(--mist-100);
   }
-  .nv-t small {
-    font-size: 11.5px;
-    color: var(--mist-500);
+  .sd-t {
+    flex: 1;
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    line-height: 1.2;
   }
-  .nv-bar {
-    grid-column: 2;
-    height: 3px;
-    border-radius: 3px;
-    background: rgb(var(--fg-rgb) / 0.08);
+  .sd-t b {
+    font-size: 15px;
+    font-weight: 750;
+    color: var(--mist-100);
+  }
+  .sd-t small {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--mist-400);
+  }
+  .sd-bar {
+    height: 4px;
+    border-radius: 4px;
+    background: rgb(var(--fg-rgb) / 0.1);
     overflow: hidden;
   }
-  .nv-bar i {
+  .sd-bar i {
     display: block;
     height: 100%;
     border-radius: inherit;
     background: var(--acc);
   }
+  .sd-p {
+    align-self: flex-start;
+    margin-top: 7px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--acc-2);
+  }
+  .sd-c.is-later img {
+    filter: grayscale(0.7) brightness(0.6);
+  }
+  .sd-c.is-later b {
+    color: var(--mist-300);
+  }
+  /* L'élève, en bas : son niveau, et le chemin vers son profil */
+  .sd-me {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgb(var(--fg-rgb) / 0.05);
+    color: var(--mist-400);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .sd-me:hover,
+  .sd-me[aria-current='page'] {
+    background: rgb(201 162 39 / 0.14);
+  }
+  .sd-me .av {
+    flex: none;
+  }
+  .sd-me .sd-t {
+    gap: 3px;
+  }
+  .sd-me .sd-bar {
+    margin-top: 3px;
+  }
+  .sd-l {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 2px 12px 0;
+    font-size: 13px;
+  }
+  .sd-l a {
+    padding: 4px 0;
+    color: var(--mist-400);
+    text-decoration: none;
+  }
+  .sd-l a[hidden] {
+    display: none;
+  }
+  .sd-l a:hover {
+    color: var(--mist-100);
+  }
+  .sh .top .av {
+    display: none;
+  }
   .nv-lk {
     margin-inline-start: auto;
     opacity: 0.6;
-  }
-  .side-foot .lang-sw {
-    justify-self: start;
-    margin: 0 8px 6px;
   }
 }
 
@@ -2328,11 +2379,6 @@ html[lang='ar'] .card-k {
   background: linear-gradient(180deg, transparent 55%, rgb(7 6 10 / 0.7));
   pointer-events: none;
 }
-.cont-play {
-  z-index: 2;
-  background: var(--acc-grad);
-  box-shadow: 0 0 0 8px rgb(var(--acc-rgb) / 0.22);
-}
 
 /* Créative : une bande de film en haut de la carte */
 [data-track='creative'] .trk-h::before {
@@ -2381,8 +2427,6 @@ html[lang='ar'] .card-k {
   gap: 4px;
 }
 @media (min-width: 760px) {
-  .dash .week-c,
-  .dash .defi,
   .dash .lab-card {
     grid-column: span 4;
   }
@@ -3796,14 +3840,6 @@ html[lang='ar'] .card-k {
 .cont {
   container-type: inline-size;
 }
-.cont-play {
-  top: calc(56.25cqw - 27px);
-  bottom: auto;
-  inset-inline-end: 18px;
-}
-.cont-b {
-  padding-inline-end: 84px;
-}
 @media (max-width: 560px) {
   .map-head .lock-tag {
     padding: 8px;
@@ -5036,20 +5072,6 @@ a.lc:focus-visible .lc-go,
   --gc: #ff9db8;
 }
 
-/* Barre latérale : le studio, seul, sous l'accueil */
-.side a.nv.nv-ps {
-  position: relative;
-  margin: 4px 0 2px;
-  background: linear-gradient(120deg, rgb(201 162 39 / 0.16), rgb(200 182 255 / 0.12) 55%, rgb(95 211 179 / 0.12));
-  box-shadow: inset 0 0 0 1px rgb(201 162 39 / 0.35);
-  color: var(--mist-100);
-}
-.side a.nv.nv-ps svg {
-  color: var(--gold-300);
-}
-.side a.nv.nv-ps[aria-current='page'] {
-  box-shadow: inset 0 0 0 1.5px var(--gold-400), 0 10px 30px -14px rgb(201 162 39 / 0.8);
-}
 .nv-new {
   margin-inline-start: auto;
   padding: 2px 7px;
@@ -5203,6 +5225,12 @@ a.lc:focus-visible .lc-go,
 .prof-links {
   display: grid;
   padding: 6px;
+}
+@media (min-width: 980px) {
+  /* Sur ordinateur, ces liens sont déjà dans la barre latérale */
+  .prof-links {
+    display: none;
+  }
 }
 .prof-links a {
   display: flex;
@@ -6234,9 +6262,6 @@ details[open] .ps-pm::after {
 :root[data-theme='light'] .ps-ws-ic {
   color: #fff;
 }
-:root[data-theme='light'] .side a.nv.nv-ps {
-  background: linear-gradient(120deg, rgb(201 162 39 / 0.18), rgb(96 69 201 / 0.08) 55%, rgb(31 143 115 / 0.08));
-}
 :root[data-theme='light'] .tabs a.tab-ps svg {
   box-shadow: 0 0 0 4px rgb(255 253 248 / 0.95), 0 10px 22px -8px rgb(154 115 17 / 0.6);
 }
@@ -6277,9 +6302,7 @@ details[open] .ps-pm::after {
 }
 
 /* ==========================================================================
-   Accueil sans vide (novembre 2026) : à gauche la bienvenue (qui prend la hauteur
-   restante) et le studio ; à droite la leçon à reprendre ; puis les chiffres sur toute
-   la largeur, les trois formations côte à côte, la semaine et le défi en deux colonnes.
+   Accueil : bienvenue de la démo, icône du moment de la journée, grille.
    ========================================================================== */
 .hello-date {
   margin: 8px 0 0;
@@ -6391,55 +6414,72 @@ details[open] .ps-pm::after {
 .cont {
   grid-template-rows: auto 1fr;
 }
-.cont-b {
-  align-content: center;
-}
 
-/* Trois formations : côte à côte s'il y a la place, sinon deux et la dernière en large */
+/* Accueil allégé (décembre 2026) : la leçon à reprendre, la journée, les formations. Les chiffres, le niveau et les
+   badges sont dans le profil. */
 .prods {
   container: prods / inline-size;
 }
+/* « Mon rythme » déplié : la leçon à côté garde sa taille */
+.dash--me:has(.el-today:not(.is-new) .el-rem[open]) > .cont {
+  align-self: start;
+}
 @media (min-width: 760px) {
-  .dash--me {
-    grid-template-rows: 1fr auto;
+  .prof .stats {
+    grid-template-columns: repeat(4, 1fr);
   }
-  .dash--me > .hello {
-    grid-column: 1 / span 7;
-    grid-row: 1;
+}
+.hi,
+.hi-2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.hi {
+  font-size: clamp(26px, 3vw, 36px);
+}
+/* Téléphone : le thème se règle dans le profil, le haut de l'écran respire */
+@media (max-width: 560px) {
+  .sh .top .th-btn {
+    display: none;
   }
-  .dash--me > .ps-promo {
-    grid-column: 1 / span 7;
-    grid-row: 2;
-    gap: 14px;
-    padding: 16px 18px;
-    container-type: inline-size;
+  .sh .top .av {
+    flex: none;
   }
+}
+.hi .hi-nw {
+  white-space: nowrap;
+}
+.hi-2 {
+  margin: 14px 0 14px;
+  font-size: clamp(21px, 2.2vw, 26px);
+}
+@media (min-width: 1100px) {
   .dash--me > .cont {
-    grid-column: 8 / span 5;
-    grid-row: 1 / span 2;
+    grid-column: span 7;
+    grid-row: auto;
   }
-  .dash--me > .stats {
+  .dash--me > .el-today {
+    grid-column: span 5;
+  }
+}
+/* Tablette : la vidéo et son texte côte à côte */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .dash--me > .cont {
     grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-rows: auto;
+    align-items: center;
   }
-  .dash:not(.dash--lab) :is(.week-c, .defi) {
-    grid-column: span 6;
+  .dash--me > .cont .cont-b {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  /* Le studio dans la colonne de gauche : il se resserre avec la place */
-  @container (max-width: 600px) {
-    .ps-promo-gl {
-      display: none;
-    }
-    .ps-promo-go {
-      width: 42px;
-      height: 42px;
-      padding: 0;
-      justify-content: center;
-    }
-  }
-  @container (max-width: 470px) {
-    .ps-promo-t .muted {
-      display: none;
-    }
+  .dash--me > .cont .cont-b > div {
+    flex: none;
   }
 }
 
