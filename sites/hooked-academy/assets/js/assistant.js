@@ -153,9 +153,9 @@ export function builtins() {
       kw: 'prix, tarif, tarifs, coût, combien, cher, dinar, dinars, da, dzd, pack, packs, price, cost, how much, fee, سعر, الثمن, ثمن, كم, تكلفة, دينار, شحال, بشحال',
       q: { fr: 'Combien coûte la formation ?', en: 'How much does the course cost?', ar: 'كم يكلّف التكوين؟' },
       a: {
-        fr: `Une formation au choix : Créative ${p.c} · IA ${p.i}.\nPack complet (Créative + IA) : ${p.b}.\nFormation Sites & Apps : bientôt disponible.\n\nChaque formule donne un an d’accès à la plateforme. Paiement à la livraison, après ton inscription et l’appel de l’équipe sur WhatsApp.`,
-        en: `One course of your choice: Creative ${p.c} · AI ${p.i}.\nComplete Pack (Creative + AI): ${p.b}.\nSites & Apps Course: coming soon.\n\nEach plan gives one year of access to the platform. Cash on delivery, after you sign up and the team calls you on WhatsApp.`,
-        ar: `تكوين واحد تختاره: الكرياتيف ${p.c} · الذكاء الاصطناعي ${p.i}.\nالباقة الكاملة (الكرياتيف + الذكاء الاصطناعي): ${p.b}.\nتكوين المواقع والتطبيقات: قريبًا.\n\nتمنحك كل صيغة وصولًا إلى المنصة لمدة سنة. الدفع عند الاستلام، بعد تسجيلك ومكالمة الفريق عبر واتساب.`,
+        fr: `Une formation au choix : Créative ${p.c} · IA ${p.i}.\nPack complet (Créative + IA) : ${p.b}.\nFormation Sites & Apps : bientôt disponible.\n\nChaque formule donne un an d’accès à la plateforme. Paiement main à main, par CCP ou par BaridiMob, après ton inscription et l’appel de l’équipe sur WhatsApp.`,
+        en: `One course of your choice: Creative ${p.c} · AI ${p.i}.\nComplete Pack (Creative + AI): ${p.b}.\nSites & Apps Course: coming soon.\n\nEach plan gives one year of access to the platform. You pay in person, by CCP or by BaridiMob, after you sign up and the team calls you on WhatsApp.`,
+        ar: `تكوين واحد تختاره: الكرياتيف ${p.c} · الذكاء الاصطناعي ${p.i}.\nالباقة الكاملة (الكرياتيف + الذكاء الاصطناعي): ${p.b}.\nتكوين المواقع والتطبيقات: قريبًا.\n\nتمنحك كل صيغة وصولًا إلى المنصة لمدة سنة. الدفع يدًا بيد أو عبر CCP أو بريدي موب، بعد تسجيلك ومكالمة الفريق عبر واتساب.`,
       },
     },
     {

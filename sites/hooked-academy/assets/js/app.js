@@ -512,7 +512,7 @@ async function openTrial(key) {
   route();
 }
 
-/** L'essai de 24 h est terminé : confirmer sa commande sur WhatsApp (paiement à la livraison). */
+/** L'essai de 24 h est terminé : confirmer sa commande sur WhatsApp (main à main, CCP ou BaridiMob). */
 function viewTrialEnd() {
   setTitle(t('app.trial.endTitle'));
   root.innerHTML = `

@@ -337,7 +337,7 @@ add({
     'ad.msg.email': 'Identifiant (e-mail) : {v}',
     'ad.msg.phone': 'Identifiant (téléphone) : {v}',
     'ad.msg.contact':
-      'Salam {name} 👋 C’est Youcef de Hooked Academy. Ton inscription est bien arrivée ✅ J’aimerais t’expliquer comment démarrer, un appel de 5 minutes seulement. Pas de session à attendre : tu commences quand tu veux, et le paiement se fait à la livraison. Quand est-ce que je peux t’appeler ? 1️⃣ le matin 2️⃣ l’après-midi 3️⃣ le soir',
+      'Salam {name} 👋 C’est Youcef de Hooked Academy. Ton inscription est bien arrivée ✅ J’aimerais t’expliquer comment démarrer, un appel de 5 minutes seulement. Pas de session à attendre : tu commences quand tu veux, et tu paies main à main, par CCP ou par BaridiMob. Quand est-ce que je peux t’appeler ? 1️⃣ le matin 2️⃣ l’après-midi 3️⃣ le soir',
     'ad.msg.demoName': 'Créateur',
   },
 
@@ -672,7 +672,7 @@ add({
     'ad.msg.email': 'Login (email): {v}',
     'ad.msg.phone': 'Login (phone): {v}',
     'ad.msg.contact':
-      'Hi {name} 👋 Youcef from Hooked Academy here. We’ve got your sign-up ✅ I’d like to explain how to get started, just a 5-minute call. There’s nothing to wait for: you start whenever you like, and you pay cash on delivery. When can I call you? 1️⃣ Morning 2️⃣ Afternoon 3️⃣ Evening',
+      'Hi {name} 👋 Youcef from Hooked Academy here. We’ve got your sign-up ✅ I’d like to explain how to get started, just a 5-minute call. There’s nothing to wait for: you start whenever you like, and you pay in person, by CCP or by BaridiMob. When can I call you? 1️⃣ Morning 2️⃣ Afternoon 3️⃣ Evening',
     'ad.msg.demoName': 'creator',
   },
 
@@ -1007,7 +1007,7 @@ add({
     'ad.msg.email': 'معرّف الدخول (البريد الإلكتروني): {v}',
     'ad.msg.phone': 'معرّف الدخول (رقم الهاتف): {v}',
     'ad.msg.contact':
-      'السلام عليكم {name} 👋 معاك يوسف من Hooked Academy. وصلنا تسجيلك ✅ حاب نشرحلك كيفاش تبدا، مكالمة 5 دقايق برك. ماكانش دورة تستنّاها، تبدا وقتما تحب، والدفع عند الاستلام. وقتاش يناسبك نعيطلك؟ 1️⃣ الصباح 2️⃣ بعد الظهر 3️⃣ الليل',
+      'السلام عليكم {name} 👋 معاك يوسف من Hooked Academy. وصلنا تسجيلك ✅ حاب نشرحلك كيفاش تبدا، مكالمة 5 دقايق برك. ماكانش دورة تستنّاها، تبدا وقتما تحب، والدفع يد بيد أو CCP أو بريدي موب. وقتاش يناسبك نعيطلك؟ 1️⃣ الصباح 2️⃣ بعد الظهر 3️⃣ الليل',
     'ad.msg.demoName': 'أيها المبدع',
   },
 });
@@ -1224,7 +1224,7 @@ add({
     'ad.from.done': 'après l’inscription',
     'ad.from.space': 'section espace étudiant',
     'ad.from.app': 'espace étudiant',
-    'ad.msg.demo': 'Salam {name} 👋 C’est l’équipe Hooked Academy. Comment tu as trouvé la plateforme ? Ton essai se termine {date}. Tu veux confirmer ta commande ? Paiement à la livraison.',
+    'ad.msg.demo': 'Salam {name} 👋 C’est l’équipe Hooked Academy. Comment tu as trouvé la plateforme ? Ton essai se termine {date}. Tu veux confirmer ta commande ? Paiement main à main, CCP ou BaridiMob.',
   },
   en: {
     'ad.demo.left': '{t} left',
@@ -1238,7 +1238,7 @@ add({
     'ad.from.done': 'after sign-up',
     'ad.from.space': 'student area section',
     'ad.from.app': 'student area',
-    'ad.msg.demo': 'Hi {name} 👋 This is the Hooked Academy team. How did you find the platform? Your trial ends {date}. Would you like to confirm your order? Cash on delivery.',
+    'ad.msg.demo': 'Hi {name} 👋 This is the Hooked Academy team. How did you find the platform? Your trial ends {date}. Would you like to confirm your order? Pay in person, by CCP or by BaridiMob.',
   },
   ar: {
     'ad.demo.left': 'باقي {t}',
@@ -1252,7 +1252,7 @@ add({
     'ad.from.done': 'بعد التسجيل',
     'ad.from.space': 'قسم فضاء الطالب',
     'ad.from.app': 'فضاء الطالب',
-    'ad.msg.demo': 'السلام عليكم {name} 👋 معاك فريق Hooked Academy. كيفاش لقيت المنصة؟ التجربة تاعك تكمل {date}. حاب تأكد طلبك؟ الدفع عند الاستلام.',
+    'ad.msg.demo': 'السلام عليكم {name} 👋 معاك فريق Hooked Academy. كيفاش لقيت المنصة؟ التجربة تاعك تكمل {date}. حاب تأكد طلبك؟ الدفع يد بيد أو CCP أو بريدي موب.',
   },
 });
 // Démo de 24 h ouverte par l'équipe depuis la fiche d'une inscription (lien app/?essai=<clé>)
