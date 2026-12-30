@@ -1,6 +1,7 @@
 # Calendrier des vidéos
 
 Compte : @bornzstudio, en français, une vidéo par jour au plus. Le robot publie vers 3 h du matin (voir « Publier sur TikTok » dans le README).
+Les dessins animés en anglais de la marque sortent aussi sur ce compte : Youcef garde les deux (décidé le 30/12/2026).
 Les vidéos ne sont pas dans le dépôt : elles sont remises à Youcef, et se refabriquent avec `outils/video/`.
 
 | Date | Produit | Accroche | État |
