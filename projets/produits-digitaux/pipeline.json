@@ -12,7 +12,7 @@
         "eu": "19 € une seule fois (gratuit avec 3 rappels)"
       },
       "score": null,
-      "statut": "en vente depuis le 30/12 ; vidéos 1 et 2 prêtes avec voix-off, pas encore publiées",
+      "statut": "en vente depuis le 30/12 ; vidéos 1 et 2 programmées sur TikTok (31/12 et 02/01)",
       "campagne": null,
       "echeance": "Produit permanent ; janvier est le mois où l'on refait ses comptes",
       "notes": "Page sites/veille/, application sites/veille/app/. Pas de compte client : Stripe garde l'e-mail, un code débloque tous les appareils. Prix à ajuster après les premières visites."
@@ -27,7 +27,7 @@
         "eu": "9 €"
       },
       "score": 24,
-      "statut": "en vente, page refaite pour l'Europe le 30/12 ; vidéo 1 prête avec voix-off, pas encore publiée",
+      "statut": "en vente, page refaite pour l'Europe le 30/12 ; vidéo 1 programmée sur TikTok (10/01)",
       "campagne": "en pause depuis le 29/12 (0 € dépensé)",
       "echeance": "Ramadan ~8/02/2027 : pic d'achat de mi-janvier à la 1re semaine",
       "notes": "Vidéos sans musique : une partie du public n'en écoute pas pendant le Ramadan. Publier surtout du 10/01 au 8/02."
@@ -126,7 +126,6 @@
   ],
   "a_faire_proprietaire": [
     "Stripe : Paramètres > E-mails clients > activer « Paiements réussis », pour que la facture avec le lien d'accès parte seule.",
-    "TikTok @bornzstudio : mettre https://demos.bornzstudio.com/veille/?s=bio dans la bio.",
     "Demander au comptable comment BORNZ LTD doit déclarer la TVA sur les ventes numériques aux particuliers de l'Union européenne (guichet OSS).",
     "Planner Ramadan : dans Drive, remplacer le PDF par la version sans « DA » (Gérer les versions > Importer une nouvelle version), le lien de livraison ne change pas."
   ],

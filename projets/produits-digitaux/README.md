@@ -70,7 +70,7 @@ Une page est prête quand :
   toutes prêtes de Higgsfield : elles sont surtout anglaises. ElevenLabs a de vraies voix françaises (« Dylan », « Solène »), si le compte a des crédits.
 - **Garder la même voix** d'une vidéo à l'autre pour un même produit (le jeune homme pour Veille, la jeune femme pour le Planner Ramadan) : donner la `prise_retenue` de `voix.json` comme échantillon (`audio_references`).
 - **Contrôler** : `voix.py` réécoute la prise et s'arrête s'il manque un mot repère. Youcef écoute toujours avant la publication.
-- **Dire que c'est une IA** : à la publication, activer « Contenu généré par IA ». TikTok le demande pour un son réaliste fait par IA
+- **Dire que c'est une IA** : la légende contient « Voix créée avec l'IA » (à la main, activer aussi « Contenu généré par IA »). TikTok le demande pour un son réaliste fait par IA
   (https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content).
 
 ## Grille de choix (chaque critère sur 5, total sur 30)
@@ -97,8 +97,17 @@ La clé et l'identifiant ne sont que dans la configuration du lien Stripe, **jam
 
 ## Publier sur TikTok
 
-Le robot de publication de Youcef ne prend que les vidéos fabriquées par sa plateforme. Tant qu'elle n'accepte pas une vidéo
-déjà montée, Youcef publie à la main : vidéo, texte et lien sont dans `publications.md`.
+Depuis le 30/12/2026, la plateforme de publication accepte une vidéo déjà montée, et le robot du PC la publie dans la nuit, vers 3 h.
+Chaque vidéo a sa fiche dans `outils/video/<vidéo>/fiche.json` : titre, légende mot pour mot, compte et date. Dans le dépôt `automation` :
+
+```bash
+node tools/brain.mjs video film.mp4 fiche.json
+```
+
+- Envoyer seulement une vidéo que Youcef a vue et entendue.
+- `publish_at` : 14 h la veille du jour voulu. La réponse donne le compte et l'heure : les relire.
+- La légende donne l'adresse courte de la page : dans la bio d'un petit compte TikTok, le lien s'affiche mais ne se touche pas.
+- Le PC de Youcef doit être allumé la nuit. Contrôler le lendemain que la vidéo est sortie.
 
 ## Studio Produits
 
