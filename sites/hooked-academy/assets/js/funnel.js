@@ -1,8 +1,9 @@
 // Pages simplifiées de Hooked Academy : une version par formation, même script.
 //   <html data-v="creative">  → version Créative (landing /), visites et inscriptions comptées « a » / source « Landing »
 //   <html data-v="ia">        → version IA (/ia/), visites et inscriptions comptées « ia » / source « Landing IA »
-// La page : la vidéo de présentation, trois gestes, une leçon (ou la plateforme), les prix, l'inscription, quatre
-// questions. Le suivi ne change pas : pixel (PageView par meta-pixel.js, QuizStart, Lead ou LeadNonQualifie après la
+// La page : la vidéo de présentation, trois gestes, une leçon (ou la plateforme), les avis (s'il y en a), les prix,
+// l'inscription, quatre questions, un dernier appel. Chaque section a son bouton vers #inscription (data-pick : il choisit
+// aussi la formule). Le suivi ne change pas : pixel (PageView par meta-pixel.js, QuizStart, Lead ou LeadNonQualifie après la
 // réponse du serveur, Contact au clic WhatsApp, ViewContent vidéo et leçon), écran vidéo d'arrivée (gate.js), ?plan=,
 // ?lang=, UTM, test A/B. Le questionnaire, la règle de qualification et le formulaire sont ceux de quiz.js et store.js.
 // data-root sur <html> : le chemin de la page vers la racine du site ("" pour /, "../" pour /ia/).
@@ -17,6 +18,7 @@ import { wilayaOptions, wilayaName } from '../../data/wilayas.js';
 import { mobileDZ } from '../../data/telephone.js';
 import { OFFRES } from '../../data/offres.js';
 import { DEV_OPEN } from '../../data/sites-apps.js';
+import { AVIS } from '../../data/avis.js';
 import { initPWA } from './pwa.js';
 
 const D = document;
@@ -80,13 +82,16 @@ const catalogue = import('../../data/catalogue.js')
 const form = $('#form');
 const money = (n) => `${new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'fr-FR').format(n)} ${lang === 'ar' ? 'دج' : lang === 'en' ? 'DZD' : 'DA'}`;
 $('select[name="wilaya"]', form).insertAdjacentHTML('beforeend', wilayaOptions(lang).map((o) => `<option value="${o.value}">${esc(o.label)}</option>`).join(''));
-$$('[data-price-s]', form).forEach((el) => (el.textContent = money(OFFRES[el.dataset.priceS])));
+$$('[data-price-s]').forEach((el) => (el.textContent = money(OFFRES[el.dataset.priceS])));
 // L'ancien pack à trois formations devient le Pack complet (Créative + IA) tant que Sites & Apps est fermée
 const pickOffer = (id) => {
   const v = id === 'all' && !DEV_OPEN ? 'both' : id;
   const r = $(`input[name="formation"][value="${v}"]`, form);
   if (r && !r.disabled) r.checked = true;
 };
+// Bouton d'une formation (barre de commande) : sa formule est cochée, puis le questionnaire s'ouvre. Les cartes de prix
+// ont le leur (tarifs.js, onPick)
+$$('a[data-pick]').forEach((a) => a.addEventListener('click', () => pickOffer(a.dataset.pick)));
 // ?plan=creative|ia|sites|pack2|pack3 (lien d'une publicité) : la formule est présélectionnée
 {
   const plan = planFromUrl();
@@ -101,9 +106,13 @@ watchDemo(V === 'creative' ? { lesson: 'a[href="#lecon"], #lv-play' } : {});
 const goTo = (el) => el && scrollTo({ top: el.getBoundingClientRect().top + scrollY - 76, behavior: smooth });
 
 /* Questionnaire de 4 écrans avant le formulaire (quiz.js : il s'ouvre au clic sur tout lien vers #inscription) ---- */
+// Avant les réponses, le cadre du formulaire dit ce qui est demandé, avec un grand bouton
+const OK = '<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>';
 const quiz = mountQuiz({
   form,
   hide: [$('.form-in', form)],
+  lock: `<h3>${esc(t('fn.join.box'))}</h3><ul class="les-list">${['fn.join.b1', 'fn.join.b2', 'fn.join.b3'].map((k) => `<li>${OK}<span>${esc(t(k))}</span></li>`).join('')}</ul>
+    <button class="bt bt--l" type="button"><span>${esc(t('fn.join.go'))}</span><svg class="ic ic--dir" aria-hidden="true"><use href="#i-arrow"/></svg></button>`,
   onDone: () => {
     goTo(form);
     if (fine) setTimeout(() => $('input[name="name"]', form)?.focus({ preventScroll: true }), 700);
@@ -216,10 +225,24 @@ function sentNQ() {
   show(nq);
 }
 
+// Boutons d'action visibles à l'écran : la barre basse du téléphone (#dock) les remplace quand il n'y en a aucun
+const onScreen = new Set();
+const dockIO = new IntersectionObserver((es) => {
+  es.forEach((e) => onScreen[e.isIntersecting ? 'add' : 'delete'](e.target));
+  $('#dock').classList.toggle('is-on', !onScreen.size);
+});
+const watchCta = (el) => dockIO.observe(el);
+
 /* Prix : trois cartes (tarifs.js), le bouton d'une carte coche la formule et ouvre le questionnaire --------------- */
 Promise.all([import('./tarifs.js'), catalogue]).then(([{ mountTarifs }]) =>
   mountTarifs($('#offres'), { theme: 'glass', prices: OFFRES, lessons, first: V, cohort: settings().cohort, onPick: pickOffer }),
-);
+).then(() => $$('.tf-go').forEach(watchCta));
+
+/* Avis des élèves (data/avis.js) : la section reste cachée tant qu'il n'y en a pas -------------------------------- */
+if (AVIS.length) {
+  $('#avis').hidden = false;
+  import('./avis.js').then(({ mountAvis }) => mountAvis($('#av-box'), { list: AVIS, first: V, root: ROOT }));
+}
 
 /* Questions : celles de l'équipe (faq.js, data/faq.json), quatre seulement --------------------------------------- */
 import('./faq.js').then((FAQ) =>
@@ -306,15 +329,8 @@ import('./faq.js').then((FAQ) =>
   const onScroll = () => nav.classList.toggle('is-on', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-  // Barre basse : visible une fois le bouton du haut passé, cachée quand l'inscription est à l'écran
-  const dock = $('#dock');
-  const seen = { cta: true, join: false };
-  const sync = () => dock.classList.toggle('is-on', !seen.cta && !seen.join);
-  $('.cta-zone').dataset.watch = 'cta';
-  $('#inscription').dataset.watch = 'join';
-  const io2 = new IntersectionObserver((es) => es.forEach((e) => ((seen[e.target.dataset.watch] = e.isIntersecting), sync())));
-  io2.observe($('.cta-zone'));
-  io2.observe($('#inscription'));
+  // Barre basse : toujours un bouton à l'écran, jamais deux (elle se cache quand un bouton de la page est visible)
+  $$('main a.bt[href="#inscription"], #inscription').forEach(watchCta);
 
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(

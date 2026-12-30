@@ -23,3 +23,23 @@ de démonstration (`assets/img/espace/`).
 Le suivi ne change pas : PageView, QuizStart, Lead / LeadNonQualifie après la réponse du serveur, Contact,
 ViewContent, écran vidéo d'arrivée (`gate.js`), `?plan=`, `?lang=`, UTM, test A/B (`ia/early.js`, source « Landing » ou
 « Landing IA »). Questionnaire et règle de qualification : `assets/js/quiz.js`.
+
+## Boutons (30 décembre 2026)
+
+Un bouton par section : « Je réserve ma place » et « Voir les prix » en haut, « Commander » sous les trois cartes (avec le
+prix), « Je m'inscris maintenant » à côté de la leçon, « Commander… » sur chaque prix, « Remplir le formulaire » à
+l'inscription, « Commander ma formation » à la fin. Tout lien vers `#inscription` ouvre le questionnaire ;
+`data-pick="creative|ia|both"` choisit la formule. WhatsApp sert aux questions, pas aux commandes : une commande par
+WhatsApp échapperait au formulaire et au suivi des publicités. Sur téléphone, la barre du bas (`#dock`) ne s'affiche que si
+aucun bouton de la page n'est à l'écran.
+
+## Avis des élèves
+
+La section « Ce que disent nos élèves » est prête, avant les prix. Elle reste cachée tant que `data/avis.js` est vide.
+Pour ajouter un avis (vocal ou capture) :
+
+    python3 tools/hooked-academy/avis.py <fichier> 01 --nom Prénom --ville Ville --formation creative|ia|both --texte "ce que dit la personne"
+
+puis coller la ligne affichée dans `data/avis.js`. Les avis de la formation de la page passent en premier.
+**Seulement de vrais avis, avec l'accord de la personne.** Le dépôt est public : prénom et ville uniquement ; sur une
+capture, le numéro, la photo et le nom de famille sont floutés **avant** de l'ajouter.

@@ -368,6 +368,22 @@ html[dir='rtl'] .tf-go i {
   }
 }
 
+/* petits téléphones (360 px) : le nom de la formation ne passe plus sous le prix */
+@media (max-width: 389px) {
+  .tf-one .tf-name {
+    font-size: 22px;
+  }
+  html[lang='ar'] .tf-one .tf-name {
+    font-size: 20px;
+  }
+  .tf-one .tf-num {
+    font-size: 31px;
+  }
+  .tf-one .tf-cur {
+    font-size: 14px;
+  }
+}
+
 /* Bande défilante du pack (thème « cut ») */
 .tf-ribbon {
   display: none;
@@ -668,9 +684,8 @@ html[lang='ar'] .tf[data-theme='glass'] :is(.tf-k, .tf-was, .tf-once) {
 }
 .tf[data-theme='glass'] .tf-one .tf-go {
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.04);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
-  color: var(--txt, #f6f2ea);
+  background: #f6f3ee;
+  color: #0d0c10;
   font-family: var(--f-text);
   transition: background-color 0.3s, box-shadow 0.3s;
 }
@@ -784,8 +799,8 @@ html[lang='ar'] .tf[data-theme='glass'] :is(.tf-k, .tf-was, .tf-once) {
       0 30px 70px -40px var(--cc);
   }
   .tf[data-theme='glass'] .tf-one .tf-go:hover {
-    background: rgb(255 255 255 / 0.1);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+    background: #fff;
+    box-shadow: 0 16px 36px -16px rgb(255 255 255 / 0.5);
   }
   .tf[data-theme='glass'] .tf-go--main:hover {
     transform: translateY(-2px) scale(1.015);

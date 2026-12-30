@@ -87,7 +87,10 @@
       </figure>
     </div>
     <div class="cta-zone" data-h style="--i:5">
-      <a class="bt bt--l" href="#inscription"><span data-i18n="fn.cta">Je réserve ma place</span><svg class="ic ic--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="cta-row">
+        <a class="bt bt--l" href="#inscription"><span data-i18n="fn.cta">Je réserve ma place</span><svg class="ic ic--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="bt bt--g" href="#tarifs" data-i18n="fn.see">Voir les prix</a>
+      </div>
       <p class="cta-sub"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="fn.cta.sub">0 DA aujourd’hui · paiement à la livraison</span></p>
     </div>
     <ul class="facts" data-h style="--i:6">
@@ -110,6 +113,15 @@
         <li class="card" data-r><img src="assets/img/couv-creative-960.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><div class="card-t"><h3 data-i18n="fn.c.l3t">Monter et publier</h3><p data-i18n="fn.c.l3x">Le montage sur ordinateur, avec CapCut et Canva, jusqu’à ta pub de 30 secondes.</p></div></li>
     </ul>
     <div class="dots" id="dots"></div>
+    <!-- Barre de commande : la formation, son prix, et le bouton qui la choisit dans le formulaire (data-pick) -->
+    <div class="buy" data-r>
+      <div class="buy-t"><b data-i18n="fn.c.bar">Formation Créative</b><span><span class="js-lessons" data-track="creative" data-lessons="65">65 leçons</span> · <span data-i18n="fn.fact.darija">En darija</span> · <span data-i18n="fn.fact.year">Accès 1 an</span></span></div>
+      <p class="buy-p"><b data-price-s="creative">20&#8239;000&nbsp;DA</b><small data-i18n="fn.bar.pay">paiement à la livraison</small></p>
+      <div class="buy-a">
+        <a class="bt" href="#inscription" data-pick="creative"><span data-i18n="fn.bar.go">Commander</span><svg class="ic ic--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="bt bt--g" href="#tarifs" data-i18n="fn.see">Voir les prix</a>
+      </div>
+    </div>
   </section>
 
   <!-- 3 · La leçon ======================================================================================== -->
@@ -126,6 +138,10 @@
           <li data-r><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fn.b3">Générateur de prompts inclus</span></li>
           <li data-r><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fn.b4">Un certificat à la fin de la formation</span></li>
       </ul>
+      <div class="cta-in" data-r>
+        <a class="bt bt--m" href="#inscription"><span data-i18n="fn.les.go">Je m’inscris maintenant</span><svg class="ic ic--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="cta-sub"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="fn.cta.sub">0 DA aujourd’hui · paiement à la livraison</span></p>
+      </div>
     </div>
       <figure class="lv" data-r>
         <div class="lv-box" id="lv-box">
@@ -136,6 +152,17 @@
         </div>
         <figcaption data-i18n="fn.les.cap">Extrait de la leçon 1 · Formation Créative</figcaption>
       </figure>
+  </section>
+
+  <!-- Avis des élèves (avis.js, data/avis.js) : la section s'affiche seulement s'il y a de vrais avis -->
+  <section class="avis wrap" id="avis" aria-labelledby="av-t" hidden>
+    <div class="price-head" data-r>
+      <p class="k" data-i18n="fn.av.k">Avis</p>
+      <h2 class="h2" data-i18n="fn.av.t" id="av-t">Ce que disent nos élèves.</h2>
+      <p class="lead" data-i18n="fn.av.x">En audio et en messages, avec leurs mots.</p>
+    </div>
+    <div id="av-box"></div>
+    <div class="cta-row" data-r><a class="bt bt--m" href="#inscription"><span data-i18n="fn.av.go">Moi aussi, je commence</span><svg class="ic ic--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </section>
 
   <!-- 4 · Prix (tarifs.js, thème « glass ») ============================================================== -->
@@ -214,7 +241,7 @@
   <!-- 6 · Quatre questions (faq.js : celles de l'équipe ; ici, le texte de base) ============================== -->
   <section class="faq wrap" id="faq" aria-labelledby="faq-t">
     <div class="faq-in">
-      <div data-r>
+      <div class="faq-h" data-r>
         <p class="k" data-i18n="fn.faq.k">Questions</p>
         <h2 class="h2" data-i18n="fn.faq.t" id="faq-t">Tes questions.</h2>
       </div>
@@ -224,7 +251,22 @@
         <details><summary><span>Combien de temps dure mon accès ?</span><i aria-hidden="true"></i></summary><p>Ton accès dure un an à partir de la validation de ton inscription, pour la ou les formations de ton pack. La date de fin est affichée dans ton profil (« Mon pack »). Tu peux le renouveler auprès de l’équipe sur WhatsApp : ta progression est gardée.</p></details>
         <details><summary><span>Est-ce qu’il y a un certificat ?</span><i aria-hidden="true"></i></summary><p>Oui, un par formation : quand toutes ses leçons sont terminées, les quiz réussis et ton projet final validé par l’équipe (une pub de 30 secondes pour la Formation Créative, le projet de la Formation IA).</p></details>
       </div>
-      <a class="faq-more" id="faq-wa" href="https://wa.me/213558678038" target="_blank" rel="noopener"><svg class="" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="fn.faq.more">Une autre question ? Écris à l’équipe sur WhatsApp</span></a>
+      <div class="faq-w" data-r>
+        <p class="lead" data-i18n="fn.faq.x">Tu ne trouves pas ta réponse ? L’équipe te répond.</p>
+        <a class="bt bt--wa" id="faq-wa" href="https://wa.me/213558678038" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="fn.faq.more">Poser ma question sur WhatsApp</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Dernier appel =================================================================================== -->
+  <section class="end wrap" aria-labelledby="end-t">
+    <div class="end-in" data-r>
+      <h2 class="h2" data-i18n="fn.end.t" id="end-t">On commence ?</h2>
+      <p class="lead" data-i18n="fn.end.x">Tu réserves aujourd’hui, tu paies à la livraison.</p>
+      <div class="cta-row">
+        <a class="bt bt--l" href="#inscription"><span data-i18n="fn.end.go">Commander ma formation</span><svg class="ic ic--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="bt bt--g" href="#tarifs" data-i18n="fn.see">Voir les prix</a>
+      </div>
     </div>
   </section>
 </main>

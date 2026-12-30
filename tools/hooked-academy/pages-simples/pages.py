@@ -35,6 +35,7 @@ def page(v):
     other = (R('') if ia else R('ia/')) if MODE == 'final' else ('../' if ia else 'ia/')
     track = 'ia' if ia else 'creative'
     n_lessons = 62 if ia else 65
+    price = '25&#8239;000&nbsp;DA' if ia else '20&#8239;000&nbsp;DA'
     title = T[f'{p}.meta.title'][0]
     desc = T[f'{p}.meta.desc'][0]
     robots = '<meta name="robots" content="noindex, nofollow">\n<!-- Aperçu : pas encore en ligne à cette adresse -->' if MODE == 'apercu' else ('<meta name="robots" content="noindex, follow">' if ia else '')
@@ -168,7 +169,10 @@ def page(v):
       </figure>
     </div>
     <div class="cta-zone" data-h style="--i:5">
-      <a class="bt bt--l" href="#inscription"><span data-i18n="fn.cta">{fr('fn.cta')}</span>{arrow}</a>
+      <div class="cta-row">
+        <a class="bt bt--l" href="#inscription"><span data-i18n="fn.cta">{fr('fn.cta')}</span>{arrow}</a>
+        <a class="bt bt--g" href="#tarifs" data-i18n="fn.see">{fr('fn.see')}</a>
+      </div>
       <p class="cta-sub">{ic('shield')}<span data-i18n="fn.cta.sub">{fr('fn.cta.sub')}</span></p>
     </div>
     <ul class="facts" data-h style="--i:6">
@@ -189,6 +193,15 @@ def page(v):
 {cards_html}
     </ul>
     <div class="dots" id="dots"></div>
+    <!-- Barre de commande : la formation, son prix, et le bouton qui la choisit dans le formulaire (data-pick) -->
+    <div class="buy" data-r>
+      <div class="buy-t"><b data-i18n="{p}.bar">{fr(p + '.bar')}</b><span><span class="js-lessons" data-track="{track}" data-lessons="{n_lessons}">{n_lessons} leçons</span> · <span data-i18n="fn.fact.darija">{fr('fn.fact.darija')}</span> · <span data-i18n="fn.fact.year">{fr('fn.fact.year')}</span></span></div>
+      <p class="buy-p"><b data-price-s="{track}">{price}</b><small data-i18n="fn.bar.pay">{fr('fn.bar.pay')}</small></p>
+      <div class="buy-a">
+        <a class="bt" href="#inscription" data-pick="{track}"><span data-i18n="fn.bar.go">{fr('fn.bar.go')}</span>{arrow}</a>
+        <a class="bt bt--g" href="#tarifs" data-i18n="fn.see">{fr('fn.see')}</a>
+      </div>
+    </div>
   </section>
 
   <!-- 3 · {'La plateforme' if ia else 'La leçon'} ======================================================================================== -->
@@ -202,8 +215,23 @@ def page(v):
       <ul class="les-list">
 {bullets}
       </ul>
+      <div class="cta-in" data-r>
+        <a class="bt bt--m" href="#inscription"><span data-i18n="fn.les.go">{fr('fn.les.go')}</span>{arrow}</a>
+        <p class="cta-sub">{ic('shield')}<span data-i18n="fn.cta.sub">{fr('fn.cta.sub')}</span></p>
+      </div>
     </div>
 {media}
+  </section>
+
+  <!-- Avis des élèves (avis.js, data/avis.js) : la section s'affiche seulement s'il y a de vrais avis -->
+  <section class="avis wrap" id="avis" aria-labelledby="av-t" hidden>
+    <div class="price-head" data-r>
+      {txt('p', 'fn.av.k', 'k')}
+      {txt('h2', 'fn.av.t', 'h2', ' id="av-t"')}
+      {txt('p', 'fn.av.x', 'lead')}
+    </div>
+    <div id="av-box"></div>
+    <div class="cta-row" data-r><a class="bt bt--m" href="#inscription"><span data-i18n="fn.av.go">{fr('fn.av.go')}</span>{arrow}</a></div>
   </section>
 
   <!-- 4 · Prix (tarifs.js, thème « glass ») ============================================================== -->
@@ -280,14 +308,29 @@ def page(v):
   <!-- 6 · Quatre questions (faq.js : celles de l'équipe ; ici, le texte de base) ============================== -->
   <section class="faq wrap" id="faq" aria-labelledby="faq-t">
     <div class="faq-in">
-      <div data-r>
+      <div class="faq-h" data-r>
         {txt('p', 'fn.faq.k', 'k')}
         {txt('h2', 'fn.faq.t', 'h2', ' id="faq-t"')}
       </div>
       <div class="qa" id="qa">
 {faq_html}
       </div>
-      <a class="faq-more" id="faq-wa" href="https://wa.me/213558678038" target="_blank" rel="noopener">{ic('wa', '')}<span data-i18n="fn.faq.more">{fr('fn.faq.more')}</span></a>
+      <div class="faq-w" data-r>
+        {txt('p', 'fn.faq.x', 'lead')}
+        <a class="bt bt--wa" id="faq-wa" href="https://wa.me/213558678038" target="_blank" rel="noopener">{ic('wa')}<span data-i18n="fn.faq.more">{fr('fn.faq.more')}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Dernier appel =================================================================================== -->
+  <section class="end wrap" aria-labelledby="end-t">
+    <div class="end-in" data-r>
+      {txt('h2', 'fn.end.t', 'h2', ' id="end-t"')}
+      {txt('p', 'fn.end.x', 'lead')}
+      <div class="cta-row">
+        <a class="bt bt--l" href="#inscription"><span data-i18n="fn.end.go">{fr('fn.end.go')}</span>{arrow}</a>
+        <a class="bt bt--g" href="#tarifs" data-i18n="fn.see">{fr('fn.see')}</a>
+      </div>
     </div>
   </section>
 </main>

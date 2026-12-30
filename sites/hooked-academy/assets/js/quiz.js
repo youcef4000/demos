@@ -51,9 +51,11 @@ const ss = {
 
 /**
  * form : le formulaire d'inscription ; hide : ses éléments masqués tant que le questionnaire n'est pas fini ;
+ * lock : le contenu affiché à la place des champs (son premier <button> ouvre le questionnaire ; un court texte et
+ * « Commencer » par défaut) ;
  * onDone(answers) : questionnaire terminé (la page fait défiler jusqu'au formulaire).
  */
-export function mountQuiz({ form, hide = [], onDone = () => {} }) {
+export function mountQuiz({ form, hide = [], lock: lockHTML = '', onDone = () => {} }) {
   const D = document;
   let saved = ss.get();
   let ans = complete(saved) ? saved : {};
@@ -66,7 +68,7 @@ export function mountQuiz({ form, hide = [], onDone = () => {} }) {
   /* Verrou du formulaire : un court texte et « Commencer » à la place des champs ------------------------------ */
   const lock = D.createElement('div');
   lock.className = 'qz-lock';
-  lock.innerHTML = `<p>${esc(t('qz.lock'))}</p><button class="qz-start" type="button">${esc(t('qz.start'))} <i aria-hidden="true">${isRTL ? '←' : '→'}</i></button>`;
+  lock.innerHTML = lockHTML || `<p>${esc(t('qz.lock'))}</p><button class="qz-start" type="button">${esc(t('qz.start'))} <i aria-hidden="true">${isRTL ? '←' : '→'}</i></button>`;
   const edit = D.createElement('p');
   edit.className = 'qz-edit';
   edit.innerHTML = `<button type="button">✓ ${esc(t('qz.edit'))}</button>`;
