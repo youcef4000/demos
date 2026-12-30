@@ -203,6 +203,8 @@ function normCode(s) {
   return /^HA[A-Z0-9]{8}$/.test(c) ? `HA-${c.slice(2, 6)}-${c.slice(6)}` : '';
 }
 
+/** Lien d'un groupe Telegram : https://t.me/+… (invitation) ou https://t.me/nom. */
+const TELEGRAM = /^https:\/\/(?:t|telegram)\.me\/[\w+/-]{4,120}$/i;
 const S = (v, max = 200) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, max) : '');
 const isLesson = (s) => typeof s === 'string' && /^(m|ia|dv)\d{1,2}-l\d{1,2}$/.test(s);
 const isModule = (s) => typeof s === 'string' && /^(m|ia|dv)\d{1,2}$/.test(s);
@@ -695,6 +697,8 @@ export class Plateforme {
     for (const r of this.docs('res')) if (open(r.id)) res[r.id] = JSON.parse(r.v);
     const { rev, v: faq } = this.faqNow();
     const out = { student: { ...st, hasPassword: this.hasPw(st.id) }, res };
+    // Groupe Telegram des étudiants : seulement avec une formation en cours
+    if (tracks.length) out.telegram = this.kv('settings', {}).telegram || '';
     // Accès terminé ou sans formation : plus de questions pro
     if (!tracks.length || !Array.isArray(faq)) return { ...out, faq: null };
     const v = `f${rev}`;
@@ -1473,10 +1477,12 @@ export class Plateforme {
     if (typeof v.cohort === 'string') st.cohort = S(v.cohort, 80);
     if (v.email !== undefined) st.email = normEmail(v.email);
     if (v.phone !== undefined) st.phone = normPhone(v.phone);
+    // Lien Telegram : l'équipe vient de cliquer sur « Envoyer » (rien ne part tout seul) ; on garde la date
+    if (v.telegram === true) st.telegramAt = iso();
     this.saveStudent(st);
     // Accès coupé : les sessions ouvertes tombent tout de suite
     if (!st.active) this.sql.exec("DELETE FROM sessions WHERE role = 'student' AND sub = ?", st.id);
-    this.log('étudiant modifié', st.id);
+    this.log(v.telegram === true ? 'lien Telegram envoyé' : 'étudiant modifié', st.id);
     return json({ student: st });
   }
   async newCode(id) {
@@ -1650,7 +1656,8 @@ export class Plateforme {
 
   state(full = false) {
     const apps = this.sql.exec('SELECT v, meta_log FROM apps ORDER BY at DESC LIMIT 5000').toArray().map(withMeta);
-    const students = this.sql.exec('SELECT v FROM students ORDER BY at DESC LIMIT 5000').toArray().map((r) => JSON.parse(r.v));
+    this.pwColumn();
+    const students = this.sql.exec('SELECT v, pw IS NOT NULL AS pw FROM students ORDER BY at DESC LIMIT 5000').toArray().map((r) => ({ ...JSON.parse(r.v), hasPassword: !!r.pw }));
     students.unshift(this.student(TRAINER.id));
     const res = {};
     for (const r of this.docs('res')) res[r.id] = JSON.parse(r.v);
@@ -1661,6 +1668,12 @@ export class Plateforme {
   async putSettings(req) {
     const v = await readJSON(req);
     const o = { ...this.kv('settings', {}) };
+    // Lien d'invitation du groupe Telegram : jamais public (publicData), donné aux seuls étudiants avec un accès en cours
+    if (v.telegram !== undefined) {
+      const x = S(String(v.telegram ?? ''), 200).replace(/^(?:https?:\/\/)?(?=(?:t|telegram)\.me\/)/i, 'https://');
+      if (x && !TELEGRAM.test(x)) fail(400, 'telegram');
+      o.telegram = x;
+    }
     if (v.whatsapp !== undefined) o.whatsapp = S(String(v.whatsapp), 24).replace(/\D/g, '');
     if (v.cohort !== undefined) o.cohort = S(String(v.cohort), 80);
     if (v.offres && typeof v.offres === 'object') {

@@ -210,7 +210,7 @@ const packed = new Map(); // fichier texte compressé, gardé en mémoire tant q
 // Contenu complet des cours (programme, scripts, voix, traductions) : lu par le serveur seulement (/api/cours)
 const RESERVED = /^\/data\/(programme(-[\w-]+)?\.js|hooked-lab-lecons\.js|narration\.js|voix-off\.js|videos-ecran\.js|i18n\/)/;
 // Réservés aux comptes connectés (élève, démo en cours, équipe) : modèles du studio de prompts, liste des ressources
-const MEMBERS = new Set(['/data/prompts.js', '/ressources/manifest.json']);
+const MEMBERS = new Set(['/data/prompts.js', '/data/prompts-champs.js', '/data/prompts-textes.js', '/data/prompts-medias.js', '/ressources/manifest.json']);
 // Ressources d'une leçon (fiches PDF, fichiers déposés) : seulement pour qui a la leçon
 const RES_RE = /^\/ressources\/((?:m|ia|dv)\d{1,2}-l\d{1,2})\//;
 // Fichiers versionnés (« ?v= » dans l'adresse) : gardés un an par le navigateur

@@ -115,7 +115,7 @@ function askMotif(a) {
 const enc = encodeURIComponent;
 
 /** Message d'erreur lisible pour une réponse du serveur. */
-const errText = (e) => t(`ad.err.${['network', 'no_server', 'rate', 'auth', 'too_large', 'type', 'signature', 'exists', 'fields', 'bad', 'bad_code', 'done'].includes(e?.code) ? e.code : e?.status === 429 ? 'rate' : 'generic'}`);
+const errText = (e) => t(`ad.err.${['network', 'no_server', 'rate', 'auth', 'too_large', 'type', 'signature', 'exists', 'fields', 'bad', 'bad_code', 'done', 'telegram'].includes(e?.code) ? e.code : e?.status === 429 ? 'rate' : 'generic'}`);
 /**
  * Action sur le serveur : renvoie le résultat, ou null après avoir affiché l'erreur.
  * Session expirée : retour à l'écran de connexion.
@@ -283,6 +283,40 @@ const demoLeft = (a) => {
 };
 /** Page d'origine d'une démo : « Landing IA · écran vidéo ». */
 const demoFrom = (a) => `${srcLabel(a.source)} · ${t(`ad.from.${a.demo?.from || 'app'}`)}`;
+
+/** Groupe Telegram : le message part seulement quand l'équipe clique ; la date du dernier envoi reste sur la fiche. */
+const tgText = (st, l) => tIn(l, 'ad.msg.telegram', { name: st?.firstName || firstOf(st?.name), url: D.settings.telegram || '' });
+const tgState = (s) => (s.telegramAt ? t('ad.tg.sent', { d: esc(fmtDT(s.telegramAt)) }) : t('ad.tg.no'));
+const tgBox = (s) => `<section class="card tg-box"><p class="card-k">${icon('send', { size: 14 })} ${t('ad.tg.k')}</p>${
+  D.settings.telegram
+    ? `<p class="muted" data-tgst>${tgState(s)}</p><div class="acts"><a class="b b--s${s.telegramAt ? '' : ' b--or'}" data-wa="telegram" data-tgsend href="#" target="_blank" rel="noopener">${icon('whatsapp', { size: 16 })} ${t('ad.tg.send')}</a><button class="b b--s" type="button" data-copy="telegram">${icon('copy', { size: 16 })} ${t('ad.copy')}</button></div>`
+    : `<p class="muted">${t('ad.tg.need')}</p><div class="acts"><a class="b b--s" href="#/reglages" data-x>${icon('settings', { size: 15 })} ${t('ad.tg.set')}</a></div>`
+}</section>`;
+function bindTg(box, s) {
+  $('[data-tgsend]', box)?.addEventListener('click', async () => {
+    const r = await act(() => api('PATCH', `admin/students/${enc(s.id)}`, { telegram: true }));
+    if (!r) return;
+    s.telegramAt = r.student.telegramAt;
+    const el = $('[data-tgst]', box);
+    if (el) el.innerHTML = tgState(s);
+    $('[data-tgsend]', box)?.classList.remove('b--or');
+  });
+}
+/** Depuis la liste des étudiants : le message du groupe, à envoyer. */
+function openTelegram(s) {
+  const app = D.applications.find((a) => a.id === s.appId || (s.email && a.email === s.email));
+  const pref = lgOf(app);
+  const { dw } = drawer(
+    t('ad.tg.k'),
+    `${drawerHead(t('ad.tg.k'), stuName(s))}
+    ${D.settings.telegram ? `${mlSwitch(pref)}<div class="msg" data-msg="telegram"></div>` : ''}
+    ${s.phone ? '' : `<p class="muted" style="margin:0;font-size:13px">${t('ad.acc.noPhone')}</p>`}
+    ${tgBox(s)}`,
+    viewStudents,
+  );
+  bindMsgs(dw, s.phone, { telegram: (l) => tgText(s, l) }, { pref, key: app?.id || s.id });
+  bindTg(dw, s);
+}
 
 /** Sélecteur de langue des messages. `pref` : langue choisie par l'inscrit sur la landing (pastille). */
 const mlSwitch = (pref = null) =>
@@ -1043,6 +1077,7 @@ function openApp(id, validation = null) {
           ? `<section class="card acc-card"><p class="card-k" style="color:var(--body)">${icon('check', { size: 14 })} ${t(validation?.renewed ? 'ad.renew.done' : 'ad.dw.active')}</p><p class="muted" style="margin:0 0 10px;font-size:13.5px">${t(validation?.renewed ? 'ad.renew.x' : 'ad.code.hidden')}</p><div class="acts"><button class="b b--s" type="button" data-newcode>${icon('key', { size: 15 })} ${t('ad.code.new')}</button></div></section>`
           : ''
     }
+    ${access ? tgBox(st) : ''}
     <dl class="dl">
       <dt>${t('ad.f.wa')}</dt><dd dir="ltr">${esc(a.phone || '—')}</dd>
       ${others.length ? `<dt><span class="fm dup">${t('ad.dup')}</span></dt><dd class="ap-dups">${others.map((x) => `<button class="b b--s" type="button" data-goapp="${esc(x.id)}">${esc(exText(x.name))} · ${esc(fmtD(x.createdAt))} · ${esc(stLabel(x.status))}</button>`).join('')}<small class="muted ap-pack-x">${t('ad.f.dupX')}</small></dd>` : ''}
@@ -1084,7 +1119,8 @@ function openApp(id, validation = null) {
     <section><p class="card-k">${t('ad.dw.history')}</p><div class="hist">${a.history.map((h) => `<span>${esc(fmtDT(h.at))} — ${esc(stLabel(h.status))} <span class="muted">(${esc(byLabel(h.by))})</span></span>`).join('')}</div></section>`,
     route,
   );
-  bindMsgs(dw, a.phone, { contact: (l) => contactText(a, l), ...(access && code ? { welcome: (l) => welcomeText(st, l, code) } : {}) }, { pref: lgOf(a), key: a.id });
+  bindMsgs(dw, a.phone, { contact: (l) => contactText(a, l), ...(access && code ? { welcome: (l) => welcomeText(st, l, code) } : {}), ...(access ? { telegram: (l) => tgText(st, l) } : {}) }, { pref: lgOf(a), key: a.id });
+  if (access) bindTg(dw, st);
   $('[data-contact]', dw).addEventListener('click', () => {
     if (a.status === 'nouvelle') setStatus(a.id, 'contactee', 'Équipe (WhatsApp)');
   });
@@ -1263,8 +1299,8 @@ function viewStudents() {
   const acts = (s, full) =>
     s.protected
       ? ''
-      : `<div class="acts">${accBtn(s, full)}<button class="b b--s" data-send="${esc(s.id)}" type="button" ${full ? '' : `aria-label="${esc(t('ad.code.new'))}" title="${esc(t('ad.code.new'))}"`}>${icon('whatsapp', { size: 15 })}${full ? ` ${t('ad.code.new')}` : ''}</button><button class="b b--s ${s.active ? 'b--danger' : 'b--ok'}" data-act="${esc(s.id)}" type="button">${t(s.active ? 'ad.st.suspend' : 'ad.st.reactivate')}</button><button class="b b--s b--danger b--i" data-del="${esc(s.id)}" type="button" aria-label="${esc(t('ad.st2.del'))}" title="${esc(t('ad.st2.del'))}">${icon('x', { size: 15 })}</button></div>`;
-  const code = (s) => (s.protected ? `<span class="muted" title="${esc(t('ad.st.protectedHint'))}">${lock}</span>` : `<span class="muted" title="${esc(t('ad.code.hidden'))}" dir="ltr">HA-••••-••••</span>`);
+      : `<div class="acts">${accBtn(s, full)}<button class="b b--s" data-send="${esc(s.id)}" type="button" ${full ? '' : `aria-label="${esc(t('ad.code.new'))}" title="${esc(t('ad.code.new'))}"`}>${icon('whatsapp', { size: 15 })}${full ? ` ${t('ad.code.new')}` : ''}</button><button class="b b--s${s.telegramAt ? ' is-sent' : ''}" data-tg="${esc(s.id)}" type="button" ${full ? '' : `aria-label="${esc(t('ad.tg.send'))}" title="${esc(t('ad.tg.send'))}"`}>${icon('send', { size: 15 })}${full ? ` ${t('ad.tg.short')}` : ''}</button><button class="b b--s ${s.active ? 'b--danger' : 'b--ok'}" data-act="${esc(s.id)}" type="button">${t(s.active ? 'ad.st.suspend' : 'ad.st.reactivate')}</button><button class="b b--s b--danger b--i" data-del="${esc(s.id)}" type="button" aria-label="${esc(t('ad.st2.del'))}" title="${esc(t('ad.st2.del'))}">${icon('x', { size: 15 })}</button></div>`;
+  const code = (s) => (s.protected ? `<span class="muted" title="${esc(t('ad.st.protectedHint'))}">${lock}</span>` : s.hasPassword ? `<span class="pw-ok" title="${esc(t('ad.pw.okx'))}">${icon('check', { size: 13 })} ${t('ad.pw.ok')}</span>` : `<span class="muted" title="${esc(t('ad.code.hidden'))}"><span dir="ltr">HA-••••-••••</span><br><small>${t('ad.pw.no')}</small></span>`);
   const access = (s) => {
     if (s.demo) return '<small class="muted">—</small>';
     const tr = S.accessOf(s);
@@ -1296,6 +1332,7 @@ function viewStudents() {
       .join('')}</div>`,
   );
   $('#addst').addEventListener('click', addStudentDrawer);
+  $$('[data-tg]').forEach((b) => b.addEventListener('click', () => openTelegram(d.students.find((x) => x.id === b.dataset.tg))));
   $$('[data-send]').forEach((b) => b.addEventListener('click', () => newCode(d.students.find((x) => x.id === b.dataset.send))));
   $$('[data-del]').forEach((b) =>
     b.addEventListener('click', async () => {
@@ -2287,8 +2324,10 @@ function viewSettings() {
         <p class="card-k">${icon('settings', { size: 14 })} ${t('ad.set2.general')}</p>
         <label class="lbl">${t('ad.set.cohort')}<input class="in" name="cohort" value="${esc(st.cohort)}" maxlength="80"></label>
         <label class="lbl">${t('ad.set.wa')}<input class="in" name="whatsapp" value="${esc(st.whatsapp)}" inputmode="tel" dir="ltr" maxlength="24"></label>
+        <label class="lbl">${t('ad.set.tg')}<input class="in" name="telegram" value="${esc(st.telegram || '')}" type="text" inputmode="url" dir="ltr" maxlength="200" placeholder="https://t.me/+…" autocomplete="off"></label>
+        <p class="muted" style="margin:0;font-size:13px">${t('ad.set.tgP')}</p>
         <fieldset class="set-prices"><legend>${t('ad.set2.prices')}</legend>
-          ${['creative', 'ia', 'dev', 'both', 'all'].map((k) => `<label class="lbl">${esc(fmLabel(k, true))}<span class="set-da"><input class="in" name="of-${k}" type="number" min="1" max="10000000" step="100" value="${of[k]}" dir="ltr"><b>DA</b></span></label>`).join('')}
+          ${['creative', 'ia', 'dev', 'both', 'all'].map((k) => `<label class="lbl">${esc(fmLabel(k, true))}<span class="set-da"><input class="in" name="of-${k}" type="number" min="100" max="10000000" step="50" value="${of[k]}" dir="ltr"><b>DA</b></span></label>`).join('')}
         </fieldset>
         <p class="muted" style="margin:0;font-size:13px">${t('ad.set2.pricesP')}</p>
         <button class="b b--or" type="submit">${t('ad.set.save')}</button>
@@ -2320,7 +2359,7 @@ function viewSettings() {
   $('#sf').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.target.elements;
-    const body = { cohort: f.cohort.value.trim(), whatsapp: f.whatsapp.value.trim(), offres: Object.fromEntries(['creative', 'ia', 'dev', 'both', 'all'].map((k) => [k, Number(f[`of-${k}`].value)])) };
+    const body = { cohort: f.cohort.value.trim(), whatsapp: f.whatsapp.value.trim(), telegram: f.telegram.value.trim(), offres: Object.fromEntries(['creative', 'ia', 'dev', 'both', 'all'].map((k) => [k, Number(f[`of-${k}`].value)])) };
     if (await act(() => api('PUT', 'admin/settings', body))) reloadPage(t('ad.set.saved'));
   });
   $('#pwf').addEventListener('submit', async (e) => {

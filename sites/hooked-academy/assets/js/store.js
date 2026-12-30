@@ -235,7 +235,7 @@ function opened(data) {
   const dirty = JSON.stringify(progress) !== JSON.stringify(st.progress || emptyProgress());
   // Même version de la FAQ que sur cet appareil : le serveur ne la renvoie pas
   if (!(data.faqV && data.faq === undefined)) keepFaq(data.faq, data.faqV);
-  write({ student: { ...st, progress }, member: { res: data.res || {} }, dirty, at: Date.now() });
+  write({ student: { ...st, progress }, member: { res: data.res || {}, telegram: data.telegram || '' }, dirty, at: Date.now() });
   if (dirty) sync(true);
   return read().student;
 }
@@ -329,7 +329,7 @@ export function currentStudent() {
 /** Contenus réservés aux membres : FAQ de l'assistant pro, ressources de leurs formations. */
 export const member = () => {
   const c = read();
-  return { faq: c && !c.demo ? ((faqMem ||= readFaq())?.faq ?? c.member?.faq ?? null) : null, res: c?.member?.res || {} };
+  return { faq: c && !c.demo ? ((faqMem ||= readFaq())?.faq ?? c.member?.faq ?? null) : null, res: c?.member?.res || {}, telegram: (c && !c.demo && c.member?.telegram) || '' };
 };
 
 /** Inscription envoyée depuis la landing. Renvoie { ok, id } ; lève ApiError si le serveur ne répond pas. */

@@ -1,12 +1,12 @@
 // Studio de prompts (#/prompts et #/prompts/<modèle>) — page de l'espace étudiant.
-// Les modèles et le moteur sont dans data/prompts.js ; ici : le choix du modèle, le formulaire, l'aperçu annoté
-// (chaque partie du prompt est nommée et expliquée), la force du prompt, le mode expert, « Mon contexte »
-// (la marque de l'élève, ajoutée à ses prompts) et ses prompts récents. Ces deux derniers restent sur cet
-// appareil (localStorage) : ce sont des aides de confort, rien de plus.
+// Les modèles et le moteur sont dans data/prompts.js ; ici : la recherche et le choix du modèle, le formulaire, l'aperçu
+// annoté (chaque partie du prompt est nommée et expliquée), la force du prompt, la version courte ou détaillée, les
+// phrases « Et après ? », « Mon contexte » (la marque de l'élève, ajoutée à ses prompts) et ses prompts récents. Ces deux
+// derniers restent sur cet appareil (localStorage) : ce sont des aides de confort, rien de plus.
 
 import { t, lang } from './i18n.js';
 import { icon } from './icons.js';
-import { GROUPS, FIELDS, OPTS, TEMPLATES, byId, DEMO_TEMPLATES, buildPrompt, strength } from '../../data/prompts.js';
+import { GROUPS, FIELDS, OPTS, TEMPLATES, byId, DEMO_TEMPLATES, HOT, FOLLOW, buildPrompt, strength } from '../../data/prompts.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -20,9 +20,10 @@ const TOOLS = {
   claude: { name: 'Claude', url: 'https://claude.ai/new', q: 'https://claude.ai/new?q=' },
   gemini: { name: 'Gemini', url: 'https://gemini.google.com/app' },
   elevenlabs: { name: 'ElevenLabs', url: 'https://elevenlabs.io/app/speech-synthesis/text-to-speech' },
-  veo: { name: 'Flow (Veo)', url: 'https://labs.google/fx/tools/flow' },
-  kling: { name: 'Kling', url: 'https://app.klingai.com/' },
+  veo: { name: 'Google Flow', url: 'https://labs.google/fx/tools/flow' },
+  kling: { name: 'Kling', url: 'https://kling.ai/' },
   higgsfield: { name: 'Higgsfield', url: 'https://higgsfield.ai' },
+  suno: { name: 'Suno', url: 'https://suno.com/create' },
   claudecode: { name: 'Claude Code', url: 'https://claude.ai/code' },
   codex: { name: 'Codex', url: 'https://chatgpt.com/codex' },
   lovable: { name: 'Lovable', url: 'https://lovable.dev' },
@@ -32,25 +33,20 @@ const TOOL_OF = { gemini: 'gemini', chatgpt: 'chatgpt', higgsfield: 'higgsfield'
 const PREFILL_MAX = 6000;
 
 const SOURCES = [
+  ['OpenAI · GPT-6.3', 'https://developers.openai.com/api/docs/guides/latest-model'],
   ['Anthropic · Claude', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices'],
-  ['OpenAI · GPT-5.2', 'https://developers.openai.com/cookbook/examples/gpt-5/gpt-5-2_prompting_guide'],
-  ['Google · Nano Banana', 'https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana'],
-  ['Google · Veo 3.1', 'https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1'],
-  ['Kling', 'https://kling.ai/blog/kling-ai-negative-prompts-fix-video-distortion'],
-  ['ElevenLabs v3', 'https://elevenlabs.io/docs/best-practices/prompting/eleven-v3'],
+  ['Google · Nano Banana', 'https://ai.google.dev/gemini-api/docs/image-generation'],
+  ['OpenAI · Images', 'https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide'],
+  ['Google · Gemini Omni', 'https://ai.google.dev/gemini-api/docs/omni'],
+  ['Kling 3.0', 'https://kling.ai/blog/kling-ai-prompt-guide'],
+  ['Seedance', 'https://docs.byteplus.com/docs/en/modelark/seedance-2-5-prompt-guide'],
+  ['ElevenLabs', 'https://elevenlabs.io/docs/best-practices/prompting'],
 ];
-const LEARN = [
-  ['target', 1],
-  ['layers', 2],
-  ['info', 3],
-  ['check', 4],
-  ['grid', 5],
-  ['star', 6],
-  ['shield', 7],
-  ['help', 8],
-  ['image', 9],
-  ['mic', 10],
-];
+const LEARN = ['target', 'user', 'layers', 'scissors', 'check', 'repeat'];
+/** Cartes montrées d'abord sur téléphone (les autres : bouton « Voir les autres »). */
+const FIRST = 6;
+/** Recherche sans accents ni majuscules. */
+const plain = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g, '').replace(/[’']/g, ' ');
 const BRAND_KEYS = ['name', 'what', 'city', 'aud', 'voice', 'always'];
 
 /* ------------------------------------------------------------------ */
@@ -124,11 +120,14 @@ export function viewStudio(ctx) {
   mem.opts ||= {};
   mem.hist ||= [];
   mem.brand ||= {};
-  if (typeof mem.expert !== 'boolean') mem.expert = true;
+  // Décembre 2026 : la version courte est conseillée par défaut (les guides récents demandent des prompts plus courts)
+  if (typeof mem.expert !== 'boolean' || mem.v !== 2) mem.expert = false;
+  mem.v = 2;
   if (typeof mem.ask !== 'boolean') mem.ask = false;
   if (typeof mem.useBrand !== 'boolean') mem.useBrand = true;
-  let tpl = byId[ctx.tplId] || byId[mem.tpl] || TEMPLATES[0];
-  let group = 'all';
+  let tpl = byId[ctx.tplId] || byId[mem.tpl] || (demo ? TEMPLATES[0] : byId[HOT[0]]);
+  let group = ctx.tplId && byId[ctx.tplId] ? byId[ctx.tplId].g : 'hot';
+  let all = false; // téléphone : toutes les cartes du groupe sont dépliées
   let raw = false;
   const persist = () => save(me?.id, mem);
   const locked = (id) => demo && !DEMO_TEMPLATES.includes(id);
@@ -144,7 +143,6 @@ export function viewStudio(ctx) {
           <p class="ps-lead">${t('app.ps.lead')}</p>
           <ul class="ps-badges">
             <li>${icon('layers', { size: 14 })} ${t('app.ps.b1', { n: TEMPLATES.length })}</li>
-            <li>${icon('bolt', { size: 14 })} ${t('app.ps.b2')}</li>
             <li>${icon('globe', { size: 14 })} ${t('app.ps.b3')}</li>
             <li>${icon('clock', { size: 14 })} ${t('app.ps.b4')}</li>
           </ul>
@@ -164,17 +162,14 @@ export function viewStudio(ctx) {
       </section>
 
       <section class="ps-pick" aria-label="${esc(t('app.ps.pick'))}">
+        <label class="ps-find">${icon('search', { size: 18 })}<input class="in" id="ps-q" type="search" autocomplete="off" placeholder="${esc(t('app.ps.find.ph'))}" aria-label="${esc(t('app.ps.find'))}"></label>
         <div class="seg ps-gs" id="ps-gs" role="group" aria-label="${esc(t('app.ps.pick'))}">
-          <button type="button" data-g="all" aria-pressed="true">${t('app.ps.all')}</button>
-          ${GROUPS.map((g) => `<button type="button" data-g="${g.id}" aria-pressed="false">${icon(g.icon, { size: 15 })} ${esc(pick(g.title))}</button>`).join('')}
+          <button type="button" data-g="hot" aria-pressed="false">${icon('fire', { size: 15 })} ${t('app.ps.hot')}</button>
+          ${GROUPS.map((g) => `<button type="button" data-g="${g.id}" aria-pressed="false">${icon(g.icon, { size: 15 })} ${esc(pick(g.title))} <small>${TEMPLATES.filter((x) => x.g === g.id).length}</small></button>`).join('')}
         </div>
-        <div class="ps-tpls" id="ps-tpls">${TEMPLATES.map(
-          (x) => `<button type="button" class="ps-tpl" data-id="${x.id}" data-g="${x.g}" aria-pressed="false">
-            <span class="ps-tpl-ic">${icon(x.icon, { size: 20 })}</span>
-            <span class="ps-tpl-t"><b>${esc(pick(x.title))}</b><small>${esc(pick(x.sub))}</small></span>
-            ${locked(x.id) ? `<span class="ps-tpl-lk">${icon('lock', { size: 13 })}</span>` : ''}
-          </button>`,
-        ).join('')}</div>
+        <div class="ps-tpls" id="ps-tpls"></div>
+        <p class="ps-none muted" id="ps-none" role="status" hidden>${t('app.ps.find.none')}</p>
+        <button class="b b--s ps-all" type="button" id="ps-all" hidden></button>
       </section>
 
       <section class="card ps-ws" id="ps-ws" aria-labelledby="ps-ws-h"></section>
@@ -203,7 +198,7 @@ export function viewStudio(ctx) {
         <h2 id="ps-learn-h">${t('app.ps.learn.t')}</h2>
         <p class="muted">${t('app.ps.learn.x')}</p>
         <ol class="ps-learn-g">${LEARN.map(
-          ([ic, n]) => `<li><span class="ps-learn-ic">${icon(ic, { size: 18 })}</span><div><b>${t(`app.ps.l${n}.t`)}</b><p>${t(`app.ps.l${n}.x`)}</p></div></li>`,
+          (ic, i) => `<li><span class="ps-learn-ic">${icon(ic, { size: 18 })}</span><div><b>${t(`app.ps.l${i + 1}.t`)}</b><p>${t(`app.ps.l${i + 1}.x`)}</p></div></li>`,
         ).join('')}</ol>
         <p class="ps-src muted">${t('app.ps.learn.src')} ${SOURCES.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</p>
       </section>
@@ -212,13 +207,49 @@ export function viewStudio(ctx) {
 
   /* -------------------------- choix du modèle -------------------------- */
 
+  const card = (x, i) => `<button type="button" class="ps-tpl${i >= FIRST ? ' is-x' : ''}" data-id="${x.id}" data-g="${x.g}" aria-pressed="${x.id === tpl.id}">
+            <span class="ps-tpl-ic">${icon(x.icon, { size: 20 })}</span>
+            <span class="ps-tpl-t"><b>${esc(pick(x.title))}</b><small>${esc(pick(x.sub))}</small></span>
+            ${locked(x.id) ? `<span class="ps-tpl-lk">${icon('lock', { size: 13 })}</span>` : x.isNew ? `<span class="ps-tpl-n">${t('app.ps.new')}</span>` : ''}
+          </button>`;
   const markTpl = () => $$('#ps-tpls .ps-tpl').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === tpl.id)));
+  /** Cartes du groupe choisi, ou résultats de la recherche (dans tous les groupes). */
+  function drawPick() {
+    const q = plain($('#ps-q').value).split(/\s+/).filter((w) => w.length > 1);
+    const list = q.length
+      ? TEMPLATES.filter((x) => {
+          const hay = plain(`${pick(x.title)} ${pick(x.sub)} ${pick(groupOf(x.g).title)} ${x.id}`);
+          return q.every((w) => hay.includes(w));
+        })
+      : group === 'hot'
+        ? HOT.map((id) => byId[id])
+        : TEMPLATES.filter((x) => x.g === group);
+    $('#ps-tpls').innerHTML = list.map(card).join('');
+    $('#ps-tpls').classList.toggle('is-all', all);
+    $('#ps-none').hidden = !!list.length;
+    const more = $('#ps-all');
+    more.hidden = all || list.length <= FIRST;
+    more.textContent = t(list.length - FIRST > 1 ? 'app.ps.more' : 'app.ps.more1', { n: list.length - FIRST });
+    $$('#ps-gs button').forEach((x) => x.setAttribute('aria-pressed', String(!q.length && x.dataset.g === group)));
+  }
   $('#ps-gs').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-g]');
     if (!b) return;
     group = b.dataset.g;
-    $$('#ps-gs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    $$('#ps-tpls .ps-tpl').forEach((c) => (c.hidden = group !== 'all' && c.dataset.g !== group));
+    all = false;
+    $('#ps-q').value = '';
+    drawPick();
+    b.scrollIntoView({ block: 'nearest', inline: 'center' });
+  });
+  $('#ps-q').addEventListener('input', () => {
+    all = false;
+    drawPick();
+  });
+  $('#ps-all').addEventListener('click', () => {
+    const at = $$('#ps-tpls .ps-tpl')[FIRST];
+    all = true;
+    drawPick();
+    $(`#ps-tpls [data-id="${at?.dataset.id}"]`)?.focus({ preventScroll: true });
   });
   $('#ps-tpls').addEventListener('click', (e) => {
     const b = e.target.closest('.ps-tpl');
@@ -228,6 +259,12 @@ export function viewStudio(ctx) {
 
   function choose(id, scroll) {
     tpl = byId[id] || tpl;
+    // Modèle ouvert depuis une suite ou l'historique : sa famille s'affiche au-dessus
+    if (!$(`#ps-tpls [data-id="${tpl.id}"]`)) {
+      group = tpl.g;
+      $('#ps-q').value = '';
+      drawPick();
+    }
     mem.tpl = tpl.id;
     persist();
     history.replaceState(null, '', `#/prompts/${tpl.id}`);
@@ -255,8 +292,8 @@ export function viewStudio(ctx) {
           tpl.media
             ? ''
             : `<div class="ps-mode" role="group" aria-label="${esc(t('app.ps.mode'))}">
-          <button type="button" data-m="expert" aria-pressed="${mem.expert}">${icon('bolt', { size: 14 })} ${t('app.ps.expert')}</button>
-          <button type="button" data-m="quick" aria-pressed="${!mem.expert}">${t('app.ps.quick')}</button>
+          <button type="button" data-m="quick" aria-pressed="${!mem.expert}">${icon('bolt', { size: 14 })} ${t('app.ps.quick')}</button>
+          <button type="button" data-m="expert" aria-pressed="${mem.expert}">${t('app.ps.expert')}</button>
           <small id="ps-mode-x">${t(mem.expert ? 'app.ps.expert.x' : 'app.ps.quick.x')}</small>
         </div>`
         }
@@ -327,6 +364,10 @@ export function viewStudio(ctx) {
           </div>
           <p class="ps-note" id="ps-note"></p>
           <div class="ps-act" id="ps-act"></div>
+          <details class="ps-fol"><summary>${icon('repeat', { size: 15 })} <b>${t('app.ps.fol.t')}</b><span class="ps-pm" aria-hidden="true"></span></summary>
+            <p class="muted">${t('app.ps.fol.x')}</p>
+            ${(FOLLOW[tpl.g] || []).map((x) => `<button type="button" class="ps-fol-b" data-fol>${icon('copy', { size: 14 })}<span dir="auto">${esc(pick(x))}</span></button>`).join('')}
+          </details>
           <div class="ps-next" id="ps-next"></div>
         </div>
       </div>`;
@@ -393,6 +434,11 @@ export function viewStudio(ctx) {
       draw();
       $(`#ps-${tpl.req[0]}`, ws)?.focus();
     });
+    $$('[data-fol]', ws).forEach((b) =>
+      b.addEventListener('click', async () => {
+        if (await copyText($('span', b).textContent)) toast(`${icon('check', { size: 18 })} ${t('app.ps.copied')}`);
+      }),
+    );
     $('#ps-raw', ws).addEventListener('click', () => {
       raw = !raw;
       draw();
@@ -450,16 +496,15 @@ export function viewStudio(ctx) {
     $('#ps-bar', ws).style.width = `${S.score}%`;
     $('#ps-tip', ws).innerHTML = S.missing
       ? `${icon('info', { size: 14 })} ${esc(pick(FIELDS[S.missing].tip))}`
-      : !tpl.media && !mem.expert
-        ? `${icon('bolt', { size: 14 })} ${t('app.ps.tip.expert')}`
-        : !tpl.media && !brand
-          ? `${icon('user', { size: 14 })} ${t('app.ps.tip.brand')}`
-          : `${icon('check', { size: 14 })} ${t('app.ps.tip.ok')}`;
+      : !tpl.media && !brand
+        ? `${icon('user', { size: 14 })} ${t('app.ps.tip.brand')}`
+        : `${icon('check', { size: 14 })} ${t('app.ps.tip.ok')}`;
     // Notes selon le type
     const notes = [];
     if (tpl.media) notes.push(t('app.ps.note.media'));
-    if (tpl.media && o.ref === 'yes') notes.push(t('app.ps.note.ref'));
-    if (tpl.media === 'video' && o.vtool === 'veo') notes.push(t('app.ps.note.veo'));
+    if (tpl.media && (o.ref === 'yes' || tpl.media === 'edit')) notes.push(t('app.ps.note.ref'));
+    if (tpl.media === 'video' && tpl.fields.includes('d')) notes.push(t('app.ps.note.veo'));
+    if (tpl.note) notes.push(t(`app.ps.note.${tpl.note}`));
     if (tpl.code) notes.push(t('app.ps.note.code'));
     if (tpl.id === 'voix') notes.push(t('app.ps.note.voice'));
     $('#ps-note', ws).innerHTML = notes.map((n) => `<span>${icon('info', { size: 14 })} ${n}</span>`).join('');
@@ -562,10 +607,10 @@ export function viewStudio(ctx) {
     drawWorkspace();
   });
 
-  markTpl();
+  drawPick();
   drawWorkspace();
   drawHist();
   ctxStatus();
   if (ctx.tplId && byId[ctx.tplId]) requestAnimationFrame(() => choose(ctx.tplId, true));
-  enter?.('.ps-hero, .ps-tpl, .ps-ws, .ps-more > *, .ps-learn');
+  enter?.('.ps-hero, .ps-pick, .ps-ws, .ps-more > *, .ps-learn');
 }

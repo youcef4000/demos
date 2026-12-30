@@ -12,8 +12,9 @@ juste sous l'accueil, et bouton central de la barre du bas sur téléphone. Elle
 
 | Fonction | Détail |
 |---|---|
-| 18 modèles, 5 familles | Créative (hooks, angles et objections, script, plan de tournage, analyse d'une pub, texte d'annonce) · IA (image produit, retouche, vidéo, voix off ElevenLabs v3, storyboard complet) · Sites & Apps (site vitrine, fonctionnalité, bug, audit de sécurité) · Vendre (prospection, offre en 3 formules) · Mieux prompter (améliorer mon prompt) |
-| Mode Expert / Rapide | Expert : rôle, contexte, tâche, méthode, règles avec leur raison, exemples, format, vérification notée, gestion des infos manquantes, le tout en balises. Rapide : la version courte, avec des titres. |
+| 77 modèles, 6 familles (décembre 2026) | Créative 14 · Images IA 14 · Vidéo & voix IA 13 · Sites & Apps 13 · Vendre 12 · Mieux prompter 11. La sélection « Tendances » (`HOT`) s'ouvre en premier. |
+| Recherche | « Que veux-tu faire ? » cherche dans le titre et le sous-titre des modèles, dans la langue de la page. Sur téléphone, 6 cartes puis « Voir les n autres ». |
+| Court / Détaillé | Court (par défaut depuis décembre 2026 : les guides récents demandent des prompts plus courts) : l'essentiel, avec des titres. Détaillé : rôle, contexte, tâche, méthode, règles avec leur raison, exemples, format, vérification notée, gestion des infos manquantes, le tout en balises. |
 | Aperçu annoté | Chaque partie du prompt est nommée et colorée (survol : pourquoi elle sert). « Texte brut » montre exactement ce qui est copié. |
 | Force du prompt | Note de 0 à 100 et le prochain conseil (champ qui manque, mode expert, contexte de marque). |
 | Options | Nombre, langue du résultat (darija en lettres arabes ou latines, français, arabe, anglais), plateforme, ton, durée, format, outil, mouvement de caméra, son, etc. |
@@ -21,6 +22,7 @@ juste sous l'accueil, et bouton central de la barre du bas sur téléphone. Elle
 | Prompts récents | Les 12 derniers prompts copiés, à recopier ou rouvrir. |
 | Étape suivante | Chaîne de prompts : hooks → script → tournage / voix off → storyboard…, les champs suivent. |
 | Ouvrir dans… | ChatGPT et Claude s'ouvrent avec le prompt pré-rempli (s'il n'est pas trop long) ; les autres outils s'ouvrent et le prompt est déjà copié. |
+| Et après ? | Sous le prompt, les phrases à envoyer ensuite pour améliorer la réponse (`FOLLOW`). |
 | Leçons | Sous la vidéo d'une leçon dont le module a un modèle (ex. M02 → hooks, IA02 → image, D04 → site vitrine), une carte « Générer le prompt de cette leçon ». |
 | Compte démo | 3 modèles ouverts (hooks, image produit, site vitrine) ; les autres affichent « s'ouvre à l'inscription ». |
 
@@ -62,6 +64,10 @@ Règle de la maison appliquée partout : aucun avis, chiffre ou promesse invent�
 - [ElevenLabs — Prompting Eleven v3](https://elevenlabs.io/docs/best-practices/prompting/eleven-v3)
 
 ## Ajouter ou modifier un modèle
+
+Les textes sont dans trois fichiers : `data/prompts-champs.js` (champs, options, phrases « Et après ? »), `data/prompts-textes.js`
+(modèles pour ChatGPT, Claude et les agents), `data/prompts-medias.js` (image, vidéo, son). `data/prompts.js` garde les 18 premiers
+modèles, les familles, la sélection `HOT` et le moteur. Ces fichiers sont réservés aux membres (`MEMBERS` dans `server/index.mjs`).
 
 Dans `data/prompts.js`, un modèle est un objet de `TEMPLATES` : `id`, famille `g`, `icon`, `title` et `sub` (FR, EN, AR),
 `fields` (voir `FIELDS`) et `req` (obligatoires), `opts` (voir `OPTS`) et `def` (valeurs par défaut), `tools` (où

@@ -143,6 +143,10 @@ mot de passe oublié | mot-de-passe-oublie
 j'ai perdu mon code d'accès | mot-de-passe-oublie code
 je n'arrive pas à me connecter | connexion
 changer mon mot de passe | changer-mot-de-passe
+vous avez un groupe telegram ? | groupe-telegram
+il y a un groupe pour les étudiants | groupe-telegram
+comment rejoindre le groupe | groupe-telegram
+هل توجد مجموعة تيليغرام | groupe-telegram
 télécharger l'application | installer-appli
 regarder sans internet | hors-ligne
 la vidéo ne marche pas | video-bloquee

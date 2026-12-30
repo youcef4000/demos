@@ -156,7 +156,7 @@ const linksOf = (m, l) => {
   const txt = JSON.stringify(l, (k, v) => (k === 'type' || k === 'widget' ? undefined : v));
   const ids = DETECT.filter(([, re]) => re.test(txt)).map(([id]) => id);
   for (const id of DEFAULT[m.id] || []) if (ids.length < 2 && !ids.includes(id) && (LAB || id !== 'lab')) ids.push(id);
-  return ids.slice(0, m.track === 'dev' ? 8 : ids.length).map((id) => TOOL[id] || EXTRA[id]).filter(Boolean);
+  return ids.slice(0, m.track === 'dev' ? 8 : ids.length).map((id) => EXTRA[id] || TOOL[id]).filter(Boolean);
 };
 
 // Traduction d'une leçon : les tableaux se fusionnent par position, comme dans l'espace étudiant

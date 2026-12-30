@@ -1,18 +1,22 @@
 // Studio de prompts (#/prompts) : les modèles et le moteur qui assemble les prompts.
-// Chaque prompt suit les guides officiels les plus récents (novembre 2026) :
-//   Anthropic (Claude) — contexte et raison de chaque consigne, consignes en positif, sections balisées,
-//     3 à 5 exemples variés, relecture avec des critères avant de répondre, longueur demandée explicitement ;
-//   OpenAI (GPT-5.2) — pas de contradictions, longueur chiffrée, 1 à 3 questions OU hypothèses annoncées,
-//     faire exactement ce qui est demandé (le reste en option), « métaprompt » pour améliorer un prompt ;
-//   Google (Nano Banana Pro, Veo 3.1) — scène décrite en phrases, verbe d'action en tête, texte exact entre
-//     guillemets, rôle de chaque image de référence, ce qui doit rester identique ; vidéo : cadrage + sujet +
-//     action + contexte + style, dialogue entre guillemets, sons décrits (SFX, ambiance) ;
-//   Kling — sujet + mouvement + scène + caméra + lumière, champ « negative prompt » séparé ;
-//   ElevenLabs v3 — balises audio entre crochets accordées à la voix, pauses par la ponctuation, majuscules.
+// Chaque prompt suit les guides officiels les plus récents (décembre 2026) :
+//   OpenAI (GPT-6.3) et Anthropic (Claude) : le but, le contexte, le résultat attendu et comment le vérifier. Des prompts plus
+//     courts qu'avant : une consigne ne reste que si elle change le résultat ;
+//   Google (Nano Banana 3) et OpenAI (GPT Image 2.6) : scène décrite en phrases, usage de l'image, texte exact entre
+//     guillemets, « change seulement X », un rôle pour chaque image jointe ;
+//   Google Flow (Gemini Omni), Kling 3.0, Seedance : une action par plan, secondes ou plans numérotés, « single continuous
+//     shot » quand on ne veut pas de coupe, sons décrits ;
+//   ElevenLabs (v4 et v3) : balises audio entre crochets accordées à la voix, pauses par la ponctuation.
+// Les modèles sont dans quatre fichiers : celui-ci (les 18 premiers et le moteur), prompts-textes.js, prompts-medias.js
+// et prompts-champs.js (champs, options et phrases « Et après ? »).
 // Sources et détails : formations/prompts/README.md.
 //
 // Les prompts d'écriture suivent la langue de l'interface (fr, en, ar) ; ceux d'image et de vidéo sont en
 // anglais (les modèles le comprennent mieux), seuls les champs de l'élève y sont insérés tels quels.
+
+import { FIELDS_PLUS, OPTS_PLUS, FOLLOW } from './prompts-champs.js';
+import { TEXTES } from './prompts-textes.js';
+import { MEDIAS } from './prompts-medias.js';
 
 const T = (fr, en, ar) => ({ fr, en, ar });
 const pick = (o, L) => (o && typeof o === 'object' && !Array.isArray(o) ? o[L] || o.fr : o || '');
@@ -23,7 +27,8 @@ const pick = (o, L) => (o && typeof o === 'object' && !Array.isArray(o) ? o[L] |
 
 export const GROUPS = [
   { id: 'creative', icon: 'film', title: T('Créative', 'Creative', 'كرياتيف') },
-  { id: 'ia', icon: 'sparkles', title: T('IA', 'AI', 'الذكاء الاصطناعي') },
+  { id: 'image', icon: 'image', title: T('Images IA', 'AI images', 'صور بالذكاء الاصطناعي') },
+  { id: 'video', icon: 'video', title: T('Vidéo & voix IA', 'AI video & voice', 'فيديو وصوت بالذكاء الاصطناعي') },
   { id: 'dev', icon: 'layout', title: T('Sites & Apps', 'Sites & Apps', 'المواقع والتطبيقات') },
   { id: 'vendre', icon: 'handshake', title: T('Vendre', 'Sell', 'البيع') },
   { id: 'mieux', icon: 'wand', title: T('Mieux prompter', 'Better prompts', 'برومبت أفضل') },
@@ -34,6 +39,7 @@ export const GROUPS = [
 /* ------------------------------------------------------------------ */
 
 export const FIELDS = {
+  ...FIELDS_PLUS,
   p: {
     label: T('Produit ou service', 'Product or service', 'المنتج أو الخدمة'),
     ph: T('Ex. : un parfum ambré en coffret cadeau', 'E.g. an amber perfume in a gift box', 'مثال: عطر عنبري في علبة هدايا'),
@@ -116,9 +122,9 @@ export const FIELDS = {
   },
   d: {
     label: T('Phrase dite à l’écran', 'Spoken line', 'جملة منطوقة'),
-    ph: T('Facultatif (Veo). Ex. : This scent stays with you all day.', 'Optional (Veo). E.g. This scent stays with you all day.', 'اختياري (Veo). مثال: This scent stays with you all day.'),
+    ph: T('Ex. : This scent stays with you all day.', 'E.g. This scent stays with you all day.', 'مثال: This scent stays with you all day.'),
     ex: T('This scent stays with you all day.', 'This scent stays with you all day.', 'This scent stays with you all day.'),
-    tip: T('Une phrase courte, entre guillemets, est mieux synchronisée.', 'A short line in quotes syncs best.', 'الجملة القصيرة بين علامتي تنصيص تتزامن بشكل أفضل.'),
+    tip: T('Une phrase courte, en anglais de préférence : les lèvres suivront mieux.', 'A short line, preferably in English: the lips follow better.', 'جملة قصيرة، ويُفضّل بالإنجليزية: تتزامن الشفاه بشكل أفضل.'),
   },
   biz: {
     label: T('Commerce', 'Business', 'المحل'),
@@ -231,12 +237,13 @@ export const FIELDS = {
 const num = (values) => Object.fromEntries(values.map((v) => [v, { name: T(String(v), String(v), String(v)), say: T(String(v), String(v), String(v)) }]));
 
 export const OPTS = {
+  ...OPTS_PLUS,
   n: { label: T('Combien', 'How many', 'كم'), values: num([5, 10, 20]) },
   na: { label: T('Combien d’angles', 'How many angles', 'كم زاوية'), values: num([3, 5, 7]) },
   nv: { label: T('Versions', 'Versions', 'النسخ'), values: num([3, 5]) },
   shots: { label: T('Plans', 'Shots', 'اللقطات'), values: num([4, 5, 6]) },
   dur: { label: T('Durée (secondes)', 'Length (seconds)', 'المدة (ثوانٍ)'), values: num([15, 30, 45]) },
-  vdur: { label: T('Durée (secondes)', 'Length (seconds)', 'المدة (ثوانٍ)'), values: num([5, 8, 10]) },
+  vdur: { label: T('Durée (secondes)', 'Length (seconds)', 'المدة (ثوانٍ)'), values: num([5, 8, 10, 15]) },
   lang: {
     label: T('Langue du résultat', 'Output language', 'لغة النتيجة'),
     values: {
@@ -303,7 +310,7 @@ export const OPTS = {
   itool: {
     label: T('Outil', 'Tool', 'الأداة'),
     values: {
-      gemini: { name: T('Nano Banana (Gemini)', 'Nano Banana (Gemini)', 'Nano Banana (Gemini)'), say: T('Nano Banana', 'Nano Banana', 'Nano Banana') },
+      gemini: { name: T('Nano Banana 3 (Gemini)', 'Nano Banana 3 (Gemini)', 'Nano Banana 3 (Gemini)'), say: T('Nano Banana 3', 'Nano Banana 3', 'Nano Banana 3') },
       chatgpt: { name: T('ChatGPT Images', 'ChatGPT Images', 'ChatGPT Images'), say: T('ChatGPT', 'ChatGPT', 'ChatGPT') },
       higgsfield: { name: T('Higgsfield', 'Higgsfield', 'Higgsfield'), say: T('Higgsfield', 'Higgsfield', 'Higgsfield') },
     },
@@ -311,9 +318,9 @@ export const OPTS = {
   vtool: {
     label: T('Outil', 'Tool', 'الأداة'),
     values: {
-      veo: { name: T('Veo 3.1', 'Veo 3.1', 'Veo 3.1'), say: T('Veo 3.1', 'Veo 3.1', 'Veo 3.1') },
-      kling: { name: T('Kling', 'Kling', 'Kling'), say: T('Kling', 'Kling', 'Kling') },
-      higgsfield: { name: T('Higgsfield', 'Higgsfield', 'Higgsfield'), say: T('Higgsfield', 'Higgsfield', 'Higgsfield') },
+      veo: { name: T('Google Flow', 'Google Flow', 'Google Flow'), say: T('Google Flow (Gemini Omni)', 'Google Flow (Gemini Omni)', 'Google Flow (Gemini Omni)') },
+      kling: { name: T('Kling 3.0', 'Kling 3.0', 'Kling 3.0'), say: T('Kling 3.0', 'Kling 3.0', 'Kling 3.0') },
+      higgsfield: { name: T('Seedance (Higgsfield)', 'Seedance (Higgsfield)', 'Seedance (Higgsfield)'), say: T('Seedance (Higgsfield)', 'Seedance (Higgsfield)', 'Seedance (Higgsfield)') },
     },
   },
   cam: {
@@ -327,7 +334,7 @@ export const OPTS = {
     },
   },
   audio: {
-    label: T('Son (Veo)', 'Sound (Veo)', 'الصوت (Veo)'),
+    label: T('Son', 'Sound', 'الصوت'),
     values: {
       amb: { name: T('Ambiance', 'Ambience', 'أجواء'), say: T('amb', 'amb', 'amb') },
       music: { name: T('Musique', 'Music', 'موسيقى'), say: T('music', 'music', 'music') },
@@ -400,7 +407,7 @@ export const OPTS = {
     values: {
       chat: { name: T('ChatGPT, Claude, Gemini', 'ChatGPT, Claude, Gemini', 'ChatGPT وClaude وGemini'), say: T('un assistant comme ChatGPT, Claude ou Gemini', 'an assistant such as ChatGPT, Claude or Gemini', 'مساعد مثل ChatGPT أو Claude أو Gemini') },
       image: { name: T('Image', 'Image', 'صورة'), say: T('un générateur d’images (Nano Banana, ChatGPT Images)', 'an image generator (Nano Banana, ChatGPT Images)', 'مولّد صور (Nano Banana، ChatGPT Images)') },
-      video: { name: T('Vidéo', 'Video', 'فيديو'), say: T('un générateur de vidéos (Veo, Kling)', 'a video generator (Veo, Kling)', 'مولّد فيديوهات (Veo، Kling)') },
+      video: { name: T('Vidéo', 'Video', 'فيديو'), say: T('un générateur de vidéos (Google Flow, Kling)', 'a video generator (Google Flow, Kling)', 'مولّد فيديوهات (Veo، Kling)') },
       code: { name: T('Claude Code, Codex', 'Claude Code, Codex', 'Claude Code وCodex'), say: T('un agent de code comme Claude Code ou Codex', 'a coding agent such as Claude Code or Codex', 'وكيل برمجة مثل Claude Code أو Codex') },
     },
   },
@@ -412,9 +419,9 @@ export const OPTS = {
 
 const SH = {
   honest: T(
-    'N’utilise que les informations que je te donne : aucun avis, chiffre ou promesse inventé, pour que la pub reste crédible et respecte les règles des plateformes.',
-    'Use only the information I give you: no invented reviews, numbers or promises, so the ad stays credible and complies with platform rules.',
-    'استعمل فقط المعلومات التي أعطيك إياها: لا آراء ولا أرقام ولا وعود مخترعة، حتى يبقى الإعلان موثوقًا ويحترم قواعد المنصات.',
+    'N’utilise que les informations que je te donne : aucun avis, chiffre ou promesse inventé, pour rester crédible et respecter les règles des plateformes.',
+    'Use only the information I give you: no invented reviews, numbers or promises, to stay credible and comply with platform rules.',
+    'استعمل فقط المعلومات التي أعطيك إياها: لا آراء ولا أرقام ولا وعود مخترعة، للحفاظ على المصداقية واحترام قواعد المنصات.',
   ),
   ask: T(
     'Avant de commencer, pose-moi jusqu’à 3 questions précises sur ce qui te manque vraiment, puis attends mes réponses.',
@@ -446,7 +453,7 @@ const SH = {
   scope: T('Fais exactement ce qui est demandé ; propose les idées en plus à part, comme options.', 'Do exactly what is asked; offer extra ideas separately, as options.', 'نفّذ بالضبط ما هو مطلوب؛ واقترح الأفكار الإضافية على حدة كخيارات.'),
 };
 
-/** Titres des sections (mode rapide) et balises (mode expert). */
+/** Titres des sections (version courte) et balises (version détaillée). */
 export const SECTIONS = {
   context: { label: T('Contexte', 'Context', 'السياق'), tag: 'context' },
   brand: { label: T('Ma marque', 'My brand', 'علامتي'), tag: 'brand' },
@@ -476,7 +483,7 @@ export const TEMPLATES = [
     req: ['p', 'c', 'b'],
     opts: ['n', 'lang', 'plat', 'tone'],
     def: { n: 10, lang: 'dz', plat: 'reels', tone: 'energie' },
-    next: ['script', 'texte'],
+    next: ['script', 'texte', 'hookvideo'],
     role: T(
       'Tu es concepteur-rédacteur senior, spécialiste des publicités vidéo courtes qui arrêtent le scroll sur le marché algérien.',
       'You are a senior copywriter specialised in short video ads that stop the scroll in the Algerian market.',
@@ -488,14 +495,14 @@ export const TEMPLATES = [
       'اكتب {n} هوكات لا تتجاوز 3 ثوانٍ لإعلان عمودي على {plat}، {lang}، بنبرة {tone}.',
     ),
     method: T(
-      'Avant d’écrire, repère pour toi les 3 désirs et les 3 peurs les plus forts de la cible face à ce produit. Puis répartis les hooks entre 5 familles : question qui pique, avant/après honnête, démonstration immédiate, interpellation directe de la cible, mini-histoire personnelle.',
-      'Before writing, identify for yourself the target’s 3 strongest desires and 3 strongest fears about this product. Then spread the hooks across 5 families: pointed question, honest before/after, instant demonstration, direct call-out to the target, short personal story.',
-      'قبل الكتابة، حدّد لنفسك أقوى 3 رغبات وأقوى 3 مخاوف لدى الجمهور تجاه هذا المنتج. ثم وزّع الهوكات على 5 عائلات: سؤال يلمس المشكلة، قبل/بعد صادق، عرض فوري، نداء مباشر للجمهور، قصة شخصية قصيرة.',
+      'Cherche d’abord ce que la cible veut et ce qu’elle craint vraiment avec ce produit. Répartis ensuite les hooks entre 6 familles : question qui pique, démonstration immédiate, avant/après honnête, interpellation de la cible, début d’histoire, image surprenante qu’on n’a jamais vue.',
+      'First find what the audience really wants and fears with this product. Then spread the hooks across 6 families: pointed question, instant demo, honest before/after, calling out the audience, start of a story, a surprising image nobody has seen.',
+      'ابحث أولًا عمّا يريده الجمهور وما يخشاه فعلًا مع هذا المنتج. ثم وزّع الهوكات على 6 عائلات: سؤال مستفز، عرض فوري، قبل/بعد صادق، مخاطبة الجمهور مباشرة، بداية قصة، صورة مفاجئة لم يرها أحد.',
     ),
     rules: [
-      T('Chaque hook se comprend en moins d’une seconde, même sans le son : c’est le temps qu’on t’accorde avant de faire défiler.', 'Each hook is understood in under a second, even without sound: that’s all the time you get before people scroll.', 'كل هوك يُفهم في أقل من ثانية حتى دون صوت: هذا كل الوقت المتاح قبل أن يمرّر الناس.'),
-      T('Un seul message par hook, avec les mots que la cible emploie vraiment.', 'One message per hook, in the words the target really uses.', 'رسالة واحدة لكل هوك، بالكلمات التي يستعملها الجمهور فعلًا.'),
-      T('Le produit ou le problème apparaît dès la première image, pour attirer les bonnes personnes et pas seulement les curieux.', 'The product or the problem appears in the very first frame, to attract the right people, not just the curious.', 'يظهر المنتج أو المشكلة من الصورة الأولى، لجذب الأشخاص المناسبين لا الفضوليين فقط.'),
+      T('La première image compte autant que la phrase : montre le produit ou le problème en action, jamais un logo ni un fond vide.', 'The first image matters as much as the line: show the product or the problem in action, never a logo or an empty background.', 'الصورة الأولى مهمة بقدر الجملة: أظهر المنتج أو المشكلة أثناء الحدث، لا شعارًا ولا خلفية فارغة.'),
+      T('Un seul message par hook, avec les mots que la cible emploie vraiment. On doit comprendre sans le son.', 'One message per hook, in words the audience really uses. It must be clear with no sound.', 'رسالة واحدة في كل هوك بالكلمات التي يستعملها الجمهور فعلًا. ويجب أن يُفهم دون صوت.'),
+      T('Pas de débuts usés (« Arrête de scroller », « Tu ne vas pas le croire ») : tout le monde les reconnaît.', 'No worn-out openings (“Stop scrolling”, “You won’t believe this”): everyone recognises them.', 'لا بدايات مستهلكة (« توقف عن التمرير »، « لن تصدق »): الجميع يعرفها.'),
     ],
     honest: true,
     examples: T(
@@ -546,14 +553,14 @@ export const TEMPLATES = [
       'فكّر أولًا مثل الجمهور: رغباته ومخاوفه وما جرّبه من قبل وما يقوله لأقاربه. ثم ابنِ كل زاوية على دافع واحد.',
     ),
     rules: [
-      T('Chaque angle repose sur une motivation différente (gain, peur de manquer, identité, comparaison, simplicité…), pour pouvoir les tester les uns contre les autres.', 'Each angle rests on a different motivation (gain, fear of missing out, identity, comparison, simplicity…), so they can be tested against each other.', 'كل زاوية تقوم على دافع مختلف (مكسب، خوف من الفوات، هوية، مقارنة، بساطة…) حتى نستطيع اختبارها ضد بعضها.'),
-      T('Les objections sont écrites avec les mots de la cible (« c’est sûrement une arnaque », « trop cher », « ça ne marchera pas sur moi »).', 'Objections are written in the target’s own words (“it’s surely a scam”, “too expensive”, “it won’t work for me”).', 'تُكتب الاعتراضات بكلمات الجمهور نفسه (« أكيد احتيال »، « غالٍ جدًا »، « لن ينفع معي »).'),
+      T('Chaque angle repose sur une motivation différente (gagner, éviter un ennui, image de soi, comparaison, simplicité) : Meta trouve de nouveaux clients avec des idées différentes, pas avec des variantes.', 'Each angle rests on a different motivation (gain, avoiding trouble, self-image, comparison, simplicity): Meta finds new customers with different ideas, not with variations.', 'كل زاوية مبنية على دافع مختلف (الربح، تجنب مشكلة، صورة الذات، المقارنة، البساطة): ميتا تجد زبائن جددًا بأفكار مختلفة لا بنسخ متشابهة.'),
+      T('Écris les objections avec les mots de la cible (« c’est sûrement une arnaque », « trop cher », « ça ne marchera pas sur moi »).', 'Write objections in the audience’s words (“it’s surely a scam”, “too expensive”, “it won’t work on me”).', 'اكتب الاعتراضات بكلمات الجمهور (« أكيد احتيال »، « غالٍ جدًا »، « لن ينفع معي »).'),
     ],
     honest: true,
     format: T(
-      'Pour chaque angle : nom, motivation, promesse en une phrase, un exemple de hook, la preuve qu’il faudrait montrer. Puis un tableau des 5 objections principales avec la réponse à donner dans la pub.',
-      'For each angle: name, motivation, one-sentence promise, a sample hook, the proof to show. Then a table of the top 5 objections with the answer to give in the ad.',
-      'لكل زاوية: الاسم، الدافع، الوعد في جملة، مثال هوك، الدليل الذي يجب إظهاره. ثم جدول بأهم 5 اعتراضات مع الرد الذي نقدّمه في الإعلان.',
+      'Pour chaque angle : nom, à qui il parle, promesse en une phrase, exemple de hook, preuve à montrer, format qui lui va (UGC, démonstration, image, série). Puis les 5 objections principales avec la réponse à donner dans la pub.',
+      'For each angle: name, who it speaks to, promise in one sentence, sample hook, proof to show, format that suits it (UGC, demo, image, series). Then the 5 main objections with the answer to give in the ad.',
+      'لكل زاوية: الاسم، لمن تتوجه، الوعد في جملة، مثال هوك، الدليل المطلوب، الشكل المناسب (UGC، عرض، صورة، سلسلة). ثم أهم 5 اعتراضات مع الرد عليها في الإعلان.',
     ),
     direct: true,
     check: [
@@ -598,9 +605,9 @@ export const TEMPLATES = [
     ],
     honest: true,
     format: T(
-      'Un tableau : temps (ex. 0-3 s), ce qu’on voit, voix off, texte à l’écran, son ou musique. Puis 2 hooks de remplacement pour un test A/B, et la légende de la publication en 2 lignes.',
-      'A table: timing (e.g. 0-3 s), what we see, voice-over, on-screen text, sound or music. Then 2 alternative hooks for an A/B test, and a 2-line post caption.',
-      'جدول: التوقيت (مثلًا 0-3 ث)، ما نراه، التعليق الصوتي، النص على الشاشة، الصوت أو الموسيقى. ثم هوكان بديلان لاختبار A/B، ونص المنشور في سطرين.',
+      'Un tableau : temps (ex. 0-3 s), ce qu’on voit, voix off, texte à l’écran, son. Puis 2 autres débuts vraiment différents (autre personne ou autre lieu), et la légende en 2 lignes.',
+      'A table: time (e.g. 0-3 s), what we see, voice-over, on-screen text, sound. Then 2 truly different openings (another person or place), and the caption in 2 lines.',
+      'جدول: الوقت (مثال 0-3 ث)، ما نراه، التعليق الصوتي، النص على الشاشة، الصوت. ثم بدايتان مختلفتان فعلًا (شخص آخر أو مكان آخر)، والوصف في سطرين.',
     ),
     direct: true,
     check: [
@@ -713,10 +720,10 @@ export const TEMPLATES = [
       'اكتب {nv} نسخ من نص هذا الإعلان لـ {plat}، {lang}، بنبرة {tone}.',
     ),
     rules: [
-      T('La première ligne accroche à elle seule : c’est tout ce qu’on voit avant « Voir plus ».', 'The first line hooks on its own: it’s all people see before “See more”.', 'السطر الأول يجذب وحده: هو كل ما يُرى قبل « عرض المزيد ».'),
-      T('Une idée par version (bénéfice, problème, preuve), pour pouvoir les tester entre elles.', 'One idea per version (benefit, problem, proof), so they can be tested against each other.', 'فكرة واحدة لكل نسخة (فائدة، مشكلة، دليل) حتى نختبرها ضد بعضها.'),
-      T('Termine par un appel à l’action clair qui reprend l’offre.', 'End with a clear call to action restating the offer.', 'اختم بدعوة واضحة إلى الفعل تعيد ذكر العرض.'),
-      T('Des emojis seulement s’ils aident à lire, 3 au plus.', 'Emojis only if they help reading, 3 at most.', 'رموز تعبيرية فقط إذا ساعدت على القراءة، 3 كحد أقصى.'),
+      T('La première ligne accroche à elle seule : c’est tout ce qu’on voit avant « Voir plus ».', 'The first line hooks on its own: it’s all people see before “See more”.', 'السطر الأول يجذب وحده: هو كل ما يظهر قبل « عرض المزيد ».'),
+      T('Une raison d’acheter différente par version (bénéfice, problème, preuve), pour pouvoir les tester.', 'A different reason to buy in each version (benefit, problem, proof), so they can be tested.', 'سبب شراء مختلف في كل نسخة (فائدة، مشكلة، دليل) حتى يمكن اختبارها.'),
+      T('Écris comme à une personne, avec un détail concret. Pas de mots creux (« incroyable », « révolutionnaire »), 3 emojis au plus.', 'Write as if to one person, with a concrete detail. No hollow words (“amazing”, “revolutionary”), 3 emojis at most.', 'اكتب كأنك تخاطب شخصًا واحدًا مع تفصيل ملموس. دون كلمات فارغة (« مذهل »، « ثوري ») و3 رموز تعبيرية كحد أقصى.'),
+      T('Termine par un seul appel à l’action, qui reprend l’offre.', 'End with one call to action that repeats the offer.', 'اختم بدعوة واحدة إلى الفعل تعيد العرض.'),
     ],
     honest: true,
     format: T(
@@ -736,22 +743,22 @@ export const TEMPLATES = [
   /* ================================ IA ================================== */
   {
     id: 'image',
-    g: 'ia',
+    g: 'image',
     icon: 'image',
     media: 'image',
     title: T('Image produit pro', 'Pro product image', 'صورة منتج احترافية'),
-    sub: T('Nano Banana, ChatGPT Images ou Higgsfield, avec ta photo comme référence.', 'Nano Banana, ChatGPT Images or Higgsfield, with your photo as reference.', 'Nano Banana أو ChatGPT Images أو Higgsfield، مع صورتك كمرجع.'),
+    sub: T('Nano Banana 3, ChatGPT Images ou Higgsfield, avec ta photo comme référence.', 'Nano Banana 3, ChatGPT Images or Higgsfield, with your photo as reference.', 'Nano Banana 3 أو ChatGPT Images أو Higgsfield، مع صورتك كمرجع.'),
     tools: ['gemini', 'chatgpt', 'higgsfield'],
     toolOpt: 'itool',
     fields: ['p', 's', 'b', 't'],
     req: ['p', 's'],
     opts: ['style', 'ratio', 'ref', 'itool'],
     def: { style: 'studio', ratio: '4:5', ref: 'yes', itool: 'gemini' },
-    next: ['retouche', 'video'],
+    next: ['video', 'affiche', 'texte'],
   },
   {
     id: 'retouche',
-    g: 'ia',
+    g: 'image',
     icon: 'crop',
     media: 'edit',
     title: T('Retoucher une photo', 'Edit a photo', 'تعديل صورة'),
@@ -762,57 +769,56 @@ export const TEMPLATES = [
     req: ['k'],
     opts: ['itool'],
     def: { itool: 'gemini' },
-    next: ['video'],
+    next: ['decor', 'video'],
   },
   {
     id: 'video',
-    g: 'ia',
+    g: 'video',
     icon: 'video',
     media: 'video',
     title: T('Vidéo IA du produit', 'AI product video', 'فيديو منتج بالذكاء الاصطناعي'),
-    sub: T('Veo 3.1, Kling ou Higgsfield : caméra, action, lumière et son.', 'Veo 3.1, Kling or Higgsfield: camera, action, light and sound.', 'Veo 3.1 أو Kling أو Higgsfield: الكاميرا والحركة والضوء والصوت.'),
+    sub: T('Google Flow, Kling ou Seedance : caméra, action, lumière et son.', 'Google Flow, Kling or Seedance: camera, action, light and sound.', 'Google Flow أو Kling أو Seedance: الكاميرا والحركة والضوء والصوت.'),
     tools: ['veo', 'kling', 'higgsfield'],
     toolOpt: 'vtool',
     fields: ['p', 'a', 's', 'b', 'd'],
     req: ['p', 'a'],
     opts: ['vtool', 'cam', 'vdur', 'vratio', 'audio', 'ref'],
     def: { vtool: 'veo', cam: 'push', vdur: 8, vratio: '9:16', audio: 'amb', ref: 'yes' },
-    next: ['voix', 'storyboard'],
+    next: ['voix', 'multiplan', 'texte'],
   },
   {
     id: 'voix',
-    g: 'ia',
+    g: 'video',
     icon: 'mic',
-    title: T('Voix off ElevenLabs v3', 'ElevenLabs v3 voice-over', 'تعليق صوتي ElevenLabs v3'),
+    title: T('Voix off ElevenLabs', 'ElevenLabs voice-over', 'تعليق صوتي ElevenLabs'),
     sub: T('Un texte avec les balises d’émotion, prêt à coller dans ElevenLabs.', 'A script with emotion tags, ready to paste into ElevenLabs.', 'نص مع وسوم المشاعر، جاهز للصق في ElevenLabs.'),
     tools: ['chatgpt', 'claude', 'elevenlabs'],
     fields: ['p', 'c', 'b', 'o'],
     req: ['p', 'b', 'o'],
     opts: ['dur', 'lang', 'vstyle'],
     def: { dur: 30, lang: 'dz', vstyle: 'chaleur' },
-    next: ['storyboard'],
+    next: ['musique', 'storyboard'],
     role: T(
-      'Tu es auteur de voix off publicitaires et tu maîtrises ElevenLabs v3 et ses balises audio.',
-      'You are an ad voice-over writer and you master ElevenLabs v3 and its audio tags.',
-      'أنت كاتب تعليقات صوتية إعلانية وتتقن ElevenLabs v3 ووسومه الصوتية.',
+      'Tu es auteur de voix off publicitaires et tu maîtrises ElevenLabs et ses balises audio.',
+      'You are an ad voice-over writer and you master ElevenLabs and its audio tags.',
+      'أنت كاتب تعليقات صوتية إعلانية وتتقن ElevenLabs ووسومه الصوتية.',
     ),
     task: T(
-      'Écris une voix off de {dur} secondes (environ {w} mots) {lang}, pour une voix {vstyle}, prête à coller dans ElevenLabs v3.',
-      'Write a {dur}-second voice-over (about {w} words) {lang}, for a {vstyle} voice, ready to paste into ElevenLabs v3.',
-      'اكتب تعليقًا صوتيًا مدته {dur} ثانية (حوالي {w} كلمة) {lang}، لصوت {vstyle}، جاهزًا للصق في ElevenLabs v3.',
+      'Écris une voix off de {dur} secondes (environ {w} mots) {lang}, pour une voix {vstyle}, prête à coller dans ElevenLabs.',
+      'Write a {dur}-second voice-over (about {w} words) {lang}, for a {vstyle} voice, ready to paste into ElevenLabs.',
+      'اكتب تعليقًا صوتيًا مدته {dur} ثانية (حوالي {w} كلمة) {lang}، لصوت {vstyle}، جاهزًا للصق في ElevenLabs.',
     ),
     rules: [
-      T('Ajoute 3 à 5 balises audio entre crochets, en anglais, juste avant les mots concernés ([warmly], [excited], [curious], [whispers], [laughs softly]…), choisies pour une voix {vstyle} : une voix posée réagit mal aux balises trop joueuses.', 'Add 3 to 5 audio tags in square brackets, in English, right before the words they affect ([warmly], [excited], [curious], [whispers], [laughs softly]…), chosen for a {vstyle} voice: a calm voice reacts badly to overly playful tags.', 'أضف من 3 إلى 5 وسوم صوتية بين معقوفين، بالإنجليزية، قبل الكلمات المعنية مباشرة ([warmly]، [excited]، [curious]، [whispers]، [laughs softly]…)، مختارة لصوت {vstyle}: الصوت الهادئ لا يتجاوب مع الوسوم المرحة جدًا.'),
-      T('Fais les pauses avec la ponctuation : « … » pour une pause hésitante, un tiret « — » pour une pause courte (v3 ne lit pas les balises SSML).', 'Make pauses with punctuation: “…” for a hesitant pause, a dash “—” for a short pause (v3 doesn’t read SSML tags).', 'اصنع الوقفات بعلامات الترقيم: « … » لوقفة مترددة، وشرطة « — » لوقفة قصيرة (v3 لا يقرأ وسوم SSML).'),
-      T('Mets en MAJUSCULES un seul mot important au plus, pour l’appuyer.', 'Put at most one key word in CAPITALS, to stress it.', 'اكتب كلمة مهمة واحدة على الأكثر بالأحرف الكبيرة لتأكيدها (إن كانت بحروف لاتينية).'),
-      T('Le hook est dans la première phrase, l’appel à l’action à la fin.', 'The hook is in the first sentence, the call to action at the end.', 'الهوك في الجملة الأولى، والدعوة إلى الفعل في النهاية.'),
-      T('Écris les mots comme ils se prononcent, pour que la voix IA les dise correctement.', 'Write words as they are pronounced, so the AI voice says them correctly.', 'اكتب الكلمات كما تُنطق حتى يقولها الصوت الاصطناعي بشكل صحيح.'),
+      T('Ajoute 3 à 5 balises audio entre crochets, en anglais, juste avant les mots concernés ([warmly], [curious], [whispering], [laughs softly]). Elles doivent aller avec une voix {vstyle}.', 'Add 3 to 5 audio tags in square brackets, in English, right before the words they apply to ([warmly], [curious], [whispering], [laughs softly]). They must suit a {vstyle} voice.', 'أضف 3 إلى 5 وسوم صوتية بين قوسين مربعين بالإنجليزية قبل الكلمات المعنية مباشرة ([warmly]، [curious]، [whispering]، [laughs softly]). ويجب أن تناسب صوتًا {vstyle}.'),
+      T('Fais les pauses avec la ponctuation : « … » pour hésiter, un point pour s’arrêter. Mets un seul mot en MAJUSCULES, au plus.', 'Make pauses with punctuation: “…” to hesitate, a full stop to stop. At most one word in CAPITALS.', 'اصنع الوقفات بعلامات الترقيم: « … » للتردد والنقطة للتوقف. وكلمة واحدة كحد أقصى للتشديد.'),
+      T('Écris les nombres, les prix et les sigles en toutes lettres, comme on les dit.', 'Write numbers, prices and abbreviations in full, as they are spoken.', 'اكتب الأرقام والأسعار والاختصارات بالحروف كما تُنطق.'),
+      T('Le hook est dans la première phrase, l’appel à l’action à la fin.', 'The hook is in the first sentence, the call to action at the end.', 'الهوك في الجملة الأولى والدعوة إلى الفعل في النهاية.'),
     ],
     honest: true,
     format: T(
-      'Le texte final seul, prêt à coller, puis sur une ligne à part : la durée estimée et le réglage conseillé (Stability sur Creative ou Natural).',
-      'The final text alone, ready to paste, then on a separate line: the estimated length and the recommended setting (Stability on Creative or Natural).',
-      'النص النهائي وحده جاهزًا للصق، ثم في سطر منفصل: المدة المقدّرة والإعداد المنصوح به (Stability على Creative أو Natural).',
+      'Le texte final seul, prêt à coller. Puis, à part : la durée estimée et le type de voix à chercher dans la bibliothèque.',
+      'The final text only, ready to paste. Then, separately: the estimated length and the kind of voice to look for in the library.',
+      'النص النهائي وحده جاهزًا للصق. ثم على حدة: المدة التقديرية ونوع الصوت الذي نبحث عنه في المكتبة.',
     ),
     check: [
       T('le texte se lit en {dur} secondes', 'the text reads in {dur} seconds', 'يُقرأ النص في {dur} ثانية'),
@@ -822,7 +828,7 @@ export const TEMPLATES = [
   },
   {
     id: 'storyboard',
-    g: 'ia',
+    g: 'video',
     icon: 'layers',
     title: T('Pub IA complète (storyboard)', 'Full AI ad (storyboard)', 'إعلان كامل بالذكاء الاصطناعي (ستوري بورد)'),
     sub: T('Tous les prompts d’une pub IA : image, vidéo, voix, plan par plan.', 'All the prompts of an AI ad: image, video, voice, shot by shot.', 'كل برومبتات إعلان بالذكاء الاصطناعي: صورة، فيديو، صوت، لقطة بلقطة.'),
@@ -854,9 +860,9 @@ export const TEMPLATES = [
     ],
     honest: true,
     format: T(
-      'La fiche de cohérence, puis pour chaque plan : n°, durée, rôle (hook, problème, solution, preuve, appel à l’action), prompt image (anglais), prompt vidéo (anglais), voix off, texte à l’écran. Termine par l’ordre de montage et la musique conseillée.',
-      'The consistency sheet, then for each shot: no., duration, role (hook, problem, solution, proof, call to action), image prompt (English), video prompt (English), voice-over, on-screen text. End with the edit order and suggested music.',
-      'بطاقة التناسق، ثم لكل لقطة: الرقم، المدة، الدور (هوك، مشكلة، حل، دليل، دعوة إلى الفعل)، برومبت الصورة (بالإنجليزية)، برومبت الفيديو (بالإنجليزية)، التعليق الصوتي، النص على الشاشة. اختم بترتيب المونتاج والموسيقى المقترحة.',
+      'La fiche de cohérence, puis pour chaque plan : n°, durée, rôle (hook, problème, solution, preuve, appel à l’action), prompt image (anglais), prompt vidéo (anglais), voix off, texte à l’écran. Termine par un seul prompt vidéo de 15 secondes qui réunit les 3 plans les plus forts, seconde par seconde ([0-3s], [3-10s], [10-15s]).',
+      'The consistency sheet, then for each shot: no., length, role (hook, problem, solution, proof, call to action), image prompt (English), video prompt (English), voice-over, on-screen text. End with a single 15-second video prompt combining the 3 strongest shots, second by second ([0-3s], [3-10s], [10-15s]).',
+      'بطاقة التناسق، ثم لكل لقطة: الرقم، المدة، الدور (هوك، مشكلة، حل، دليل، دعوة إلى الفعل)، برومبت الصورة (إنجليزية)، برومبت الفيديو (إنجليزية)، التعليق الصوتي، النص على الشاشة. واختم ببرومبت فيديو واحد مدته 15 ثانية يجمع أقوى 3 لقطات ثانية بثانية ([0-3s]، [3-10s]، [10-15s]).',
     ),
     check: [
       T('le produit et le personnage sont décrits de la même façon partout', 'the product and character are described the same way everywhere', 'المنتج والشخصية موصوفان بالطريقة نفسها في كل مكان'),
@@ -884,7 +890,7 @@ export const TEMPLATES = [
     req: ['biz', 'c', 'b', 'o'],
     opts: ['agent', 'pages', 'look'],
     def: { agent: 'claude', pages: 'one', look: 'premium' },
-    next: ['feature', 'secu', 'prospect'],
+    next: ['design', 'mobile', 'publier'],
     role: T('Tu es développeur web senior et designer exigeant.', 'You are a senior web developer and a demanding designer.', 'أنت مطوّر ويب محترف ومصمم دقيق.'),
     task: T(
       'Construis le site vitrine de ce commerce : {pages}, style {look}, pensé d’abord pour le téléphone.',
@@ -892,22 +898,21 @@ export const TEMPLATES = [
       'ابنِ الموقع التعريفي لهذا المحل: {pages}، بأسلوب {look}، مصمم أولًا للهاتف.',
     ),
     method: T(
-      '1. Lis CLAUDE.md (ou AGENTS.md) et brief.md s’ils existent. 2. Propose-moi d’abord un plan : sections, textes, couleurs, polices ; attends ma validation. 3. Construis section par section et montre-moi l’aperçu à chaque étape. 4. Termine par un résumé de ce qui est fait et de comment le vérifier.',
-      '1. Read CLAUDE.md (or AGENTS.md) and brief.md if they exist. 2. First propose a plan: sections, copy, colours, fonts; wait for my approval. 3. Build section by section and show me the preview at each step. 4. Finish with a summary of what’s done and how to check it.',
-      '1. اقرأ CLAUDE.md (أو AGENTS.md) وbrief.md إن وُجدا. 2. اقترح عليّ أولًا خطة: الأقسام، النصوص، الألوان، الخطوط؛ وانتظر موافقتي. 3. ابنِ قسمًا بقسم وأرني المعاينة في كل مرحلة. 4. اختم بملخص لما أُنجز وكيف أتحقق منه.',
+      '1. Pose-moi les questions qui te manquent sur le commerce. 2. Propose un plan court : sections, textes, couleurs, polices ; attends mon accord. 3. Construis une section à la fois, avec les vrais textes. 4. Ouvre la page en 375 px et sur ordinateur, corrige, puis montre-moi les captures.',
+      '1. Ask me what you still need to know about the business. 2. Suggest a short plan: sections, copy, colours, fonts; wait for my go-ahead. 3. Build one section at a time, with the real copy. 4. Open the page at 375 px and on desktop, fix it, then show me the screenshots.',
+      '1. اسألني عمّا ينقصك حول النشاط. 2. اقترح خطة قصيرة: الأقسام والنصوص والألوان والخطوط، وانتظر موافقتي. 3. ابنِ قسمًا واحدًا في كل مرة بالنصوص الحقيقية. 4. افتح الصفحة بعرض 375 بكسل وعلى الحاسوب، صحّح ثم أرني اللقطات.',
     ),
     rules: [
-      T('Mobile d’abord : tout doit être parfait sur un écran de 375 px, car la plupart des visiteurs viennent d’Instagram, de TikTok ou de WhatsApp.', 'Mobile first: everything must be perfect on a 375 px screen, since most visitors come from Instagram, TikTok or WhatsApp.', 'الهاتف أولًا: يجب أن يكون كل شيء ممتازًا على شاشة 375 بكسل، لأن أغلب الزوار يأتون من إنستغرام وتيك توك وواتساب.'),
-      T('Sections : un hero avec le bouton d’action principal, les services ou produits avec leurs prix, des preuves réelles, les questions fréquentes, le contact (horaires, carte, téléphone cliquable).', 'Sections: a hero with the main action button, services or products with prices, real proof, FAQ, contact (hours, map, tap-to-call phone).', 'الأقسام: واجهة رئيسية بزر الفعل الأساسي، الخدمات أو المنتجات مع أسعارها، أدلة حقيقية، الأسئلة الشائعة، الاتصال (الأوقات، الخريطة، هاتف قابل للضغط).'),
-      T('Titre, description et aperçu de partage (Open Graph) remplis, pour un bel aperçu sur WhatsApp.', 'Title, description and share preview (Open Graph) filled in, for a nice WhatsApp preview.', 'العنوان والوصف ومعاينة المشاركة (Open Graph) مملوءة، لمعاينة جميلة على واتساب.'),
-      T('Chemins relatifs, images légères (WebP), aucune clé secrète dans le code du navigateur.', 'Relative paths, light images (WebP), no secret key in browser code.', 'مسارات نسبية، صور خفيفة (WebP)، ولا مفتاح سري في كود المتصفح.'),
-      T('Contenus d’exemple clairement signalés : aucun faux avis, aucun faux chiffre.', 'Sample content clearly labelled: no fake reviews, no fake numbers.', 'محتوى المثال موسوم بوضوح: لا آراء ولا أرقام مزيفة.'),
-      T('Animations douces, désactivées si le visiteur a choisi de réduire les animations.', 'Gentle animations, turned off if the visitor chose reduced motion.', 'حركات لطيفة تتوقف إذا اختار الزائر تقليل الحركة.'),
+      T('Téléphone d’abord : la plupart des visiteurs viennent d’Instagram, de TikTok ou de WhatsApp.', 'Phone first: most visitors come from Instagram, TikTok or WhatsApp.', 'الهاتف أولًا: معظم الزوار يأتون من إنستغرام أو تيك توك أو واتساب.'),
+      T('Donne-lui une vraie identité : une couleur forte, une police de titre qui a du caractère, de l’espace. Évite ce que font toutes les IA : dégradé violet, cartes identiques, icônes partout, titres vagues.', 'Give it a real identity: one strong colour, a headline font with character, space. Avoid what every AI does: purple gradient, identical cards, icons everywhere, vague headlines.', 'امنحه هوية حقيقية: لون قوي واحد وخط عناوين مميز ومساحات. تجنّب ما يفعله كل ذكاء اصطناعي: تدرّج بنفسجي وبطاقات متطابقة وأيقونات في كل مكان وعناوين غامضة.'),
+      T('Dans l’ordre : ce que fait le commerce et le bouton principal, les services avec leurs prix, des preuves réelles, les questions fréquentes, le contact (horaires, carte, téléphone à toucher).', 'In order: what the business does and the main button, services with prices, real proof, FAQ, contact (hours, map, tap-to-call phone).', 'بالترتيب: ما يقدمه النشاط والزر الرئيسي، الخدمات مع أسعارها، أدلة حقيقية، الأسئلة الشائعة، الاتصال (المواقيت، الخريطة، هاتف قابل للّمس).'),
+      T('Aucun faux avis ni faux chiffre : ce qui manque est marqué [à compléter].', 'No fake reviews or numbers: anything missing is marked [to complete].', 'لا آراء ولا أرقام مزيفة: ما ينقص يُكتب [للإكمال].'),
+      T('Images légères (WebP), titre et image de partage remplis pour WhatsApp, aucune clé secrète dans la page, animations coupées pour qui les refuse.', 'Light images (WebP), title and share image filled in for WhatsApp, no secret key in the page, animations off for those who opt out.', 'صور خفيفة (WebP)، عنوان وصورة مشاركة لواتساب، لا مفتاح سري في الصفحة، وإيقاف الحركات لمن يرفضها.'),
     ],
     format: T(
-      'Plan d’abord. À la fin : la liste des fichiers créés, ce qui reste à compléter (vraies photos, vrais avis) et comment vérifier (aperçu, téléphone, Lighthouse).',
-      'Plan first. At the end: the list of files created, what’s left to complete (real photos, real reviews) and how to check (preview, phone, Lighthouse).',
-      'الخطة أولًا. في النهاية: قائمة الملفات المنشأة، وما بقي لإكماله (صور حقيقية، آراء حقيقية)، وكيف نتحقق (المعاينة، الهاتف، Lighthouse).',
+      'Le plan d’abord. À la fin : une capture sur téléphone et une sur ordinateur, ce que je dois encore fournir, et comment mettre la page en ligne.',
+      'The plan first. At the end: a phone screenshot and a desktop one, what I still need to provide, and how to put the page online.',
+      'الخطة أولًا. وفي النهاية: لقطة على الهاتف وأخرى على الحاسوب، وما يجب أن أقدمه بعد، وكيفية نشر الصفحة.',
     ),
     check: [
       T('Lighthouse mobile au-dessus de 90 partout', 'Lighthouse mobile above 90 everywhere', 'Lighthouse على الهاتف فوق 90 في كل شيء'),
@@ -945,9 +950,9 @@ export const TEMPLATES = [
       T('Écris des tests pour les cas normaux et pour les cas interdits.', 'Write tests for the normal cases and for the forbidden cases.', 'اكتب اختبارات للحالات العادية وللحالات الممنوعة.'),
     ],
     format: T(
-      'Spec et plan d’abord. À la fin : fichiers modifiés, tests lancés et leur résultat, comment vérifier moi-même.',
-      'Spec and plan first. At the end: files changed, tests run and their result, how I can check it myself.',
-      'المواصفات والخطة أولًا. في النهاية: الملفات المعدّلة، الاختبارات المشغّلة ونتيجتها، وكيف أتحقق بنفسي.',
+      'Le plan d’abord. À la fin : ce qui a changé en 5 lignes simples, les tests lancés avec leur résultat, et une capture sur téléphone.',
+      'The plan first. At the end: what changed in 5 simple lines, the tests you ran with their results, and a phone screenshot.',
+      'الخطة أولًا. وفي النهاية: ما تغيّر في 5 أسطر بسيطة، والاختبارات التي شغّلتها مع نتائجها، ولقطة على الهاتف.',
     ),
     check: [
       T('chaque critère d’acceptation est vérifié par un test ou dans l’aperçu', 'each acceptance criterion is checked by a test or in the preview', 'كل معيار قبول مُتحقَّق منه باختبار أو في المعاينة'),
@@ -976,9 +981,9 @@ export const TEMPLATES = [
       '1. أعد إنتاج المشكلة، أو اشرح كيف تعيد إنتاجها. 2. جد السبب الدقيق واشرحه لي في جملة بسيطة. 3. اقترح أصغر إصلاح ممكن. 4. أصلح، ثم تحقق أن المشكلة حُلّت وأن لا شيء آخر تعطّل (الاختبارات، المعاينة).',
     ),
     rules: [
-      T('Garde intact ce qui marche : corrige seulement la cause.', 'Keep what works intact: fix only the cause.', 'أبقِ ما يعمل كما هو: أصلح السبب فقط.'),
-      T('Si tu n’es pas sûr de la cause, dis-le et propose comment la confirmer.', 'If you’re not sure of the cause, say so and propose how to confirm it.', 'إذا لم تكن متأكدًا من السبب، قل ذلك واقترح كيف نؤكده.'),
-      T('Ajoute un test qui aurait attrapé ce bug.', 'Add a test that would have caught this bug.', 'أضف اختبارًا كان سيكشف هذا الخطأ.'),
+      T('Écris d’abord un test, ou une suite de gestes, qui montre le bug. Corrige ensuite, puis relance-le pour prouver que c’est réglé.', 'First write a test, or a sequence of actions, that shows the bug. Then fix it and run it again to prove it’s solved.', 'اكتب أولًا اختبارًا أو سلسلة خطوات تُظهر الخلل. ثم أصلحه وأعد تشغيله لإثبات أنه حُلّ.'),
+      T('Corrige la cause, pas seulement ce qui se voit, et ne touche pas au reste.', 'Fix the cause, not just the symptom, and leave the rest alone.', 'أصلح السبب لا المظهر فقط، ولا تلمس الباقي.'),
+      T('Si tu n’es pas sûr de la cause, dis-le et explique comment la confirmer.', 'If you’re not sure of the cause, say so and explain how to confirm it.', 'إذا لم تكن متأكدًا من السبب فقل ذلك واشرح كيف نؤكده.'),
     ],
     format: T(
       'Cause (une phrase), correction (fichiers modifiés), vérification faite, comment je peux vérifier moi-même.',
@@ -1003,7 +1008,7 @@ export const TEMPLATES = [
     req: ['proj', 'data'],
     opts: ['agent'],
     def: { agent: 'claude' },
-    next: ['bug'],
+    next: ['bug', 'publier'],
     role: T('Tu es auditeur en sécurité des applications web.', 'You are a web application security auditor.', 'أنت مدقق أمن تطبيقات الويب.'),
     task: T('Fais l’audit de sécurité complet de ce projet avant sa mise en ligne, sans rien modifier.', 'Run a full security audit of this project before it goes live, without changing anything.', 'أجرِ تدقيقًا أمنيًا كاملًا لهذا المشروع قبل نشره، دون تعديل أي شيء.'),
     method: T(
@@ -1040,7 +1045,7 @@ export const TEMPLATES = [
     req: ['biz', 'made', 'b'],
     opts: ['stage', 'channel', 'lang'],
     def: { stage: 'first', channel: 'whatsapp', lang: 'dz' },
-    next: ['offre'],
+    next: ['brief', 'offre'],
     role: T(
       'Tu es un freelance qui sait vendre sans forcer : tes messages sont courts, personnels et respectueux.',
       'You are a freelancer who sells without pushing: your messages are short, personal and respectful.',
@@ -1128,7 +1133,7 @@ export const TEMPLATES = [
     req: ['mine', 'goal'],
     opts: ['level', 'ai'],
     def: { level: 'full', ai: 'chat' },
-    next: [],
+    next: ['clarifier', 'critique'],
     role: T(
       'Tu es expert en rédaction de prompts, à jour des guides officiels d’Anthropic, d’OpenAI et de Google.',
       'You are a prompt-writing expert, up to date with the official guides from Anthropic, OpenAI and Google.',
@@ -1139,12 +1144,11 @@ export const TEMPLATES = [
       min: T('Propose les modifications et ajouts les plus petits possibles qui corrigeraient le problème avec {ai}, en gardant mon prompt tel quel autant que possible.', 'Propose the smallest possible edits and additions that would fix the problem with {ai}, keeping my prompt as is as much as possible.', 'اقترح أصغر التعديلات والإضافات الممكنة التي تصلح المشكلة مع {ai}، مع إبقاء البرومبت كما هو قدر الإمكان.'),
     },
     rules: [
-      T('Rends la tâche explicite et précise, avec le nombre et le format de résultats attendus.', 'Make the task explicit and precise, with the number and format of expected results.', 'اجعل المهمة صريحة ودقيقة، مع عدد النتائج المنتظرة وشكلها.'),
-      T('Ajoute le contexte qui manque (cible, usage, contraintes) et la raison des consignes importantes.', 'Add the missing context (audience, use, constraints) and the reason behind important instructions.', 'أضف السياق الناقص (الجمهور، الاستعمال، القيود) وسبب التعليمات المهمة.'),
-      T('Sépare les parties avec des balises ou des titres (contexte, tâche, règles, format).', 'Separate the parts with tags or headings (context, task, rules, format).', 'افصل الأجزاء بوسوم أو عناوين (السياق، المهمة، القواعد، الشكل).'),
-      T('Formule les consignes en positif (ce qu’il faut faire) et retire toute contradiction.', 'Phrase instructions positively (what to do) and remove any contradiction.', 'صُغ التعليمات بشكل إيجابي (ما يجب فعله) واحذف أي تناقض.'),
-      T('Ajoute une vérification finale avec des critères concrets.', 'Add a final self-check with concrete criteria.', 'أضف تحققًا نهائيًا بمعايير ملموسة.'),
-      T('Pour un outil d’image ou de vidéo : décris la scène en phrases (sujet, action, lieu, cadrage, lumière, style), en anglais, et le texte exact entre guillemets.', 'For an image or video tool: describe the scene in sentences (subject, action, location, framing, lighting, style), in English, with exact text in quotes.', 'لأداة صور أو فيديو: صِف المشهد بجمل (الموضوع، الحركة، المكان، التأطير، الإضاءة، الأسلوب) بالإنجليزية، والنص الدقيق بين علامتي تنصيص.'),
+      T('Dis clairement le but, pour qui c’est, et le résultat attendu (nombre, longueur, format).', 'State clearly the goal, who it’s for, and the expected result (number, length, format).', 'وضّح الهدف ولمن هو والنتيجة المنتظرة (العدد، الطول، الشكل).'),
+      T('Enlève tout ce qui ne change pas la réponse : évidences, répétitions, consignes en MAJUSCULES. Un prompt plus court est souvent meilleur.', 'Remove everything that doesn’t change the answer: the obvious, repetitions, instructions in CAPITALS. A shorter prompt is often better.', 'احذف كل ما لا يغيّر الإجابة: البديهيات والتكرار والتعليمات المبالغ فيها. البرومبت الأقصر غالبًا أفضل.'),
+      T('Remplace « évite de… » par ce qu’il faut faire, et supprime les contradictions.', 'Replace “avoid…” with what to do, and remove contradictions.', 'استبدل « تجنّب… » بما يجب فعله واحذف التناقضات.'),
+      T('Ajoute une phrase qui dit comment vérifier que le résultat est bon.', 'Add one sentence saying how to check the result is good.', 'أضف جملة تقول كيف نتحقق من جودة النتيجة.'),
+      T('Pour une image ou une vidéo : une scène décrite en phrases, en anglais (sujet, action, lieu, cadrage, lumière, son), et le texte exact entre guillemets.', 'For an image or a video: a scene described in sentences, in English (subject, action, place, framing, light, sound), and the exact text in quotes.', 'للصورة أو الفيديو: مشهد موصوف في جمل بالإنجليزية (الموضوع، الحركة، المكان، التأطير، الضوء، الصوت) والنص الدقيق بين علامتي اقتباس.'),
     ],
     format: T(
       '1) Le prompt amélioré, dans un bloc à copier. 2) Les changements et leur raison, en 5 points au plus. 3) Si une information essentielle manque, 2 questions au plus.',
@@ -1157,6 +1161,15 @@ export const TEMPLATES = [
     ],
   },
 ];
+
+/** Rangés par famille, dans l'ordre de GROUPS ; dans une famille, les 18 premiers modèles ouvrent la liste. */
+TEMPLATES.push(...TEXTES, ...MEDIAS);
+const RANK = Object.fromEntries(GROUPS.map((g, i) => [g.id, i]));
+TEMPLATES.sort((a, b) => RANK[a.g] - RANK[b.g]);
+
+/** « Tendances » : la sélection affichée en premier, une dizaine de modèles qui marchent en ce moment, toutes familles mêlées. */
+export const HOT = ['ugcscript', 'telephone', 'multiplan', 'concepts', 'flash', 'miniature', 'ugcvideo', 'serie', 'design', 'interview', 'repondre', 'assistant'];
+export { FOLLOW };
 
 export const TEMPLATE_IDS = TEMPLATES.map((x) => x.id);
 export const byId = Object.fromEntries(TEMPLATES.map((x) => [x.id, x]));
@@ -1194,22 +1207,22 @@ const STYLE = {
   studio: {
     open: 'Create a high-end commercial product photograph of',
     comp: 'The product is the hero: centred, in sharp focus, with generous negative space around it for ad text.',
-    light: 'Lighting: three-point softbox setup with a soft rim light, realistic reflections and soft contact shadows. Camera: 85mm lens at f/8, the whole product tack sharp.',
+    light: 'Large softbox from the left, a soft rim light behind, realistic reflections and a soft contact shadow. 85mm lens, the whole product sharp.',
   },
   life: {
     open: 'Create a realistic lifestyle advertising photo of',
     comp: 'The product is used naturally in the scene and stays the clear focal point.',
-    light: 'Lighting: warm natural daylight. Camera: 50mm lens at f/2.8, shallow depth of field so the background stays soft.',
+    light: 'Warm natural daylight from one side, 50mm lens, background softly out of focus. It looks like a real photograph.',
   },
   ugc: {
     open: 'Create an authentic smartphone photo, like real customer content, of',
     comp: 'Slightly imperfect handheld framing, an everyday background and true-to-life colours: it should look real, not staged.',
-    light: 'Lighting: natural window light, no heavy retouching, a little natural grain.',
+    light: 'Natural window light, no retouching, a little phone-camera grain.',
   },
   flat: {
     open: 'Create a top-down flat lay product photograph of',
     comp: 'Shot from directly above, with a neat arrangement of a few complementary props around the product.',
-    light: 'Lighting: even, diffused daylight from a large window, soft shadows.',
+    light: 'Even, diffused daylight from a large window, soft shadows.',
   },
 };
 const CAM = {
@@ -1220,9 +1233,9 @@ const CAM = {
   static: 'Locked-off static shot',
 };
 const AUDIO = {
-  amb: 'Audio: soft ambient room tone, and a subtle whoosh as the light passes.',
-  music: 'Audio: an elegant, minimal music bed that builds gently.',
-  none: '',
+  amb: 'Audio: the natural sounds of the scene, soft room tone, no music.',
+  music: 'Audio: the natural sounds of the scene over an elegant, minimal instrumental track.',
+  none: 'No sound, no music.',
 };
 
 function mediaImage(tpl, v, o) {
@@ -1239,7 +1252,7 @@ function mediaImage(tpl, v, o) {
       ? { k: 'text', text: `Add the exact text "${v.t}" in a bold, clean sans-serif font, large and perfectly legible, placed where it doesn’t cover the product.` }
       : { k: 'text', text: 'Keep the image free of added text: only the writing already printed on the product appears.' },
   );
-  segs.push({ k: 'format', text: `Aspect ratio ${o.ratio}, high resolution, premium e-commerce quality.` });
+  segs.push({ k: 'format', text: `Aspect ratio ${o.ratio}. For a social media ad: keep some clean space for a headline.` });
   return { segs };
 }
 
@@ -1247,7 +1260,7 @@ function mediaEdit(tpl, v) {
   const keep = v.g && v.g.trim() ? v.g.trim() : 'the product, its label and colours, the framing, the lighting and the background';
   return {
     segs: [
-      { k: 'action', text: `Edit the attached image: ${valueOf(tpl, v, 'k', 'en')}.` },
+      { k: 'action', text: `In the attached image, change only this: ${valueOf(tpl, v, 'k', 'en')}.` },
       { k: 'keep', text: `Keep everything else exactly the same: ${keep}.` },
       { k: 'light', text: 'Make the change look natural, with consistent lighting, shadows, reflections and perspective.' },
       { k: 'format', text: 'Return the same aspect ratio and resolution as the original.' },
@@ -1256,26 +1269,25 @@ function mediaEdit(tpl, v) {
 }
 
 function mediaVideo(tpl, v, o) {
-  const tool = o.vtool || 'veo';
-  let d = Number(o.vdur) || 8;
-  if (tool === 'veo') d = d <= 4 ? 4 : d <= 6 ? 6 : 8;
-  else d = d <= 5 ? 5 : 10;
-  const P = valueOf(tpl, v, 'p', 'en');
-  const A = valueOf(tpl, v, 'a', 'en');
+  const d = Number(o.vdur) || 8;
   const segs = [];
-  if (o.ref === 'yes') segs.push({ k: 'ref', text: 'Animate the attached product image; the product stays exactly identical throughout (same shape, colours and label).' });
-  segs.push({ k: 'camera', text: `${CAM[o.cam] || CAM.push}:` });
-  segs.push({ k: 'subject', text: `${P}, ${A}${v.s ? `, ${v.s}` : ''}.` });
-  segs.push({ k: 'style', text: `Premium commercial look, realistic physics and lighting, one single continuous action${v.b ? `; mood: ${v.b}` : ''}.` });
-  if (tool === 'veo') {
-    if (v.d) segs.push({ k: 'dialogue', text: `A warm voice says: "${v.d}"` });
-    if (AUDIO[o.audio]) segs.push({ k: 'audio', text: AUDIO[o.audio] });
-    segs.push({ k: 'format', text: `${o.vratio} aspect ratio, ${d} seconds. The video contains no on-screen text and no subtitles.` });
-  } else {
-    segs.push({ k: 'format', text: `${o.vratio} aspect ratio, ${d} seconds, smooth natural motion.` });
-  }
-  const neg = tool === 'kling' ? 'blurry, distorted product, warped or changing label, morphing, extra objects, extra fingers, flicker, jitter, on-screen text, subtitles, watermark, low quality' : '';
-  return { segs, neg };
+  if (o.ref === 'yes') segs.push({ k: 'ref', text: 'The attached image is the product: it stays identical from start to end (same shape, colours and label).' });
+  segs.push({ k: 'camera', text: `${CAM[o.cam] || CAM.push}, one single continuous shot.` });
+  segs.push({ k: 'subject', text: `${valueOf(tpl, v, 'p', 'en')}: ${valueOf(tpl, v, 'a', 'en')}${v.s ? `, ${v.s}` : ''}.` });
+  segs.push({ k: 'style', text: `Realistic movement, weight and light, one clear action${v.b ? `; mood: ${v.b}` : ''}.` });
+  if (v.d) segs.push({ k: 'dialogue', text: `A warm voice says: "${v.d}"` });
+  segs.push({ k: 'audio', text: AUDIO[o.audio] || AUDIO.amb });
+  segs.push({ k: 'format', text: `${o.vratio} aspect ratio, ${d} seconds. No subtitles, no on-screen text.` });
+  return { segs, neg: negOf(o) };
+}
+/** Kling a un champ « negative prompt » à part. */
+const negOf = (o) => (o.vtool === 'kling' ? 'blurry, distorted product, warped or changing label, morphing, extra objects, extra fingers, flicker, jitter, on-screen text, subtitles, watermark, low quality' : '');
+
+/** Modèles de prompts-medias.js : chacun écrit ses propres parties. */
+function mediaParts(tpl, v, o) {
+  const P = (k) => valueOf(tpl, v, k, 'en');
+  const segs = tpl.seg(P, o, v, (k) => optSay(k, o[k], 'en'), AUDIO[o.audio] || '').map(([k, text]) => ({ k, text }));
+  return { segs, neg: tpl.media === 'video' ? negOf(o) : '' };
 }
 
 /* ------------------------------ Prompts d'écriture ----------------------------- */
@@ -1291,9 +1303,9 @@ function mediaVideo(tpl, v, o) {
 export function buildPrompt(tpl, v, o, cfg) {
   const L = cfg.L || 'fr';
   if (tpl.media) {
-    const r = tpl.media === 'image' ? mediaImage(tpl, v, o) : tpl.media === 'edit' ? mediaEdit(tpl, v, o) : mediaVideo(tpl, v, o);
+    const r = tpl.seg ? mediaParts(tpl, v, o) : tpl.media === 'image' ? mediaImage(tpl, v, o) : tpl.media === 'edit' ? mediaEdit(tpl, v, o) : mediaVideo(tpl, v, o);
     const blocks = r.segs.map((s) => ({ k: s.k, body: s.text }));
-    return { kind: 'media', blocks, text: r.segs.map((s) => s.text).join(' '), neg: r.neg || '' };
+    return { kind: 'media', blocks, text: r.segs.map((s) => s.text).join(r.segs.length > 4 ? '\n' : ' '), neg: r.neg || '' };
   }
   const dur = Number(o.dur) || 30;
   const vars = { w: Math.round(dur * 2.5) };
@@ -1330,14 +1342,13 @@ export function buildPrompt(tpl, v, o, cfg) {
 
   let fmt = say(tpl.format);
   if (expert && tpl.direct) fmt += ` ${say(SH.direct)}`;
+  if (!expert && tpl.recommend) fmt += ` ${say(SH.recommend)}`;
   blocks.push({ k: 'format', body: fmt });
 
   if (expert && tpl.check?.length) {
     const head = say(tpl.score ? SH.score : SH.checkIntro);
     const crit = tpl.check.map((c) => `- ${say(c)}`).join('\n');
     blocks.push({ k: 'check', body: `${head}\n${crit}${tpl.recommend ? `\n${say(SH.recommend)}` : ''}` });
-  } else if (tpl.recommend && !expert) {
-    blocks.push({ k: 'check', body: say(SH.recommend) });
   }
   if (cfg.ask) blocks.push({ k: 'missing', body: say(SH.ask) });
   else if (expert) blocks.push({ k: 'missing', body: say(SH.assume) });
@@ -1345,7 +1356,7 @@ export function buildPrompt(tpl, v, o, cfg) {
   return { kind: 'chat', blocks, text: render(blocks, L, expert) };
 }
 
-/** Texte final : balises en mode expert (Claude, ChatGPT et Gemini les lisent bien), titres en mode rapide. */
+/** Texte final : balises en version détaillée (Claude, ChatGPT et Gemini les lisent bien), titres en version courte. */
 export function render(blocks, L, expert) {
   const out = [];
   for (const b of blocks) {
@@ -1375,7 +1386,7 @@ export function strength(tpl, v, cfg) {
   let s = 30 + req * 50 + optN * 10;
   if (tpl.media) s += 10;
   else {
-    if (cfg.expert) s += 6;
+    s += 6;
     if (cfg.brand) s += 4;
   }
   s = Math.round(Math.min(100, s));

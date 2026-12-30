@@ -6,9 +6,18 @@ Site : `sites/hooked-academy/` → https://hooked-academy.tech/
 |---|---|
 | `/hooked-academy/` | Landing (inscription en 3 étapes) |
 | `/hooked-academy/app/` | Espace étudiant (compte démo : `demo@hooked.academy` / `DEMO-2026`, ou un lien `app/?essai=…` créé depuis /admin/ (fiche inscription) ; il ne voit que les 3 premières vidéos de chaque formation, `FREE_OPEN`) |
-| `/hooked-academy/app/#/prompts` | Studio de prompts : 18 modèles (Créative, IA, Sites & Apps, Vendre), mode expert, contexte de marque ; voir `formations/prompts/README.md` |
+| `/hooked-academy/app/#/prompts` | Studio de prompts : 77 modèles en 6 familles, recherche, version courte ou détaillée, contexte de marque ; voir `formations/prompts/README.md` |
 | `/hooked-academy/admin/` | Espace équipe (code démo : `HOOKED-TEAM`) |
 | `/hooked-academy/motion/player.html?id=m2-l1` | Une leçon animée seule (plein écran) |
+
+## Mot de passe et groupe Telegram
+
+- Le code d'accès `HA-…` sert à la première connexion : la page demande aussitôt de créer un mot de passe, puis le code ne marche
+  plus. Mot de passe oublié : « Nouveau code » dans l'espace équipe (l'ancien mot de passe est effacé). Le compte formateur est
+  protégé : il se connecte avec le compte de l'équipe, sans cet écran.
+- Le lien d'invitation Telegram se règle dans l'espace équipe (Réglages). **Jamais dans le dépôt** : il est public. Le serveur ne le
+  donne qu'aux étudiants avec une formation en cours (page Aide, menu, profil). Rien n'est envoyé tout seul : le bouton « Envoyer le
+  lien Telegram » de la fiche validée ouvre WhatsApp avec le message prêt, et la date est gardée.
 
 ## Les deux landings (décembre 2026)
 

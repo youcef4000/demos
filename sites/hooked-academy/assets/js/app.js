@@ -419,6 +419,11 @@ function viewLogin() {
       return;
     }
     me = r.student;
+    // Première connexion avec le code : l'étudiant crée tout de suite son mot de passe
+    if (!me.hasPassword && !me.protected && !S.isDemo(me)) return viewNewPw(d.secret, enterSpace);
+    enterSpace();
+  });
+  const enterSpace = () => {
     // Programme reçu avant la connexion (aucun, ou celui d'une démo) : la page se recharge avec celui du compte
     if (COURS.role !== 'student' && COURS.role !== 'admin') {
       if (location.hash !== '#/' && location.hash !== '') history.replaceState(null, '', `${location.pathname}${location.search}#/`);
@@ -428,7 +433,7 @@ function viewLogin() {
     bot();
     if (location.hash !== '#/' && location.hash !== '') location.hash = '#/';
     else route();
-  });
+  };
   const art = $('#lart');
   // Grand écran : l'extrait réel de la leçon 1 tourne en boucle, sans le son
   if (getComputedStyle(art).display !== 'none') {
@@ -440,6 +445,73 @@ function viewLogin() {
   const g = G();
   if (g) g.from('.login-box > *', { y: 18, autoAlpha: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'all' });
 }
+
+/** Première connexion : le code ne sert qu'une fois, l'étudiant choisit son mot de passe avant d'entrer. */
+function viewNewPw(code, done) {
+  setTitle(t('app.pw.first.t'));
+  const ident = me.email || me.phone || '';
+  const fld = (id, label) => `<div class="fld"><label class="lbl" for="${id}">${label}</label><input class="in in--ltr" id="${id}" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" required></div>`;
+  root.innerHTML = `
+  <div class="login login--one">
+    <section class="login-box">
+      <div class="login-top"><span class="ha-logo">${logoInner()}</span></div>
+      <div class="login-intro">
+        <p class="card-k">${icon('key', { size: 13 })} ${t('app.pw.first.k')}</p>
+        <h1>${t('app.pw.first.t')}</h1>
+        <p class="muted">${t('app.pw.first.x')}</p>
+      </div>
+      <form class="login-f" id="npf" novalidate>
+        <div class="fld"><label class="lbl" for="np-id">${t('app.pw.first.id')}</label><input class="in in--ltr" id="np-id" type="text" name="username" autocomplete="username" value="${esc(ident)}" readonly></div>
+        ${fld('np-1', t('app.pw.first.p1'))}
+        ${fld('np-2', t('app.pw.first.p2'))}
+        <label class="np-show"><input type="checkbox" id="np-show"> ${t('app.pw.first.show')}</label>
+        <p class="login-err" id="np-err" role="alert" aria-live="assertive"></p>
+        <button class="b b--or b--l" id="np-sub" type="submit"><span class="spin" aria-hidden="true"></span><span class="b-t">${t('app.pw.save.create')}</span></button>
+        <button class="b b--s np-later" id="np-later" type="button" hidden>${t('app.pw.first.later')}</button>
+      </form>
+    </section>
+  </div>`;
+  const [a, b, err, btn] = ['#np-1', '#np-2', '#np-err', '#np-sub'].map((q) => $(q));
+  a.focus();
+  $('#np-show').addEventListener('change', (e) => [a, b].forEach((x) => (x.type = e.target.checked ? 'text' : 'password')));
+  $('#np-later').addEventListener('click', done);
+  $('#npf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const v = a.value.trim();
+    if (v.length < 8) return (err.textContent = t('app.pw.err.short')), a.focus();
+    if (v !== b.value.trim()) return (err.textContent = t('app.pw.err.same')), b.focus();
+    btn.disabled = true;
+    btn.classList.add('is-busy');
+    const r = await S.setPassword(code, v);
+    btn.disabled = false;
+    btn.classList.remove('is-busy');
+    if (r.error) {
+      // Réseau coupé : il peut entrer quand même, l'accueil le lui rappellera
+      err.textContent = t(r.error === 'rate' ? 'app.pw.err.rate' : 'app.pw.err.offline');
+      $('#np-later').hidden = false;
+      return;
+    }
+    refreshMe();
+    toast(`${icon('check', { size: 18 })} ${t('app.pw.first.ok')}`, 3600);
+    setTimeout(done, 900);
+  });
+}
+/** Accueil : rappel tant que l'étudiant se connecte encore avec son code. */
+const pwNudge = () =>
+  me.hasPassword || me.protected || S.isDemo(me)
+    ? ''
+    : `<a class="card ask-card" href="#/profil" data-gopw><span class="ask-ic">${icon('key', { size: 20 })}</span><span class="ask-t"><b>${t('app.pw.first.t')}</b><small>${t('app.pw.nudge')}</small></span>${arrow(16)}</a>`;
+
+/** Groupe Telegram : lien réglé par l'équipe, envoyé par le serveur aux seuls étudiants avec un accès en cours. */
+const tgUrl = () => {
+  const u = S.isDemo(me) ? '' : S.member().telegram || '';
+  return /^https:\/\/(t|telegram)\.me\//i.test(u) ? u : '';
+};
+const tgCard = () =>
+  tgUrl()
+    ? `<a class="card ask-card ask-card--tg" href="${esc(tgUrl())}" target="_blank" rel="noopener"><span class="ask-ic">${icon('send', { size: 20 })}</span><span class="ask-t"><b>${t('app.tg.t')}</b><small>${t('app.tg.x')}</small></span><span class="ask-go">${t('app.tg.cta')}</span></a>`
+    : '';
 
 /* ------------------------------------------------------------------ */
 /* Compte démo de 24 h                                                 */
@@ -582,6 +654,7 @@ function shell(active, html, { track = '' } = {}) {
         <a class="nv" href="#/ressources" ${isOn('res')}>${icon('book', { size: 20 })}<span>${t('app.nav.resources')}</span>${demo ? icon('lock', { size: 14, cls: 'nv-lk' }) : ''}</a>
         <a class="nv" href="#/outils" ${isOn('tools')}>${icon('sparkles', { size: 20 })}<span>${t('app.nav.tools')}</span></a>
         <a class="nv" href="#/aide" ${isOn('help')}>${icon('help', { size: 20 })}<span>${t('app.nav.help')}</span></a>
+        ${tgUrl() ? `<a class="nv" href="${esc(tgUrl())}" target="_blank" rel="noopener">${icon('send', { size: 20 })}<span>${t('app.tg.nav')}</span>${icon('arrow', { size: 14, cls: 'i-ext' })}</a>` : ''}
       </nav>
       <div class="side-foot">
         ${LAB ? `<a class="nv" href="https://hooked-lab.com" target="_blank" rel="noopener">${markSVG({ lab: true, cls: 'side-lab' }).replace('<svg', '<svg width="20" height="20"')}<span>Hooked Lab</span>${icon('arrow', { size: 14, cls: 'i-ext' })}</a>` : ''}
@@ -723,6 +796,7 @@ function viewHome() {
     'home',
     `<div class="dash dash--me">
       <h1 class="hi">${greet()}${name ? `${AR ? '،' : ','} <span class="hi-nw">${name}${timeIcon()}</span>` : timeIcon()}</h1>
+      ${pwNudge()}
       ${contCard(hero)}
       ${E.todayCard(me, today)}
       <section class="prods" aria-labelledby="prods-h">
@@ -1896,6 +1970,7 @@ function viewProfile() {
       <a href="#/prompts">${icon('wand', { size: 18 })}<span>${t('app.nav.prompts')}</span>${arrow(14)}</a>
       <a href="#/outils">${icon('sparkles', { size: 18 })}<span>${t('app.nav.tools')}</span>${arrow(14)}</a>
       <a href="#/aide">${icon('help', { size: 18 })}<span>${t('app.nav.faq')}</span>${arrow(14)}</a>
+      ${tgUrl() ? `<a href="${esc(tgUrl())}" target="_blank" rel="noopener">${icon('send', { size: 18 })}<span>${t('app.tg.nav')}</span>${arrow(14)}</a>` : ''}
     </nav>`;
   const head = `<header class="card prof-h">
       <span class="prof-av" aria-hidden="true">${initial}</span>
@@ -2014,71 +2089,89 @@ function partnerCard(l) {
   </section>`;
 }
 
+const moreBtn = (n) => (n ? `<button class="b b--s tl-more" type="button">${t(n > 1 ? 'app.ps.more' : 'app.ps.more1', { n })}</button>` : '');
+
 function viewTools() {
   setTitle(t('app.title.tools'));
   const byId = Object.fromEntries(OUTILS.map((o) => [o.id, o]));
-  const cats = ['all', ...Object.keys(TOOL_CATS)];
+  const cats = Object.keys(TOOL_CATS);
   const [y, mo] = TOOLS_CHECKED.split('-').map(Number);
   const checked = fmtDate(new Date(y, mo - 1, 1), { month: 'long', year: 'numeric' });
-  const budgetPrice = (b) => (b.max ? t('app.tools.range', { a: usd(b.min), b: usd(b.max) }) : t('app.tools.free'));
+  const budgetPrice = (b) => (!b.max ? t('app.tools.free') : b.min === b.max ? usd(b.max) : t('app.tools.range', { a: usd(b.min), b: usd(b.max) }));
+  const price = (o) => (o.price === null ? t('app.tools.varies') : o.price ? t('app.tools.from', { p: usd(o.price) }) : t('app.tools.free'));
   const lessonLink = (o) => {
-    const f = findLesson(o.lesson);
+    const f = o.lesson && findLesson(o.lesson);
     if (!f) return '';
     const open = S.canAccess(me, o.lesson);
-    return `<a class="tl-ls${open ? '' : ' is-lock'}" href="#/lecon/${o.lesson}">${icon(open ? 'play' : 'lock', { size: 13 })}<span>${bdi(modName(f.module))} · ${esc(f.lesson.title)}</span></a>`;
+    return `<a class="tl-ls${open ? '' : ' is-lock'}" href="#/lecon/${o.lesson}">${icon(open ? 'play' : 'lock', { size: 13 })}<span>${esc(f.lesson.title)}</span></a>`;
   };
+  const row = (k, v) => `<div><dt>${t(k)}</dt><dd>${esc(pickT(v))}</dd></div>`;
+  const card = (o) => `<article class="card tl${o.start ? ' is-start' : ''}">
+      <header class="tl-hd"><span class="tl-ic" aria-hidden="true">${icon(TOOL_CATS[o.cat].icon, { size: 20 })}</span><div><h4>${esc(o.name)}</h4><span class="tl-pr">${price(o)}</span></div>${o.start ? `<span class="tl-st">${t('app.tools.start')}</span>` : ''}</header>
+      <p class="tl-use">${esc(pickT(o.use))}</p>
+      <dl class="tl-dl">${row('app.tools.freeL', o.free)}${row('app.tools.paidL', o.paid)}${o.know ? row('app.tools.know', o.know) : ''}</dl>
+      ${o.perk ? `<p class="tl-perk">${icon('gift', { size: 14 })}<span>${esc(pickT(o.perk))}</span></p>` : ''}
+      ${lessonLink(o)}
+      <footer class="tl-ft">${toolLink(o)}${o.ref ? `<small class="muted">${t('app.tools.refChip')}</small>` : ''}</footer>
+    </article>`;
   shell(
     'tools',
     `<div class="tools">
       <div class="ph-h"><div><p class="card-k">${icon('sparkles', { size: 14 })} ${t('app.tools.k')}</p><h1>${t('app.tools.title')}</h1><p>${t('app.tools.lead')}</p></div></div>
 
-      <a class="card tl-ps" href="#/prompts">
-        <span class="ps-promo-ic">${icon('wand', { size: 26 })}</span>
-        <span class="ps-promo-t"><span class="card-k">${t('app.nav.prompts')}</span><b>${t('app.tools.ps.t')}</b><span class="muted">${t('app.tools.ps.x')}</span></span>
-        <span class="ps-promo-go">${t('app.ps.promo.cta')} ${arrow(16)}</span>
-      </a>
-
       <section class="tl-sec" aria-labelledby="tl-b-h">
         <h2 class="tl-h" id="tl-b-h">${t('app.tools.budget.title')}</h2>
         <div class="tl-budgets">${BUDGETS.map(
           (b, i) => `<article class="card tl-bud${i === 0 ? ' is-free' : ''}">
-            <p class="card-k">${esc(pickT(b.title))}</p>
+            <h3 class="card-k">${esc(pickT(b.title))}</h3>
             <p class="tl-bud-p"><b>${budgetPrice(b)}</b>${b.max ? `<small>${t('app.tools.perMonth')}</small>` : ''}</p>
             <p class="tl-bud-x">${esc(pickT(b.text))}</p>
-            <p class="tl-bud-t">${b.tools.map((id) => `<span class="chip">${esc(byId[id]?.name || id)}</span>`).join('')}</p>
+            <ul class="tl-kit">${b.kit
+              .map((k) => `<li><b>${esc(byId[k.id].name)}</b><span>${k.price ? `${esc(pickT(k.plan))}${k.opt ? ` · ${t('app.tools.opt')}` : ''}` : ''}</span><i>${k.price ? usd(k.price) : t('app.tools.free')}</i></li>`)
+              .join('')}</ul>
           </article>`,
         ).join('')}</div>
-        <p class="tl-note muted">${icon('info', { size: 14 })} ${t('app.tools.checked', { d: esc(checked) })}</p>
+        <p class="tl-note muted">${icon('info', { size: 14 })}<span>${t('app.tools.checked', { d: esc(checked) })}${findLesson('ia0-l2') ? ` <a href="#/lecon/ia0-l2">${t('app.tools.pay')}</a>` : ''}</span></p>
       </section>
 
       <section class="tl-sec" aria-labelledby="tl-l-h">
-        <div class="tl-sec-h"><h2 class="tl-h" id="tl-l-h">${t('app.tools.list.title')}</h2>
-          <div class="seg" id="tcats" role="group" aria-label="${esc(t('app.lib.cats'))}">${cats.map((c, i) => `<button type="button" aria-pressed="${i === 0}" data-c="${c}">${esc(c === 'all' ? t('app.lib.cat.all') : pickT(TOOL_CATS[c]))}</button>`).join('')}</div>
-        </div>
-        <p class="tl-note muted">${icon('gift', { size: 14 })} ${t('app.tools.partners')}</p>
-        <div class="tl-grid" id="tl-grid">${OUTILS.map(
-          (o) => `<article class="card tl" data-cat="${o.cat}">
-            <header class="tl-hd"><span class="tl-ic" aria-hidden="true">${esc(o.name.slice(0, 1))}</span><div><h3>${esc(o.name)}</h3><span class="chip">${esc(pickT(TOOL_CATS[o.cat]))}</span></div><span class="tl-pr">${o.price ? usd(o.price) : t('app.tools.free')}</span></header>
-            <p class="tl-use">${esc(pickT(o.use))}</p>
-            <dl class="tl-dl"><div><dt>${t('app.tools.freeL')}</dt><dd>${esc(pickT(o.free))}</dd></div><div><dt>${t('app.tools.paidL')}</dt><dd>${esc(pickT(o.paid))}</dd></div></dl>
-            ${o.ref ? `<p class="tl-perk">${icon('gift', { size: 14 })}<span>${esc(o.perk ? pickT(o.perk) : t('app.tools.refChip'))}</span></p>` : ''}
-            <footer class="tl-ft">${lessonLink(o)}${toolLink(o)}</footer>
-          </article>`,
-        ).join('')}</div>
+        <h2 class="tl-h" id="tl-l-h">${t('app.tools.list.title')}</h2>
+        <div class="seg ps-gs" id="tcats" role="group" aria-label="${esc(t('app.lib.cats'))}">${['all', ...cats].map((c, i) => `<button type="button" aria-pressed="${i === 0}" data-c="${c}">${c === 'all' ? esc(t('app.lib.cat.all')) : `${icon(TOOL_CATS[c].icon, { size: 15 })} ${esc(pickT(TOOL_CATS[c]))}`}</button>`).join('')}</div>
+        ${cats
+          .map(
+            (c) => `<section class="tl-need" data-cat="${c}" style="--c:${TOOL_CATS[c].c}" aria-labelledby="tl-${c}">
+          <div class="tl-need-h"><h3 id="tl-${c}">${esc(pickT(TOOL_CATS[c]))}</h3><p class="muted">${esc(pickT(TOOL_CATS[c].tip))}</p></div>
+          <div class="tl-grid">${OUTILS.filter((o) => o.cat === c).map(card).join('')}</div>
+          ${moreBtn(OUTILS.filter((o) => o.cat === c && !o.start).length)}
+        </section>`,
+          )
+          .join('')}
+        <p class="tl-note muted">${icon('gift', { size: 14 })}<span>${t('app.tools.partners')}</span></p>
       </section>
 
+      <a class="card tl-ps" href="#/prompts">
+        <span class="ps-promo-ic">${icon('wand', { size: 26 })}</span>
+        <span class="ps-promo-t"><b>${t('app.tools.ps.t')}</b><span class="muted">${t('app.tools.ps.x')}</span></span>
+        <span class="ps-promo-go">${t('app.ps.promo.cta')} ${arrow(16)}</span>
+      </a>
     </div>`,
   );
 
-  // Filtre par catégorie
+  // Téléphone : l'outil conseillé d'abord ; un besoin choisi montre tous ses outils
+  $$('.tl-more').forEach((b) => b.addEventListener('click', () => b.closest('.tl-need').classList.add('is-all')));
+  // Filtre par besoin
   $('#tcats').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-c]');
     if (!b) return;
     $$('#tcats button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    $$('#tl-grid .tl').forEach((c) => (c.hidden = b.dataset.c !== 'all' && c.dataset.cat !== b.dataset.c));
+    $$('.tl-need').forEach((c) => {
+      c.hidden = b.dataset.c !== 'all' && c.dataset.cat !== b.dataset.c;
+      c.classList.toggle('is-all', b.dataset.c !== 'all');
+    });
+    b.scrollIntoView({ block: 'nearest', inline: 'center' });
   });
 
-  enter('.tools .ph-h, .tl-bud, .tl, .tl-ps');
+  enter('.tools .ph-h, .tl-bud, .tl-need, .tl-ps');
 }
 
 /* ------------------------------------------------------------------ */
@@ -2112,6 +2205,7 @@ async function viewHelp() {
     'help',
     `<div class="faq">
       <div class="ph-h"><div><p class="card-k">${icon('help', { size: 14 })} ${t('app.faq.k')}</p><h1>${t('app.faq.title')}</h1><p>${t('app.faq.lead')}</p></div></div>
+      ${tgCard()}
       <div class="lib-tools">
         <label class="search">${icon('search', { size: 18 })}<span class="sr-only">${t('app.lib.search')}</span><input class="in" id="fq" type="search" placeholder="${esc(t('app.faq.search.ph'))}" autocomplete="off"></label>
         ${cats.length > 2 ? `<div class="seg" id="fcats" role="group" aria-label="${esc(t('app.lib.cats'))}">${cats.map((c, i) => `<button type="button" aria-pressed="${i === 0}" data-c="${c}">${esc(catLabel(c))}</button>`).join('')}</div>` : ''}
@@ -2305,6 +2399,7 @@ function bot() {
       commencer: go('#/parcours', 'app.nav.path'),
       pratique: go('#/parcours', 'app.nav.path'),
       aide: go('#/aide', 'app.nav.faq'),
+      ...(me && tgUrl() ? { 'groupe-telegram': { href: tgUrl(), label: t('app.tg.cta') } } : {}),
     },
   });
 }
@@ -2314,7 +2409,8 @@ function bot() {
  */
 async function syncMe() {
   if (!me || S.isDemo(me)) return;
-  const before = JSON.stringify([me.access, me.expiresAt, me.active]);
+  const sign = () => JSON.stringify([me.access, me.expiresAt, me.active, S.member().telegram || '']);
+  const before = sign();
   const r = await S.refresh();
   if (r === 'out') {
     me = null;
@@ -2328,7 +2424,7 @@ async function syncMe() {
   bot();
   refreshMe();
   // Accès changé par l'équipe (formation ajoutée, prolongation…) : la page se met à jour
-  if (JSON.stringify([me.access, me.expiresAt, me.active]) !== before && !location.hash.startsWith('#/lecon/')) location.reload();
+  if (sign() !== before && !location.hash.startsWith('#/lecon/')) location.reload();
 }
 FAQ.setPro(S.member().faq);
 initPWA('../sw.js');

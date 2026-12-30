@@ -10,20 +10,20 @@ a استعمل البريد الإلكتروني أو الهاتف الذي أع
 @ mot-de-passe-oublie | plateforme |  | both
 K mot de passe oublié, oublié, nouveau code, récupérer mon compte, forgot password, reset password, نسيت كلمة السر, كلمة المرور, رمز جديد, nsit mot de passe, nsit code
 F J’ai oublié mon mot de passe
-f Écris à l’équipe sur WhatsApp, depuis le numéro donné à l’inscription, et demande un nouveau code d’accès. Connecte-toi avec ce code, puis choisis un nouveau mot de passe dans ton profil : au moins 8 caractères. Garde-le pour toi, l’équipe ne te demandera jamais ton mot de passe. Ta progression ne bouge pas.
+f Écris à l’équipe sur WhatsApp, depuis le numéro donné à l’inscription, et demande un nouveau code d’accès. Connecte-toi avec ce code : la page te demande tout de suite de créer un nouveau mot de passe, d’au moins 8 caractères. Garde-le pour toi, l’équipe ne te demandera jamais ton mot de passe. Ta progression ne bouge pas.
 E I forgot my password
-e Message the team on WhatsApp, from the number you gave when signing up, and ask for a new access code. Log in with that code, then choose a new password in your profile: at least 8 characters. Keep it to yourself, the team will never ask for your password. Your progress stays the same.
+e Message the team on WhatsApp, from the number you gave when signing up, and ask for a new access code. Log in with that code: the page asks you right away to create a new password of at least 8 characters. Keep it to yourself, the team will never ask for your password. Your progress stays the same.
 A نسيت كلمة السر
-a اكتب إلى الفريق عبر واتساب من الرقم الذي سجّلت به واطلب رمز دخول جديدًا. سجّل الدخول بهذا الرمز، ثم اختر كلمة سر جديدة في ملفك الشخصي: 8 أحرف على الأقل. احتفظ بها لنفسك، فالفريق لن يطلب منك كلمة السر أبدًا. وتقدّمك لا يتغيّر.
+a اكتب إلى الفريق عبر واتساب من الرقم الذي سجّلت به واطلب رمز دخول جديدًا. سجّل الدخول بهذا الرمز، فتطلب منك الصفحة مباشرة إنشاء كلمة سر جديدة من 8 أحرف على الأقل. احتفظ بها لنفسك، فالفريق لن يطلب منك كلمة السر أبدًا. وتقدّمك لا يتغيّر.
 
 @ changer-mot-de-passe | plateforme
 K changer mot de passe, créer mot de passe, sécurité compte, modifier mot de passe, change password, create password, تغيير كلمة السر, إنشاء كلمة سر, nbedel mot de passe
 F Comment créer ou changer mon mot de passe ?
-f Va dans ton profil, partie « Mot de passe ». La première fois, entre ton code d’accès, puis choisis un mot de passe d’au moins 8 caractères. Pour le changer, entre d’abord l’actuel. Tes autres appareils sont alors déconnectés, c’est voulu : il suffit de s’y reconnecter. Choisis un mot de passe que tu n’utilises nulle part ailleurs.
+f À ta première connexion avec le code, la page te demande de créer ton mot de passe, d’au moins 8 caractères. Ensuite, le code ne sert plus. Pour le changer, va dans ton profil, partie « Mot de passe », et entre d’abord l’actuel. Tes autres appareils sont alors déconnectés, c’est voulu : il suffit de s’y reconnecter. Choisis un mot de passe que tu n’utilises nulle part ailleurs.
 E How do I create or change my password?
-e Go to your profile, “Password” section. The first time, enter your access code, then choose a password of at least 8 characters. To change it, enter the current one first. Your other devices are then logged out, on purpose: just log in again. Choose a password you don’t use anywhere else.
+e The first time you log in with your code, the page asks you to create your password, at least 8 characters. After that, the code no longer works. To change it, go to your profile, “Password” section, and enter the current one first. Your other devices are then logged out, on purpose: just log in again. Choose a password you don’t use anywhere else.
 A كيف أنشئ كلمة السر أو أغيّرها؟
-a اذهب إلى ملفك الشخصي، قسم «كلمة السر». في المرة الأولى، أدخل رمز الدخول ثم اختر كلمة سر من 8 أحرف على الأقل. ولتغييرها، أدخل الحالية أولًا. عندها يُسجَّل الخروج من أجهزتك الأخرى، وهذا مقصود: يكفي أن تعيد الدخول منها. اختر كلمة سر لا تستعملها في أي مكان آخر.
+a عند أول دخول بالرمز، تطلب منك الصفحة إنشاء كلمة السر من 8 أحرف على الأقل. بعدها لا يعمل الرمز. ولتغييرها، اذهب إلى ملفك الشخصي، قسم «كلمة السر»، وأدخل الحالية أولًا. عندها يُسجَّل الخروج من أجهزتك الأخرى، وهذا مقصود: يكفي أن تعيد الدخول منها. اختر كلمة سر لا تستعملها في أي مكان آخر.
 
 @ plusieurs-appareils | plateforme
 K plusieurs appareils, téléphone et ordinateur, changer de téléphone, nouveau téléphone, synchroniser, two devices, phone and computer, new phone, sync, عدة أجهزة, هاتف جديد, الهاتف والحاسوب, tilifoun w pc, je perds tout
@@ -231,3 +231,12 @@ E Can I share my access with someone?
 e No, your access is personal: one access per person. Your progress, your quizzes and your certificate are in your name, and if two people use it, everything gets mixed up. You can use it on both your phone and your computer, though. If a friend is interested, tell them to message the team on WhatsApp.
 A هل يمكنني مشاركة حسابي مع شخص آخر؟
 a لا، حسابك شخصي: حساب واحد لكل شخص. تقدّمك واختباراتك وشهادتك باسمك، وإذا استعمله شخصان اختلط كل شيء. لكن يمكنك استعماله على هاتفك وحاسوبك معًا. وإذا كان لديك صديق مهتم، فقل له أن يكتب إلى الفريق عبر واتساب.
+
+@ groupe-telegram | plateforme |  | both
+K groupe telegram, groupe étudiants, communauté, groupe privé, groupe whatsapp, rejoindre le groupe, échanger, telegram group, student group, community, مجموعة تيليغرام, مجموعة الطلبة, تلغرام, groupe ta3 les étudiants
+F Y a-t-il un groupe pour les étudiants ?
+f Oui, un groupe Telegram privé, réservé aux étudiants inscrits. Le bouton « Rejoindre le groupe » est en haut de la page Aide de ton espace. Tu ne le vois pas ? Demande le lien à l’équipe sur WhatsApp depuis ton numéro d’inscription. Envoie ta demande, et l’équipe l’accepte après vérification. Dans le groupe, tu poses tes questions, tu montres tes créatives et tu avances avec les autres. Pour ton projet final ou un problème d’accès, reste sur WhatsApp.
+E Is there a group for students?
+e Yes, a private Telegram group, only for enrolled students. The “Join the group” button is at the top of the Help page in your space. Can’t see it? Ask the team for the link on WhatsApp from the number you signed up with. Send your request, and the team accepts it after checking. In the group you can ask questions, show your creatives and move forward with the others. For your final project or an access problem, stay on WhatsApp.
+A هل توجد مجموعة للطلبة؟
+a نعم، مجموعة تيليغرام خاصة بالطلبة المسجّلين فقط. زر «انضم إلى المجموعة» في أعلى صفحة المساعدة في فضائك. لا تراه؟ اطلب الرابط من الفريق عبر واتساب من رقم التسجيل. أرسل طلبك، ويقبله الفريق بعد التحقق. في المجموعة تطرح أسئلتك وتعرض إعلاناتك وتتقدّم مع الآخرين. أما مشروعك النهائي أو مشكل الدخول إلى الحساب، فيبقى عبر واتساب.

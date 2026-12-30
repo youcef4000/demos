@@ -4430,19 +4430,62 @@ a.lc:focus-visible .lc-go,
   line-height: 1.55;
   color: var(--mist-300);
 }
-.tl-bud-t {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.tl-kit {
+  display: grid;
   margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+}
+.tl-kit li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 10px;
+  padding: 8px 0;
+  border-top: 1px solid rgb(var(--fg-rgb) / 0.08);
+}
+.tl-kit span {
+  grid-row: 2;
+  font-size: 12.5px;
+  color: var(--mist-400);
+}
+.tl-kit span:empty {
+  display: none;
+}
+.tl-kit i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--mist-300);
 }
 .tl-note {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
 }
-.tl-note .ico {
+.tl-note svg {
   flex: none;
+}
+.tl-note a {
+  color: var(--acc);
+  font-weight: 650;
+}
+.tl-need {
+  display: grid;
+  gap: 12px;
+  padding-top: 10px;
+}
+.tl-need[hidden] {
+  display: none;
+}
+.tl-need-h h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.25;
+}
+.tl-need-h p {
+  margin: 3px 0 0;
+  font-size: 14px;
 }
 .tl-grid {
   display: grid;
@@ -4454,8 +4497,8 @@ a.lc:focus-visible .lc-go,
   flex-direction: column;
   gap: 12px;
 }
-.tl[hidden] {
-  display: none;
+.tl.is-start {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, transparent);
 }
 .tl-hd {
   display: grid;
@@ -4463,10 +4506,10 @@ a.lc:focus-visible .lc-go,
   align-items: center;
   gap: 12px;
 }
-.tl-hd h3 {
-  margin: 0 0 4px;
+.tl-hd h4 {
+  margin: 0;
   font-size: 17px;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 .tl-ic {
   display: grid;
@@ -4474,19 +4517,23 @@ a.lc:focus-visible .lc-go,
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 800;
-  color: var(--acc);
-  background: rgb(var(--acc-rgb) / 0.12);
-  box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.3);
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
 }
 .tl-pr {
-  font-family: var(--font-mono);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 650;
+  color: var(--mist-300);
+}
+.tl-st {
+  align-self: start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 750;
   white-space: nowrap;
-  color: var(--mist-200, var(--mist-100));
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
 }
 .tl-use {
   margin: 0;
@@ -4522,21 +4569,22 @@ a.lc:focus-visible .lc-go,
   margin-top: auto;
   padding-top: 4px;
 }
+.tl-ft small {
+  font-size: 12px;
+}
 .tl-ls {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 13.5px;
   font-weight: 650;
+  line-height: 1.4;
   color: var(--acc);
   text-decoration: none;
 }
-.tl-ls span {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  max-width: 190px;
+.tl-ls svg {
+  flex: none;
+  margin-top: 3px;
 }
 .tl-ls.is-lock {
   color: var(--mist-400);
@@ -4563,6 +4611,102 @@ a.lc:focus-visible .lc-go,
 }
 .b--ref {
   border-color: rgb(var(--acc-rgb) / 0.55);
+}
+/* Carte à une action : créer son mot de passe (accueil), groupe Telegram (aide) */
+.ask-card {
+  --k: var(--gold-300);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 40%, transparent);
+}
+.ask-card--tg {
+  --k: #4fb6ea;
+}
+:root[data-theme='light'] .ask-card--tg {
+  --k: #14709f;
+}
+.ask-card:hover {
+  box-shadow: inset 0 0 0 1.5px var(--k);
+}
+.ask-ic {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--k);
+  background: color-mix(in srgb, var(--k) 14%, transparent);
+}
+.ask-t {
+  display: grid;
+  gap: 2px;
+}
+.ask-t b {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.ask-t small {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--mist-300);
+}
+.ask-go {
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 750;
+  white-space: nowrap;
+  color: var(--k);
+  background: color-mix(in srgb, var(--k) 14%, transparent);
+}
+@media (max-width: 560px) {
+  .ask-go {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
+.np-show {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--mist-300);
+}
+.np-show input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold-400);
+}
+/* Téléphone : l'assistant ne couvre pas le bouton « Créer mon mot de passe » */
+@media (max-width: 640px) {
+  body:has(.login--one) .hb {
+    display: none;
+  }
+}
+.np-later[hidden] {
+  display: none;
+}
+@media (min-width: 980px) {
+  .login--one {
+    grid-template-columns: 1fr;
+  }
+}
+/* Outils IA sur téléphone : l'outil conseillé d'abord, les autres au besoin */
+.tl-more {
+  display: none;
+}
+@media (max-width: 640px) {
+  .tl-need:not(.is-all) .tl:not(.is-start) {
+    display: none;
+  }
+  .tl-need:not(.is-all) .tl-more {
+    display: flex;
+    justify-content: center;
+  }
 }
 .ptn {
   display: grid;
@@ -4825,10 +4969,11 @@ a.lc:focus-visible .lc-go,
 }
 
 /* ==========================================================================
-   Studio de prompts (#/prompts, novembre 2026) : une couleur par partie du prompt,
+   Studio de prompts (#/prompts, décembre 2026) : une couleur par partie du prompt,
    une couleur par formation ; même logique en thème clair (couleurs assombries).
    ========================================================================== */
 .ps,
+.tools,
 .ps-promo,
 .tl-ps,
 .ls-ps {
@@ -4846,8 +4991,14 @@ a.lc:focus-visible .lc-go,
 [data-g='creative'] {
   --gc: #e0be55;
 }
-[data-g='ia'] {
+[data-g='image'] {
   --gc: #c8b6ff;
+}
+[data-g='video'] {
+  --gc: #8fb8e8;
+}
+[data-g='hot'] {
+  --gc: #e0be55;
 }
 [data-g='dev'] {
   --gc: #5fd3b3;
@@ -4908,9 +5059,6 @@ a.lc:focus-visible .lc-go,
 .tl-ps:hover {
   transform: translateY(-2px);
   box-shadow: inset 0 0 0 1.5px var(--gold-400), 0 30px 60px -36px rgb(201 162 39 / 0.55);
-}
-.tl-ps {
-  margin-bottom: 22px;
 }
 .ps-promo-ic {
   display: grid;
@@ -5289,6 +5437,111 @@ a.lc:focus-visible .lc-go,
   top: 10px;
   inset-inline-end: 10px;
   color: var(--mist-400);
+}
+
+.ps-tpl:has(.ps-tpl-n) .ps-tpl-t b {
+  padding-inline-end: 58px;
+}
+.ps-tpl-n {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 750;
+  line-height: 1.5;
+  color: var(--gc);
+  background: color-mix(in srgb, var(--gc) 14%, transparent);
+}
+.ps-gs small {
+  opacity: 0.62;
+  font-size: 11.5px;
+}
+.ps-find {
+  position: relative;
+  display: block;
+}
+.ps-find .ico,
+.ps-find svg {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mist-400);
+  pointer-events: none;
+}
+.ps-find .in {
+  width: 100%;
+  min-height: 50px;
+  padding-inline-start: 46px;
+  border-radius: 16px;
+}
+.ps-none {
+  margin: 0;
+  padding: 18px 4px;
+}
+.ps-all {
+  display: none;
+  justify-content: center;
+}
+@media (max-width: 760px) {
+  .ps-tpls:not(.is-all) .is-x {
+    display: none;
+  }
+  .ps-all:not([hidden]) {
+    display: flex;
+  }
+}
+
+/* « Et après ? » : phrases à envoyer dans la même discussion */
+.ps-fol {
+  border-radius: 14px;
+  background: rgb(var(--fg-rgb) / 0.035);
+}
+.ps-fol summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+}
+.ps-fol summary::-webkit-details-marker {
+  display: none;
+}
+.ps-fol summary .ps-pm {
+  margin-inline-start: auto;
+}
+.ps-fol > p {
+  margin: 0;
+  padding: 0 14px 8px;
+  font-size: 13px;
+}
+.ps-fol-b {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-top: 1px solid rgb(var(--fg-rgb) / 0.07);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: start;
+  cursor: pointer;
+}
+.ps-fol-b:hover {
+  background: rgb(var(--fg-rgb) / 0.04);
+}
+.ps-fol-b svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--gc);
 }
 
 /* Atelier */
@@ -5704,6 +5957,10 @@ a.lc:focus-visible .lc-go,
 .ps-lg[data-k='dialogue'] {
   --c: var(--ps-check);
 }
+.ps-seg[data-k='timing'],
+.ps-lg[data-k='timing'] {
+  --c: var(--ps-examples);
+}
 .ps-seg[data-k='text'],
 .ps-lg[data-k='text'] {
   --c: var(--ps-format);
@@ -5972,7 +6229,7 @@ details[open] .ps-pm::after {
 }
 .ps-learn-g {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 12px;
   margin: 18px 0 0;
   padding: 0;
@@ -6017,6 +6274,7 @@ details[open] .ps-pm::after {
 
 /* Thème clair */
 :root[data-theme='light'] .ps,
+:root[data-theme='light'] .tools,
 :root[data-theme='light'] .ps-promo,
 :root[data-theme='light'] .tl-ps,
 :root[data-theme='light'] .ls-ps {
@@ -6034,8 +6292,14 @@ details[open] .ps-pm::after {
 :root[data-theme='light'] [data-g='creative'] {
   --gc: #9a7311;
 }
-:root[data-theme='light'] [data-g='ia'] {
+:root[data-theme='light'] [data-g='image'] {
   --gc: #6045c9;
+}
+:root[data-theme='light'] [data-g='video'] {
+  --gc: #2f6fb0;
+}
+:root[data-theme='light'] [data-g='hot'] {
+  --gc: #9a7311;
 }
 :root[data-theme='light'] [data-g='dev'] {
   --gc: #1f8f73;

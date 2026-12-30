@@ -984,6 +984,30 @@ html[lang='ar'] .top-chip {
   font-size: 20px;
 }
 
+.tg-box {
+  display: grid;
+  gap: 10px;
+}
+.tg-box p {
+  margin: 0;
+  font-size: 13.5px;
+}
+.tg-box .acts {
+  margin-top: 0 !important;
+}
+.pw-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ok, #6fd39b);
+  white-space: nowrap;
+}
+.b.is-sent {
+  color: var(--ok, #6fd39b);
+}
+
 /* ----- Inscriptions : formation et langue choisies sur la landing ----- */
 .fm {
   --fm: var(--mist-300);
