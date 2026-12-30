@@ -1,6 +1,6 @@
 """Prépare la voix d'une vidéo : la réécoute, vérifie le texte et note l'instant de chaque repère.
 
-Usage : python voix.py <veille|planner> <prise.wav> <dossier de travail>
+Usage : python voix.py <veille|veille-releve|planner> <prise.wav> <dossier de travail>
 Écrit voix.wav (silences trop longs raccourcis) et reperes.json, que suivent filmer.js, compo.html et sons.py.
 Installation, une fois : python3 -m venv oreille && oreille/bin/pip install faster-whisper numpy (gratuit, tourne sur place).
 Le texte, la voix choisie et les mots repères sont dans <produit>/voix.json.

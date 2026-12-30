@@ -1,0 +1,14 @@
+{
+  "marche": "France, Belgique, Suisse",
+  "langue": "fr",
+  "texte": "81 euros par mois. C'est ce que paient, en moyenne, les Français qui gardent des abonnements ou des assurances qui leur servent plus. Sur un an, ça fait 972 euros. Et en premier, c'est la salle de sport ! Pour trouver les tiens, tu donnes ton relevé à Veille. Elle repère tout ce qui revient : Netflix, la salle, le Dropbox oublié… Et ton relevé reste dans ton téléphone. C'est gratuit pour commencer.",
+  "source": "CSA Research pour lesfurets, baromètre des dépenses contraintes, vague 8, 21-28 janvier 2026, 2 026 personnes, pages 9, 31 et 32 : https://csa.eu/wp-content/uploads/2026/03/2500502_CSA-x-Les-Furets_Barometre-IDC_Vague-8_Rapport_18022026.pdf",
+  "voix": {
+    "service": "Higgsfield, seed_audio_1_5",
+    "prise_retenue": "93c508da-2caa-4195-a033-c5d4c0ab7a8b",
+    "consigne": "Même voix que la vidéo 1 : sa prise retenue est donnée comme échantillon (@Audio 1)."
+  },
+  "reperes": {
+    "mois": ["81"], "moyenne": ["cest", "c"], "an": ["972"], "premier": ["premier"], "trouver": ["pour"], "releve": ["releve"], "repere": ["repere"], "netflix": ["netflix"], "reste": ["reste"], "gratuit": ["gratuit"]
+  }
+}

@@ -54,7 +54,7 @@ Une page est prête quand :
 | Une première vente | 3 vidéos de plus sur la même accroche |
 | 5 ventes gratuites | proposer à Youcef une publicité à petit budget |
 
-## La voix-off (décidé par Youcef le 30/12/2026)
+## La voix-off (décidé par Youcef le 30/12/2026, voix validées le même jour)
 
 **Toutes les vidéos ont une voix-off très naturelle, celle du pays où l'on vend.** Une proposition de vidéo contient donc toujours le texte de la voix.
 
@@ -68,7 +68,7 @@ Une page est prête quand :
 - **Vrai** : la voix ne dit jamais « j'ai testé » ni « mes clients » : ce serait un faux avis. Elle décrit ce qu'on voit.
 - **Fabriquer** : Higgsfield, modèle `seed_audio_1_5`, environ 5 crédits par prise (la consigne compte aussi), 2 prises avec la consigne de `voix.json`. Ne pas prendre les voix
   toutes prêtes de Higgsfield : elles sont surtout anglaises. ElevenLabs a de vraies voix françaises (« Dylan », « Solène »), si le compte a des crédits.
-- **Garder la même voix** d'une vidéo à l'autre pour un même produit : donner la `prise_retenue` de `voix.json` comme échantillon (`audio_references`).
+- **Garder la même voix** d'une vidéo à l'autre pour un même produit (le jeune homme pour Veille, la jeune femme pour le Planner Ramadan) : donner la `prise_retenue` de `voix.json` comme échantillon (`audio_references`).
 - **Contrôler** : `voix.py` réécoute la prise et s'arrête s'il manque un mot repère. Youcef écoute toujours avant la publication.
 - **Dire que c'est une IA** : à la publication, activer « Contenu généré par IA ». TikTok le demande pour un son réaliste fait par IA
   (https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content).
@@ -117,7 +117,7 @@ Tous s'exécutent avec le Playwright préinstallé (`node <script>`), depuis ce 
   `ffmpeg -y -framerate 25 -i frames-<p>/f%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 23 -movflags +faststart video-9x16.mp4`.
 - `shot.js` : captures d'écran des pages.
 - `kitabor/` : atelier de la librairie Kitabor (`fabrique.py`, `pages.py`, `couvertures.py`, `identite.py`, `images.js`, `photos/`). Mode d'emploi : `kitabor.md`.
-- `video/` : vidéos 1080 × 1920 avec le vrai produit. `veille/filmer.js` filme l'application image par image,
-  `<produit>/compo.html` met en scène, `<produit>/sons.py` fabrique les sons (aucun droit à payer), `monter.js` assemble.
+- `video/` : vidéos 1080 × 1920 avec le vrai produit. `filmeur.js` filme une application image par image,
+  `<produit>/compo.html` met en scène, `<produit>/sons.py` fabrique les sons avec `sonorites.py` (aucun droit à payer), `monter.js` assemble.
   Ordre : la voix, `voix.py` (repères), `filmer.js` pour une application, puis `monter.js`. C'est la voix qui donne le rythme des images.
   Environ deux minutes par vidéo ; seule la voix se paie. Mode d'emploi en tête de chaque fichier.

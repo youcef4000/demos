@@ -6,7 +6,7 @@ Les vidéos ne sont pas dans le dépôt : elles sont remises à Youcef, et se re
 | Date | Produit | Accroche | État |
 |---|---|---|---|
 | 30/12 | Veille | « Tes abonnements, ça fait combien par an ? » | prête, avec voix-off |
-| 02/01 | Veille | « 81 € par mois : ce que payent les Français qui gardent des abonnements inutiles » | à faire (source : lesfurets et CSA Research, 2026) |
+| 02/01 | Veille | « 81 € par mois » : l'application lit un relevé et trouve ce qui revient (`outils/video/veille-releve/`) | prête, avec voix-off (source : CSA Research pour lesfurets, janvier 2026) |
 | 04/01 | Budget 2027 | « Où part ton salaire en janvier ? » | à faire |
 | 06/01 | Veille | « Ton essai gratuit finit dans 3 jours. Tu y penseras ? » | à faire |
 | 08/01 | Budget 2027 | « 3 objectifs, un montant par mois » | à faire |
@@ -26,6 +26,15 @@ Les dates sont une proposition : on avance ou on arrête un produit selon le tab
 > #abonnement #budget #economies #argent #astuce
 
 Lien : https://demos.bornzstudio.com/veille/?s=tiktok1 (celui de la bio : `?s=bio`)
+
+**Veille, vidéo 2 (le relevé)**
+
+> 81 € par mois : c'est ce que paient en moyenne les Français qui gardent des abonnements ou des assurances inutiles. Et toi, tu gardes quoi pour rien ? La salle de sport ?
+> Donne ton relevé à Veille : elle trouve tout ce qui revient, et le relevé reste dans ton téléphone. Gratuit pour commencer, lien en bio.
+> (Étude CSA Research pour lesfurets, janvier 2026)
+> #abonnement #budget #economies #salledesport #astuce
+
+Lien : https://demos.bornzstudio.com/veille/?s=tiktok2
 
 **Planner Ramadan, vidéo 1**
 

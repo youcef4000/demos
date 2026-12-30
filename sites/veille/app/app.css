@@ -869,7 +869,7 @@ textarea:focus { border-color: var(--accent); }
 .analyse-res ul { display: grid; gap: 6px; margin-top: 10px; }
 .analyse-res li { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; font-size: 14px; animation: monte 0.4s var(--ressort) both; }
 .analyse-res li:nth-child(2) { animation-delay: 60ms; } .analyse-res li:nth-child(3) { animation-delay: 120ms; } .analyse-res li:nth-child(4) { animation-delay: 180ms; } .analyse-res li:nth-child(5) { animation-delay: 240ms; } .analyse-res li:nth-child(6) { animation-delay: 300ms; } .analyse-res li:nth-child(7) { animation-delay: 360ms; } .analyse-res li:nth-child(8) { animation-delay: 420ms; }
-.analyse-res li span { color: var(--encre); font-weight: 600; }
+.analyse-res li > span:not(.tuile) { color: var(--encre); font-weight: 600; }
 .analyse-res li small { color: var(--doux); }
 .erreur { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--corail-pale); color: var(--corail); font-size: 14px; }
 .trouves { display: grid; gap: 10px; margin-top: 16px; }

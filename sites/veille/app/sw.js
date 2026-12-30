@@ -5,7 +5,7 @@
 //    dans le cache « veille-donnees » et montre celles du jour. Aucun serveur n'est nécessaire.
 // Changer VERSION à chaque modification de ce fichier : les anciens caches sont supprimés.
 
-const VERSION = 'veille-2026-12-30a';
+const VERSION = 'veille-2026-12-30b';
 const DONNEES = 'veille-donnees';
 const COQUILLE = ['./', 'app.css', 'polices/polices.css', 'polices/figtree.woff2', 'polices/fraunces.woff2', 'polices/fraunces-italique.woff2', 'js/app.js', 'js/etat.js', 'js/outils.js', 'js/catalogue.js', 'js/analyse.js', 'js/alertes.js', 'js/vues.js', 'js/feuilles.js', 'js/radar.js', 'js/ui.js', 'js/svg.js', 'js/acces.js', 'js/offre.js', 'manifest.webmanifest', 'img/icone.svg', 'img/icone-192.png', 'img/badge-96.png'];
 
