@@ -57,13 +57,16 @@ ou publié sur LinkedIn. Les démos sont publiées par **GitHub Pages** : pousse
   installation (`deploiement/installer.sh`), tests avec `npm test`. `sites/chhal/data/prix.json` est écrit deux fois par jour par `.github/workflows/prix-chhal.yml` :
   ne pas le modifier à la main. `index.html` et `ar/index.html` sont générés par `outils/pages.mjs`. Chaque prix montré a une source et une date ;
   pas de collecte automatique sur Facebook ; une promo est jugée contre le marché, même celle d'un commerçant qui paie.
-  Ex. `projets/produits-digitaux/` : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
+  Ex. `projets/produits-digitaux/` (chaque vidéo a une voix-off naturelle du pays où l'on vend, voir README) : méthode, pipeline (`pipeline.json`) et outils de production des boutiques de produits
   numériques (`sites/kit-campus-france/`, `sites/planner-ramadan/`, `sites/budget-2027/`, `sites/cette-nuit-la/`).
   `sites/cette-nuit-la/` : les clés de déblocage ne sont que dans Stripe ; `index.html` et `en/index.html` sont générés par
   `projets/produits-digitaux/outils/cette-nuit-la/pages.py`.
   `sites/kitabor/` : boutique de livres numériques ; pages, images et fichiers chiffrés générés par
   `projets/produits-digitaux/outils/kitabor/` (`couvertures.py`, `fabrique.py`, `images.js`) ; les textes payants et les clés restent
   dans le Drive du propriétaire, jamais dans le dépôt (voir `projets/produits-digitaux/kitabor.md`).
+  `sites/veille/` : Veille, suivi des abonnements, vendu 19 € une seule fois par Stripe (France, Belgique, Suisse). `index.html` est la page de vente, `app/` l'application,
+  `merci/` la page qui débloque après le paiement. La clé n'est que dans Stripe ; `app/js/acces.js` n'en garde que l'empreinte et le prix affiché. Changer `VERSION` dans `app/sw.js`
+  à chaque modification de l'application. Aucun faux avis, aucun chiffre sans source.
   `sites/audit/` : adresse courte de l'audit de site payant ; elle ne fait que renvoyer vers la plateforme Brain & Co (dépôt `Automation`,
   `server/src/audit/`). Ne pas la supprimer : les publications y renvoient.
 

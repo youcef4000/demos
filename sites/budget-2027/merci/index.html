@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; frame-src 'none'; base-uri 'self'">
 <meta name="theme-color" content="#14213d">
 <title>Merci pour votre achat — Budget & Objectifs 2027 (Google Sheets)</title>
 <meta name="description" content="Accès à votre fichier Budget & Objectifs 2027 (Google Sheets) après paiement.">
@@ -60,7 +60,7 @@ h1{color:var(--titre);font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;margin:0
 </main>
 <script>
 (function () {
-  var C = {"produit": "Budget & Objectifs 2027 (Google Sheets)", "type": "sheet", "valeur": 12, "devise": "EUR", "whatsapp": "213558678038", "pixel": "1130563756403307"};
+  var C = {"produit": "Budget & Objectifs 2027 (Google Sheets)", "type": "sheet", "valeur": 12, "devise": "EUR", "whatsapp": "213558678038"};
   var q = new URLSearchParams(location.search);
   var id = q.get("f") || "";
   var valide = /^[A-Za-z0-9_-]{20,80}$/.test(id);
@@ -76,22 +76,6 @@ h1{color:var(--titre);font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;margin:0
   } else {
     document.getElementById("sanslien").hidden = false;
     document.getElementById("aide").href = wa + "?text=" + encodeURIComponent("Bonjour, j'ai payé « " + C.produit + " » par carte. Pouvez-vous m'envoyer le fichier ? E-mail utilisé : ");
-  }
-  // Pixel Meta : un seul « Purchase » par paiement Stripe (session_id), seulement après une vraie redirection Stripe.
-  var sid = q.get("session_id") || "";
-  if (C.pixel && valide && /^cs_/.test(sid)) {
-    var deja = false;
-    try { deja = localStorage.getItem("achat:" + sid) === "1"; } catch (e) {}
-    if (!deja) {
-      !function (f, b, e, v, n, t, s) {
-        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
-        t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-      }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-      window.fbq("init", C.pixel);
-      window.fbq("track", "Purchase", { content_name: C.produit, value: C.valeur, currency: C.devise }, { eventID: sid });
-      try { localStorage.setItem("achat:" + sid, "1"); } catch (e) {}
-    }
   }
 })();
 </script>

@@ -1,5 +1,5 @@
 // Catalogue des services reconnus, profil d'exemple et relevé d'exemple.
-// Prix : prix courants indicatifs en France, relevés à la main pour la démo. Ils pré-remplissent
+// Prix : prix courants indicatifs en France, relevés à la main en décembre 2026. Ils pré-remplissent
 // le montant pour aller vite ; l'utilisateur les corrige, et le relevé bancaire les remplace.
 // Les couleurs reprennent l'ambiance de chaque service, sans reproduire aucun logo.
 
@@ -26,16 +26,16 @@ const APPLE = 'https://apps.apple.com/account/subscriptions';
 
 // id, nom, mono (lettres de la tuile), couleur, catégorie, prix indicatif, cycle, page du compte, mots du relevé
 export const SERVICES = [
-  { id: 'netflix', nom: 'Netflix', mono: 'N', couleur: '#D81F26', cat: 'video', prix: 13.49, cycle: M, url: 'https://www.netflix.com/account', mots: ['NETFLIX'] },
-  { id: 'spotify', nom: 'Spotify', mono: 'S', couleur: '#1DB954', cat: 'musique', prix: 11.12, cycle: M, url: 'https://www.spotify.com/account/overview/', mots: ['SPOTIFY'] },
+  { id: 'netflix', nom: 'Netflix', mono: 'N', couleur: '#D81F26', cat: 'video', prix: 14.99, cycle: M, url: 'https://www.netflix.com/account', mots: ['NETFLIX'] },
+  { id: 'spotify', nom: 'Spotify', mono: 'S', couleur: '#1DB954', cat: 'musique', prix: 12.14, cycle: M, url: 'https://www.spotify.com/account/overview/', mots: ['SPOTIFY'] },
   { id: 'prime', nom: 'Amazon Prime', mono: 'P', couleur: '#1A98FF', cat: 'achats', prix: 69.9, cycle: A, url: 'https://www.amazon.fr/gp/primecentral', mots: ['AMAZON PRIME', 'AMZN PRIME', 'PRIME VIDEO', 'AMAZONPRIME'] },
   { id: 'icloud', nom: 'iCloud+', mono: 'iC', couleur: '#3C8CEB', cat: 'cloud', prix: 2.99, cycle: M, url: APPLE, mots: ['ICLOUD', 'APPLE.COM/BILL', 'APPLE.COM BILL'] },
-  { id: 'disney', nom: 'Disney+', mono: 'D+', couleur: '#1B3FA8', cat: 'video', prix: 9.99, cycle: M, url: 'https://www.disneyplus.com/account', mots: ['DISNEY PLUS', 'DISNEYPLUS', 'DISNEY+'] },
+  { id: 'disney', nom: 'Disney+', mono: 'D+', couleur: '#1B3FA8', cat: 'video', prix: 10.99, cycle: M, url: 'https://www.disneyplus.com/account', mots: ['DISNEY PLUS', 'DISNEYPLUS', 'DISNEY+'] },
   { id: 'youtube', nom: 'YouTube Premium', mono: 'YT', couleur: '#F2283A', cat: 'video', prix: 12.99, cycle: M, url: 'https://www.youtube.com/paid_memberships', mots: ['YOUTUBE', 'GOOGLE YOUTUBE', 'YOUTUBEPREMIUM'] },
   { id: 'chatgpt', nom: 'ChatGPT Plus', mono: 'AI', couleur: '#13A37F', cat: 'logiciel', prix: null, cycle: M, url: 'https://chatgpt.com/', mots: ['OPENAI', 'CHATGPT'] },
   { id: 'googleone', nom: 'Google One', mono: 'G', couleur: '#4F86EC', cat: 'cloud', prix: 1.99, cycle: M, url: 'https://one.google.com/', mots: ['GOOGLE ONE', 'GOOGLE STORAGE', 'GOOGLEONE'] },
   { id: 'canva', nom: 'Canva Pro', mono: 'C', couleur: '#7D2AE8', cat: 'logiciel', prix: 11.99, cycle: M, url: 'https://www.canva.com/', mots: ['CANVA'] },
-  { id: 'applemusic', nom: 'Apple Music', mono: '♪', couleur: '#F2405B', cat: 'musique', prix: 10.99, cycle: M, url: APPLE, mots: ['APPLE MUSIC'] },
+  { id: 'applemusic', nom: 'Apple Music', mono: '♪', couleur: '#F2405B', cat: 'musique', prix: 11.99, cycle: M, url: APPLE, mots: ['APPLE MUSIC'] },
   { id: 'basicfit', nom: 'Basic-Fit', mono: 'BF', couleur: '#F07D1A', cat: 'sport', prix: 29.99, cycle: { n: 4, u: 's' }, url: null, mots: ['BASIC FIT', 'BASICFIT', 'BASIC-FIT'] },
   { id: 'microsoft365', nom: 'Microsoft 365', mono: 'M', couleur: '#E3531F', cat: 'logiciel', prix: null, cycle: A, url: 'https://account.microsoft.com/services', mots: ['MICROSOFT', 'MSFT'] },
   { id: 'deezer', nom: 'Deezer', mono: 'Dz', couleur: '#A238FF', cat: 'musique', prix: 11.99, cycle: M, url: null, mots: ['DEEZER'] },
@@ -57,7 +57,7 @@ export const SERVICES = [
   { id: 'linkedin', nom: 'LinkedIn Premium', mono: 'in', couleur: '#1B6CC2', cat: 'logiciel', prix: null, cycle: M, url: null, mots: ['LINKEDIN'] },
   { id: 'notion', nom: 'Notion', mono: 'No', couleur: '#37352F', cat: 'logiciel', prix: null, cycle: M, url: null, mots: ['NOTION'] },
   // Ce qu'on oublie le plus souvent : pas un service précis, une famille d'abonnements
-  { id: 'mobile', nom: 'Forfait mobile', mono: '', icone: 'i-antenne', couleur: '#5B6BD6', cat: 'telecom', prix: null, cycle: M, url: null, generique: true, question: 'Un forfait mobile ?', mots: ['FREE MOBILE', 'SFR', 'ORANGE', 'BOUYGUES', 'SOSH', 'RED BY SFR', 'B&YOU', 'DJEZZY', 'MOBILIS', 'OOREDOO'] },
+  { id: 'mobile', nom: 'Forfait mobile', mono: '', icone: 'i-antenne', couleur: '#5B6BD6', cat: 'telecom', prix: null, cycle: M, url: null, generique: true, question: 'Un forfait mobile ?', mots: ['FREE MOBILE', 'SFR', 'ORANGE', 'BOUYGUES', 'SOSH', 'RED BY SFR', 'B&YOU', 'PROXIMUS', 'TELENET', 'SWISSCOM', 'SUNRISE', 'DJEZZY', 'MOBILIS', 'OOREDOO'] },
   { id: 'box', nom: 'Box internet', mono: '', icone: 'i-wifi', couleur: '#4C9AD6', cat: 'telecom', prix: null, cycle: M, url: null, generique: true, question: 'Une box internet ?', mots: ['FREEBOX', 'LIVEBOX', 'BBOX', 'SFR BOX'] },
   { id: 'assurance-tel', nom: 'Assurance téléphone', mono: '', icone: 'i-bouclier', couleur: '#5C7C8A', cat: 'securite', prix: null, cycle: M, url: null, generique: true, question: 'Une assurance pour ton téléphone ?', mots: ['ASSURANCE MOBILE', 'SFAM', 'HOMESERVE'] },
   { id: 'carte-premium', nom: 'Carte bancaire premium', mono: '', icone: 'i-carte', couleur: '#B08A3E', cat: 'autre', prix: null, cycle: A, url: null, generique: true, question: 'Une carte bancaire payante (cotisation) ?', mots: ['COTISATION CARTE', 'COTIS CARTE', 'FRAIS CARTE'] },
@@ -70,7 +70,7 @@ export const SERVICES = [
 export const service = (id) => SERVICES.find((s) => s.id === id) || null;
 
 /** Les cartes du Radar, dans l'ordre : on alterne les familles pour garder le rythme. */
-export const PAQUET = ['netflix', 'spotify', 'prime', 'icloud', 'mobile', 'disney', 'youtube', 'chatgpt', 'googleone', 'canva', 'assurance-tel', 'applemusic', 'basicfit', 'microsoft365', 'carte-premium', 'deezer', 'psplus', 'audible', 'box', 'dropbox', 'appletv', 'uberone', 'antivirus', 'duolingo', 'nordvpn', 'rencontre', 'kindle', 'crunchyroll', 'presse', 'adobe', 'box-repas', 'shahid'];
+export const PAQUET = ['netflix', 'spotify', 'prime', 'icloud', 'mobile', 'disney', 'youtube', 'chatgpt', 'googleone', 'canva', 'assurance-tel', 'applemusic', 'basicfit', 'microsoft365', 'carte-premium', 'deezer', 'psplus', 'audible', 'box', 'dropbox', 'appletv', 'uberone', 'antivirus', 'duolingo', 'nordvpn', 'rencontre', 'kindle', 'crunchyroll', 'presse', 'adobe', 'canalplus', 'max', 'box-repas'];
 
 /* ---------- Profil d'exemple (fictif, dates calculées à partir d'aujourd'hui) ---------- */
 
@@ -80,14 +80,14 @@ export function profilExemple() {
   const paie = plusJours(t, 9).getDate();
   const abo = (o) => ({ id: uid(), statut: 'actif', devise: 'EUR', moyen: 'Visa •• 4821', source: 'exemple', ajoute: j(-120), historique: [], ...o });
   const abos = [
-    abo({ service: 'netflix', nom: 'Netflix', plan: 'Standard', montant: 13.49, cycle: M, ancre: j(2), usage: 6 }),
-    abo({ service: 'basicfit', nom: 'Basic-Fit', plan: 'Comfort', montant: 29.99, cycle: { n: 4, u: 's' }, ancre: j(4), usage: 1, moyen: 'Prélèvement SEPA' }),
-    abo({ service: 'spotify', nom: 'Spotify', plan: 'Premium', montant: 11.12, cycle: M, ancre: j(6), usage: 28 }),
+    abo({ service: 'netflix', nom: 'Netflix', plan: 'Standard', montant: 14.99, cycle: M, ancre: j(2), usage: 6 }),
+    abo({ service: 'basicfit', nom: 'Basic-Fit', plan: 'Premium', montant: 29.99, cycle: { n: 4, u: 's' }, ancre: j(4), usage: 1, moyen: 'Prélèvement SEPA' }),
+    abo({ service: 'spotify', nom: 'Spotify', plan: 'Premium', montant: 12.14, cycle: M, ancre: j(6), usage: 28 }),
     abo({ service: 'canva', nom: 'Canva Pro', montant: 11.99, cycle: M, ancre: j(3), statut: 'essai', essai: { debut: j(-27), fin: j(3) } }),
     abo({ service: 'chatgpt', nom: 'ChatGPT Plus', montant: 23, cycle: M, ancre: j(9), usage: 18 }),
     abo({ service: 'icloud', nom: 'iCloud+', plan: '200 Go', montant: 2.99, cycle: M, ancre: j(11), moyen: 'Apple Pay' }),
     abo({ service: 'adobe', nom: 'Adobe', plan: 'Lightroom', montant: 11.99, cycle: M, ancre: j(15), usage: 0 }),
-    abo({ service: 'disney', nom: 'Disney+', plan: 'Standard', montant: 9.99, cycle: M, ancre: j(18), historique: [{ date: j(-43), montant: 8.99 }, { date: j(-12), montant: 9.99 }] }),
+    abo({ service: 'disney', nom: 'Disney+', plan: 'Standard', montant: 10.99, cycle: M, ancre: j(18), historique: [{ date: j(-43), montant: 9.99 }, { date: j(-12), montant: 10.99 }] }),
     abo({ service: 'youtube', nom: 'YouTube Premium', plan: 'Famille', montant: 25.99, cycle: M, ancre: j(20), partage: { personnes: 4 } }),
     abo({ service: 'prime', nom: 'Amazon Prime', plan: 'Annuel', montant: 69.9, cycle: A, ancre: j(24) }),
     abo({ service: 'mobile', nom: 'Forfait mobile', montant: 15.99, cycle: M, ancre: j(26), moyen: 'Prélèvement SEPA' }),
@@ -102,7 +102,7 @@ export function profilExemple() {
     accueilVu: true,
     radarFait: j(-120),
     journal: [
-      { id: uid(), date: j(-1), titre: 'Hausse de prix chez Disney+', texte: 'Le dernier prélèvement est passé de 8,99 € à 9,99 €.', type: 'hausse' },
+      { id: uid(), date: j(-1), titre: 'Hausse de prix chez Disney+', texte: 'Le dernier prélèvement est passé de 9,99 € à 10,99 €.', type: 'hausse' },
       { id: uid(), date: j(-64), titre: 'Deezer résilié', texte: 'Tu économises 11,99 € chaque mois.', type: 'economie' },
     ],
   };
@@ -119,8 +119,8 @@ export function releveExemple() {
   };
   // Mensuels
   for (const k of [0, 1, 2, 3]) {
-    ajoute(-28 - 30 * k + 2, `PRLV CARTE NETFLIX.COM ${String(k + 1).padStart(2, '0')}/X4821`, -13.49);
-    ajoute(-24 - 30 * k + 2, 'CB SPOTIFY P2B9F04A STOCKHOLM', -11.12);
+    ajoute(-28 - 30 * k + 2, `PRLV CARTE NETFLIX.COM ${String(k + 1).padStart(2, '0')}/X4821`, -14.99);
+    ajoute(-24 - 30 * k + 2, 'CB SPOTIFY P2B9F04A STOCKHOLM', -12.14);
     ajoute(-19 - 30 * k + 2, 'CB APPLE.COM/BILL ITUNES.COM', -2.99);
     ajoute(-15 - 30 * k + 2, 'PAYPAL *DROPBOX 35314369001', -11.99);
     ajoute(-4 - 30 * k, 'PRLV SEPA FREE MOBILE FACT ' + (8812 + k), -15.99);

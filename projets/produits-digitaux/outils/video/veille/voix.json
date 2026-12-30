@@ -1,0 +1,26 @@
+{
+  "marche": "France, Belgique, Suisse",
+  "langue": "fr",
+  "texte": "Tes abonnements, ça te coûte combien par an ? Netflix, Spotify, Prime, iCloud… ton forfait, euh… aucune idée. Disney, YouTube… 719 euros. Juste avec six abonnements. Et ceux que t'as oubliés ? Veille, c'est une appli qui te montre tout ce qui va partir, et qui te prévient trois jours avant. Tu gardes, ou tu résilies. C'est gratuit pour commencer, et t'as même pas de compte à créer.",
+  "voix": {
+    "service": "Higgsfield, seed_audio_1_5",
+    "prise_retenue": "a57c2392-755f-428b-964e-98556824743a",
+    "consigne": "Speaker: a man of about 25 from the Paris suburbs, native French from France, everyday Parisian accent. Warm baritone voice, relaxed, smiling a little, like a voice message sent to a friend: no acting, no announcer tone, no high pitch."
+  },
+  "reperes": {
+    "c0": ["netflix"],
+    "c1": ["spotify"],
+    "c2": ["prime"],
+    "c3": ["icloud", "aicloud", "cloud"],
+    "c4": ["aucune"],
+    "c5": ["disney"],
+    "c6": ["youtube"],
+    "total": ["719", "sept"],
+    "oublies": ["ceux", "ce"],
+    "appli": ["veille"],
+    "previent": ["previent"],
+    "gardes": ["tu"],
+    "resilies": ["resilie"],
+    "gratuit": ["gratuit"]
+  }
+}

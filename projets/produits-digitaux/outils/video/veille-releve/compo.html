@@ -1,0 +1,90 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Veille, vidéo 2 : le relevé</title>
+<link rel="stylesheet" href="/veille/app/polices/polices.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Figtree;color:#fff;background:#15132f}
+.ciel{position:absolute;inset:0;background:linear-gradient(180deg,#15132f 0%,#221e57 34%,#4a3f93 62%,#a076a8 84%,#f0a48c 100%)}
+.t{position:absolute;left:80px;right:80px;text-align:center;will-change:transform}
+.gros{font:800 84px/1.06 Figtree;letter-spacing:-.025em}
+.moyen{font:650 50px/1.25 Figtree;color:#e6e1ff}
+.nb{z-index:2;font:600 200px/1 Fraunces;font-variation-settings:"SOFT" 100;letter-spacing:-.05em;color:#ffe2a0;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.tel{position:absolute;left:240px;width:600px;top:650px;border-radius:84px;border:17px solid #0c0b1c;background:#0c0b1c;overflow:hidden;box-shadow:0 0 0 3px #47417e,0 60px 120px -20px rgba(9,6,32,.75)}
+.tel img{display:block;width:100%}
+.lune{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.fin{position:absolute;inset:0;text-align:center}
+.marque{display:flex;justify-content:center;align-items:center;gap:24px;font:600 104px/1 Fraunces;letter-spacing:-.03em}
+.marque svg{width:138px}
+.adresse{display:inline-block;padding:30px 44px;border-radius:40px;background:#ffe2a0;color:#2a2140;font:750 48px/1 Figtree;white-space:nowrap}
+/* Les 100 lunes : 13 s'allument */
+.lunes{position:absolute;left:240px;top:880px;width:600px;display:grid;grid-template-columns:repeat(10,1fr);gap:18px}
+.lunes i{display:block;width:44px;height:44px;border-radius:50%;background:#ffffff1f}
+.source{position:absolute;left:80px;right:80px;top:1600px;text-align:center;font:500 30px/1.35 Figtree;color:#fff;opacity:.85}
+.liste{position:absolute;left:120px;right:120px;top:850px;display:grid;gap:30px}
+.liste h2{font:700 46px/1.2 Figtree;text-align:center;margin-bottom:14px}
+.barre{position:relative;height:104px;border-radius:30px;background:#ffffff1c;overflow:hidden}
+.barre u{position:absolute;inset:0 auto 0 0;border-radius:30px;background:#b7b1ff73}
+.barre:nth-child(2) u{background:#ffaa88}
+.barre b{position:absolute;left:36px;right:36px;top:0;line-height:104px;font:700 44px/104px Figtree;display:flex;justify-content:space-between}
+</style>
+<div class="ciel"></div>
+<div id="halo" class="lune" style="width:1500px;height:1500px;top:760px;background:radial-gradient(circle,rgba(183,177,255,.34),rgba(183,177,255,0) 66%)"></div>
+<div class="t nb" id="nb" style="top:330px;font-size:300px">81 €</div>
+<div class="t gros" id="nb2" style="top:660px"><span id="unite">par mois</span></div>
+<div id="cas"><div class="lunes" id="lunes"></div>
+<div class="t moyen" id="cas2" style="top:760px;font-size:42px">pour des abonnements ou assurances inutiles</div>
+<div class="t moyen" id="cas3" style="top:1512px">13 Français sur 100 sont concernés</div></div>
+<div class="liste" id="liste"><h2>Ce qu’ils gardent pour rien</h2>
+<div class="barre" data-v="28"><u></u><b>Salle de sport<span>28 %</span></b></div>
+<div class="barre" data-v="25"><u></u><b>Streaming vidéo<span>25 %</span></b></div>
+<div class="barre" data-v="23"><u></u><b>Cinéma<span>23 %</span></b></div>
+<div class="barre" data-v="23"><u></u><b>Presse, magazines<span>23 %</span></b></div></div>
+<div class="source" id="src">Moyenne par personne concernée.<br>CSA Research pour lesfurets, janvier 2026</div>
+<div class="t gros" id="a1" style="top:250px">Donne ton relevé<br>à Veille.</div>
+<div class="t gros" id="a2" style="top:250px">Elle trouve<br>tout ce qui revient.</div>
+<div class="t gros" id="a3" style="top:250px">Ton relevé reste<br>dans ton téléphone.</div>
+<div class="tel" id="tel"><img id="im"></div>
+<div class="fin" id="fin">
+  <div class="t" style="top:430px" id="f1"><div class="marque"><svg viewBox="0 0 64 64"><path d="M48.96 21.4A20 20 0 1 1 32.7 12.01" fill="none" stroke="#b7b1ff" stroke-width="5.5" stroke-linecap="round"/><circle cx="42" cy="14.68" r="3.6" fill="#ffaa88"/><circle cx="32" cy="32" r="11" fill="#fff" fill-opacity=".14"/><path d="M32 21A11 11 0 0 1 32 43A7.04 11 0 0 1 32 21Z" fill="#ffe2a0"/></svg>veille</div></div>
+  <div class="t" id="f2" style="top:660px;font:600 112px/1.02 Fraunces;font-variation-settings:'SOFT' 100;letter-spacing:-.03em">Plus jamais prélevé par surprise.</div>
+  <div class="t moyen" id="f3" style="top:1080px">Gratuit pour commencer.<br>Sans compte, sans accès à ta banque.</div>
+  <div class="t" id="f4" style="top:1270px"><span class="adresse">demos.bornzstudio.com/veille</span></div>
+</div>
+<script src="/film-temps.js"></script>
+<script>
+const $=(i)=>document.getElementById(i), c01=(x)=>Math.max(0,Math.min(1,x));
+const sort=(x)=>1-(1-c01(x))**3;
+const mettre=(e,o,y=0,s=1)=>{e.style.opacity=o;e.style.transform=`translateY(${y}px) scale(${s})`;e.style.visibility=o<=.001?'hidden':'visible'};
+const {MOYENNE,AN,LISTE,T2,TROUVE,RESTE,T3,TOTAL}=TEMPS(window.REPERES), N=T3-T2;
+window.TOTAL=TOTAL;
+// 13 lunes sur 100, réparties sans hasard d'une image à l'autre
+const EUX=[4,11,18,26,33,37,45,52,59,64,71,78,87], lunes=[...Array(100)].map((_,k)=>{const i=document.createElement('i');$('lunes').append(i);return i});
+window.poser=async(i)=>{
+  const sortie=1-c01((i-T2+9)/9), an=sort((i-AN)/16), g=c01((i-LISTE)/8);
+  // 1. Le chiffre, affiché dès la première image
+  $('nb').textContent=Math.round(81+(972-81)*an)+' €';
+  const saut=i<AN?0:Math.sin(Math.PI*c01((i-AN)/18)), entree=sort((i+8)/12);
+  mettre($('nb'),sortie,0,(.93+.07*entree)*(1+saut*.09)*(1+.05*c01(i/T2)));
+  mettre($('nb2'),sortie,0); $('unite').textContent=i<AN+3?'par mois':'par an';
+  $('halo').style.opacity=i<T2?(.55+.45*an)*sortie:i>=T3?sort((i-T3)/30)*.8:0;
+  // 2. Les 13 sur 100, puis ce qu'ils gardent
+  const c=sort((i-MOYENNE)/12), cache=(1-g)*sortie;
+  mettre($('cas2'),c*cache,(1-c)*30);
+  const l=sort((i-MOYENNE-16)/14); mettre($('lunes'),l*cache,(1-l)*40);
+  lunes.forEach((x,k)=>{const r=EUX.indexOf(k), a=r<0?0:sort((i-MOYENNE-33-r*3)/8);x.style.background=a?`rgb(${255},${255-29*a|0},${255-95*a|0},${.12+.88*a})`:'#ffffff1f';x.style.transform=`scale(${1+.22*Math.sin(Math.PI*c01(a))+a*(.1+.07*Math.sin(i/9+k))})`});
+  const m3=sort((i-MOYENNE-40)/12); mettre($('cas3'),m3*cache,(1-m3)*30);
+  mettre($('src'),.85*sort((i-MOYENNE)/12)*sortie);
+  const h=sort((i-LISTE-4)/12); mettre($('liste'),i<LISTE?0:h*sortie,(1-h)*50);
+  document.querySelectorAll('.barre').forEach((b,k)=>{b.firstElementChild.style.width=b.dataset.v/28*100*sort((i-LISTE-6-k*5)/16)+'%'});
+  // 3. Le téléphone lit le relevé
+  const tel=$('tel'), k=i-T2; let image=null;
+  if(k>=0&&i<T3){image=`/film/releve/${String(k).padStart(4,'0')}.jpg`;tel.style.visibility='visible';const e=sort(k/18),q=c01((k-N+9)/9)**2,z=sort((k-TROUVE-6)/20);tel.style.transformOrigin='50% 60%';tel.style.transform=`translateY(${-70+1300*(1-e)+1400*q}px) scale(${1+.1*z+.05*c01((k-TROUVE)/(N-TROUVE))})`}
+  else tel.style.visibility='hidden';
+  const passe=(e,de,a)=>{const x=k>=0&&i<T3?Math.min(sort((k-de)/10),1-c01((k-a)/7)):0;mettre(e,x,(1-sort((k-de)/10))*36)};
+  passe($('a1'),4,TROUVE-6);passe($('a2'),TROUVE,RESTE-6);passe($('a3'),RESTE,N-10);
+  // 4. L'adresse
+  const m=i-T3;$('fin').style.visibility=m<0?'hidden':'visible';
+  [['f1',0],['f2',7],['f3',14],['f4',22]].forEach(([id,d])=>{const x=m<0?0:sort((m-d)/12);mettre($(id),x,(1-x)*44)});
+  if(m>=22)$('f4').style.transform=`scale(${1+.03*Math.sin(Math.max(0,m-37)/9)})`;
+  if(image&&$('im').dataset.s!==image){$('im').src=image;$('im').dataset.s=image;await $('im').decode()}
+};
+</script></html>

@@ -1,7 +1,7 @@
 // Les panneaux : fiche d'un abonnement, ajout / modification, résiliation, fil des alertes, rotation, vérification.
 
 import {
-  etat, abo, infos, delais, prochaines, planRotation, estActif, deviseP, economies,
+  etat, abo, infos, delais, prochaines, planRotation, estActif, deviseP, economies, estSuivi, suivis,
 } from './etat.js';
 import {
   esc, argent, quand, dateCourte, dateLongue, libelleCycle, pluriel, aujourdhui, plusJours, iso, versDate, ecart, DEVISES, normaliser,
@@ -10,6 +10,7 @@ import { tuile, lune, couleur } from './svg.js';
 import { service, SERVICES, CATEGORIES } from './catalogue.js';
 import { lienCompte, aPageCompte, lienGmail, LIEN_APPLE, LIEN_PLAY, lettre, messageParts, lienWhatsApp, texteAlerte } from './alertes.js';
 import { ico, montantGrand, texteDelais } from './vues.js';
+import { GRATUITS } from './acces.js';
 
 const STATUTS = { actif: 'Actif', essai: 'Essai gratuit', pause: 'En pause', resilie: 'Résilié', 'a-verifier': 'À vérifier' };
 const SOURCES = { exemple: "Profil d'exemple", radar: 'Radar · cartes', releve: 'Radar · relevé bancaire', texte: 'SMS ou e-mail collé', manuel: 'Ajouté à la main', phrase: 'Phrase libre' };
@@ -88,7 +89,15 @@ export function htmlFiche(a) {
 
   const d = delais(a);
   const perso = !!a.alertes?.length;
-  const blocAlertes = actif ? `
+  const blocAlertes = actif && i.prochaine && !estSuivi(a) ? `
+    <div class="bloc-fiche sans-rappel">
+      <h3>Pas de rappel pour celui-ci</h3>
+      <p>La version gratuite surveille ${GRATUITS} abonnements : ${suivis().map((x) => esc(x.nom)).join(', ')}.</p>
+      <div class="verif-liens">
+        <button class="btn-mini btn-mini-plein" data-act="offre">Tout surveiller</button>
+        <button class="btn-mini" data-act="suivre" data-id="${a.id}">Surveiller celui-ci à la place</button>
+      </div>
+    </div>` : actif ? `
     <div class="bloc-fiche">
       <h3>Alertes pour celui-ci <small>${perso ? 'personnalisées' : 'réglage général'}</small></h3>
       <div class="puces puces-multi">
@@ -193,7 +202,7 @@ const CYCLES = [
 const cleCycle = (c) => `${c.n}${c.u}`;
 export const cycleDeCle = (k) => ({ n: Number(k.slice(0, -1)), u: k.slice(-1) });
 
-export const EXEMPLES_PHRASES = ['netflix 13,49 le 5', 'essai canva 30 jours', 'salle de sport 29,99 toutes les 4 semaines', 'prime 69,90 par an le 14 mars', 'youtube famille 25,99 partagé à 4', 'forfait 500 DA par semaine'];
+export const EXEMPLES_PHRASES = ['netflix 14,99 le 5', 'essai canva 30 jours', 'salle de sport 29,99 toutes les 4 semaines', 'prime 69,90 par an le 14 mars', 'youtube famille 25,99 partagé à 4', 'box internet 32,99 le 12'];
 
 export function htmlAjout({ modifier = null } = {}) {
   const a = modifier;
@@ -208,7 +217,7 @@ export function htmlAjout({ modifier = null } = {}) {
     <p class="aide">Écris comme tu parles, on remplit le reste.</p>
     <div class="phrase">
       ${ico('i-etincelle')}
-      <input id="a-phrase" type="text" placeholder="netflix 13,49 le 5" autocomplete="off" autocapitalize="off" enterkeyhint="done" aria-label="Décris l'abonnement">
+      <input id="a-phrase" type="text" placeholder="netflix 14,99 le 5" autocomplete="off" autocapitalize="off" enterkeyhint="done" aria-label="Décris l'abonnement">
     </div>
     <div class="exemples" aria-label="Exemples">${EXEMPLES_PHRASES.map((p) => `<button class="puce puce-ex" data-act="exemple-phrase" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>
     <div class="ajout-voies">
@@ -288,7 +297,7 @@ export function lireFormulaire(form) {
 export function htmlJournal() {
   const t = aujourdhui();
   const venir = [];
-  for (const a of etat.abos.filter(estActif)) {
+  for (const a of suivis()) {
     const i = infos(a);
     if (!i.prochaine) continue;
     for (const d of delais(a)) {

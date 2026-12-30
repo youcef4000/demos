@@ -1,0 +1,22 @@
+{
+  "marche": "France, Belgique, Suisse",
+  "langue": "fr",
+  "texte": "Ramadan commence vers le huit février. On s'organise ? Chaque jour, t'as ta page : prières, Coran, adhkar. Pour ta khatma, trente cases à colorier, une par jouz. Les menus et les courses, c'est prévu le dimanche. Y a même une page pour les enfants, avec une étoile à chaque réussite. Seize pages à imprimer, en français et en arabe.",
+  "note": "« jouz » s'écrit ainsi pour la voix : « juz' » serait lu avec un « u » français. À l'écran, on garde « juz' ».",
+  "voix": {
+    "service": "Higgsfield, seed_audio_1_5",
+    "prise_retenue": "f9efc4af-1a44-4d04-8417-7a6394820ea8",
+    "consigne": "Speaker: a young French Muslim woman of about 28, born and raised near Paris, native French from France with a standard Parisian accent; she says the Arabic words khatma, jouz and adhkar naturally, as French Muslims do. Soft, warm, smiling voice, talking to a friend: no acting, no announcer tone."
+  },
+  "reperes": {
+    "organise": ["sorganise", "organise"],
+    "jour": ["chaque"],
+    "prieres": ["priere"],
+    "khatma": ["pour"],
+    "cases": ["30", "trente"],
+    "menus": ["les"],
+    "enfants": ["ya", "y", "il"],
+    "etoile": ["etoile"],
+    "fin": ["16", "seize"]
+  }
+}

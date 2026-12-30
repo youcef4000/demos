@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-src 'none'; base-uri 'self'">
 <meta name="theme-color" content="#0f4c45">
 <title>Merci pour votre achat — Planner Ramadan 2027 FR/AR</title>
 <meta name="description" content="Accès à votre fichier Planner Ramadan 2027 FR/AR après paiement.">
@@ -13,9 +13,7 @@
 <meta property="og:title" content="Merci pour votre achat">
 <meta property="og:url" content="https://demos.bornzstudio.com/planner-ramadan/merci/">
 <meta property="og:image" content="https://demos.bornzstudio.com/planner-ramadan/img/og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="../polices/polices.css" rel="stylesheet">
 <style>
 :root{--bg:#0a332e;--bg2:#0f4c45;--acc:#f3dca8;--txt:#e8e1cf;--titre:#f7efe0;--carte:#fffdf8;--ink:#1d2a2a;--mute:#61706d;--line:#e6dcc8}h1{font-family:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box}
@@ -60,7 +58,7 @@ h1{color:var(--titre);font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;margin:0
 </main>
 <script>
 (function () {
-  var C = {"produit": "Planner Ramadan 2027 FR/AR", "type": "pdf", "valeur": 9, "devise": "EUR", "whatsapp": "213558678038", "pixel": "1130563756403307"};
+  var C = {"produit": "Planner Ramadan 2027 FR/AR", "type": "pdf", "valeur": 9, "devise": "EUR", "whatsapp": "213558678038"};
   var q = new URLSearchParams(location.search);
   var id = q.get("f") || "";
   var valide = /^[A-Za-z0-9_-]{20,80}$/.test(id);
@@ -76,22 +74,6 @@ h1{color:var(--titre);font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;margin:0
   } else {
     document.getElementById("sanslien").hidden = false;
     document.getElementById("aide").href = wa + "?text=" + encodeURIComponent("Bonjour, j'ai payé « " + C.produit + " » par carte. Pouvez-vous m'envoyer le fichier ? E-mail utilisé : ");
-  }
-  // Pixel Meta : un seul « Purchase » par paiement Stripe (session_id), seulement après une vraie redirection Stripe.
-  var sid = q.get("session_id") || "";
-  if (C.pixel && valide && /^cs_/.test(sid)) {
-    var deja = false;
-    try { deja = localStorage.getItem("achat:" + sid) === "1"; } catch (e) {}
-    if (!deja) {
-      !function (f, b, e, v, n, t, s) {
-        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
-        t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-      }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-      window.fbq("init", C.pixel);
-      window.fbq("track", "Purchase", { content_name: C.produit, value: C.valeur, currency: C.devise }, { eventID: sid });
-      try { localStorage.setItem("achat:" + sid, "1"); } catch (e) {}
-    }
   }
 })();
 </script>

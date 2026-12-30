@@ -2,7 +2,7 @@
 
 import {
   etat, enregistrer, surChangement, remplacer, chargerExemple, reinitialiser, normaliser, abo, infos, ajouter, modifier,
-  supprimer, resilier, garder, reporter, mettreEnPause, reactiver, prochaines, journaliser, planRotation,
+  supprimer, resilier, garder, reporter, mettreEnPause, reactiver, prochaines, journaliser, planRotation, suivre, estSuivi,
 } from './etat.js';
 import { $, $$, esc, argent, quand, dateCourte, dateJour, iso, aujourdhui, plusJours, telecharger, mouvementReduit, vibrer, lireMontant, versDate } from './outils.js';
 import { vueAujourdhui, vueAbonnements, vueCalendrier, vueMoi, listeAbos, filtreListe, cal } from './vues.js';
@@ -15,6 +15,8 @@ import { verifierAlertes, synchroniser, notifier, demanderNotif, texteAlerte, fi
 import { lirePhrase, lireTexte, trouverService } from './analyse.js';
 import { service, SMS_EXEMPLE } from './catalogue.js';
 import { tuile } from './svg.js';
+import { aVie, garderDonnees } from './acces.js';
+import { ouvrirOffre, ouvrirAgenda } from './offre.js';
 
 const VUES = { aujourdhui: vueAujourdhui, abonnements: vueAbonnements, calendrier: vueCalendrier, moi: vueMoi };
 let onglet = 'aujourdhui';
@@ -194,8 +196,9 @@ function ouvrirAjout({ modifier: aModifier = null } = {}) {
       enregistrer();
       f.fermer();
       const i = infos(a);
+      garderDonnees();
       toast(i.prochaine
-        ? `${esc(a.nom)} ajouté. On te prévient avant le ${dateJour(i.prochaine)}.`
+        ? estSuivi(a) ? `${esc(a.nom)} ajouté. On te prévient avant le ${dateJour(i.prochaine)}.` : `${esc(a.nom)} ajouté, sans rappel : la version gratuite en surveille 3.`
         : `${esc(a.nom)} ajouté. Il manque la date : complète-la quand tu la vois.`, { icone: 'i-check', action: 'Voir', surAction: () => ouvrirFiche(a.id) });
     }
   });
@@ -274,7 +277,11 @@ const ACTIONS = {
     a.alertes = s.size ? [...s].sort((x, y) => y - x) : null;
     enregistrer();
   },
-  agenda: () => {
+  offre: () => ouvrirOffre('rappels', { apres: enregistrer }),
+  'offre-code': () => ouvrirOffre('code', { apres: enregistrer }),
+  suivre: (b) => { const a = abo(b.dataset.id); suivre(a.id); enregistrer(); toast(`${esc(a.nom)} est maintenant surveillé.`, { icone: 'i-cloche' }); },
+  agenda: () => ouvrirAgenda(),
+  'agenda-fichier': () => {
     telecharger('veille-rappels.ics', fichierAgenda(), 'text/calendar;charset=utf-8');
     etat.profil.canaux.agenda = true;
     enregistrer({ silencieux: true });
@@ -282,6 +289,7 @@ const ACTIONS = {
   },
   'agenda-abo': (b) => {
     const a = abo(b.dataset.id);
+    if (!estSuivi(a)) return ouvrirOffre('rappels', { apres: enregistrer });
     telecharger(`veille-${a.nom.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`, fichierAgenda([a]), 'text/calendar;charset=utf-8');
     toast(`Rappel de ${esc(a.nom)} prêt pour ton agenda.`, { icone: 'i-agenda' });
   },
@@ -298,10 +306,10 @@ const ACTIONS = {
     rendre();
     if (r === 'granted') apercuAlerte(true);
   },
-  radar: () => { fermerTout(); setTimeout(ouvrirRadar, 60); },
-  revue: () => { fermerTout(); setTimeout(ouvrirRevue, 60); },
+  radar: () => { fermerTout(); setTimeout(() => ouvrirRadar(), 60); },
+  revue: () => { if (!aVie() && !etat.exemple) return ouvrirOffre('tri', { apres: enregistrer }); fermerTout(); setTimeout(ouvrirRevue, 60); },
   verifier: () => ouvrirFeuille(htmlVerifier(), { titre: 'À vérifier' }),
-  rotation: () => ouvrirFeuille(htmlRotation(), { titre: 'Mode rotation' }),
+  rotation: () => !aVie() && !etat.exemple ? ouvrirOffre('rotation', { apres: enregistrer }) : ouvrirFeuille(htmlRotation(), { titre: 'Mode rotation' }),
   parts: (b) => ouvrirFeuille(htmlParts(abo(b.dataset.id)), { titre: 'Demander les parts' }),
   onglet: (b) => { fermerTout(); allerA(b.dataset.id); },
   filtre: (b) => { filtreListe.filtre = b.dataset.f; rendre(); },
@@ -328,7 +336,7 @@ const ACTIONS = {
     allerA('aujourdhui');
     setTimeout(ouvrirAccueil, 200);
   },
-  exemple: () => { chargerExemple(); allerA('aujourdhui'); toast("Profil d'exemple chargé.", { icone: 'i-lune' }); },
+  exemple: () => { if (etat.abos.length && !confirm('L’exemple remplace tes abonnements sur cet écran. Fais d’abord une sauvegarde. Continuer ?')) return; chargerExemple(); allerA('aujourdhui'); toast('Voici un exemple. Tes propres abonnements : « Utiliser les miens ».', { icone: 'i-lune' }); },
   'commencer-vrai': () => {
     if (!confirm("Effacer le profil d'exemple et commencer avec tes abonnements ?")) return;
     reinitialiser();
@@ -336,7 +344,7 @@ const ACTIONS = {
     enregistrer();
     fermerTout();
     allerA('aujourdhui');
-    setTimeout(ouvrirRadar, 200);
+    setTimeout(() => ouvrirRadar(), 200);
   },
   installer: async () => {
     if (!invitation) return;
@@ -468,9 +476,13 @@ function demarrer() {
   setTimeout(() => { eclosion?.classList.add('fini'); setTimeout(() => eclosion?.remove(), 700); }, mouvementReduit() ? 0 : 900);
 
   const p = new URLSearchParams(location.search);
+  // Monnaie de départ selon le pays du téléphone (Suisse, Canada) ; elle se change dans « Moi »
+  if (!etat.accueilVu && !etat.abos.length) etat.profil.devise = { ch: 'CHF', ca: 'CAD' }[(navigator.language || '').slice(3, 5).toLowerCase()] || etat.profil.devise;
   const nettoyer = () => history.replaceState(null, '', location.pathname + location.hash);
   setTimeout(() => {
-    if (!etat.accueilVu && !etat.abos.length) ouvrirAccueil();
+    const oui = (p.get('oui') || '').split(',').filter(Boolean).slice(0, 30);
+    if (oui.length) { etat.accueilVu = true; enregistrer({ silencieux: true }); ouvrirRadar(oui); }
+    else if (!etat.accueilVu && !etat.abos.length) ouvrirAccueil();
     else if (p.get('abo')) actionDepuisNotif(p.get('abo'), p.get('action'));
     else if (p.get('ajout')) ouvrirAjout();
     else if (p.get('radar')) ouvrirRadar();
@@ -483,6 +495,8 @@ function demarrer() {
       if (e.data?.type === 'notif') actionDepuisNotif(e.data.id, e.data.action);
     });
   }
+  // Accès ouvert dans un autre onglet (la page « merci ») : on met l'écran à jour
+  window.addEventListener('storage', (e) => { if (e.key === 'veille:acces') { rendre(); synchroniser(); } });
   if (etat.accueilVu || etat.abos.length) alertesALouverture();
   synchroniser();
 

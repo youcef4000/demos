@@ -35,6 +35,13 @@
     return "https://wa.me/" + B.whatsapp + "?text=" + encodeURIComponent(texte);
   }
 
+  // D'où vient la visite (?s=tiktok1) : noté sur le paiement Stripe, pour savoir quelle vidéo vend
+  function source() {
+    var s = (new URLSearchParams(location.search).get("s") || "").replace(/[^\w-]/g, "").slice(0, 40);
+    try { if (s) sessionStorage.setItem("source", s); else s = sessionStorage.getItem("source") || ""; } catch (e) {}
+    return s || "direct";
+  }
+
   function suivre(evt, m) {
     if (typeof window.fbq === "function") {
       var info = marches[m] || {};
@@ -59,7 +66,7 @@
     });
     document.querySelectorAll("[data-commander]").forEach(function (a) {
       var carte = marche === "eu" && info.stripe;
-      a.href = carte ? info.stripe : lienWhatsApp(marche);
+      a.href = carte ? info.stripe + "?locale=fr&client_reference_id=" + source() + "_page" : lienWhatsApp(marche);
       a.target = "_blank";
       a.rel = "noopener";
       a.dataset.evt = carte ? "InitiateCheckout" : "Contact";
@@ -75,18 +82,6 @@
     var b = e.target.closest("[data-choix-marche]");
     if (b && marches[b.dataset.choixMarche]) { marche = b.dataset.choixMarche; appliquer(); }
   });
-
-  // Pixel Meta, chargé seulement si un ID est renseigné
-  if (B.pixel) {
-    !function (f, b, e, v, n, t, s) {
-      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
-      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-    window.fbq("init", B.pixel);
-    window.fbq("track", "PageView");
-    window.fbq("track", "ViewContent", { content_name: B.produit });
-  }
 
   appliquer();
 })();

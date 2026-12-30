@@ -70,14 +70,13 @@ export function orbite(evenements, { jours = 30, paie = null, devise = 'EUR' } =
   const places = [];
   let astres = '';
   evenements.forEach((e, k) => {
-    const r = Math.max(12, Math.min(22, 8 + Math.sqrt(e.montant || 4) * 2.1));
-    let rayon = R;
-    for (const essai of [R, R - 38, R - 72, R + 0.1]) {
-      rayon = essai;
-      const [x, y] = pos(e.jours, rayon);
-      if (!places.some((p) => Math.hypot(p.x - x, p.y - y) < p.r + r + 3)) break;
-    }
-    const [x, y] = pos(e.jours, rayon);
+    let r = Math.max(12, Math.min(22, 8 + Math.sqrt(e.montant || 4) * 2.1));
+    // Plusieurs le même jour : l'orbite intérieure, puis juste à côté ; jamais sur le montant du centre
+    const libre = (j, ray) => { const [px, py] = pos(j, ray); return !places.some((p) => Math.hypot(p.x - px, p.y - py) < p.r + r + 2); };
+    const essais = [[0, 0], [0, 36], [1.9, 0], [-1.9, 0], [2.4, 36], [-2.4, 36], [3.7, 0], [-3.7, 0]];
+    let place = essais.find(([dj, dr]) => libre(e.jours + dj, R - dr));
+    if (!place) { r = 11; place = essais.find(([dj, dr]) => libre(e.jours + dj, R - dr)) || [0, 0]; }
+    const [x, y] = pos(e.jours + place[0], R - place[1]);
     places.push({ x, y, r });
     const a = e.abo;
     const s = service(a.service);

@@ -9,7 +9,9 @@ import { esc, argent, libelleCycle, pluriel, aujourdhui, iso, plusJours, vibrer,
 import { tuile, lune } from './svg.js';
 import { ouvrirFeuille, toast, animerCompteurs } from './ui.js';
 import { ico, montantGrand } from './vues.js';
-import { lienGmail, LIEN_APPLE, LIEN_PLAY, demanderNotif, notifPossible, fichierAgenda, synchroniser } from './alertes.js';
+import { lienGmail, LIEN_APPLE, LIEN_PLAY, demanderNotif, notifPossible, synchroniser } from './alertes.js';
+import { ouvrirOffre, ouvrirAgenda } from './offre.js';
+import { aVie, GRATUITS, PRIX, garderDonnees } from './acces.js';
 
 let rafraichirApp = () => {};
 export const brancher = (fn) => { rafraichirApp = fn; };
@@ -36,41 +38,45 @@ export function ouvrirAccueil() {
       <h1 class="accueil-titre">Plus jamais prélevé <em>par surprise.</em></h1>
       <p class="accueil-sous">Veille retrouve tes abonnements, même ceux que tu as oubliés, et te prévient avant chaque prélèvement. Avec un bouton pour garder, et un pour résilier.</p>
       <div class="accueil-pile" aria-hidden="true">
-        <div class="ap-notif" style="--i:0"><span class="ap-ico"></span><div><b>Netflix se renouvelle après-demain</b><small>13,49 € · Tu le gardes ?</small></div></div>
+        <div class="ap-notif" style="--i:0"><span class="ap-ico"></span><div><b>Netflix se renouvelle après-demain</b><small>14,99 € · Tu le gardes ?</small></div></div>
         <div class="ap-notif" style="--i:1"><span class="ap-ico"></span><div><b>Fin de l'essai Canva dans 3 jours</b><small>Ensuite 11,99 € par mois</small></div></div>
-        <div class="ap-notif" style="--i:2"><span class="ap-ico"></span><div><b>Disney+ a augmenté de 11 %</b><small>8,99 € → 9,99 €</small></div></div>
+        <div class="ap-notif" style="--i:2"><span class="ap-ico"></span><div><b>Disney+ a augmenté de 10 %</b><small>9,99 € → 10,99 €</small></div></div>
       </div>
       <div class="accueil-actions">
         <button class="btn-plein btn-grand" data-act="accueil-radar">${ico('i-radar')} Trouver mes abonnements</button>
-        <button class="btn-verre-clair" data-act="accueil-exemple">Explorer avec un profil d'exemple</button>
-        <p class="accueil-prive">${ico('i-cadenas', 'ico-s')} Sans compte. Tout reste sur ton téléphone.</p>
+        <button class="btn-verre-clair" data-act="accueil-exemple">Voir un exemple d’abord</button>
+        ${aVie() ? '' : '<button class="btn-lien accueil-code" data-act="accueil-code">J’ai déjà payé : entrer mon code</button>'}
+        <p class="accueil-prive">${ico('i-cadenas', 'ico-s')} Sans compte. Tes abonnements restent sur ton téléphone.</p>
       </div>
     </div>`, { classe: 'feuille-pleine feuille-nuit', titre: 'Bienvenue sur Veille', fermable: false });
   f.voile.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (!b) return;
+    if (b.dataset.act === 'accueil-code') { ouvrirOffre('code', { apres: () => { b.remove(); rafraichirApp(); } }); return; }
     etat.accueilVu = true;
     if (b.dataset.act === 'accueil-exemple') {
       chargerExemple();
       f.fermer();
-      setTimeout(() => toast("Voici Léa (fictive) et ses 11 abonnements. Touche une lune.", { icone: 'i-lune', duree: 5200 }), 400);
+      setTimeout(() => toast("Voici Léa (inventée) et ses 11 abonnements. Touche une lune.", { icone: 'i-lune', duree: 5200 }), 400);
     } else {
       enregistrer();
       f.fermer();
-      setTimeout(ouvrirRadar, 280);
+      setTimeout(() => ouvrirRadar(), 280);
     }
   });
 }
 
 /* ================= Le Radar ================= */
 
-export function ouvrirRadar() {
-  const deja = new Set(etat.abos.map((a) => a.service).filter(Boolean));
+/** dejaOui : services déjà touchés sur la page de vente (« ce que je paye »), on ne les redemande pas. */
+export function ouvrirRadar(dejaOui = []) {
+  const reconnus = dejaOui.map(service).filter((s) => s && !etat.abos.some((a) => a.service === s.id));
+  const deja = new Set([...etat.abos.map((a) => a.service), ...reconnus.map((s) => s.id)].filter(Boolean));
   const paquet = PAQUET.filter((id) => !deja.has(id)).map(service);
   const r = {
     etape: 'cartes',
     k: 0,
-    oui: [], // services reconnus
+    oui: reconnus, // services reconnus
     sais: [], // « je ne sais plus »
     trouves: [], // détectés dans un relevé ou un texte
     paquet,
@@ -121,7 +127,8 @@ export function ouvrirRadar() {
       toast(res === 'granted' ? 'Notifications activées.' : res === 'denied' ? 'Notifications refusées : tu pourras les activer dans les réglages du navigateur.' : 'Pas de notifications sur ce navigateur : utilise l’agenda.', { icone: 'i-cloche' });
       return rendre();
     }
-    if (act === 'r-agenda') { telecharger('veille-rappels.ics', fichierAgenda(), 'text/calendar;charset=utf-8'); etat.profil.canaux.agenda = true; enregistrer({ silencieux: true }); return toast('Fichier agenda prêt : ouvre-le pour ajouter les rappels.', { icone: 'i-agenda' }); }
+    if (act === 'r-agenda') return ouvrirAgenda();
+    if (act === 'r-offre') return ouvrirOffre('rappels', { apres: () => { synchroniser(); rendre(); } });
     if (act === 'vers-fin') { document.querySelectorAll('.toast').forEach((t) => t.remove()); r.etape = 'fin'; synchroniser(); return rendre(); }
     if (act === 'radar-fini') { f.fermer(); rafraichirApp(); }
   });
@@ -169,7 +176,7 @@ function htmlCartes(r) {
           ${tuile({ service: s.id, nom: s.nom }, { taille: 'xl' })}
           <b class="carte-nom">${esc(s.generique ? s.question : s.nom)}</b>
           <span class="carte-cat">${CATEGORIES[s.cat]?.nom || ''}</span>
-          ${s.prix != null ? `<span class="carte-prix">≈ ${argent(s.prix)} ${libelleCycle(s.cycle, true)}<small>prix courant indicatif</small></span>` : s.generique ? '<span class="carte-prix"><small>On oublie souvent celui-là</small></span>' : ''}
+          ${s.prix != null && deviseP() === 'EUR' ? `<span class="carte-prix">≈ ${argent(s.prix)} ${libelleCycle(s.cycle, true)}<small>prix courant indicatif</small></span>` : s.generique ? '<span class="carte-prix"><small>On oublie souvent celui-là</small></span>' : ''}
         </div>`}
     </div>
     <div class="r-boutons">
@@ -253,27 +260,26 @@ function htmlSources(r) {
     ${r.trouves.length ? `<div class="r-deja">${ico('i-etincelle', 'ico-s')} ${pluriel(r.trouves.length, 'abonnement trouvé', 'abonnements trouvés')} dans tes documents</div>` : ''}
 
     <div class="source">
-      <div class="source-tete"><span class="source-ico">${ico('i-fichier')}</span><div><b>Ton relevé bancaire</b><small>Le plus efficace. Analysé dans le téléphone, jamais envoyé.</small></div><span class="etiquette-ok">marche</span></div>
+      <div class="source-tete"><span class="source-ico">${ico('i-fichier')}</span><div><b>Ton relevé bancaire</b><small>Le plus efficace. Analysé dans le téléphone, jamais envoyé.</small></div></div>
       <p class="source-aide">Dans l'appli de ta banque : Comptes, puis Exporter ou Télécharger les opérations (format CSV). Trois mois suffisent.</p>
       <div class="source-actions">
         <label class="btn-mini btn-mini-plein">${ico('i-envoyer', 'ico-s')} Choisir le fichier<input type="file" id="r-fichier" accept=".csv,.txt,text/csv,text/plain" hidden></label>
-        <button class="btn-mini" data-act="releve-exemple">Essayer avec un relevé d'exemple</button>
+        ${etat.exemple ? `<button class="btn-mini" data-act="releve-exemple">Essayer avec un relevé d'exemple</button>` : ''}
       </div>
-      <button class="btn-lien petit" data-act="telecharger-releve">Télécharger ce relevé d'exemple pour tester l'import</button>
       <div id="r-analyse"></div>
     </div>
 
     <div class="source">
-      <div class="source-tete"><span class="source-ico">${ico('i-sms')}</span><div><b>Un SMS ou un e-mail</b><small>Alerte de ta banque, reçu, « votre abonnement sera renouvelé »…</small></div><span class="etiquette-ok">marche</span></div>
+      <div class="source-tete"><span class="source-ico">${ico('i-sms')}</span><div><b>Un SMS ou un e-mail</b><small>Alerte de ta banque, reçu, « votre abonnement sera renouvelé »…</small></div></div>
       <textarea id="r-texte" rows="3" placeholder="Colle le texte ici"></textarea>
       <div class="source-actions">
         <button class="btn-mini btn-mini-plein" data-act="lire-texte" disabled>Lire le texte</button>
-        <button class="btn-mini" data-act="sms-exemple">SMS d'exemple</button>
+        ${etat.exemple ? `<button class="btn-mini" data-act="sms-exemple">SMS d'exemple</button>` : ''}
       </div>
     </div>
 
     <div class="source">
-      <div class="source-tete"><span class="source-ico">${ico('i-telephone')}</span><div><b>App Store et Google Play</b><small>Les abonnements pris sur le téléphone, souvent oubliés.</small></div><span class="etiquette-ok">marche</span></div>
+      <div class="source-tete"><span class="source-ico">${ico('i-telephone')}</span><div><b>App Store et Google Play</b><small>Les abonnements pris sur le téléphone, souvent oubliés.</small></div></div>
       <div class="source-actions">
         <a class="btn-mini" href="${LIEN_APPLE}" target="_blank" rel="noopener">${ico('i-externe', 'ico-s')} Mes abonnements Apple</a>
         <a class="btn-mini" href="${LIEN_PLAY}" target="_blank" rel="noopener">${ico('i-externe', 'ico-s')} Mes abonnements Google</a>
@@ -284,14 +290,9 @@ function htmlSources(r) {
     <div class="source">
       <div class="source-tete"><span class="source-ico">${ico('i-mail')}</span><div><b>Ta boîte mail</b><small>Les reçus et confirmations d'abonnement.</small></div></div>
       <div class="source-actions">
-        <a class="btn-mini" href="${lienGmail()}" target="_blank" rel="noopener">${ico('i-loupe', 'ico-s')} Recherche magique dans Gmail</a>
+        <a class="btn-mini" href="${lienGmail()}" target="_blank" rel="noopener">${ico('i-loupe', 'ico-s')} Chercher dans Gmail</a>
       </div>
-      <p class="source-aide">Ouvre Gmail avec une recherche prête : reçus, renouvellements et essais gratuits de la dernière année. <span class="etiquette-futur">version complète</span> lecture automatique des reçus, en lecture seule.</p>
-    </div>
-
-    <div class="source est-futur">
-      <div class="source-tete"><span class="source-ico">${ico('i-banque')}</span><div><b>Connecter ta banque</b><small>Détection automatique, chaque jour, sans rien faire.</small></div><span class="etiquette-futur">version complète</span></div>
-      <p class="source-aide">Connexion sécurisée par un agrégateur agréé (DSP2 en Europe), en lecture seule : Veille voit les prélèvements, jamais ne paye. Ailleurs, le relevé ou les SMS de la banque font le même travail.</p>
+      <p class="source-aide">Ouvre Gmail avec une recherche prête : reçus, renouvellements et essais gratuits de la dernière année. Veille ne lit pas tes e-mails.</p>
     </div>
 
     <div class="r-bas">
@@ -349,13 +350,13 @@ function candidats(r) {
   const out = [];
   const parService = new Map();
   for (const t of r.trouves) {
-    const c = { cle: t.service || t.nom, nom: t.nom, service: t.service, montant: t.montant, devise: t.devise || 'EUR', cycle: t.cycle, ancre: t.ancre ? prochaineDepuis(t.ancre, t.cycle) : null, preuve: t.origine === 'releve' ? `Vu ${t.occurrences > 1 ? `${t.occurrences} fois` : 'une fois'} sur le relevé` : t.origine === 'texte' ? 'Lu dans le texte collé' : '', source: t.origine === 'releve' ? 'releve' : 'texte', historique: t.historique, ancien: t.ancienMontant };
+    const c = { cle: t.service || t.nom, nom: t.nom, service: t.service, montant: t.montant, devise: (t.origine === 'releve' ? null : t.devise) || deviseP(), cycle: t.cycle, ancre: t.ancre ? prochaineDepuis(t.ancre, t.cycle) : null, preuve: t.origine === 'releve' ? `Vu ${t.occurrences > 1 ? `${t.occurrences} fois` : 'une fois'} sur le relevé` : t.origine === 'texte' ? 'Lu dans le texte collé' : '', source: t.origine === 'releve' ? 'releve' : 'texte', historique: t.historique, ancien: t.ancienMontant };
     if (t.service) parService.set(t.service, c);
     out.push(c);
   }
   for (const s of r.oui) {
     if (parService.has(s.id)) { parService.get(s.id).preuve += ' · reconnu sur les cartes'; continue; }
-    out.push({ cle: s.id, nom: s.nom, service: s.id, montant: s.prix, devise: 'EUR', cycle: s.cycle, ancre: null, preuve: s.prix != null ? 'Reconnu · prix courant à vérifier' : 'Reconnu · montant à compléter', source: 'radar' });
+    out.push({ cle: s.id, nom: s.nom, service: s.id, montant: deviseP() === 'EUR' ? s.prix : null, devise: deviseP(), cycle: s.cycle, ancre: null, preuve: s.prix != null && deviseP() === 'EUR' ? 'Reconnu · prix courant à vérifier' : 'Reconnu · montant à compléter', source: 'radar' });
   }
   return out;
 }
@@ -370,7 +371,7 @@ function htmlConfirmer(r) {
     ${progression('confirmer')}
     <div class="r-tete">
       <h2>${liste.length ? `${pluriel(liste.length, 'abonnement trouvé', 'abonnements trouvés')}.` : 'Rien de trouvé pour l’instant.'}</h2>
-      <p>${liste.length ? 'Corrige si besoin. La date ? Laisse vide si tu ne sais pas : Veille la trouvera.' : 'Tu pourras en ajouter d’une phrase, à tout moment, avec le bouton +.'}</p>
+      <p>${liste.length ? 'Corrige si besoin. La date ? Laisse vide si tu ne sais pas : tu la compléteras avec ton relevé. Sans date, pas de rappel.' : 'Tu pourras en ajouter d’une phrase, à tout moment, avec le bouton +.'}</p>
     </div>
     <div class="trouves">
       ${liste.map((c, k) => `
@@ -400,9 +401,6 @@ function htmlConfirmer(r) {
 
 function enregistrerRadar(f, r) {
   const liste = r._candidats || [];
-  if (etat.exemple && (liste.length || (r._sais || []).length)) {
-    // Si on part de l'exemple, on garde l'exemple : les ajouts s'y mêlent (signalés par leur source)
-  }
   f.corps.querySelectorAll('.trouve').forEach((el) => {
     if (el.classList.contains('est-retire')) return;
     const c = liste[Number(el.dataset.k)];
@@ -421,6 +419,7 @@ function enregistrerRadar(f, r) {
   etat.radarFait = iso(aujourdhui());
   journaliser('Radar terminé', `${pluriel(f.corps.querySelectorAll('.trouve:not(.est-retire)').length, 'abonnement ajouté', 'abonnements ajoutés')}${(r._sais || []).length ? `, ${(r._sais || []).length} à vérifier` : ''}.`, 'info');
   enregistrer({ silencieux: true });
+  garderDonnees();
 }
 
 /* ----- Étape 4 : les alertes ----- */
@@ -432,7 +431,7 @@ function htmlAlertes() {
     ${progression('alertes')}
     <div class="r-tete">
       <h2>Quand veux-tu qu'on te prévienne ?</h2>
-      <p>Assez tôt pour résilier, pas si tôt que tu oublies. La plupart des gens choisissent 3 jours avant et la veille.</p>
+      <p>Assez tôt pour résilier, pas si tôt que tu oublies. Par défaut : 3 jours avant et la veille.</p>
     </div>
     <div class="puces puces-grandes" role="group" aria-label="Délais">
       ${[[7, '7 jours avant'], [3, '3 jours avant'], [1, 'La veille'], [0, 'Le jour même']].map(([v, l]) => `<button class="puce${p.alertes.includes(v) ? ' est-choisie' : ''}" aria-pressed="${p.alertes.includes(v)}" data-act="r-delai" data-v="${v}">${l}</button>`).join('')}
@@ -441,11 +440,11 @@ function htmlAlertes() {
       <select id="r-paie"><option value="">Je ne sais pas</option>${Array.from({ length: 31 }, (_, k) => k + 1).map((j) => `<option value="${j}"${p.paie === j ? ' selected' : ''}>le ${j}</option>`).join('')}</select>
     </label>
     <div class="canaux-r">
-      <button class="canal-r${notif === 'granted' ? ' est-ok' : ''}" data-act="r-notif"${notif === 'indispo' || notif === 'denied' ? ' disabled' : ''}>
-        ${ico('i-cloche')}<span><b>Notifications</b><small>${notif === 'granted' ? 'Activées' : notif === 'denied' ? 'Bloquées par le navigateur' : notif === 'indispo' ? 'Pas sur ce navigateur' : 'Avec « Je garde » et « Résilier »'}</small></span>${notif === 'granted' ? ico('i-check') : ''}
-      </button>
       <button class="canal-r${p.canaux.agenda ? ' est-ok' : ''}" data-act="r-agenda">
-        ${ico('i-agenda')}<span><b>Agenda du téléphone</b><small>Sonne même si Veille est fermée</small></span>${p.canaux.agenda ? ico('i-check') : ''}
+        ${ico('i-agenda')}<span><b>Agenda du téléphone</b><small>Le plus sûr : sonne même si Veille est fermée</small></span>${p.canaux.agenda ? ico('i-check') : ''}
+      </button>
+      <button class="canal-r${notif === 'granted' ? ' est-ok' : ''}" data-act="r-notif"${notif === 'indispo' || notif === 'denied' ? ' disabled' : ''}>
+        ${ico('i-cloche')}<span><b>Notifications</b><small>${notif === 'granted' ? 'Activées' : notif === 'denied' ? 'Bloquées par le navigateur' : notif === 'indispo' ? 'Pas sur ce navigateur' : 'À l’ouverture de Veille, avec « Je garde » et « Résilier »'}</small></span>${notif === 'granted' ? ico('i-check') : ''}
       </button>
     </div>
     <div class="r-bas">
@@ -461,13 +460,18 @@ function htmlFin() {
   const tot = totaux();
   const dev = deviseP();
   const nb = actifs().length;
+  const dates = actifs().filter((a) => infos(a).prochaine).length;
   const av = etat.abos.filter((a) => a.statut === 'a-verifier').length;
   return `<div class="radar radar-fin">
     <div class="fin-lunes" aria-hidden="true">${actifs().slice(0, 12).map((a, k) => `<span style="--k:${k};--n:${Math.min(12, nb)}">${tuile(a, { taille: 's' })}</span>`).join('')}<div class="fin-centre">${lune(0.92, { taille: 70 })}</div></div>
-    <p class="fin-sur">${pluriel(nb, 'abonnement')} sous bonne veille${av ? ` · ${av} à vérifier` : ''}</p>
+    <p class="fin-sur">${pluriel(nb, 'abonnement')}${av ? ` · ${av} à vérifier` : ''}</p>
     <h2 class="fin-titre"><span>Tu dépenses</span>${montantGrand(tot.annuel, dev)}<span>par an en abonnements.</span></h2>
-    <p class="fin-sous">Soit ${argent(tot.mensuel, dev)} par mois. Désormais, aucun ne passera sans que tu l'aies vu venir.</p>
-    <button class="btn-plein btn-grand" data-act="radar-fini">Voir mon ciel ${ico('i-fleche', 'ico-s')}</button>
+    <p class="fin-sous">Soit ${argent(tot.mensuel, dev)} par mois.</p>
+    ${aVie() || etat.exemple || dates <= GRATUITS ? '' : `<div class="fin-offre">
+      <p><b>${GRATUITS} abonnements surveillés sur ${dates}.</b> Les ${dates - GRATUITS} autres seront prélevés sans rappel.</p>
+      <button class="btn-plein btn-grand" data-act="r-offre">Tout surveiller, ${PRIX} une seule fois</button>
+    </div>`}
+    <button class="${aVie() || etat.exemple || dates <= GRATUITS ? 'btn-plein btn-grand' : 'btn-lien'}" data-act="radar-fini">${aVie() || etat.exemple || dates <= GRATUITS ? `Voir mon ciel ${ico('i-fleche', 'ico-s')}` : 'Continuer gratuitement'}</button>
   </div>`;
 }
 
