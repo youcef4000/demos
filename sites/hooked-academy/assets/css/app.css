@@ -2380,24 +2380,6 @@ html[lang='ar'] .card-k {
   pointer-events: none;
 }
 
-/* Créative : une bande de film en haut de la carte */
-[data-track='creative'] .trk-h::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset-inline: 0;
-  top: 0;
-  height: 9px;
-  background: repeating-linear-gradient(90deg, rgb(224 190 85 / 0.2) 0 12px, transparent 12px 26px);
-}
-/* IA : une trame de points, comme une grille de labo */
-[data-track='ia'] .trk-h {
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgb(200 182 255 / 0.18), transparent 55%),
-    radial-gradient(rgb(200 182 255 / 0.09) 1px, transparent 1.5px) 0 0 / 18px 18px,
-    linear-gradient(170deg, #16141d, #0c0b11);
-}
-
 .lab-card h3 {
   margin: 0;
 }
@@ -2534,201 +2516,6 @@ html[lang='ar'] .card-k {
     width: 32px;
     height: 32px;
     border-radius: 10px;
-  }
-}
-.trk-h {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  gap: 24px;
-  padding: 28px 20px 24px;
-  border-radius: 30px;
-  background:
-    radial-gradient(90% 120% at 100% 0%, rgb(var(--acc-rgb) / 0.22), transparent 60%),
-    linear-gradient(170deg, #17151c, #0c0b10);
-  box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.28), 0 40px 90px -50px rgb(var(--acc-rgb) / 0.6);
-}
-/* L'image de la formation : en haut sur téléphone, à droite (fondue dans la carte) sur ordinateur */
-.trk-vis {
-  position: relative;
-  z-index: -1;
-  margin: -28px -20px -8px;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
-}
-.trk-vis img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-/* Ce que l'élève saura faire : des puces sous la description */
-.trk-sk {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 2px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.trk-sk li {
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--acc-2);
-  background: rgb(var(--acc-rgb) / 0.12);
-  box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.3);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-.trk-hb {
-  display: grid;
-  gap: 10px;
-  max-width: 640px;
-}
-.trk-hb .card-k {
-  margin: 0;
-  color: var(--acc-2);
-}
-.trk-h h1 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 110%;
-  font-size: clamp(34px, 6.4vw, 64px);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
-.trk-ar {
-  margin: 0;
-  font-size: 18px;
-  color: var(--acc-2);
-  text-align: left;
-}
-.trk-p {
-  margin: 0;
-  max-width: 54ch;
-  color: var(--mist-300);
-  font-size: 15.5px;
-}
-.trk-act {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 6px;
-}
-.trk-ring {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-.trk-ring .ring {
-  align-content: center;
-  gap: 4px;
-  text-align: center;
-}
-.trk-ring .ring b {
-  font-size: 28px;
-}
-.trk-ring .ring small {
-  position: relative;
-  max-width: 92px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  line-height: 1.2;
-  color: var(--mist-400);
-}
-.trk-dl {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-}
-.trk-dl dt {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mist-500);
-}
-.trk-dl dd {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 850;
-  font-size: 26px;
-  line-height: 1.1;
-}
-.trk-demo {
-  display: grid;
-  justify-items: start;
-  gap: 6px;
-  max-width: 360px;
-  padding: 16px;
-  border-radius: 20px;
-  background: rgb(7 6 10 / 0.6);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: inset 0 0 0 1px rgb(var(--fg-rgb) / 0.08);
-}
-.trk-demo-ic {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  color: var(--acc);
-  background: rgb(var(--acc-rgb) / 0.14);
-}
-.trk-demo b {
-  font-size: 15px;
-}
-.trk-demo p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--mist-400);
-}
-@media (min-width: 900px) {
-  .trk-h {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    min-height: 420px;
-    padding: 40px;
-  }
-  .trk-vis {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    width: 64%;
-    margin: 0;
-    aspect-ratio: auto;
-    -webkit-mask-image: linear-gradient(to left, #000 45%, transparent);
-    mask-image: linear-gradient(to left, #000 45%, transparent);
-  }
-  [dir='rtl'] .trk-vis {
-    -webkit-mask-image: linear-gradient(to right, #000 45%, transparent);
-    mask-image: linear-gradient(to right, #000 45%, transparent);
-  }
-  .trk-hb {
-    max-width: 600px;
-    text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
-  }
-  /* Les chiffres de la formation sur un panneau de verre, par-dessus l'image */
-  .trk-ring,
-  .trk-demo {
-    padding: 16px 20px;
-    border-radius: 24px;
-    background: rgb(9 8 13 / 0.58);
-    box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.25);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-  }
-  :root[data-theme='light'] :is(.trk-ring, .trk-demo) {
-    background: rgb(255 253 248 / 0.78);
-  }
-  :root[data-theme='light'] .trk-hb {
-    text-shadow: none;
   }
 }
 .trk-end {
@@ -4948,7 +4735,7 @@ a.lc:focus-visible .lc-go,
   background: #fbf7ee;
   box-shadow: inset 0 0 0 1px rgb(154 115 17 / 0.3);
 }
-:root[data-theme='light'] :is(.trk-demo, .atl-panel, .locked-p .empty, .lib-lock-c) {
+:root[data-theme='light'] :is(.atl-panel, .locked-p .empty, .lib-lock-c) {
   background: rgb(255 253 248 / 0.92);
 }
 :root[data-theme='light'] .cmod-n {
@@ -4965,11 +4752,8 @@ a.lc:focus-visible .lc-go,
   background: color-mix(in srgb, var(--c) 80%, #000);
 }
 
-:root[data-theme='light'] :is(.trk-h, .atl) {
-  background: radial-gradient(120% 90% at 100% 0%, rgb(var(--acc-rgb) / 0.13), transparent 55%), var(--paper-2);
+:root[data-theme='light'] .atl {
   box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.28), 0 24px 50px -32px rgb(60 45 10 / 0.35);
-}
-:root[data-theme='light'] :is([data-track='ia'] .trk-h, .atl) {
   background:
     radial-gradient(120% 90% at 100% 0%, rgb(90 64 194 / 0.1), transparent 55%),
     radial-gradient(rgb(90 64 194 / 0.08) 1px, transparent 1.5px) 0 0 / 18px 18px,
@@ -5029,24 +4813,10 @@ a.lc:focus-visible .lc-go,
 .ring--dev .fg {
   stroke: url(#ring-dev);
 }
-[data-track='dev'] .trk-h {
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgb(95 211 179 / 0.16), transparent 55%),
-    linear-gradient(rgb(95 211 179 / 0.06) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(90deg, rgb(95 211 179 / 0.06) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(170deg, #0f1a1a, #0a0f12);
-}
 :root[data-theme='light'] [data-track='dev'] {
   --acc: #1f8f73;
   --acc-2: #176b56;
   --acc-rgb: 31 143 115;
-}
-:root[data-theme='light'] [data-track='dev'] .trk-h {
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgb(31 143 115 / 0.1), transparent 55%),
-    linear-gradient(rgb(31 143 115 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(90deg, rgb(31 143 115 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
-    var(--paper-2);
 }
 /* Leçon pratique (Formation Sites & Apps) : petit repère dans la carte */
 .lc-prat {

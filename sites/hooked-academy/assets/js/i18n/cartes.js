@@ -1,7 +1,8 @@
-// Textes des cartes de formation de l'accueil (assets/js/cartes.js).
+// Textes des cartes de formation de l'accueil et des bannières des pages de formation (assets/js/cartes.js).
+// ct.bn.<formation> : la phrase de la bannière.
 // ct.dit.<formation> : ce que l'élève apprend, une phrase par image de la bannière (séparées par |, même ordre que
 // BANNIERE dans cartes.js). La phrase suit « Tu vas apprendre à » ou, formation finie, « Tu sais maintenant ».
-import { add } from '../i18n.js';
+import { add, pl } from '../i18n.js';
 
 add({
   fr: {
@@ -14,7 +15,12 @@ add({
     'ct.dit.creative': 'créer des pubs qui vendent|trouver le hook qui arrête le scroll|monter ta pub, du début à la fin|éclairer ton produit comme en studio|construire un funnel qui amène des ventes',
     'ct.dit.ia': 'créer tes pubs avec l’IA|faire un visuel pro avec une simple photo|créer des voix off|monter les vidéos que l’IA génère|trouver tes premiers clients',
     'ct.dit.dev': 'créer un site sans écrire de code|faire travailler l’IA pour toi|composer un design propre|protéger ton site|mettre ton site en ligne',
-    'ct.count': '{d} leçons sur {n}',
+    'ct.bn.creative': 'Écris, filme et monte des pubs qui donnent envie d’acheter.',
+    'ct.bn.ia': 'Crée des images, des vidéos et des voix avec l’IA, et trouve tes clients.',
+    'ct.bn.dev': 'Crée, publie et vends des sites et des applis, sans écrire de code.',
+    'ct.module': 'Module {n}',
+    'ct.count': pl('fr', { one: '{n} leçon sur {total}', other: '{n} leçons sur {total}' }),
+    'ct.wait': pl('fr', { one: '{n} leçon t’attend', other: '{n} leçons t’attendent' }),
     'ct.all': 'Les {n} leçons sont finies',
     'ct.done': 'Formation terminée',
     'ct.demo': '{n} ouvertes en démo',
@@ -30,7 +36,12 @@ add({
     'ct.dit.creative': 'make ads that sell|find the hook that stops the scroll|edit your ad from start to finish|light your product like in a studio|build a funnel that brings in sales',
     'ct.dit.ia': 'make your ads with AI|turn a simple photo into a pro visual|create voice-overs|edit the videos AI generates|find your first clients',
     'ct.dit.dev': 'build a site without writing code|put AI to work for you|create a clean design|protect your site|put your site online',
-    'ct.count': '{d} of {n} lessons',
+    'ct.bn.creative': 'Write, film and edit ads that make people want to buy.',
+    'ct.bn.ia': 'Create images, videos and voices with AI, and find your clients.',
+    'ct.bn.dev': 'Build, publish and sell sites and apps, without writing code.',
+    'ct.module': 'Module {n}',
+    'ct.count': pl('en', { one: '{n} of {total} lessons', other: '{n} of {total} lessons' }),
+    'ct.wait': pl('en', { one: '{n} lesson is waiting for you', other: '{n} lessons are waiting for you' }),
     'ct.all': 'All {n} lessons completed',
     'ct.done': 'Course completed',
     'ct.demo': '{n} open in the demo',
@@ -46,7 +57,12 @@ add({
     'ct.dit.creative': 'تصنع إعلانات تبيع|تجد الهوك الذي يوقف السكرول|تنجز مونتاج إعلانك من البداية إلى النهاية|تضيء منتجك كما في الاستوديو|تبني قمعًا (funnel) يجلب المبيعات',
     'ct.dit.ia': 'تصنع إعلاناتك بالذكاء الاصطناعي|تحوّل صورة بسيطة إلى صورة احترافية|تنشئ التعليق الصوتي|تركّب الفيديوهات التي يولّدها الذكاء الاصطناعي|تجد عملاءك الأوائل',
     'ct.dit.dev': 'تنشئ موقعًا دون كتابة كود|تجعل الذكاء الاصطناعي يعمل لصالحك|تصنع تصميمًا أنيقًا|تحمي موقعك|تنشر موقعك على الإنترنت',
-    'ct.count': '{d} من {n} درسًا',
+    'ct.bn.creative': 'اكتب وصوّر وركّب إعلانات تحفّز على الشراء.',
+    'ct.bn.ia': 'أنشئ صورًا وفيديوهات وأصواتًا بالذكاء الاصطناعي، واعثر على عملائك.',
+    'ct.bn.dev': 'أنشئ مواقع وتطبيقات وانشرها وبِعها، دون كتابة كود.',
+    'ct.module': 'الوحدة {n}',
+    'ct.count': pl('ar', { other: '{n} من {total} درسًا' }),
+    'ct.wait': pl('ar', { one: 'درس واحد في انتظارك', two: 'درسان في انتظارك', few: '{n} دروس في انتظارك', many: '{n} درسًا في انتظارك', other: '{n} درس في انتظارك' }),
     'ct.all': 'أنهيت كل الدروس ({n})',
     'ct.done': 'انتهى التكوين',
     'ct.demo': '{n} مفتوحة في التجربة',

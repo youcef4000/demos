@@ -679,29 +679,33 @@ function contCard(P, { demo = false } = {}) {
   </a>`;
 }
 
-/** Carte de formation de l'accueil (assets/js/cartes.js), selon l'accès de l'élève et son avancement. */
-function productCard(tr, P, demo) {
+/**
+ * Ce que montrent la carte de l'accueil et la bannière d'une formation (assets/js/cartes.js), selon l'accès de l'élève
+ * et son avancement.
+ */
+function trackState(tr, P, demo) {
   const later = soon(tr.id);
   const own = !later && (demo || !notOwned(tr.id));
   const taille = [t('app.n.modules', { n: coreModulesOf(tr.id).length }), t('app.n.lessons', { n: P.total })].join(t('ct.sep'));
   const o = { id: tr.id, titre: trName(tr.id), cover: coverOf(tr.id, 960), segs: P.mods.map((x) => (own && !demo ? x.pct : 0)), pct: '', ligne: taille, lock: !own };
-  if (later) return CF.carte({ ...o, act: { ic: 'clock', k: t('app.soon.side'), titre: t('app.soon.short') } });
+  if (later) return { ...o, act: { ic: 'clock', k: t('app.soon.side'), titre: t('app.soon.short') } };
   if (demo) {
     const l = P.open[0] || P.next;
-    return CF.carte({ ...o, ligne: `${t('app.n.lessons', { n: P.total })}${t('ct.sep')}${t('ct.demo', { n: num(P.open.length) })}`, segs: null, act: { href: `#/lecon/${l.id}`, img: thumb(l), ic: 'play', k: t('app.demo.openLesson'), titre: l.title } });
+    return { ...o, ligne: `${t('app.n.lessons', { n: P.total })}${t('ct.sep')}${t('ct.demo', { n: num(P.open.length) })}`, segs: null, act: { href: `#/lecon/${l.id}`, img: thumb(l), ic: 'play', k: t('app.demo.openLesson'), titre: l.title } };
   }
   if (!own) {
     // Pas dans le pack (ou accès terminé) : les vidéos offertes, puis ajouter la formation par WhatsApp
     const exp = S.trackExpired(me, tr.id);
     const pv = pvOf(tr.id);
     const wa = waUpgrade(tr.id);
-    if (exp || !pv.next) return CF.carte({ ...o, act: { href: wa, ext: true, ic: exp ? 'lock' : 'gift', go: 'whatsapp', k: t(exp ? 'app.pack.expired.short' : 'app.pv.all'), titre: addLabel(tr.id) } });
+    if (exp || !pv.next) return { ...o, act: { href: wa, ext: true, ic: exp ? 'lock' : 'gift', go: 'whatsapp', k: t(exp ? 'app.pack.expired.short' : 'app.pv.all'), titre: addLabel(tr.id) } };
     const l = pv.next.lesson;
-    return CF.carte({ ...o, act: { href: `#/lecon/${l.id}`, img: thumb(l), ic: 'play', k: t('app.pv.card', { d: num(pv.d), n: num(pv.n) }), titre: l.title }, plus: { href: wa, texte: addLabel(tr.id) } });
+    return { ...o, act: { href: `#/lecon/${l.id}`, img: thumb(l), ic: 'play', k: t('app.pv.card', { d: num(pv.d), n: num(pv.n) }), titre: l.title }, plus: { href: wa, texte: addLabel(tr.id) } };
   }
-  if (P.complete) return CF.carte({ ...o, fini: true, pct: pc(1), ligne: t('ct.all', { n: num(P.total) }), act: { href: `#/lecon/${P.list[0].id}`, img: thumb(P.list[0]), ic: 'repeat', k: t('ct.done'), titre: t('app.track.again') } });
-  return CF.carte({ ...o, pct: pc(P.pct), ligne: t('ct.count', { d: num(P.done), n: num(P.total) }), act: { href: `#/lecon/${P.next.id}`, img: thumb(P.next), ic: 'play', k: t(P.resume ? 'app.home.resume' : P.done ? 'app.home.continue' : 'app.home.start'), titre: P.next.title } });
+  if (P.complete) return { ...o, fini: true, pct: pc(1), ligne: t('ct.all', { n: num(P.total) }), act: { href: `#/lecon/${P.list[0].id}`, img: thumb(P.list[0]), ic: 'repeat', k: t('ct.done'), titre: t('app.track.again') } };
+  return { ...o, pct: pc(P.pct), ligne: t('ct.count', { n: P.done, total: num(P.total) }), act: { href: `#/lecon/${P.next.id}`, img: thumb(P.next), ic: 'play', k: t(P.resume ? 'app.home.resume' : P.done ? 'app.home.continue' : 'app.home.start'), titre: P.next.title } };
 }
+const productCard = (tr, P, demo) => CF.carte(trackState(tr, P, demo));
 
 function viewHome() {
   const demo = S.isDemo(me);
@@ -1023,36 +1027,26 @@ function viewTrack(trackId) {
   const parts = [...new Set(mods.map((m) => m.part))];
   const partOf = Object.fromEntries(PARTS.map((p) => [p.id, p]));
   setTitle(trName(trackId));
-  const cta = demo
-    ? `<a class="b b--acc" href="#/lecon/${P.open[0]?.id || P.next.id}">${icon('play', { size: 16 })} ${t('app.demo.openLesson')}</a><a class="b" href="${RESERVE}">${t('app.cta.reserve')}</a>`
-    : P.complete
-      ? `<a class="b b--acc" href="#/lecon/${P.list[0].id}">${icon('repeat', { size: 16 })} ${t('app.track.again')}</a>`
-      : `<a class="b b--acc" href="#/lecon/${P.next.id}">${icon('play', { size: 16 })} ${t(P.resume ? 'app.home.resume' : P.done ? 'app.home.continue' : 'app.track.start')}<span class="b-sub">${bdi(modCode(P.next.module))} · ${lessonN(P.next.n)}</span></a>`;
+  const o = trackState(tr, P, demo);
+  // La barre du bas, comme celle d'une vidéo : un morceau par module, et le point là où l'élève s'est arrêté
+  const own = !demo && !o.lock;
+  const essai = demo && !soon(trackId); // compte démo : une formation « bientôt disponible » ne se réserve pas
+  const cur = own && !P.complete ? P.next.module : null;
+  const barre = own ? { segs: P.mods.map((x) => ({ n: x.total, p: x.pct })), at: cur ? P.list.findIndex((l) => l.id === P.next.id) / P.total : null } : null;
   let lastPart = '';
   shell(
     `track:${trackId}`,
     `<div class="trk">
       ${trackSwitch(trackId, PP, demo)}
-      <header class="trk-h">
-        <div class="trk-vis" aria-hidden="true"><img src="${coverOf(trackId)}" srcset="${coverSet(trackId)}" sizes="(min-width: 900px) 60vw, 100vw" alt="" decoding="async" fetchpriority="high"></div>
-        <div class="trk-hb">
-          <p class="card-k">${icon(tr.icon, { size: 14 })} ${bdi(rangeOf(trackId))} · ${t('app.n.modules', { n: mods.filter((m) => !m.intro).length })} · ${t('app.n.lessons', { n: P.total })}</p>
-          <h1>${trName(trackId)}</h1>
-          ${!AR && tr.ar ? `<p class="trk-ar ar" lang="ar">${esc(tr.ar)}</p>` : ''}
-          <p class="trk-p">${esc(tr.pitch)}</p>
-          <ul class="trk-sk" aria-label="${esc(t('app.trk.sk.l'))}">${t(`app.trk.sk.${trackId}`)
-            .split('|')
-            .map((x) => `<li>${esc(x)}</li>`)
-            .join('')}</ul>
-          <div class="trk-act">${cta}</div>
-        </div>
-        ${
-          demo
-            ? `<div class="trk-demo"><span class="trk-demo-ic">${icon('lock', { size: 22 })}</span><b>${t('app.demo.trk.title', { n: P.open.length })}</b><p>${t('app.demo.trk.text', { n: P.total })}</p></div>`
-            : `<div class="trk-ring">${ring(P.pct, { size: 132, sw: 8, track: trackId, title: pc(P.pct), label: `<b>${pc(P.pct)}</b><small>${t('app.map.done', { d: num(P.done), n: num(P.total) })}</small>` })}
-              <dl class="trk-dl"><div><dt>${t('app.stat.minutes')}</dt><dd>${num(Math.round(P.seconds / 60))}</dd></div><div><dt>${t('app.stat.quiz')}</dt><dd>${P.quizN ? pc(P.quizAvg) : '—'}</dd></div></dl></div>`
-        }
-      </header>
+      ${CF.banniere({
+        ...o,
+        srcset: coverSet(trackId),
+        cover: coverOf(trackId),
+        barre,
+        ligne: own && !P.done ? t('ct.wait', { n: P.total }) : o.ligne,
+        ou: cur ? { k: cur.intro ? '' : t('ct.module', { n: num(cur.n) }), titre: cur.title } : essai ? { titre: t('app.demo.trk.text', { n: P.total }) } : null,
+        plus: essai ? { href: RESERVE, texte: t('app.cta.reserve') } : null,
+      })}
       ${soon(trackId) ? soonCard(trackId) : notOwned(trackId) ? packLock(trackId) : ''}
       ${!demo && P.complete ? endCard(trackId) : ''}
       <div class="map cls">${mods
@@ -1071,7 +1065,7 @@ function viewTrack(trackId) {
   );
   const g = G();
   if (g) {
-    g.from('.trk-h > *, .trk-sw', { y: 22, autoAlpha: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'transform,opacity,visibility' });
+    g.from('.bnr > *, .trk-sw', { y: 22, autoAlpha: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06, clearProps: 'transform,opacity,visibility' });
     $$('.cmod').forEach((mod) => {
       const io = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) return;
@@ -1081,11 +1075,6 @@ function viewTrack(trackId) {
       io.observe(mod);
       stop.push(() => io.disconnect());
     });
-  }
-  const cur = $('.lc.is-cur');
-  if (cur && P.done > 0) {
-    const tm = setTimeout(() => cur.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }), 450);
-    stop.push(() => clearTimeout(tm));
   }
 }
 

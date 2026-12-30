@@ -1,4 +1,5 @@
 // Cartes de formation de l'accueil : trois cartes côte à côte (sur téléphone, on les fait glisser).
+// Plus bas, banniere() : la bannière en haut de la page de chaque formation.
 // La bannière montre la couverture puis quatre images de leçons, et la phrase « Tu vas apprendre à… » suit l'image.
 // Chaque formation change d'image à sa façon, comme ce qu'elle enseigne :
 //   Créative : une coupe de montage, l'image part en cinq bandes ;
@@ -50,6 +51,34 @@ export function carte(o) {
       <div class="kf-az">${action(o.act)}${o.plus ? `<a class="kf-plus" href="${esc(o.plus.href)}" target="_blank" rel="noopener">${icon('whatsapp', { size: 15 })} ${esc(o.plus.texte)}</a>` : ''}</div>
     </div>
   </section>`;
+}
+
+/** Le gros bouton rond de la bannière et le titre de la leçon ; sans href, une simple ligne. */
+function lire(a) {
+  const tag = a.href ? 'a' : 'div';
+  return `<${tag} class="bnr-go${a.href ? '' : ' is-off'}"${a.href ? ` href="${esc(a.href)}"${a.ext ? ' target="_blank" rel="noopener"' : ''}` : ''}>
+        <span class="bnr-pl" aria-hidden="true">${icon(a.go || a.ic, { size: 26, cls: a.ic === 'play' ? 'kf-lire' : '' })}</span>
+        <span class="bnr-tx"><small>${esc(a.k)}</small><b>${esc(a.titre)}</b></span>
+      </${tag}>`;
+}
+
+/**
+ * Bannière de la page d'une formation, comme une vidéo en pause. o : celui de carte(), avec
+ * srcset, barre ({ segs: [{ n (leçons du module), p (part finie, 0 à 1) }], at (où en est l'élève, 0 à 1, ou null) } ou null),
+ * ou (sous la barre : { k, titre } ou null), plus ({ href, texte } : deuxième bouton, ou null).
+ */
+export function banniere(o) {
+  const at = o.barre?.at;
+  return `<div class="bnr-w"><header class="bnr" data-track="${o.id}"${at == null ? '' : ` style="--at:${(at * 100).toFixed(2)}%"`}>
+      <div class="bnr-im" aria-hidden="true"><img src="${esc(o.cover)}" srcset="${esc(o.srcset)}" sizes="(min-width: 900px) 66vw, 100vw" alt="" decoding="async" fetchpriority="high"></div>
+      <div class="bnr-ti"><h1 aria-label="${esc(o.titre)}"><small>${esc(t('ct.k'))}</small>${esc(t(`ct.nom.${o.id}`))}</h1><p>${esc(t(`ct.bn.${o.id}`))}</p></div>
+      <div class="bnr-b">
+        <div class="bnr-az">${lire(o.act)}${o.plus ? `<a class="b bnr-plus" href="${esc(o.plus.href)}">${esc(o.plus.texte)}</a>` : ''}</div>
+        <p class="bnr-n">${esc(o.ligne)}</p>
+        ${o.barre ? `<div class="bnr-tl" aria-hidden="true">${o.barre.segs.map((x, i) => `<i style="flex-grow:${x.n};--p:${x.p.toFixed(3)};--i:${i}"></i>`).join('')}${at == null ? '' : '<em></em>'}</div>` : ''}
+        ${o.ou ? `<p class="bnr-ou"><span>${o.ou.k ? `<b>${esc(o.ou.k)}</b> ` : ''}${esc(o.ou.titre)}</span></p>` : ''}
+      </div>
+    </header></div>`;
 }
 
 /* Animation des bannières ---------------------------------------------------------------------------------- */

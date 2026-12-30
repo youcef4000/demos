@@ -429,3 +429,353 @@
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Bannière de la page d'une formation (banniere() dans cartes.js) : une vidéo en pause. L'image de la formation, un
+   gros bouton pour reprendre, et la barre du bas découpée en modules. Elle reste sombre dans les deux thèmes, comme
+   le lecteur vidéo : ses couleurs ne viennent donc pas des jetons du thème.
+   ========================================================================== */
+.bnr-w {
+  container: bnr / inline-size;
+}
+.bnr {
+  --b-fond: #0b0a0e;
+  --b-c: #e0be55;
+  --b-rgb: 224 190 85;
+  --b-encre: #17140c;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 30px;
+  color: #f6f2ea;
+  background: var(--b-fond);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+.bnr[data-track='ia'] {
+  --b-c: #c8b6ff;
+  --b-rgb: 200 182 255;
+  --b-encre: #130d26;
+}
+.bnr[data-track='dev'] {
+  --b-c: #5fd3b3;
+  --b-rgb: 95 211 179;
+  --b-encre: #06201a;
+}
+.bnr-im {
+  height: clamp(220px, 70cqw, 320px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 38%, rgb(0 0 0 / 0.2) 76%, transparent 98%);
+  mask-image: linear-gradient(#000 38%, rgb(0 0 0 / 0.2) 76%, transparent 98%);
+}
+.bnr-im img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* L'image de l'IA est plus sombre que les deux autres */
+.bnr[data-track='ia'] .bnr-im img {
+  filter: brightness(1.3) saturate(1.1);
+}
+.bnr-ti {
+  position: relative;
+  margin-top: -92px;
+  padding: 0 20px;
+}
+.bnr h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 112%;
+  font-size: clamp(36px, 14.2cqw, 60px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: inherit;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.65);
+}
+.bnr[data-track='dev'] h1 {
+  font-size: clamp(32px, 11.4cqw, 54px);
+}
+.bnr h1 small {
+  display: block;
+  margin: 0 0 7px 2px;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 650;
+  font-stretch: 100%;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--b-c);
+}
+.bnr-ti p {
+  max-width: 36ch;
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #ddd7dd;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.9);
+}
+.bnr-b {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+}
+.bnr-az {
+  display: grid;
+  gap: 14px;
+}
+.bnr-go {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.bnr-go:focus-visible {
+  outline: 3px solid var(--b-c);
+  outline-offset: 5px;
+  border-radius: 34px;
+}
+.bnr-pl {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  color: var(--b-encre);
+  background: var(--b-c);
+  transition: transform 0.3s var(--courbe), box-shadow 0.3s;
+}
+.bnr-pl .kf-lire {
+  translate: 1.5px 0;
+}
+.bnr-go.is-off .bnr-pl {
+  color: var(--b-c);
+  background: rgb(var(--b-rgb) / 0.16);
+}
+.bnr-tx {
+  min-width: 0;
+}
+.bnr-tx small {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 550;
+  line-height: 1.35;
+  color: #c9c3cf;
+}
+.bnr-tx b {
+  display: block;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.bnr-plus {
+  justify-content: center;
+  color: #f6f2ea;
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+.bnr-n,
+.bnr-ou {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #ddd7dd;
+}
+.bnr-n {
+  order: 5;
+  font-weight: 650;
+}
+/* La barre : un morceau par module, large selon son nombre de leçons ; le point montre où l'élève en est */
+.bnr-tl {
+  position: relative;
+  display: flex;
+  gap: 3px;
+}
+.bnr-tl i {
+  flex: 1 1 0;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.22);
+}
+.bnr-tl i::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--b-c);
+  transform: scaleX(var(--p));
+  transform-origin: left;
+  animation: kf-part 0.7s var(--courbe) calc(0.5s + var(--i) * 40ms) backwards;
+}
+[dir='rtl'] .bnr-tl i::after {
+  transform-origin: right;
+}
+.bnr-tl em {
+  position: absolute;
+  inset-inline-start: var(--at);
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 5px rgb(var(--b-rgb) / 0.38);
+}
+.bnr-ou {
+  margin-top: -5px;
+  font-size: 14.5px;
+  color: #c9c3cf;
+}
+.bnr-ou b {
+  margin-inline-end: 3px;
+  font-weight: 700;
+  color: #f6f2ea;
+}
+[dir='rtl'] .bnr h1 {
+  font-size: clamp(32px, 10.6cqw, 48px);
+  line-height: 1.25;
+}
+[dir='rtl'] .bnr[data-track='dev'] h1 {
+  font-size: clamp(28px, 8.6cqw, 44px);
+}
+[dir='rtl'] .bnr h1 small {
+  margin: 0;
+  line-height: 1.4;
+}
+[dir='rtl'] .bnr-ti p {
+  margin-top: 6px;
+}
+
+/* Ordinateur et tablette : l'image à droite, fondue vers le texte */
+@container bnr (min-width: 700px) {
+  .bnr {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 460px;
+  }
+  .bnr-im {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    inset-inline-start: 20%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%), linear-gradient(#000 40%, rgb(0 0 0 / 0.16) 74%, transparent 94%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 34%), linear-gradient(#000 40%, rgb(0 0 0 / 0.16) 74%, transparent 94%);
+    mask-composite: intersect;
+  }
+  [dir='rtl'] .bnr-im {
+    -webkit-mask-image: linear-gradient(270deg, transparent, #000 34%), linear-gradient(#000 40%, rgb(0 0 0 / 0.16) 74%, transparent 94%);
+    mask-image: linear-gradient(270deg, transparent, #000 34%), linear-gradient(#000 40%, rgb(0 0 0 / 0.16) 74%, transparent 94%);
+  }
+  .bnr-im img {
+    object-position: 50% 12%;
+  }
+  [dir='rtl'] .bnr-im {
+    inset-inline-start: 26%;
+  }
+  .bnr-ti {
+    margin: 40px 0 0;
+    padding: 0 40px;
+  }
+  .bnr h1 {
+    font-size: clamp(66px, 8.2cqw, 96px);
+  }
+  .bnr[data-track='dev'] h1 {
+    font-size: clamp(58px, 7.1cqw, 84px);
+  }
+  .bnr h1 small {
+    margin-bottom: 9px;
+    font-size: 21px;
+  }
+  .bnr-ti p {
+    max-width: 34ch;
+    margin-top: 14px;
+    font-size: 18px;
+  }
+  .bnr-b {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 22px 28px;
+    padding: 26px 40px 28px;
+  }
+  .bnr-az {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+  }
+  .bnr-pl {
+    width: 66px;
+    height: 66px;
+  }
+  .bnr-tx b {
+    font-size: 20px;
+  }
+  .bnr-n {
+    order: 0;
+    font-size: 16px;
+  }
+  .bnr-tl,
+  .bnr-ou {
+    grid-column: 1 / -1;
+  }
+  .bnr-tl i {
+    height: 10px;
+  }
+  /* Le nom du module commence sous le point, et recule quand la place manque à droite */
+  .bnr-ou {
+    display: grid;
+    grid-template-columns: minmax(0, var(--at, 0px)) auto 1fr;
+    margin-top: -10px;
+    white-space: nowrap;
+  }
+  .bnr-ou span {
+    grid-column: 2;
+  }
+  [dir='rtl'] .bnr h1 {
+    font-size: clamp(50px, 6.2cqw, 70px);
+  }
+  [dir='rtl'] .bnr[data-track='dev'] h1 {
+    font-size: clamp(46px, 5.6cqw, 64px);
+  }
+  [dir='rtl'] .bnr h1 small {
+    margin: 0;
+  }
+}
+/* Tablette : l'image recule pour laisser le texte sur un fond sombre */
+@container bnr (min-width: 700px) and (max-width: 899px) {
+  .bnr-im,
+  [dir='rtl'] .bnr-im {
+    inset-inline-start: 34%;
+  }
+}
+@media (hover: hover) {
+  a.bnr-go:hover .bnr-pl {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 9px rgb(var(--b-rgb) / 0.2);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bnr-im img {
+    animation: bnr-derive 14s ease-in-out infinite alternate;
+  }
+}
+@keyframes bnr-derive {
+  to {
+    transform: scale(1.07);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bnr-pl {
+    transition: none;
+  }
+  .bnr-tl i::after {
+    animation: none;
+  }
+}
