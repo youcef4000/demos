@@ -13,7 +13,7 @@
 import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { stat, readFile, mkdir, readdir, rm } from 'node:fs/promises';
-import { Readable } from 'node:stream';
+import { Readable, pipeline } from 'node:stream';
 import { brotliCompressSync, gzipSync, constants as Z } from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -215,6 +215,16 @@ const MEMBERS = new Set(['/data/prompts.js', '/data/prompts-champs.js', '/data/p
 const RES_RE = /^\/ressources\/((?:m|ia|dv)\d{1,2}-l\d{1,2})\//;
 // Documents de la page Ressources : pour les élèves (dossier « tous ») ou ceux de la formation ; jamais pour la démo
 const DOC_RE = /^\/ressources\/documents\/([^/]+)\//;
+// Vidéos : la présentation est publique ; les autres suivent leur leçon (mêmes règles que les voix off). Une vidéo
+// qui n'est liée à aucune leçon reste à l'équipe.
+const VIDEO_PUBLIQUE = /^\/video\/presentation(-\d+)?\.mp4$/;
+const VIDEO_LECONS = new Map(); // « /video/atelier-….mp4 » → leçons qui la montrent
+try {
+  const b = cours?.construire({ lang: 'fr', overlay: null, edits: { lessons: {}, modules: {} }, voix: {} });
+  for (const l of (b?.MODULES || []).flatMap((m) => m.lessons)) if (l.video) VIDEO_LECONS.set(`/${l.video}`, [...(VIDEO_LECONS.get(`/${l.video}`) || []), l.id]);
+} catch (e) {
+  console.warn('vidéos des leçons illisibles :', e?.message || e);
+}
 // Fichiers versionnés (« ?v= » dans l'adresse) : gardés un an par le navigateur
 const VERSIONED = /^\?v=[\w.-]{1,40}$/;
 
@@ -233,7 +243,7 @@ async function serveFile(req, res, url, base) {
   // « // » : même fichier pour le disque, mais les règles d'accès ci-dessous ne le reconnaîtraient plus
   if (rel.includes('\0') || rel.includes('//') || rel.split('/').some((p) => p === '..' || p.startsWith('.'))) return notFound(res, base);
   if (rel.endsWith('/')) rel += 'index.html';
-  if (RESERVED.test(rel)) return notFound(res, base);
+  if (RESERVED.test(rel) || rel.endsWith('/LISEZMOI.md')) return notFound(res, base);
   let file = path.join(SITE, rel);
   if (!file.startsWith(SITE + path.sep)) return notFound(res, base);
   let st;
@@ -256,6 +266,15 @@ async function serveFile(req, res, url, base) {
     const request = new Request(url, { headers: { cookie: req.headers.cookie || '' } });
     if (!(await app.lessonAllowed(request, voix[1]))) return forbid();
   }
+  // Vidéo d'une leçon : ouverte si l'une des leçons qui la montrent l'est pour ce visiteur
+  const film = /^\/video\/[^/]+\.mp4$/i.test(rel) && !VIDEO_PUBLIQUE.test(rel);
+  if (film) {
+    const request = new Request(url, { headers: { cookie: req.headers.cookie || '' } });
+    const ids = VIDEO_LECONS.get(rel) || rel.match(/(?:m|ia|dv)\d{1,2}-l\d{1,2}(?=\.mp4$)/) || [];
+    let ouvert = !ids.length && !!(await app.session(request, 'admin'));
+    for (const id of ids) if ((ouvert = await app.lessonAllowed(request, id))) break;
+    if (!ouvert) return forbid();
+  }
   // Fichiers des membres et ressources des leçons : selon la session (mêmes règles que /api/cours)
   const resLesson = rel.match(RES_RE)?.[1];
   const docTrack = rel.match(DOC_RE)?.[1];
@@ -275,11 +294,11 @@ async function serveFile(req, res, url, base) {
     'last-modified': st.mtime.toUTCString(),
     // Pages et code : toujours vérifiés (mises à jour immédiates) ; images et médias : une heure ; fichiers
     // versionnés (?v=) : un an ; fichiers des membres : jamais dans un cache partagé
-    'cache-control': VERSIONED.test(url.search) && !members && !voix
+    'cache-control': VERSIONED.test(url.search) && !members && !voix && !film
       ? 'public, max-age=31536000, immutable'
       : /^(text\/|application\/(json|manifest))/.test(type) || ext === 'js'
         ? members ? 'private, no-cache' : 'no-cache'
-        : voix || members ? 'private, max-age=3600' : 'public, max-age=3600',
+        : voix || members || film ? 'private, max-age=3600' : 'public, max-age=3600',
     vary: 'Accept-Encoding',
   };
   if (req.headers['if-none-match'] === etag) {
@@ -324,7 +343,8 @@ async function serveFile(req, res, url, base) {
   }
   res.writeHead(status, { ...h, 'accept-ranges': 'bytes', 'content-length': end - start + 1 });
   if (req.method === 'HEAD') return res.end();
-  createReadStream(file, { start, end }).pipe(res);
+  // pipeline (et pas pipe) : lecture coupée par le visiteur = fichier refermé tout de suite
+  pipeline(createReadStream(file, { start, end }), res, () => {});
 }
 
 /** Réponse JSON de l'API compressée (brotli, sinon gzip) ; celles qui ont un ETag restent en mémoire (50 au plus). */
@@ -356,7 +376,9 @@ const server = createServer(async (req, res) => {
   const host = (PROXY && req.headers['x-forwarded-host']) || req.headers.host || 'localhost';
   let url;
   try {
-    url = new URL(req.url, `${https ? 'https' : 'http'}://${host}`);
+    // L'hôte vient de l'en-tête Host, jamais du chemin (« //autre-site/api/… », adresse absolue)
+    if (!req.url.startsWith('/')) throw new Error('adresse');
+    url = new URL(req.url.replace(/^[/\\]{2,}/, '/'), `${https ? 'https' : 'http'}://${host}`);
   } catch {
     res.writeHead(400);
     return res.end();
@@ -396,7 +418,7 @@ const server = createServer(async (req, res) => {
       }
       res.writeHead(r.status, out);
       if (!r.body || req.method === 'HEAD') return res.end();
-      return Readable.fromWeb(r.body).on('error', () => res.destroy()).pipe(res);
+      return pipeline(Readable.fromWeb(r.body), res, () => {});
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(405, { ...base, allow: 'GET, HEAD' });

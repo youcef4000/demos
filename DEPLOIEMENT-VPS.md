@@ -12,6 +12,8 @@ Les démos pour prospects ne passent pas par le VPS : elles sont publiées par G
 | `server/installer-vps.sh` | Installe ou répare le VPS en une commande (on peut le relancer sans risque). |
 | `server/index.mjs` + `server/Dockerfile` | Conteneur `academy` : Hooked Academy et sa base SQLite (volume `academy-data`). |
 | `server/installer-hooked-lab.sh` | Ajoute Hooked Lab à côté (dépôt séparé). |
+| `server/verifier-vps.sh` | Contrôle de sécurité du VPS : il lit seulement, ne change rien. |
+| `server/depot-prive.sh` | Donne au VPS sa clé de lecture GitHub, avant de rendre le dépôt privé. |
 | `/opt/hooked` | Sur le VPS : le dépôt (`demos/`), les clés de Hooked Lab (`hooked-lab.env`), le `Caddyfile`. |
 
 ---
@@ -135,6 +137,27 @@ Mise en place, une fois :
 
 `META_API_VERSION` vide = `v24.0`. Pour changer de jeton : même méthode. Sans `META_CAPI_TOKEN` (ou sans
 `META_PIXEL_ID`), rien n'est envoyé et le site marche comme avant.
+
+## 6. Contrôle du VPS
+
+```bash
+bash /opt/hooked/demos/server/verifier-vps.sh
+```
+
+Le script lit seulement (mises à jour, SSH, pare-feu, ports, conteneurs, sauvegardes, droits des réglages) et n'affiche ni clé
+ni adresse IP.
+
+## 7. Rendre le dépôt privé
+
+À faire dans cet ordre, sinon les démos (GitHub Pages) ou les mises à jour du site s'arrêtent :
+
+1. **GitHub Pro** sur le compte propriétaire : avec l'offre gratuite, GitHub Pages ne publie pas un dépôt privé
+   (`demos.bornzstudio.com` tomberait).
+2. **Clé du VPS** : `bash /opt/hooked/demos/server/depot-prive.sh`, ajouter la clé affichée dans le dépôt → Settings →
+   Deploy keys (lecture seule), puis attendre « C'est prêt ». Le site ne s'arrête pas.
+3. **Dépôt → Settings → General → Change visibility → Private.**
+4. Vérifier https://demos.bornzstudio.com (sinon : Settings → Pages → Source « GitHub Actions », puis relancer l'action
+   « Publier les démos ») et, après un envoi sur `main`, la mise à jour de https://hooked-academy.tech.
 
 ---
 

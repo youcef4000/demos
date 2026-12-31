@@ -12,6 +12,7 @@
 //  - sessions : jeton aléatoire de 256 bits en cookie HttpOnly, Secure, SameSite=Strict ; seule son empreinte est stockée ;
 //  - écritures : en-tête « x-ha: 1 » obligatoire et origine vérifiée (pas de requête forgée depuis un autre site) ;
 //  - tentatives comptées avant toute vérification (pas de course), par adresse IP (IPv6 : par /64) et par identifiant ;
+//    limites par adresse assez larges : sur mobile, beaucoup de visiteurs partagent la même adresse ;
 //  - corps de requête lus en flux et coupés au-delà de la taille permise ; fichiers servis en flux ;
 //  - fichiers : types autorisés seulement, signature vérifiée, jamais servis comme page web (nosniff, sandbox),
 //    fichiers des membres réservés aux étudiants de la formation concernée.
@@ -281,7 +282,7 @@ const cookieOf = (req) =>
       .filter((c) => c.includes('='))
       .map((c) => [c.slice(0, c.indexOf('=')), c.slice(c.indexOf('=') + 1)]),
   );
-const COOKIE = { admin: 'ha_admin', student: 'ha_student', device: 'ha_dev', demo: 'ha_demo' };
+const COOKIE = { admin: 'ha_admin', student: 'ha_student', device: 'ha_dev', demo: 'ha_demo', eleve: 'ha_eleve' };
 const DEVICE_TTL = 400 * 864e5;
 
 /** Corps de la requête, lu en flux : coupé dès qu'il dépasse `max` (même sans Content-Length). */
@@ -507,7 +508,7 @@ export class Plateforme {
     }
   }
   cookie(role, value, maxAge) {
-    const path = role === 'device' ? `${this.P}/api/admin/` : `${this.P}/`;
+    const path = role === 'device' ? `${this.P}/api/admin/` : role === 'eleve' ? `${this.P}/api/login` : `${this.P}/`;
     return `${COOKIE[role]}=${value}; Path=${path}; HttpOnly; Secure; SameSite=Strict; Max-Age=${Math.floor(maxAge / 1000)}`;
   }
   get setupOk() {
@@ -1011,9 +1012,11 @@ export class Plateforme {
 
   async apply(req) {
     const ipk = this.ipKey(req);
-    if (!this.take(`apply:${ipk}`, 6, 3600e3)) fail(429, 'rate');
-    // Plafond du jour : seules les inscriptions valables comptent (des envois ratés ne bloquent personne)
-    if (this.peek('apply:all') >= 1500) fail(429, 'rate');
+    // Une adresse = parfois des centaines de clients d'un même opérateur mobile : 60 par heure ; 5 par jour et par numéro
+    if (!this.take(`apply:${ipk}`, 60, 3600e3)) fail(429, 'rate');
+    // Plafond général par heure (et pas par jour : un robot ne ferme pas les inscriptions pour la journée) ;
+    // seules les inscriptions valables comptent
+    if (this.peek('apply:h') >= 1000) fail(429, 'rate');
     const v = await readJSON(req, 16 * 1024);
     // Champ piège invisible : un robot le remplit, on fait semblant d'accepter
     if (S(v.website, 200)) return json({ ok: true, id: rid('ins-', 12) });
@@ -1026,6 +1029,7 @@ export class Plateforme {
     const ws = typeof v.wilaya === 'string' || typeof v.wilaya === 'number' ? String(v.wilaya).trim() : '';
     const wn = /^\d{1,2}$/.test(ws) ? Number(ws) : 0;
     if (wn < 1 || wn > 58) fail(400, 'wilaya');
+    if (!this.take(`applytel:${phone}`, 5, 864e5)) fail(429, 'rate');
     // Questionnaire : les trois réponses ensemble (et l'objectif d'une ancienne page), ou aucune (page restée en cache)
     const q = Object.keys(QUIZ).every((k) => QUIZ[k].includes(v[k]))
       ? { ...Object.fromEntries(Object.keys(QUIZ).map((k) => [k, v[k]])), ...(QUIZ_OBJECTIF.includes(v.q_objectif) ? { q_objectif: v.q_objectif } : {}) }
@@ -1094,7 +1098,7 @@ export class Plateforme {
       nul(tech.user_agent),
       tech.event_source_url,
     );
-    this.take('apply:all', 1500, 864e5);
+    this.take('apply:h', 1000, 3600e3);
     // Lead serveur : inscriptions qualifiées seulement, envoyé après la réponse (un échec de Meta ne bloque rien)
     if (q && ok) this.metaSend('Lead', app.id).catch(() => {});
     return json({ ok: true, id: app.id, qualifiee: q ? ok : null, event_id: tech.event_id });
@@ -1110,7 +1114,7 @@ export class Plateforme {
     const page = AB_PAGES.includes(v.page) ? v.page : null;
     if (!page) fail(400, 'page');
     const ipk = this.ipKey(req);
-    if (!this.take(`visit:${ipk}`, 300, 3600e3)) return json({ ok: true });
+    if (!this.take(`visit:${ipk}`, 300, 3600e3) || !this.take('visit:all', 50000, 864e5)) return json({ ok: true });
     const k = AB_VARIANTS[v.ab] === page ? v.ab : page;
     const vid = typeof v.vid === 'string' && /^[A-Za-z0-9_-]{16,64}$/.test(v.vid) ? `v:${v.vid}` : `n:${ipk}:${iso().slice(0, 10)}`;
     const now = Date.now();
@@ -1154,7 +1158,7 @@ export class Plateforme {
    * appareil (avant les sessions démo) se rouvre avec l'identifiant de son inscription, tant qu'il n'est pas terminé.
    */
   async demoOpen(req) {
-    if (!this.take(`demoopen:${this.ipKey(req)}`, 30, 3600e3)) fail(429, 'rate');
+    if (!this.take(`demoopen:${this.ipKey(req)}`, 100, 3600e3)) fail(429, 'rate');
     const v = await readJSON(req, 1024);
     const key = typeof v.key === 'string' && /^[a-z2-7]{20}$/.test(v.key) ? v.key : '';
     const id = !key && typeof v.id === 'string' && /^ins-[a-z2-7]{12}$/.test(v.id) ? v.id : '';
@@ -1167,7 +1171,7 @@ export class Plateforme {
   }
   /** Compte démo générique (DEMO_LOGIN) : une session démo de 24 h. */
   async demoLogin(req) {
-    if (!this.take(`demologin:${this.ipKey(req)}`, 20, 3600e3)) fail(429, 'rate');
+    if (!this.take(`demologin:${this.ipKey(req)}`, 100, 3600e3)) fail(429, 'rate');
     const v = await readJSON(req, 1024);
     if (normEmail(v.email) !== DEMO_LOGIN.email || S(v.code, 40).toUpperCase() !== DEMO_LOGIN.code) fail(401, 'bad');
     return json({ ok: true }, 200, { 'set-cookie': await this.openSession('demo', 'st-demo', DEMO_MS) });
@@ -1182,7 +1186,7 @@ export class Plateforme {
   }
   /** Clic sur « Confirmer sur WhatsApp » après l'inscription : la première date est gardée (7 jours au plus après l'envoi). */
   async waClick(req, id) {
-    if (!this.take(`wa:${this.ipKey(req)}`, 30, 3600e3)) return json({ ok: true });
+    if (!this.take(`wa:${this.ipKey(req)}`, 120, 3600e3)) return json({ ok: true });
     const a = this.app(id);
     if (a && !a.whatsapp_clic_at && Date.now() - new Date(a.createdAt).getTime() < 7 * 864e5) {
       a.whatsapp_clic_at = iso();
@@ -1510,7 +1514,7 @@ export class Plateforme {
 
   /** Sel du compte de l'équipe. Pour un identifiant inconnu : un faux sel stable (on ne révèle pas qui existe). */
   async salt(req) {
-    if (!this.take(`salt:${this.ipKey(req)}`, 60, 900e3)) fail(429, 'rate');
+    if (!this.take(`salt:${this.ipKey(req)}`, 200, 900e3)) fail(429, 'rate');
     const v = await readJSON(req, 4096);
     const ad = this.kv('admin') || {};
     if (!this.setupOk && !this.studentsByIdent(S(v.ident, 120)).some((r) => r.pw)) return json({ setup: true });
@@ -1589,14 +1593,17 @@ export class Plateforme {
   }
   async loginStudent(req) {
     const ipk = this.ipKey(req);
-    if (!this.take(`lf:${ipk}`, 12, 900e3)) fail(429, 'rate');
+    const propre = !this.peek(`lf:${ipk}`); // cette adresse n'a encore rien raté
+    if (!this.take(`lf:${ipk}`, 30, 900e3)) fail(429, 'rate');
     const v = await readJSON(req, 4096);
     const ident = S(v.ident, 120);
     const email = normEmail(ident);
     const phone = email ? '' : normPhone(ident);
     // Même identifiant sous toutes ses écritures (+213…, 00213…, 0…, espaces) : une seule limite
     const idk = `lfid:${fnv(email || phone || ident.toLowerCase().replace(/\s+/g, ''))}`;
-    if (!this.take(idk, 15, 3600e3)) fail(429, 'rate');
+    // Au-delà : quelqu'un essaie des codes sur ce compte. L'élève, lui, entre toujours depuis un appareil où il s'est
+    // déjà connecté, ou depuis une adresse sans échec (100 essais par heure au plus, tous appareils confondus).
+    if (!this.take(idk, 15, 3600e3) && !(propre && this.peek(idk) <= 100) && !(await this.eleveConnu(req, ident))) fail(429, 'rate');
     let st = null;
     if (v.proof) {
       // Le formateur entre dans l'espace étudiant avec le compte de l'équipe ; un étudiant, avec son mot de passe
@@ -1618,7 +1625,16 @@ export class Plateforme {
     // Réussi : cet essai est rendu (les échecs précédents, eux, restent comptés)
     this.give(`lf:${ipk}`);
     this.give(idk);
-    return json(this.member(st), 200, { 'set-cookie': await this.openSession('student', st.id) });
+    const cookies = [await this.openSession('student', st.id)];
+    if (st.id !== TRAINER.id) cookies.push(this.cookie('eleve', await this.mac(`eleve:${st.id}`), DEVICE_TTL));
+    return json(this.member(st), 200, { 'set-cookie': cookies });
+  }
+  /** Appareil où cet élève s'est déjà connecté : il n'est pas bloqué par les essais d'un inconnu (15 essais par heure à lui). */
+  async eleveConnu(req, ident) {
+    const tok = cookieOf(req)[COOKIE.eleve];
+    if (!tok || !/^[0-9a-f]{64}$/.test(tok)) return false;
+    for (const r of this.studentsByIdent(ident)) if (same(tok, await this.mac(`eleve:${r.id}`))) return this.take(`lfel:${r.id}`, 15, 3600e3);
+    return false;
   }
   /** Ligne dont le mot de passe correspond à la preuve (dérivation PBKDF2 faite dans le navigateur). */
   async pwMatch(rows, proof) {
