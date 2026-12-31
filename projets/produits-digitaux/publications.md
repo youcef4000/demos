@@ -6,7 +6,7 @@ Les vidéos ne sont pas dans le dépôt : elles sont remises à Youcef, et se re
 
 | Date | Produit | Accroche | État |
 |---|---|---|---|
-| 31/12 | Veille | « Tes abonnements, ça fait combien par an ? » (`outils/video/veille/`) | programmée |
+| 31/12 | Veille | « Tes abonnements, ça fait combien par an ? » (`outils/video/veille/`) | publiée |
 | 02/01 | Veille | « 81 € par mois » : l'application lit un relevé et trouve ce qui revient (`outils/video/veille-releve/`) | programmée (source : CSA Research pour lesfurets, janvier 2026) |
 | 04/01 | Budget 2027 | « Où part ton salaire en janvier ? » | à faire |
 | 06/01 | Veille | « Ton essai gratuit finit dans 3 jours. Tu y penseras ? » | à faire |
